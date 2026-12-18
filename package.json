@@ -10,5 +10,8 @@
     "test:browser": "node tests/browser/reorg-smoke.mjs",
     "publish:here-now": "node tools/release/publish-here-now.mjs"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "pngjs": "7.0.0"
+  }
 }

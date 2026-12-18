@@ -1,0 +1,7 @@
+{
+ "reviewVersion": 2,
+ "sourceGate": "accepted",
+ "runtimeGate": "accepted",
+ "aestheticGate": "accepted",
+ "evidence": ["gait-review.md","runtime-review.md","2x-right-front-strip.png","1x-left-up-strip.png","mobile-land-hurt-climb.png"]
+}

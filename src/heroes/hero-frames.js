@@ -21,6 +21,8 @@ export function heroAnimationCell(h,pose,frame=0){const f=Math.max(0,Math.floor(
 }
 function native85Cell(h,pose,f){
  const id=h.id,up=id===2&&h.shieldUp;
+ if(up&&h.skin==='imagegen90'&&pose==='land')return 60+Math.min(f,2);
+ if(up&&h.skin==='imagegen90'&&pose==='hurt')return 63;
  if(pose==='run'||pose==='turn')return(up?26:0)+f%8;
  if(pose==='idle'||pose==='overhead')return(up||pose==='overhead'?34:8)+f%4;
  if(pose==='look-up')return 12;

@@ -6,12 +6,13 @@ import {snapPixel} from '../render/pixel-grid.js?v=arc46';
 import {drawProceduralHeroArt} from './hero-procedural.js?v=orbit116';
 import {normalizeSkin,heroSkin} from './hero-skins.js?v=orbit121';
 
+const climbs=[];
 const sheets=[],locomotion=[],trial=[],native85=[],imagegen88=[],imagegen90=[];let shield,erikSwim;
 let selectedSkin='current';
 export function setHeroSkin(skin){selectedSkin=normalizeSkin(skin);if(selectedSkin==='imagegen88')ensureImagegen88();if(selectedSkin==='imagegen90'){ensureImagegen90();ensureErikSwim();}}
 function ensureImagegen88(){if(imagegen88.length)return;for(const name of ['erik','baleog','olaf'])imagegen88.push(load(`assets/vikings88/${name}-native.png`));}
 function ensureErikSwim(){erikSwim??=load('assets/water115/erik-swim-native.png');}
-function ensureImagegen90(){if(imagegen90.length)return;for(const name of ['erik','baleog','olaf'])imagegen90.push(load(`assets/vikings156/${name}-native.png`));}
+function ensureImagegen90(){if(imagegen90.length)return;for(const name of ['erik','baleog','olaf']){imagegen90.push(load(`assets/vikings157/${name}-native.png`));climbs.push(load(`assets/vikings157/${name}-climb.png`));}}
 function ensureLoaded(){
  if(sheets.length)return;
  for(const name of ['erik','baleog','olaf'])sheets.push(load(`assets/vikings63/${name}.png`));
@@ -24,7 +25,7 @@ function load(src){
  const image=loadImage(src);
  return {image,promise:whenImageReady(image)};
 }
-const selectedGenerated=()=>['current','imagegen90'].includes(selectedSkin)?[...imagegen90,...(selectedSkin==='imagegen90'&&erikSwim?[erikSwim]:[])]:selectedSkin==='imagegen88'?imagegen88:[];
+const selectedGenerated=()=>['current','imagegen90'].includes(selectedSkin)?[...imagegen90,...climbs,...(selectedSkin==='imagegen90'&&erikSwim?[erikSwim]:[])]:selectedSkin==='imagegen88'?imagegen88:[];
 export const heroesReady=()=>sheets.length===3&&[...sheets,...locomotion,...trial,...native85,shield,...selectedGenerated()].every(a=>a.image.complete&&a.image.naturalWidth);
 export const whenHeroesReady=()=>{ensureLoaded();if(selectedSkin==='imagegen88')ensureImagegen88();if(['current','imagegen90'].includes(selectedSkin))ensureImagegen90();if(selectedSkin==='imagegen90')ensureErikSwim();return Promise.all([...sheets,...locomotion,...trial,...native85,shield,...selectedGenerated()].map(a=>a.promise));};
 const brass=new Map();let shieldData;
@@ -56,16 +57,18 @@ export function drawHeroArt(ctx,h,x,y,pose,frame,scale=1){
  if((h.skin||selectedSkin)==='imagegen90'){ensureImagegen90();if(!imagegen90.every(a=>a.image.complete&&a.image.naturalWidth))return;}
  if(h.id===0&&pose==='swim'&&h.skin==='imagegen90'){ensureErikSwim();if(!erikSwim.image.complete||!erikSwim.image.naturalWidth)return;}
  if(!heroesReady())return;
- const {cell,cols,sheet}=heroAnimationCell({...h,skin:h.skin||selectedSkin},pose,frame);
+ let {cell,cols,sheet}=heroAnimationCell({...h,skin:h.skin||selectedSkin},pose,frame);
+ const grip=sheet==='imagegen90'&&pose==='climb'&&h.ladderContact;
+ if(grip)cell=grip.cell;
  ctx.save();ctx.translate(scale===1?snapPixel(x):x,scale===1?snapPixel(y):y);
- ctx.scale((h.face||1)*scale,scale);ctx.imageSmoothingEnabled=false;
+ ctx.scale((grip?1:h.face||1)*scale,scale);ctx.imageSmoothingEnabled=false;
  if(sheet==='imagegen81'){
   const r=imagegen81[h.id].cells[cell],source=trial[h.id].image;
   ctx.drawImage(h.brass?bronze(source):source,r.sx,r.sy,r.sw,r.sh,r.dx,r.dy,r.dw,r.dh);
   // Olaf's generated front shield is already part of this frame.
   ctx.restore();return;
  }
- const source=sheet==='erik-swim114'?erikSwim.image:sheet==='imagegen90'?imagegen90[h.id].image:sheet==='imagegen88'?imagegen88[h.id].image:sheet==='native85'?native85[h.id].image:sheet==='locomotion'?locomotion[h.id].image:sheets[h.id].image;
+ const source=grip?climbs[h.id].image:sheet==='erik-swim114'?erikSwim.image:sheet==='imagegen90'?imagegen90[h.id].image:sheet==='imagegen88'?imagegen88[h.id].image:sheet==='native85'?native85[h.id].image:sheet==='locomotion'?locomotion[h.id].image:sheets[h.id].image;
  const image=h.brass?bronze(source):source;
  const generated=['imagegen88','imagegen90','erik-swim114'].includes(sheet),size=generated?80:HERO_CELL,origin=generated?{x:40,y:48}:HERO_ORIGIN;
  ctx.drawImage(image,cell%cols*size,Math.floor(cell/cols)*size,size,size,

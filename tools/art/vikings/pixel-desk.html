@@ -1,0 +1,53 @@
+<!doctype html>
+<meta charset="utf-8"><title>Viking pixel desk</title>
+<style>
+body{background:#111923;color:#e4e3d5;font:16px system-ui;margin:24px}button,input,select{font:inherit;color:inherit;background:#263746;border:1px solid #587080;padding:6px}canvas{image-rendering:pixelated;background:#233343;touch-action:none}#view{width:min(72vh,65vw);height:auto;cursor:crosshair}main{display:flex;gap:20px;margin-top:1em}aside{max-width:320px}#preview{width:240px}p{line-height:1.5}label{margin-right:15px}
+</style>
+<h2>Viking pixel desk</h2>
+<input type=file id=file accept="image/png"> <button id=prev>←</button> <label>Cell <input id=cell type=number value=0 min=0 style="width:4em"></label><button id=next>→</button>
+<input type=color id=color value="#ffc889"> <label><input type=checkbox id=erase> Erase</label>
+<button id=undo>Undo</button> <button id=save>Export edits</button>
+<main><canvas id=view width=800 height=800></canvas><aside>
+<canvas id=preview width=80 height=80></canvas>
+<p id=info>Open a native or climb sheet from assets/vikings157.</p>
+<label><input type=checkbox id=onion>Previous pose</label>
+<label><input type=checkbox id=grid checked>Grid</label>
+<p>Draw at native resolution. Right-click samples a color. Use the arrow keys to compare adjacent poses. The preview shows the edited pixels without guides.</p>
+<p>Blue marks the body center and gold marks the soles. Keep the original PNG. Export the patch to the edits directory and rebuild.</p></aside></main>
+<script>
+const $=id=>document.getElementById(id),v=$('view'),ctx=v.getContext('2d'),p=$('preview'),a=p.getContext('2d');
+let sheet,name,edits=new Map(),history=[];
+const cell=()=>Math.max(0,Math.min(sheet.height/10-1,Math.floor(+$('cell').value)));
+function paint(n){
+ a.clearRect(0,0,80,80);a.drawImage(sheet,n%8*80,Math.floor(n/8)*80,80,80,0,0,80,80);
+ for(const [key,c]of edits){const [f,x,y]=key.split(',').map(Number);if(f!==n)continue;if(c){a.fillStyle=c;a.fillRect(x,y,1,1)}else a.clearRect(x,y,1,1)}
+}
+function render(){
+ if(!sheet)return;const n=cell();$('cell').value=n;ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,800,800);
+ if($('onion').checked&&n){paint(n-1);ctx.globalAlpha=.33;ctx.drawImage(p,0,0,800,800);ctx.globalAlpha=1}
+ paint(n);ctx.drawImage(p,0,0,800,800);
+ if($('grid').checked)for(let i=0;i<80;i++){
+ ctx.fillStyle=i===40?'#6cdbffaa':'#ffffff16';ctx.fillRect(i*10,0,1,800);
+ ctx.fillStyle=i===70?'#ffca56aa':'#ffffff16';ctx.fillRect(0,i*10,800,1)}
+}
+$('file').onchange=async e=>{const file=e.target.files[0];if(!file)return;const image=await createImageBitmap(file);
+ if(image.width!==640||image.height%80||!/^(erik|baleog|olaf)-(native|climb)\.png$/.test(file.name))return alert('Select a Viking sheet with 80-pixel cells.');
+ sheet=image;name=file.name;history=[];edits.clear();$('cell').value=0;render()};
+for(const id of ['grid','cell','onion'])$(id).onchange=render;
+function move(d){if(sheet){$('cell').value=cell()+d;render()}}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+document.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}};
+v.oncontextmenu=e=>e.preventDefault();
+function draw(e){
+ if(!sheet)return;const b=v.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)*80/b.width),y=Math.floor((e.clientY-b.top)*80/b.height);
+ if(x<0||y<0||x>=80||y>=80)return;
+ $('info').textContent=name+' · '+x+', '+y+' · '+edits.size+' edits';
+ if(e.buttons===2){const rgba=a.getImageData(x,y,1,1).data;$('erase').checked=!rgba[3];$('color').value='#'+Array.from(rgba.slice(0,3),k=>k.toString(16).padStart(2,'0')).join('');return}
+ if(e.buttons!==1)return;
+ const key=[cell(),x,y].join(','),c=$('erase').checked?null:$('color').value;
+ if(edits.get(key)===c)return;history.push([key,edits.get(key)]);edits.set(key,c);render()
+}
+v.onpointerdown=e=>{v.setPointerCapture(e.pointerId);draw(e)};v.onpointermove=draw;
+$('undo').onclick=()=>{if(history.length){const [k,c]=history.pop();if(c===undefined)edits.delete(k);else edits.set(k,c);render()}};
+$('save').onclick=()=>{if(!edits.size)return;const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({sheet:name,pixels:Object.fromEntries(edits)},null,2)]));link.download=name.slice(0,-4)+'-'+Date.now()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)};
+</script>

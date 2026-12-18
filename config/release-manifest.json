@@ -4,6 +4,7 @@
     "index.html"
   ],
   "modules": [
+    { "source": "src/heroes/ladder-contacts.js", "output": "ladder-contacts.js" },
     {
       "source": "src/render/image-loader.js",
       "output": "image-loader.js"
@@ -1004,6 +1005,12 @@
     "assets/freight109/middle-native.png",
     "assets/freight109/cell-native.png",
     "assets/freight109/visual-gates.json",
+    "assets/vikings157/erik-native.png",
+    "assets/vikings157/erik-climb.png",
+    "assets/vikings157/baleog-native.png",
+    "assets/vikings157/baleog-climb.png",
+    "assets/vikings157/olaf-native.png",
+    "assets/vikings157/olaf-climb.png",
     "assets/vikings156/erik-native.png",
     "assets/vikings156/baleog-native.png",
     "assets/vikings156/olaf-native.png",

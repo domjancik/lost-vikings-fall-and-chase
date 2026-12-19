@@ -1,6 +1,6 @@
 import {PNG} from 'pngjs';
 import fs from 'node:fs';
-import {ladderContacts} from '../../../src/heroes/ladder-contacts.js';
+import {ladderContacts} from './ladder-contacts158.mjs';
 import faces from './face157.cjs';
 import olaf from './olaf157.cjs';
 const dir='assets/vikings158/';

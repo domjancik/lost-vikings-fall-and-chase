@@ -91,7 +91,7 @@ try{
    if(!baseline){
     assert.equal(changes,0,'a stopped grip changed');
     assert.equal(mismatch,0,'reversing changed the pose at the same height');
-    const sheet=source('assets/vikings157/'+label.split('-')[0]+'-climb.png');
+    const sheet=source('assets/vikings158/'+label.split('-')[0]+'-climb.png');
     const phases=new Set();
     for(const f of frames){
      const phase=((f.y+44-380-rungTop*2)/2%26+26)%26;
@@ -100,9 +100,9 @@ try{
      assert.ok(file,'missing actual ladder sheet draw');
      assert.deepEqual([w,h,dw,dh,scaleX,scaleY],[80,80,160,160,.5,.5]);
      assert.equal(sy/80*8+sx/80,phase+(up?32:0));
-     const bootX=phase<13?44:35,palmX=phase<13?33:46;
-     assert.deepEqual(f.contacts,{cell:phase+(up?32:0),handX:palmX,handY:46-phase%13,bootX,sole:70-phase%13});
-     for(const [part,x,y] of [['boot',bootX,70-phase%13],['palm',palmX,46-phase%13]]){
+     const left=phase<11||phase>=24,bootX=left?44:35,palmX=left?30:49,offset=phase%13>=11?13:0;
+     assert.deepEqual(f.contacts,{cell:phase+(up?32:0),handX:palmX,handY:46-phase%13+offset,bootX,sole:70-phase%13+offset});
+     for(const [part,x,y] of [['boot',bootX,70-phase%13+offset],['palm',palmX,46-phase%13+offset]]){
       const actualX=tx+dx*scaleX+x,actualY=ty+dy*scaleY+y;
       const rung=f.rungs.find(([lx,ly])=>actualY-ly===rungTop+(part==='boot'?0:2)&&alpha(ladder,actualX-lx,actualY-ly)===255);
       assert.ok(rung,'missing rung at '+[part,label,phase,actualX,actualY]);
@@ -117,7 +117,7 @@ try{
   }
   assert.deepEqual(errors,[]);
   if(!baseline)for(const hero of ['erik','baleog','olaf'])for(const kind of ['native','climb']){
-   const path='assets/vikings157/'+hero+'-'+kind+'.png';
+   const path='assets/vikings158/'+hero+'-'+kind+'.png';
    assert.equal(sheets['/'+path],createHash('sha256').update(fs.readFileSync(path)).digest('hex'));
   }
   fs.writeFileSync(out+'/'+name+'.json',JSON.stringify({sheets,records,errors},null,2));

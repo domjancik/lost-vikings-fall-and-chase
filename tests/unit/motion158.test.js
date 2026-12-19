@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {PNG} from 'pngjs';
 function atlas(name){
- const a=PNG.sync.read(fs.readFileSync('assets/vikings'+(name.startsWith('baleog-')?161:159)+'/'+name+'.png'));
+ const a=PNG.sync.read(fs.readFileSync('assets/vikings'+(name==='baleog-native'?162:name==='baleog-climb'?161:159)+'/'+name+'.png'));
  return (n,x,y)=>a.data.readUInt32BE(((Math.floor(n/8)*80+y)*a.width+n%8*80+x)*4);
 }
 test('Erik rigid helmet is identical relative to his brow in all eight strides',()=>{
@@ -79,4 +79,27 @@ test('Baleog trousers retain the same blue steel hue across actions',()=>{
   const mid=hues.sort((a,b)=>a-b)[Math.floor(hues.length/2)];
   assert.ok(mid>.26&&mid<.85,'trouser hue drift in '+n+' at '+mid);
  }
+});
+test('Baleog blade stays broad and opaque while only the wake dissipates',()=>{
+ const p=atlas('baleog-native'),wake=[];
+ const previous=PNG.sync.read(fs.readFileSync('assets/vikings161/baleog-native.png'));
+ for(let n=0;n<38;n++){
+  let mass=0,light=0;
+  for(let y=0;y<80;y++)for(let x=0;x<80;x++){
+   const c=p(n,x,y);
+   if(n<26||n>31){
+    assert.equal(c,previous.data.readUInt32BE(((Math.floor(n/8)*80+y)*640+n%8*80+x)*4));
+    continue;
+   }
+   if([0x425267ff,0x859faeff,0xd4ecf2ff].includes(c))mass++;
+   const alpha=c&255;
+   if(alpha&&alpha<255){assert.ok(x>=44&&x<76&&y>=20&&y<71);light+=alpha;}
+  }
+  if(n>=26&&n<=31){
+   assert.ok(mass>=24&&mass<=32,'lost blade volume in cell '+n);
+   wake.push(light);
+  }
+ }
+ assert.deepEqual(wake.slice(0,2),[0,0]);
+ assert.ok(wake[2]>0&&wake[2]<wake[3]&&wake[3]>wake[4]&&wake[4]>wake[5]*4);
 });

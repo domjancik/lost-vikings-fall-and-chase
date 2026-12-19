@@ -117,7 +117,7 @@ try{
   }
   assert.deepEqual(errors,[]);
   if(!baseline)for(const hero of ['erik','baleog','olaf'])for(const kind of ['native','climb']){
-   const path='assets/vikings'+(hero==='baleog'?161:159)+'/'+hero+'-'+kind+'.png';
+   const path='assets/vikings'+(hero==='baleog'?(kind==='native'?162:161):159)+'/'+hero+'-'+kind+'.png';
    assert.equal(sheets['/'+path],createHash('sha256').update(fs.readFileSync(path)).digest('hex'));
   }
   fs.writeFileSync(out+'/'+name+'.json',JSON.stringify({sheets,records,errors},null,2));

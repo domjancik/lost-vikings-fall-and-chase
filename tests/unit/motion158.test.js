@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {PNG} from 'pngjs';
 function atlas(name){
- const a=PNG.sync.read(fs.readFileSync('assets/vikings159/'+name+'.png'));
+ const a=PNG.sync.read(fs.readFileSync('assets/vikings'+(name==='baleog-native'?160:159)+'/'+name+'.png'));
  return (n,x,y)=>a.data.readUInt32BE(((Math.floor(n/8)*80+y)*a.width+n%8*80+x)*4);
 }
 test('Erik rigid helmet is identical relative to his brow in all eight strides',()=>{
@@ -20,13 +20,20 @@ test('the slash has a single forward blade with a continuous spine',()=>{
   for(const [x,y] of line)assert.ok(line.some(([u,v])=>Math.max(Math.abs(x-u),Math.abs(y-v))===1));
  }
 });
-test('Baleog fist retains knuckles and thumb through the entire forward swing',()=>{
+test('only the forward hand holds steel throughout the walk, from rig to registered pixels',()=>{
  const p=atlas('baleog-native');
- for(const [n,[x,y]]of [[31,53],[32,54],[34,53],[37,52],[38,51],[36,52],[34,52],[32,53]].entries()){
-  assert.equal(p(n,x,y+1),0xffc478ff);
-  assert.equal(p(n,x+1,y+1),0xffe6a6ff);
-  assert.equal(p(n,x+2,y+1),0xe68c50ff);
-  for(let j=y-4;j<=y+2;j++)assert.ok(p(n,x,j));
+ const guide=JSON.parse(fs.readFileSync('assets/vikings160/baleog-guide.json'));
+ for(const [n,[x,y]]of [[33,56],[34,55],[35,53],[37,53],[39,54],[38,54],[35,54],[33,54]].entries()){
+  const f=guide.frames[n];
+  assert.equal(f.equipment.length,1);
+  assert.deepEqual(f.equipment[0].grip,f.limbs.farArm.end);
+  assert.equal(f.equipment[0].type,'sword');
+  for(let j=y-3;j<=y+1;j++)assert.ok(p(n,x,j));
+  assert.equal(p(n,x,y),0xffc282ff);
+  // Reject a second silver edge of any shade across the free hand or chest.
+  const shine=v=>(v>>>8&255)>112&&(v>>>16&255)+8>=(v>>>24);
+  for(let j=47;j<=55;j++)for(let i=23;i<=41;i++)assert.ok(!shine(p(n,i,j)),[n,i,j].join(','));
+  for(let j=40;j<=48;j++)assert.ok(Array.from({length:14},(_,i)=>p(n,i+47,j)).some(shine));
  }
 });
 for(const name of ['erik','baleog','olaf'])test(name+' rear helmet occludes reaching hands and leg width holds through the stride',()=>{

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {PNG} from 'pngjs';
 function atlas(name){
- const a=PNG.sync.read(fs.readFileSync('assets/vikings'+(name==='baleog-native'?160:159)+'/'+name+'.png'));
+ const a=PNG.sync.read(fs.readFileSync('assets/vikings'+(name.startsWith('baleog-')?161:159)+'/'+name+'.png'));
  return (n,x,y)=>a.data.readUInt32BE(((Math.floor(n/8)*80+y)*a.width+n%8*80+x)*4);
 }
 test('Erik rigid helmet is identical relative to his brow in all eight strides',()=>{
@@ -29,7 +29,7 @@ test('only the forward hand holds steel throughout the walk, from rig to registe
   assert.deepEqual(f.equipment[0].grip,f.limbs.farArm.end);
   assert.equal(f.equipment[0].type,'sword');
   for(let j=y-3;j<=y+1;j++)assert.ok(p(n,x,j));
-  assert.equal(p(n,x,y),0xffc282ff);
+  assert.equal(p(n,x,y),0xf3b675ff);
   // Reject a second silver edge of any shade across the free hand or chest.
   const shine=v=>(v>>>8&255)>112&&(v>>>16&255)+8>=(v>>>24);
   for(let j=47;j<=55;j++)for(let i=23;i<=41;i++)assert.ok(!shine(p(n,i,j)),[n,i,j].join(','));
@@ -57,5 +57,26 @@ for(const name of ['erik','baleog','olaf'])test(name+' rear helmet occludes reac
    }
   }
   assert.ok(covered>0);
+ }
+});
+test('Baleog color pass preserves every silhouette and contact',()=>{
+ for(const [kind,version] of [['native',160],['climb',159]]){
+  const load=v=>PNG.sync.read(fs.readFileSync('assets/vikings'+v+'/baleog-'+kind+'.png'));
+  const a=load(version),b=load(161);
+  assert.deepEqual([a.width,a.height],[b.width,b.height]);
+  for(let i=3;i<a.data.length;i+=4)assert.equal(a.data[i],b.data[i]);
+ }
+});
+test('Baleog trousers retain the same blue steel hue across actions',()=>{
+ const p=atlas('baleog-native');
+ for(let n=0;n<38;n++){
+  const hues=[];
+  for(let y=57;y<=64;y++)for(let x=30;x<50;x++){
+   const c=p(n,x,y),r=c>>>24,g=c>>>16&255,b=c>>>8&255;
+   if(b>r+10&&b>45)hues.push((g-r)/(b-r));
+  }
+  assert.ok(hues.length>3,'missing trousers in '+n);
+  const mid=hues.sort((a,b)=>a-b)[Math.floor(hues.length/2)];
+  assert.ok(mid>.26&&mid<.85,'trouser hue drift in '+n+' at '+mid);
  }
 });

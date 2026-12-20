@@ -1,0 +1,88 @@
+import {createDevServer} from '../../tools/dev/server.mjs';
+import {reviewNavigate,REVIEW_SHEETS} from './review-skin.mjs';
+import {createRequire} from 'node:module';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
+const out='output/gait-review/'+(process.argv[2]||'163');fs.mkdirSync(out,{recursive:true});
+const server=await createDevServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH});
+try{
+for(const [name,width,height,zoom] of [['1x',1440,900,1],['2x',1440,900,2],['mobile',430,780,1.5]]){
+ if(process.argv[3]&&!process.argv[3].includes(name))continue; const page=await browser.newPage({viewport:{width,height},isMobile:name==='mobile',hasTouch:name==='mobile'});
+ const errors=[],sheets={};
+ page.on('pageerror',e=>errors.push(String(e)));
+ page.on('response',async r=>{const url=new URL(r.url()).pathname;if(/\/(erik|olaf|baleog)-native.png/.test(url))sheets[url]=createHash('sha256').update(await r.body()).digest('hex');});
+ await page.addInitScript(z=>{localStorage.setItem('last-call-zoom',String(z));localStorage.setItem('last-call-story-cards','off');localStorage.setItem('last-call-sound','off')},zoom);
+ await page.route('**/src/app/game.js*',async route=>{
+ const response=await route.fetch(),body=(await response.text()).replace('function loop(now){','function loop(now){if(window.lockGait){draw();requestAnimationFrame(loop);return;}');
+ await route.fulfill({response,body:body+'\nwindow.gait=()=>({s,draw});'});
+ });
+ await reviewNavigate(page,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
+ await page.locator('#start-picker .level-card[data-round="3"]').click();
+ await page.waitForFunction(z=>{const d=document.querySelector('#game').dataset;return window.gait&&d.round==='3'&&d.transition==='idle'&&JSON.parse(d.heroArt||'{}').ready&&JSON.parse(d.cycleArt||'{}').ready&&JSON.parse(d.camera).zoom===z;},zoom,{timeout:25000}).catch(async e=>{console.log(errors,await page.evaluate(()=>{const d=document.querySelector('#game').dataset;return [d.round,d.transition,d.heroArt,d.cycleArt?.slice(0,180),d.camera]}));throw e});
+ await page.evaluate(()=>{window.lockGait=true;const {s}=gait();s.active=1;for(const h of s.heroes)Object.assign(h,{x:160+h.id*94,prevX:160+h.id*94,y:756,prevY:756,ground:true,vy:0,land:0,turn:false});});
+ await page.waitForTimeout(500);
+ const records=[];
+ for(const face of [1,-1])for(const up of [false,true]){
+ const key=name+'-'+(face===1?'right':'left')+'-'+(up?'up':'front');
+ const {data,frames}=await page.evaluate(({face,up})=>{
+ const {s,draw}=gait(),game=document.querySelector('#game'),o=document.createElement('canvas');o.width=8*98;o.height=3*110;const g=o.getContext('2d');g.imageSmoothingEnabled=false;
+ const frames=[];
+ for(let i=0;i<8;i++){for(const h of s.heroes)Object.assign(h,{face,vx:face*130,walk:(i+.25)*[128,112,104][h.id]/72,...(h.id===2?{shieldPose:up?1:.4,shieldUp:up,shield:true}:{})});draw();
+ const d=game.dataset,camera=JSON.parse(d.camera);frames.push({camera,poses:JSON.parse(d.animations),shadows:JSON.parse(d.shadows),heroes:JSON.parse(d.heroes).map(h=>[h.x,h.y,h.skin,h.ground,h.face,h.shieldUp])});
+ for(const h of s.heroes)g.drawImage(game,h.x-camera.x-48,h.y-camera.y-56,98,110,i*98,h.id*110,98,110);}
+ return {data:o.toDataURL().split(',')[1],frames};
+ },{face,up});
+ for(const [i,f]of frames.entries()){assert.equal(f.camera.zoom,zoom);assert(f.poses.every(p=>p.pose==='run'&&p.frame===i));assert(f.heroes.every(h=>h[2]==='imagegen90'&&h[3]&&h[4]===face));assert(f.shadows.every(p=>p.y===800));}
+ fs.writeFileSync(out+'/'+key+'-strip.png',Buffer.from(data,'base64'));
+ await page.screenshot({path:out+'/'+key+'.png'});
+ records.push({key,frames});
+ }
+ const sword=await page.evaluate(()=>{
+ const {s,draw}=gait(),game=document.querySelector('#game'),o=document.createElement('canvas'),h=s.heroes[1];o.width=6*144;o.height=2*120;const g=o.getContext('2d');g.imageSmoothingEnabled=false;
+ for(let j=0;j<2;j++)for(let i=0;i<6;i++){
+ Object.assign(h,{vx:0,face:j?-1:1,swing:.235-i*.04});draw();
+ const d=game.dataset,camera=JSON.parse(d.camera),pose=JSON.parse(d.animations)[1];if(pose.pose!=='sword'||pose.frame!==i)throw Error(JSON.stringify(pose));
+ g.drawImage(game,h.x-camera.x-72,h.y-camera.y-66,144,120,i*144,j*120,144,120);}
+ h.swing=0;return o.toDataURL().split(',')[1]});
+ fs.writeFileSync(out+'/'+name+'-slash.png',Buffer.from(sword,'base64'));
+ const motion=await page.evaluate(()=>{
+  const {s,draw}=gait(),game=document.querySelector('#game');
+  const board=document.createElement('canvas');board.width=8*144;board.height=112*7;
+  const g=board.getContext('2d');g.imageSmoothingEnabled=false;
+  const times=[2.7,2.2,2.4],offset=[0,1.4,2.8];
+  for(let row=0;row<7;row++)for(let i=0;i<8;i++){
+   const id=[0,1,2,2,2,1,1][row],h=s.heroes[id];
+   const up=row===3||row===4&&i>=6;
+   Object.assign(h,{ground:true,hit:0,land:0,hurt:0,vx:0,vy:0,face:1,walk:0,climbing:false,shield:id===2,
+    shieldUp:up,shieldPose:up?1:.4,bow:0,swing:0,animTime:(4+i%4+.1-offset[id])/times[id]});
+   if(row<=3&&i>=4){h.vx=140;h.walk=([0,2,4,6][i-4]+.2)*[128,112,104][id]/72;}
+   if(row===4&&i>0&&i<6)h.shieldPose=.4+.1*i;
+   if(row===5&&i>=1&&i<=6)h.swing=.235-.04*(i-1);
+   if(row===6&&i>=1&&i<=4)h.bow=.275-.07*(i-1);
+   draw();
+   const d=game.dataset,camera=JSON.parse(d.camera),pose=JSON.parse(d.animations)[id];
+   if(row===5&&i>=1&&i<=6&&pose.frame!==i-1)throw Error('bad attack key');
+   g.drawImage(game,h.x-camera.x-64,h.y-camera.y-62,144,112,i*144,row*112,144,112);
+  }
+  return board.toDataURL().split(',')[1];
+ });
+ fs.writeFileSync(out+'/'+name+'-states.png',Buffer.from(motion,'base64'));
+ for(const path of REVIEW_SHEETS)assert.equal(sheets['/'+path],createHash('sha256').update(fs.readFileSync(path)).digest('hex'));
+ const extra=await page.evaluate(()=>{
+ const {s,draw}=gait(),game=document.querySelector('#game'),o=document.createElement('canvas');o.width=8*98;o.height=3*110;const g=o.getContext('2d');g.imageSmoothingEnabled=false;
+ const frames=[];
+ for(let i=0;i<8;i++){
+ for(const h of s.heroes)Object.assign(h,{vx:0,face:1,land:i<3?.12-.04*i-.005:0,hurt:i===3?.11:0,climbing:i>=4,climbPhase:i-4});
+ draw();const d=game.dataset,camera=JSON.parse(d.camera);frames.push({camera,poses:JSON.parse(d.animations)});
+ for(const h of s.heroes)g.drawImage(game,h.x-camera.x-48,h.y-camera.y-56,98,110,i*98,h.id*110,98,110);}
+ return {data:o.toDataURL().split(',')[1],frames};
+ });
+ fs.writeFileSync(out+'/'+name+'-land-hurt-climb.png',Buffer.from(extra.data,'base64'));
+ records.push({key:'land-hurt-climb',frames:extra.frames});
+ assert.deepEqual(errors,[]);assert(Object.keys(sheets).length>=3);fs.writeFileSync(out+'/'+name+'.json',JSON.stringify({sheets,records,errors},null,2));console.log(name,records.length,records[0].frames[0].camera,Object.keys(sheets));await page.close();
+}
+}finally{await browser.close();server.close();}

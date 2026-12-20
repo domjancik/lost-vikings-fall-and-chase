@@ -51,7 +51,8 @@ was retained, with actual comparison evidence. Publication validation blocks a
 missing/rejected aesthetic verdict for this schema; historical receipts stay intact.
 
 All general environment/gameplay screenshots explicitly use `skin=imagegen90`:
-Erik/Baleog vikings90, Olaf olaf111. Record selected skin and resolved asset paths
+resolve all three current sheets from src/heroes/hero-art.js and check them against
+tests/browser/review-skin.mjs. Record selected skin and resolved asset paths
 in capture receipts; verify ready assets before taking pictures. Current aliases
 the complete corrected set, never a mixed legacy set. Historical/comparison-skin
 captures are allowed only as labeled comparison evidence, never as the sole scene
@@ -309,3 +310,12 @@ scene. The monumental sewer/mechanical world beneath is an unfamiliar discovery,
 not ordinary village infrastructure. Source concepts may contain mistakes and
 are never blanket approval to reproduce them. The mystery must not depend on
 arbitrary social-task flags; serving and practice can teach through optional play.
+
+### Character transition review
+
+Run tests/browser/motion163.mjs with Playwright available. Check the resolved image hashes, and compare the last idle key with the first stride, the passing keys with both contacts, and the complete attack between idle poses. Inspect a mirrored strip and the same motions at 1×, 2× and phone scale. Run the real ladder input sequence in tests/browser/ladder157.mjs separately.
+
+* Register the whole face to one moving head. Compare the visor, eyes, nose and beard together after compensating for the intended head movement.
+* Review shoulder to wrist continuity, including during partial occlusion. Trace both boots through every step. Reject isolated changes of fabric, leg volume, or depth assignment.
+* For a heavy swing, isolate the legs and belt from the blade and effects. Look for a loaded rear foot, widening stance, leading knee, hip transfer, torso rotation and recovery. Repeated idle legs fail this check.
+* Ask an independent reviewer to compare the supplied native art, previous release and candidate before seeing the compiler rationale. Repeat the affected views after each correction. Do not approve an unreviewed change based on an earlier hash.

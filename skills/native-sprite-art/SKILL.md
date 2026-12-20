@@ -45,7 +45,8 @@ was retained, with actual comparison evidence. Publication validation blocks a
 missing/rejected aesthetic verdict for this schema; historical receipts stay intact.
 
 All general environment/gameplay screenshots explicitly use `skin=imagegen90`:
-Erik/Baleog vikings90, Olaf olaf111. Record selected skin and resolved asset paths
+resolve all three current sheets from src/heroes/hero-art.js and check them against
+tests/browser/review-skin.mjs. Record selected skin and resolved asset paths
 in capture receipts; verify ready assets before taking pictures. Current aliases
 the complete corrected set, never a mixed legacy set. Historical/comparison-skin
 captures are allowed only as labeled comparison evidence, never as the sole scene

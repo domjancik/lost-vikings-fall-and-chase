@@ -62,7 +62,7 @@ for(const [name,width,height,zoom] of [['1x',1440,900,1],['2x',1440,900,2],['mob
    if(row<=3&&i>=4){h.vx=140;h.walk=([0,2,4,6][i-4]+.2)*[128,112,104][id]/72;}
    if(row===4&&i>0&&i<6)h.shieldPose=.4+.1*i;
    if(row===5&&i>=1&&i<=6)h.swing=.235-.04*(i-1);
-   if(row===6&&i>=1&&i<=4)h.bow=.275-.07*(i-1);
+   if(row===6&&i>=1&&i<=6)h.bow=[.275,.245,.215,.155,.095,.035][i-1];
    draw();
    const d=game.dataset,camera=JSON.parse(d.camera),pose=JSON.parse(d.animations)[id];
    if(row===5&&i>=1&&i<=6&&pose.frame!==i-1)throw Error('bad attack key');
@@ -162,6 +162,25 @@ for(const [name,width,height,zoom] of [['1x',1440,900,1],['2x',1440,900,2],['mob
   assert.ok(!tracking.changes.some(Boolean),'shield centre changed while tracking');
   records.push({key:'tracking',...tracking});
  }
+ const release=await page.evaluate(async()=>{
+  const {cycleStep}=await import('/src/campaigns/machines/cycle-campaign.js');
+  const {s,draw}=gait(),game=document.querySelector('#game'),h=s.heroes[1];
+  const board=document.createElement('canvas');board.width=3*240;board.height=2*112;
+  const g=board.getContext('2d'),frames=[];
+  s.active=1;s.cooldown=0;s.shots=[];
+  for(const v of s.heroes)Object.assign(v,{x:180+v.id*160,y:756,prevY:756,prevX:180+v.id*160,face:1,ground:true,climbing:false,vx:0,vy:0,hit:0,swing:0,land:0});
+  for(let i=0;i<17;i++){
+   cycleStep(s,{action:i===0},1/60);draw();
+   const d=game.dataset,cam=JSON.parse(d.camera),pose=JSON.parse(d.animations)[1];
+   if(JSON.parse(d.shots).filter(p=>p.kind==='arrow').length!==1)throw Error('expected one live arrow');
+   if(pose.pose!=='bow'||frames.includes(pose.frame))continue;
+   const k=frames.length;frames.push(pose.frame);
+   g.drawImage(game,h.x-cam.x-50,h.y-cam.y-56,240,112,k%3*240,Math.floor(k/3)*112,240,112);
+  }
+  return {data:board.toDataURL().split(',')[1],frames};
+ });
+ assert.deepEqual(release.frames,[0,1,2,3,4,5]);
+ fs.writeFileSync(out+'/'+name+'-bow.png',Buffer.from(release.data,'base64'));
  assert.deepEqual(errors,[]);assert(Object.keys(sheets).length>=3);fs.writeFileSync(out+'/'+name+'.json',JSON.stringify({sheets,records,errors},null,2));console.log(name,records.length,records[0].frames[0].camera,Object.keys(sheets));await page.close();
 }
 }finally{await browser.close();server.close();}

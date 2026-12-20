@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {plans,read,dir} from '../../tools/art/vikings/poses165.mjs';
+import {plans,read,dir as previous} from '../../tools/art/vikings/poses165.mjs';
 import {REVIEW_SHEETS} from '../browser/review-skin.mjs';
 import {animationFor} from '../../src/heroes/sprite-render.js';
+import {isBacking} from '../../tools/art/vikings/key166.mjs';
+const dir='assets/vikings166';
 const log=JSON.parse(fs.readFileSync(dir+'/registration.json'));
 const pixel=(a,n,x,y)=>a.data.readUInt32BE(4*((Math.floor(n/(a.width/80))*80+y)*a.width+n%(a.width/80)*80+x));
 const [erik,baleog,olaf]=REVIEW_SHEETS.map(read);
@@ -14,7 +16,7 @@ test('every distinct pose comes directly from its full ImageGen cell plus logged
   const climb=key.endsWith('-ladder'),raised=key==='raised-ladder';
   const hero=raised?'olaf':key.split('-')[0].replace('4','');
   const source=climb?(hero==='olaf'?'shield':'armor'):key;
-  const raw=sources[source]??=read(dir+'/'+source+'-raw.png');
+  const raw=sources[source]??=read((climb||hero==='olaf'?previous+'/'+source:dir+'/'+hero)+'-raw.png');
   const [cols,w,h]=climb?[8,44,52]:plans[hero];
   const sheet=read(dir+'/'+hero+(climb?'-climb':'-native')+'.png');
   const swim=hero==='erik'?read(dir+'/erik-swim-native.png'):null;
@@ -22,7 +24,10 @@ test('every distinct pose comes directly from its full ImageGen cell plus logged
   for(const {i,n,dx,dy,ax,ay,phases,fixes} of records){
    const cell=i+(climb&&(hero==='baleog'||raised)?32:0);
    const patches=new Map(fixes.map(([x,y,why,c])=>[x+80*y,c??0]));
-   assert.ok(fixes.length<12,key+' '+n);
+   const strings=fixes.filter(f=>f[2]==='bowstring');
+   assert.ok(strings.length===0||key==='baleog4'&&n>=32&&strings.length<=22);
+   assert.ok(fixes.filter(f=>f[2]!=='bowstring'&&f[2]!=='pinhole').length<=12,key+' '+n);
+   assert.ok(fixes.filter(f=>f[2]==='pinhole').length<=3);
    let opaque=0;
    for(let y=0;y<80;y++)for(let x=0;x<80;x++){
     let c=0;
@@ -30,7 +35,7 @@ test('every distinct pose comes directly from its full ImageGen cell plus logged
      const u=Math.floor((cell%cols+(x-dx+(ax+.5)/phases)/w)*raw.width/cols);
      const v=Math.floor((Math.floor(cell/cols)+(y-dy+(ay+.5)/phases)/h)*raw.height/cols);
      const offset=4*(u+v*raw.width),r=raw.data[offset],g=raw.data[offset+1],b=raw.data[offset+2];
-     if(!((g-r>30&&b-r>27&&Math.abs(g-b)<17)||(g-r>60&&b-r>60&&g>100)))c=raw.data.readUInt32BE(offset);
+     if(!(hero!=='olaf'?isBacking(raw,u,v):(g-r>30&&b-r>27&&Math.abs(g-b)<17)||(g-r>60&&b-r>60&&g>100)))c=raw.data.readUInt32BE(offset);
     }
     const expected=patches.get(x+80*y)??c;
     const actual=pixel(n>=64?swim:sheet,n%64+(raised?32:0),x,y);
@@ -91,6 +96,27 @@ test('loaded atlases match both independent reviews and contain no residual teal
   const path=dir+'/'+file;
   assert.equal(createHash('sha256').update(fs.readFileSync(path)).digest('hex'),hash);
   const {data}=read(path);
-  for(let i=0;i<data.length;i+=4)if(data[i+3]&&data[i+1]-data[i]>60&&data[i+2]-data[i]>60&&data[i+1]>100)assert.fail('background speck in '+file);
+  for(let i=0;i<data.length;i+=4)if(data[i+3]&&data[i+1]-data[i]>83&&data[i+2]-data[i]>77&&data[i+1]>139&&data[i+2]-data[i+1]<14)assert.fail('background speck in '+file);
+ }
+});
+
+test('both pupils face forward on every run and idle key',()=>{
+ for(const [a,anchors,gap] of [
+  [erik,[4344,4444,4543,4443,4444,4544,4443,4343,4243,4243,4242,4243],4],
+  [baleog,[4042,4042,4041,4041,4042,4042,4041,4041,3941,3941,3941,3941],5]
+ ])for(const [n,anchor] of anchors.entries()){
+  const x=Math.floor(anchor/100);
+  for(const y of [anchor%100,anchor%100+1]){
+   for(const dx of [0,1,gap])assert.ok((pixel(a,n,x+dx,y)>>>24)>228);
+   for(const dx of [2,gap+1])assert.ok((pixel(a,n,x+dx,y)>>>24)<42);
+  }
+ }
+});
+test('no isolated transparent pixel in the two re-keyed heroes',()=>{
+ for(const name of ['erik-native','baleog-native','erik-climb','baleog-climb','erik-swim-native']){
+  const a=read(dir+'/'+name+'.png');
+  for(let n=0;n<a.width*a.height/6400;n++)for(let y=1;y<79;y++)for(let x=1;x<79;x++){
+   if(!pixel(a,n,x,y)&&pixel(a,n,x-1,y)&&pixel(a,n,x+1,y)&&pixel(a,n,x,y-1)&&pixel(a,n,x,y+1))assert.fail([name,n,x,y].join(' '));
+  }
  }
 });

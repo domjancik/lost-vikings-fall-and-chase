@@ -1,5 +1,6 @@
-import {read,write,dir} from './poses165.mjs';
+import {read,write,dir as old} from './poses165.mjs';
 import {PNG} from 'pngjs';
+const dir=process.argv[2]==='166'?'assets/vikings166':old;
 const rows=[];
 for(const name of ['erik','baleog','olaf']){
  const a=read(dir+'/'+name+'-native.png');

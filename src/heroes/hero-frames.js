@@ -34,7 +34,7 @@ function native85Cell(h,pose,f){
  if(pose==='hurt')return 25;
  if(id===0&&pose==='bash')return 26+Math.min(f,5);
  if(id===1&&pose==='sword')return 26+Math.min(f,5);
- if(id===1&&pose==='bow')return 32+Math.min(5,Math.round(f*5/3));
+ if(id===1&&pose==='bow')return 32+Math.min(5,h.skin==='imagegen90'?f:Math.round(f*5/3));
  if(id===2&&pose==='float')return 56+Math.min(f,3);
  if(id===2&&pose==='shield-raise')return 38+Math.min(f,6);
  if(id===2&&pose==='shield-lower')return 45+6-Math.min(f,6);

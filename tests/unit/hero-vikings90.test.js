@@ -22,7 +22,7 @@ test('corrected locomotion preserves unrelated action cells and reversible shiel
   assert.deepEqual({...fresh,sheet:'imagegen88'},old);
  }
  assert.equal(heroAnimationCell({id:0,skin:'imagegen90'},'bash',5).cell,31);
- assert.equal(heroAnimationCell({id:1,skin:'imagegen90'},'bow',3).cell,37);
+ assert.deepEqual(Array.from({length:6},(_,i)=>heroAnimationCell({id:1,skin:'imagegen90'},'bow',i).cell),[32,33,34,35,36,37]);
  const h={id:2,skin:'imagegen90'};
  assert.deepEqual(Array.from({length:7},(_,n)=>heroAnimationCell(h,'shield-raise',n).cell),[38,39,40,41,42,43,44]);
  assert.deepEqual(Array.from({length:7},(_,n)=>heroAnimationCell(h,'shield-lower',n).cell),[51,50,49,48,47,46,45]);

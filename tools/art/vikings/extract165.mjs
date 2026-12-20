@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import {dir,plans,read,write} from './poses165.mjs';
 import {PNG} from 'pngjs';
 import {ladderContacts} from '../../../src/heroes/ladder-contacts.js';
+const current=process.argv[2]==='166';
+const dest=current?'assets/vikings166':dir;
 const registry={};
 const index=(a,n,x,y)=>4*((Math.floor(n/(a.width/80))*80+y)*a.width+n%(a.width/80)*80+x);
 const pixel=(a,n,x,y)=>a.data.readUInt32BE(index(a,n,x,y));
@@ -9,12 +11,15 @@ const put=(a,n,x,y,c)=>a.data.writeUInt32BE(c,index(a,n,x,y));
 const sheet=()=>new PNG({width:640,height:640});
 // Only sample complete generated poses. Search sub-grid phase for crisp edges,
 // then register by integer translation. The guide contributes no colour.
-function sample(a,cols,rows,w,h,i,fx,fy){
+// The key colour overlaps the blue of the visor and trousers. Only remove
+// weak matches on an edge that borders unambiguous backdrop.
+import {isBacking} from './key166.mjs';
+function sample(a,cols,rows,w,h,i,fx,fy,modern){
  const points=[];
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const u=Math.floor((i%cols+(x+fx)/w)*a.width/cols),v=Math.floor((Math.floor(i/cols)+(y+fy)/h)*a.height/rows);
   const k=(u+v*a.width)*4,[r,g,b]=a.data.subarray(k,k+3);
-  if((g-r>30&&b-r>27&&Math.abs(g-b)<17)||(g-r>60&&b-r>60&&g>100))continue;
+  if(modern?isBacking(a,u,v):(g-r>30&&b-r>27&&Math.abs(g-b)<17)||(g-r>60&&b-r>60&&g>100))continue;
   points.push([x,y,a.data.readUInt32BE(k)]);
  }
  return points;
@@ -22,7 +27,8 @@ function sample(a,cols,rows,w,h,i,fx,fy){
 function build(name,climbing=false){
  const hero=name==='raised'?'olaf':name;
  const [cols,w,h,keys]=climbing?[8,44,52,Array.from({length:31},(_,i)=>i)]:plans[name];
- const raw=name+(climbing?'-ladder':'4'),file=climbing?(hero==='olaf'?'shield':'armor'):raw,a=read(dir+'/'+file+'-raw.png');
+ const modern=current&&hero!=='olaf';
+ const raw=name+(climbing?'-ladder':'4'),file=climbing?(hero==='olaf'?'shield':'armor'):raw,a=read(modern&&!climbing?dest+'/'+name+'-raw.png':dir+'/'+file+'-raw.png');
  const prev=read('assets/vikings'+(climbing?(hero==='baleog'?161:159):163)+'/'+hero+(climbing?'-climb':'-native')+'.png');
  const out=sheet(),swim=new PNG({width:320,height:160}),oldSwim=read('assets/water115/erik-swim-native.png');
  registry[raw]=[];
@@ -33,9 +39,9 @@ function build(name,climbing=false){
   let sole=0;
   for(let y=0;y<80;y++)for(let x=0;x<80;x++)if(pixel(ref,k,x,y))sole=y+1;
   const contact=climbing&&n<26?ladderContacts((n+5-22)*2,0,2,name==='raised'):null;
-  let best;const phases=hero==='olaf'&&!climbing?8:4;
+  let best;const phases=modern&&!climbing?8:hero==='olaf'&&!climbing?8:4;
   for(let ax=0;ax<phases;ax++)for(let ay=0;ay<phases;ay++){
-   const pts=sample(a,cols,climbing?8:cols,w,h,i+(climbing&&(name==='baleog'||name==='raised')?32:0),(ax+.5)/phases,(ay+.5)/phases);
+   const pts=sample(a,cols,climbing?8:cols,w,h,i+(climbing&&(name==='baleog'||name==='raised')?32:0),(ax+.5)/phases,(ay+.5)/phases,modern);
    const feet=Math.max(...pts.map(p=>p[1]))+1;
    const deck=hero==='olaf'&&!climbing&&(n>=26&&n<=37||n===44||n>=56);
    if(deck&&Math.min(...pts.map(p=>p[1]))+sole-feet!==26)continue;
@@ -85,6 +91,65 @@ function build(name,climbing=false){
    if(name==="raised"&&x>=39&&x<=42&&y>=34&&y<=36){fixes.push([x,y,'stud']);continue;}
    put(n>=64?swim:out,j,x,y,c);
   }
+
+  if(modern&&!climbing){
+   const target=n>=64?swim:out;
+   // Left edge of each visible near eye, measured under the visor.
+   // Tilted, profile and occluded faces retain their original expression.
+   const anchors=hero==='erik'?
+    [4344,4444,4543,4443,4444,4544,4443,4343,4243,4243,4242,4243,,,,,,,4243,4141,4143,4145,4146,4145,,,4244,4244,4344,4244,4244,4244]:
+    [4042,4042,4041,4041,4042,4042,4041,4041,3941,3941,3941,3941,,,,,,,4040,3939,3941,4043,4145,4043,3941,3643,3742,3642,4042,4544,4445,4043,3842,3842,3842,3842,3942,3942];
+   const anchor=n>=64?[5251,5351,5350,5351,5351,5351,5349,5251][j]:anchors[n];
+   if(anchor){
+    const left=Math.floor(anchor/100),top=anchor%100;
+    const far=left+(hero==='erik'?4:5);
+    for(let y=top;y<=top+1;y++)for(const x of [left,left+1,left+2,far,far+1]){
+     const c=pixel(target,j,x,y);
+     if(!c)continue;
+     const pupil=x===left+2||x===far+1;
+     if(pupil?(c>>>24)<42:(c>>>24)>228&&(c>>16&255)>206&&(c>>8&255)>181)continue;
+     const ink=pupil?0x1b1118ff:0xffefdbff;
+     put(target,j,x,y,ink);fixes.push([x,y,'gaze',ink]);
+    }
+    // Prevent old sclera samples from reading as a second gaze.
+    for(let y=top;y<=top+2;y++)for(let x=left-1;x<=far+1;x++){
+     if(y<top+2&&(x===left||x===left+1||x===far))continue;
+     const c=pixel(target,j,x,y);
+     if((c>>>24)<=184||(c>>16&255)<=160||(c>>8&255)<=145)continue;
+     const skin=[y+1,y+2,top+3].map(v=>pixel(target,j,x,v))
+      .find(v=>(v>>>24)>(v>>16&255)+30&&(v>>8&255)<140);
+     if(skin){put(target,j,x,y,skin);fixes.push([x,y,'gaze-edge',skin]);}
+    }
+   }
+  }
+  if(modern){
+   const target=n>=64?swim:out;
+   if(hero==='baleog'&&!climbing&&n>=32){
+    // The one-pixel string vanishes in the generated negative space.
+    // Trace the tips to the nock, behind the figure. The live shot owns the shaft.
+    const [tx,ty,nx,ny,bx,by]=[
+     [51,39,34,47,51,59],[52,39,46,47,52,60],[52,39,53,48,52,60],
+     [52,39,51,48,52,60],[52,39,52,48,52,60],[51,41,51,50,51,60]
+    ][n-32];
+    for(const [ex,ey] of [[tx,ty],[bx,by]]){
+     const steps=Math.max(Math.abs(ex-nx),Math.abs(ey-ny));
+     for(let step=0;step<=steps;step++){
+      const x=Math.round(nx+(ex-nx)*step/steps),y=Math.round(ny+(ey-ny)*step/steps);
+      if(pixel(out,j,x,y))continue;
+      put(out,j,x,y,0xd4b685ff);fixes.push([x,y,'bowstring',0xd4b685ff]);
+     }
+    }
+   }
+   for(let y=1;y<79;y++)for(let x=1;x<79;x++){
+    if(pixel(target,j,x,y))continue;
+    const adj=[[1,0],[-1,0],[0,1],[0,-1]].map(([u,v])=>pixel(target,j,x+u,y+v));
+    if(!adj.every(Boolean))continue;
+    // Prefer the darker of the two middle neighbours to preserve ink outlines.
+    const light=c=>(c>>>24)+2*(c>>16&255)+(c>>8&255);
+    const ink=adj.sort((a,b)=>light(a)-light(b))[1];
+    put(target,j,x,y,ink);fixes.push([x,y,'pinhole',ink]);
+   }
+  }
   // Only close a one-pixel keying hole inside the shield using adjacent rim colour.
   if(hero==='olaf'&&name!=='raised'&&(climbing||n<26||n===38||n===39)){
    for(let y=41;y<64;y++)for(let x=climbing?31:47;x<(climbing?50:63);x++){
@@ -97,7 +162,7 @@ function build(name,climbing=false){
   }
  }
  if(!climbing){
-  if(hero==='erik')write(dir+'/erik-swim-native.png',swim);
+  if(hero==='erik')write(dest+'/erik-swim-native.png',swim);
   if(hero==='olaf')for(let n=45;n<=51;n++)copy(out,n-7,out,n);
  }
  return out;
@@ -115,7 +180,7 @@ for(const hero of Object.keys(plans)){
   copy(climb,p,body,14+i);
   if(hero==='olaf')copy(climb,p+32,body,52+i);
  }
- write(dir+'/'+hero+'-native.png',body);
- write(dir+'/'+hero+'-climb.png',climb);
+ write(dest+'/'+hero+'-native.png',body);
+ write(dest+'/'+hero+'-climb.png',climb);
 }
-fs.writeFileSync(dir+'/registration.json',JSON.stringify(registry,null,2)+'\n');
+fs.writeFileSync(dest+'/registration.json',JSON.stringify(registry,null,2)+'\n');

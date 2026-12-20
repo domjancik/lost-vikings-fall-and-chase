@@ -40,7 +40,7 @@ for(const [name,width,height,zoom] of [['1x',1440,900,1],['2x',1440,900,2],['mob
   }
   return o.toDataURL().split(',')[1];
  });
- for(const path of [...REVIEW_SHEETS,'assets/vikings165/erik-swim-native.png']){
+ for(const path of [...REVIEW_SHEETS,'assets/vikings166/erik-swim-native.png']){
   assert.equal(sheets['/'+path],createHash('sha256').update(fs.readFileSync(path)).digest('hex'));
  }
  fs.writeFileSync(out+'/'+name+'-swim.json',JSON.stringify({sheets,zoom,errors},null,2));

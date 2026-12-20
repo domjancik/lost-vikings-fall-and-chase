@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 export const REVIEW_SKIN='imagegen90';
-export const REVIEW_SHEETS=['erik','baleog','olaf'].map(name=>`assets/vikings165/${name}-native.png`);
+export const REVIEW_SHEETS=['erik','baleog','olaf'].map(name=>`assets/vikings166/${name}-native.png`);
 export function reviewUrl(value){const url=new URL(value);if(url.pathname==='/'||url.pathname.endsWith('/index.html'))url.searchParams.set('skin',REVIEW_SKIN);return url.href;}
 const installed=new WeakSet();
 export async function reviewNavigate(page,url,...options){

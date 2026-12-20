@@ -2,6 +2,7 @@
 // (76 world units), root (40,48), ground exclusive 70. Upper-left key light.
 // Retain supplied idle portrait and pauldrons from 162 in their original grid.
 import fs from 'node:fs';
+const releaseGuide=process.argv[2]==='guide166';
 const guide=process.argv[2]==='guide165';
 import {PNG} from 'pngjs';
 const sheet=PNG.sync.read(fs.readFileSync('assets/vikings162/baleog-native.png'));
@@ -137,7 +138,7 @@ function trail(i){
 }
 function bow(i,x,y,hx,hy){
  // Each wooden limb bows farther toward the archer as the string loads.
- const bend=[4,5,6,4,4,4][i];
+ const bend=releaseGuide?[6,3,5,4,4,4][i]:[4,5,6,4,4,4][i];
  for(const side of [-1,1]){
   for(let j=0;j<=10;j+=.1){
    const u=x-Math.round(bend*(1-Math.sqrt(1-j*j/100)));
@@ -146,11 +147,11 @@ function bow(i,x,y,hx,hy){
   for(let j=1;j<10;j++)put(x-Math.round(bend*(1-Math.sqrt(1-j*j/100))),y+side*j,hide[j<4?3:4]);
   for(let j=0;j<=32;j++){
    const t=j/32;
-   const u=Math.round((i<3?hx:x-bend-(i===3?-1:1))*(1-t)+(x-bend)*t);
+   const u=Math.round((i<(releaseGuide?1:3)?hx:x-bend-(i===3?-1:1))*(1-t)+(x-bend)*t);
    put(u,Math.round(hy*(1-t)+(y+side*10)*t),iron[j%5?2:4]);
   }
  }
- if(i<=3){
+ if(!releaseGuide&&i<=3){
   const end=i===3?68:hx+25;
   for(let u=hx;u<end;u++){
    put(u,y,hide[5]);put(u,y+1,iron[0]);
@@ -202,12 +203,12 @@ const crouch=[[38,62,36,70],[48,61,46,70]];
  [-2,2,-1,29,52,35,54,44,52,48,52,-83,[37,61,35,70],[45,60,44,70]]
 ].forEach((p,i)=>render(i+18,p));
 [
- [0,1,0,32,50,39,48,51,48,56,48],
+ ...(releaseGuide?[[0,1,-1,28,46,34,47,50,48,55,48],[0,1,-1,27,46,32,47,51,48,56,48],[0,1,-1,27,47,31,48,51,48,56,48],[0,1,0,29,48,34,49,51,48,56,48],[0,1,0,30,49,36,50,50,49,55,49],[0,1,0,31,50,38,52,49,50,54,51]]:[[0,1,0,32,50,39,48,51,48,56,48],
  [0,1,-1,30,49,37,48,51,48,57,48],
  [0,1,-1,28,47,35,47,51,47,57,47],
  [0,1,-1,28,46,34,47,51,47,57,47],
  [0,1,0,30,48,36,48,51,48,57,48],
- [0,1,0,31,49,37,49,50,49,56,49]
+ [0,1,0,31,49,37,49,50,49,56,49]])
 ].forEach((p,i)=>render(i+32,[...p,null,[36,60,35,70],[46,60,46,70]]));
 fs.mkdirSync('assets/vikings163',{recursive:true});
-fs.writeFileSync(guide?'output/baleog165-guide.png':'assets/vikings163/baleog-native.png',PNG.sync.write(sheet));
+fs.writeFileSync(releaseGuide?'output/bow166.png':guide?'output/baleog165-guide.png':'assets/vikings163/baleog-native.png',PNG.sync.write(sheet));

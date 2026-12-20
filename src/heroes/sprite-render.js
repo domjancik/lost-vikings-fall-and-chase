@@ -6,7 +6,12 @@ export function animationFor(h){
  let pose='idle',frame=Math.floor((h.animTime||0)*[2.7,2.2,2.4][h.id]+[0,1.4,2.8][h.id])%4;
  if(h.hurt>0||h.hit>0){pose='hurt';frame=Math.floor((h.hurt||h.hit)*20)%3;}
  else if(h.swing>0){pose='sword';frame=clamp(Math.floor((.24-h.swing)/.24*6),0,5);}
- else if(h.bow>0){pose='bow';frame=clamp(Math.floor((.28-h.bow)/.28*4),0,3);}
+ else if(h.bow>0){
+  pose='bow';
+  // Immediate shot. Snap the taut string forward, then settle the bow.
+  frame=(h.skin==='imagegen90'||h.skin==='current')?[.255,.23,.17,.11,.05].filter(t=>h.bow<=t).length:
+   clamp(Math.floor((.28-h.bow)/.28*4),0,3);
+ }
  else if(h.bash>0){pose='bash';frame=clamp(Math.floor((.36-h.bash)/.36*6),0,5);}
  else if(h.id===2&&h.shieldPose!==undefined&&Math.abs(h.shieldPose-(h.shieldUp?1:h.shield?.4:0))>.075){
   pose=h.shieldUp?'shield-raise':'shield-lower';frame=clamp(Math.floor((h.shieldPose-.4)/.6*6+1e-8),0,6);

@@ -2,6 +2,7 @@
 // (76 world units), root (40,48), ground exclusive 70. Upper-left key light.
 // Retain supplied idle portrait and pauldrons from 162 in their original grid.
 import fs from 'node:fs';
+const guide=process.argv[2]==='guide165';
 import {PNG} from 'pngjs';
 const sheet=PNG.sync.read(fs.readFileSync('assets/vikings162/baleog-native.png'));
 const address=(n,x,y)=>4*((Math.floor(n/8)*80+y)*sheet.width+n%8*80+x);
@@ -63,6 +64,7 @@ function portrait(dx,dy,shoulderX,shoulderY){
   const right=y<40?49:y<44?47:46-Math.max(0,y-46);
   original(y,left,right,dx,dy);
  }
+ if(guide)stamp(39+dx,42+dy,['110011','110011'],[0x181115ff,0xfff4caff]);
 }
 const steel=colors('101523 425267 859fae d4ecf2');
 const brass=colors('281921 85502c e8a94c ffdf89');
@@ -71,7 +73,7 @@ function sword([x,y,degrees]){
  const at=(r,t,c)=>put(Math.round(x+co*r-si*t),Math.round(y+si*r+co*t),c);
  for(let v=y-17;v<=y+16;v++)for(let u=x-16;u<=x+16;u++){
   const r=(u-x)*co+(v-y)*si,t=(v-y)*co-(u-x)*si;
-  const w=Math.min(2.13,(16.3-r)*.66);
+  const w=Math.min(guide?2.7:2.13,((guide?17:16.3)-r)*.66);
   if(r<2||Math.abs(t)>w)continue;
   put(u,v,steel[Math.abs(t)>w-.82?0:t<-.45?1:t<.35?2:3]);
  }
@@ -88,7 +90,7 @@ function sword([x,y,degrees]){
 // sword pivot, angle, then near/far knee, ankle x, sole and toe roll.
 const steps=[
  [43,60,46,70],[43,61,43,70],[41,60,40,70],[39,60,37,70],
- [38,60,34,70,1],[40,60,34,67,1],[45,58,36,65,1],[46,58,44,67]
+ [38,60,34,70,1],[40,60,34,67,1],[45,58,guide?30:36,65,1],[46,58,44,67]
 ];
 const gait=[
  [31,51,32,56,49,51,53,51,-65],
@@ -208,4 +210,4 @@ const crouch=[[38,62,36,70],[48,61,46,70]];
  [0,1,0,31,49,37,49,50,49,56,49]
 ].forEach((p,i)=>render(i+32,[...p,null,[36,60,35,70],[46,60,46,70]]));
 fs.mkdirSync('assets/vikings163',{recursive:true});
-fs.writeFileSync('assets/vikings163/baleog-native.png',PNG.sync.write(sheet));
+fs.writeFileSync(guide?'output/baleog165-guide.png':'assets/vikings163/baleog-native.png',PNG.sync.write(sheet));

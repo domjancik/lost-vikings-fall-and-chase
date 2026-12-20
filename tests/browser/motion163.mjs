@@ -83,6 +83,52 @@ for(const [name,width,height,zoom] of [['1x',1440,900,1],['2x',1440,900,2],['mob
  });
  fs.writeFileSync(out+'/'+name+'-land-hurt-climb.png',Buffer.from(extra.data,'base64'));
  records.push({key:'land-hurt-climb',frames:extra.frames});
+ if(name==='2x'){
+  const {data,times}=await page.evaluate(async()=>{
+   const {s,draw}=gait(),game=document.querySelector('#game'),o=document.createElement('canvas');
+   o.width=10*128;o.height=16*260;const g=o.getContext('2d'),times=[];
+   let start;
+   for(let i=0;i<160;i++){
+    const now=await new Promise(requestAnimationFrame);
+    start??=now;
+    const t=(now-start)/1000;
+    const h=s.heroes[1],olaf=s.heroes[2],erik=s.heroes[0];
+    for(const a of s.heroes)Object.assign(a,{climbing:false,land:0,hurt:0,ground:true,vx:130,face:1,walk:t*130/9});
+    h.swing=Math.max(0,.24-t%.7);
+    Object.assign(olaf,{shield:true,shieldPose:1,shieldUp:true});
+    Object.assign(erik,{x:olaf.x,prevX:olaf.x,y:olaf.y-80,prevY:olaf.y-80,support:2,vx:0});
+    draw();
+    const cam=JSON.parse(game.dataset.camera);
+    times.push([now-start,...JSON.parse(game.dataset.animations).map(p=>p.pose+'-'+p.frame)]);
+    const x=i%10*128,y=Math.floor(i/10)*260;
+    g.drawImage(game,olaf.x-cam.x-64,olaf.y-cam.y-127,128,174,x,y,128,174);
+    g.drawImage(game,h.x-cam.x-48,h.y-cam.y-42,128,86,x,y+174,128,86);
+    if(t>1.6)break;
+   }
+   return {data:o.toDataURL().split(',')[1],times};
+  });
+  fs.writeFileSync(out+'/playback.png',Buffer.from(data,'base64'));
+  fs.writeFileSync(out+'/playback.json',JSON.stringify(times));
+ }
+ const riders=await page.evaluate(()=>{
+  const {s,draw}=gait(),game=document.querySelector('#game'),o=document.createElement('canvas');
+  o.width=8*104;o.height=2*182;
+  const g=o.getContext('2d'),h=s.heroes[2];s.active=2;
+  for(const hero of s.heroes)Object.assign(hero,{climbing:false,land:0,hurt:0,ground:true,face:1,vx:0});
+  Object.assign(h,{shieldUp:true,shieldPose:1,vx:130});
+  for(let id=0;id<2;id++){
+   Object.assign(s.heroes[1-id],{x:150,prevX:150,y:h.y,prevY:h.y,support:null});
+   Object.assign(s.heroes[id],{x:h.x,prevX:h.x,y:h.y-80,prevY:h.y-80,support:2});
+   for(let i=0;i<8;i++){
+    h.walk=(i+.25)*104/72;draw();
+    const cam=JSON.parse(game.dataset.camera);
+    g.drawImage(game,h.x-cam.x-52,h.y-cam.y-132,104,182,104*i,182*id,104,182);
+   }
+  }
+  for(let i=0;i<2;i++)Object.assign(s.heroes[i],{support:null,x:160+94*i,prevX:160+94*i,y:h.y,prevY:h.y});
+  return o.toDataURL().split(',')[1];
+ });
+ fs.writeFileSync(out+'/'+name+'-riders.png',Buffer.from(riders,'base64'));
  // Move across fractional positions under the real camera filter. The
  // opaque centre of the shield should be identical in screen coordinates.
  if(name==='2x'){
@@ -90,7 +136,7 @@ for(const [name,width,height,zoom] of [['1x',1440,900,1],['2x',1440,900,2],['mob
    const {s,draw}=gait(),h=s.heroes[2],game=document.querySelector('#game');
    s.active=2;
    Object.assign(h,{ground:true,face:1,vx:130,shieldUp:false,shieldPose:.4,climbing:false,hurt:0,land:0});
-   let now=performance.now(),left,pixels;
+   let now=performance.now(),left;const pixels=new Map();
    performance.now=()=>now;
    const positions=[],changes=[];
    try{
@@ -104,12 +150,14 @@ for(const [name,width,height,zoom] of [['1x',1440,900,1],['2x',1440,900,2],['mob
      positions.push(x);
      left??=x+20;
      const sample=game.getContext('2d').getImageData(left,h.y-view.y,18,16).data;
-     pixels??=sample;
-     changes.push(sample.some((c,j)=>pixels[j]!==c));
+     const key=JSON.parse(game.dataset.animations)[2].frame;
+     if(!pixels.has(key))pixels.set(key,sample);
+     changes.push(sample.some((c,j)=>pixels.get(key)[j]!==c));
     }
    }finally{delete performance.now;}
-   return {positions,changes};
+   return {positions,changes,keys:pixels.size};
   });
+  assert.equal(tracking.keys,8);
   assert.equal(new Set(tracking.positions).size,1,JSON.stringify(tracking.positions));
   assert.ok(!tracking.changes.some(Boolean),'shield centre changed while tracking');
   records.push({key:'tracking',...tracking});

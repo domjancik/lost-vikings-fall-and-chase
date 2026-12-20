@@ -1,0 +1,96 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {plans,read,dir} from '../../tools/art/vikings/poses165.mjs';
+import {REVIEW_SHEETS} from '../browser/review-skin.mjs';
+import {animationFor} from '../../src/heroes/sprite-render.js';
+const log=JSON.parse(fs.readFileSync(dir+'/registration.json'));
+const pixel=(a,n,x,y)=>a.data.readUInt32BE(4*((Math.floor(n/(a.width/80))*80+y)*a.width+n%(a.width/80)*80+x));
+const [erik,baleog,olaf]=REVIEW_SHEETS.map(read);
+
+test('every distinct pose comes directly from its full ImageGen cell plus logged pixel repairs',()=>{
+ const sources={};
+ for(const [key,records] of Object.entries(log)){
+  const climb=key.endsWith('-ladder'),raised=key==='raised-ladder';
+  const hero=raised?'olaf':key.split('-')[0].replace('4','');
+  const source=climb?(hero==='olaf'?'shield':'armor'):key;
+  const raw=sources[source]??=read(dir+'/'+source+'-raw.png');
+  const [cols,w,h]=climb?[8,44,52]:plans[hero];
+  const sheet=read(dir+'/'+hero+(climb?'-climb':'-native')+'.png');
+  const swim=hero==='erik'?read(dir+'/erik-swim-native.png'):null;
+  assert.equal(records.length,climb?31:{erik:36,baleog:34,olaf:49}[hero]);
+  for(const {i,n,dx,dy,ax,ay,phases,fixes} of records){
+   const cell=i+(climb&&(hero==='baleog'||raised)?32:0);
+   const patches=new Map(fixes.map(([x,y,why,c])=>[x+80*y,c??0]));
+   assert.ok(fixes.length<12,key+' '+n);
+   let opaque=0;
+   for(let y=0;y<80;y++)for(let x=0;x<80;x++){
+    let c=0;
+    if(x>=dx&&x<dx+w&&y>=dy&&y<dy+h){
+     const u=Math.floor((cell%cols+(x-dx+(ax+.5)/phases)/w)*raw.width/cols);
+     const v=Math.floor((Math.floor(cell/cols)+(y-dy+(ay+.5)/phases)/h)*raw.height/cols);
+     const offset=4*(u+v*raw.width),r=raw.data[offset],g=raw.data[offset+1],b=raw.data[offset+2];
+     if(!((g-r>30&&b-r>27&&Math.abs(g-b)<17)||(g-r>60&&b-r>60&&g>100)))c=raw.data.readUInt32BE(offset);
+    }
+    const expected=patches.get(x+80*y)??c;
+    const actual=pixel(n>=64?swim:sheet,n%64+(raised?32:0),x,y);
+    if(actual!==expected)assert.fail('unlogged edit '+[key,n,x,y]);
+    if(actual)opaque++;
+   }
+   assert.ok(opaque>250,key+' '+n);
+  }
+ }
+});
+test('ground, shield rim and carrier plane stay fixed through the gait',()=>{
+ for(const a of [erik,baleog,olaf])for(let n=0;n<12;n++){
+  let base=0;
+  for(let y=0;y<80;y++)for(let x=0;x<80;x++)if(pixel(a,n,x,y))base=y+1;
+  assert.equal(base,70);
+ }
+ for(let n=0;n<12;n++){
+  const ys=[],xs=[],deck=[];
+  for(let y=0;y<80;y++)for(let x=0;x<80;x++){
+   if(x>=54&&pixel(olaf,n,x,y)){ys.push(y);xs.push(x);}
+   if(y<=30&&pixel(olaf,n+26,x,y)){assert.ok(y>=26);deck.push(x);}
+  }
+  assert.deepEqual([Math.min(...ys),Math.max(...ys),Math.max(...xs)],[41,63,62]);
+  assert.deepEqual([Math.min(...deck),Math.max(...deck)],[28,52]);
+  for(let x=32;x<=48;x++)assert.ok(pixel(olaf,n+26,x,30));
+ }
+ for(let n=38;n<=44;n++)for(let y=0;y<80;y++)for(let x=0;x<80;x++)assert.equal(pixel(olaf,n,x,y),pixel(olaf,n+7,x,y));
+});
+test('six 40 ms keys transfer the weight, extend the blade and recover',()=>{
+ const width=[],hip=[],blade=[];
+ for(let i=0;i<6;i++){
+  const pose=animationFor({id:1,swing:.24-(i+.5)*.04});
+  assert.equal(pose.pose,'sword');assert.equal(pose.frame,i);
+  const feet=[],gold=[],steel=[];
+  for(let y=20;y<73;y++)for(let x=5;x<80;x++){
+   const c=pixel(baleog,26+i,x,y);if(!c)continue;
+   const r=c>>>24,b=c>>8&255;
+   if(y>=68)feet.push(x);
+   if(x>32&&x<49&&y>=53&&y<=59&&r>215&&b<150)gold.push(x);
+   if(x>=50&&b>=r&&b>=135)steel.push(x);
+  }
+  width.push(Math.max(...feet)-Math.min(...feet));
+  hip.push(gold.reduce((s,x)=>s+x,0)/gold.length);
+  blade.push(Math.max(...steel));
+ }
+ assert.ok(width[3]>width[0]+3&&width[4]>width[5]);
+ assert.ok(hip[3]>hip[0]+5&&hip[5]<hip[4]);
+ assert.ok(blade[3]>=72&&blade[4]>=72&&blade[5]<blade[4]);
+});
+
+import {createHash} from 'node:crypto';
+test('loaded atlases match both independent reviews and contain no residual teal key',()=>{
+ const gates=JSON.parse(fs.readFileSync(dir+'/visual-gates.json'));
+ assert.equal(gates.artReview,'accepted');
+ assert.equal(gates.motionReview,'accepted');
+ assert.equal(Object.keys(gates.hashes).length,7);
+ for(const [file,hash] of Object.entries(gates.hashes)){
+  const path=dir+'/'+file;
+  assert.equal(createHash('sha256').update(fs.readFileSync(path)).digest('hex'),hash);
+  const {data}=read(path);
+  for(let i=0;i<data.length;i+=4)if(data[i+3]&&data[i+1]-data[i]>60&&data[i+2]-data[i]>60&&data[i+1]>100)assert.fail('background speck in '+file);
+ }
+});

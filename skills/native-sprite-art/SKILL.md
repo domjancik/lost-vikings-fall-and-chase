@@ -119,3 +119,9 @@ for machines, with steady equipment size and continuous mechanical transfer.
 
 For layer placement, apply [grounded-parallax](../grounded-parallax/SKILL.md).
 For new rooms, apply [cooperative-world-design](../cooperative-world-design/SKILL.md).
+
+## Complete character poses
+
+Use procedural drawing only for motion guides. Render every replacement pose as a complete character with ImageGen, including visible hands, boots, face, equipment and clothing. Plan contact rows, handedness, near and far limbs, weight transfer, body volume and lighting in the guide. Refine the guide if the intended movement is ambiguous.
+
+Keep the prompt, exact guide, raw result, cell map and reproducible extraction steps. Use one native grid per sheet and whole-pose translation for registration. Corrections are limited to individual defective pixels. Record coordinates and reasons. Reject pasted heads, sliced torsos, redrawn or stamped limbs, and palette flattening. Regenerate a failed pose with its neighbors. Retain the previous release until both independent signoffs in docs/standards/VISUAL-REVIEW-GATE.md pass.

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+const guide=process.argv[2]==='guide165';
 import {PNG} from 'pngjs';
 // Retained ImageGen identity and material samples. Never inherit the procedural
 // trouser replacement or the pasted-on eyes from the later walk compilers.
@@ -7,7 +8,7 @@ const raw=load(90),a=load(159);
 const address=(n,x,y)=>4*((Math.floor(n/8)*80+y)*640+n%8*80+x);
 const sample=(n,x,y)=>raw.data.readUInt32BE(address(n,x,y));
 const set=(n,x,y,c)=>a.data.writeUInt32BE(c,address(n,x,y));
-const eyes=[0x241b1eff,0xffdfa1ff,0xef9954ff,0xa84c24ff];
+const eyes=[0x241b1eff,guide?0xfffadbff:0xffdfa1ff,0xef9954ff,0xa84c24ff];
 // One helmet, face and beard rooted together at the neck. Only the hanging
 // end of the beard trails the chin during a sprint.
 function head(n,dx,dy,flow){
@@ -20,7 +21,7 @@ function head(n,dx,dy,flow){
   }
  }
  // One continuous dark line shared with the visor.
- for(const [j,row]of ['0000000','0102201','3332213'].entries())
+ for(const [j,row]of (guide?['0110011','0110011','3332213']:['0000000','0102201','3332213']).entries())
   for(const [i,t]of [...row].entries())set(n,40+i+dx,43+j+dy,eyes[+t]);
 }
 // 80px cell, 36–37px figure at 2 world units per pixel. Sole exclusive at 70.
@@ -43,7 +44,7 @@ function chain(n,points,radius,paint){
 const shade=(c,near)=>near?c:((c>>>3&0x1f1f1f00)*7+255);
 const index=side=>Math.max(-2,Math.min(2,Math.round(side)));
 // Four planted samples, then toe-off, recovery, passing and extension.
-const feet=[46,43,39,35,32,33,38,44];
+const feet=guide?[46,43,39,35,32,31,30,43]:[46,43,39,35,32,33,38,44];
 const knees=[44,43,41,39,38,40,44,46];
 const lifts=[0,0,0,0,2,4,4,2];
 function leg(n,near,hip){
@@ -71,7 +72,7 @@ function arm(n,near,bob){
  const hand=[hx+offset,hy+bob];
  chain(n,[[35+offset,48+bob],[ex+offset,ey+bob],hand],2.95,(t,side)=>
   shade(t>.83&&t<1.14?0x411d10ff:(t<1?sleeve:cuff)[index(side)+2],near));
- for(const [j,row] of [' 000 ','04320','03220','02110',' 000 '].entries())
+ for(const [j,row] of (guide?['  00  ',' 0420 ','043320','032210',' 2110 ','  00  ']:[' 000 ','04320','03220','02110',' 000 ']).entries())
   for(const [i,p] of [...row].entries())if(p!==' ')set(n,hand[0]+i-2,hand[1]+j-2,shade(skin[p],near));
 }
 for(let n=0;n<8;n++){
@@ -98,4 +99,4 @@ for(let n=8;n<=11;n++){
  head(n,0,-rise,0);
 }
 fs.mkdirSync('assets/vikings163',{recursive:true});
-fs.writeFileSync('assets/vikings163/erik-native.png',PNG.sync.write(a));
+fs.writeFileSync(guide?'output/erik165-guide.png':'assets/vikings163/erik-native.png',PNG.sync.write(a));

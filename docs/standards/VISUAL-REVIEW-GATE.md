@@ -319,3 +319,11 @@ Run tests/browser/motion163.mjs with Playwright available. Check the resolved im
 * Review shoulder to wrist continuity, including during partial occlusion. Trace both boots through every step. Reject isolated changes of fabric, leg volume, or depth assignment.
 * For a heavy swing, isolate the legs and belt from the blade and effects. Look for a loaded rear foot, widening stance, leading knee, hip transfer, torso rotation and recovery. Repeated idle legs fail this check.
 * Ask an independent reviewer to compare the supplied native art, previous release and candidate before seeing the compiler rationale. Repeat the affected views after each correction. Do not approve an unreviewed change based on an earlier hash.
+
+## Independent character reviews
+
+Assign two reviewers with separate clean contexts. Supply the same candidate hashes and comparison evidence. One reviews art and the other reviews motion. Neither may approve a pose they built.
+
+* Art reviewer compares full ImageGen sources, native extraction, the strongest earlier generated reference and the shipped set at equal size. Inspect isolated keys including the passing poses. Reject loss of facial identity, volume, material depth, shoulder anatomy, hand articulation or weapon weight. Check for procedural substitutions against the raw poses.
+* Motion reviewer traces both hands and boots, gaze, handedness, contacts, weapon arc, grip, cloth and mass through mirrored loops at playback speed and frame by frame. Include idle transitions, stopping, reversal, lift and recovery. Compare timing and weight transfer to the approved choreography. Reject a polished sequence that pops, drifts or changes anatomy.
+* Both inspect real 1×, 2× and phone 1.5× captures. Record separate source, runtime and aesthetic findings and outstanding issues. Revisit changed keys and adjacent transitions after corrections. A failed gate keeps the last accepted set live. Never weaken a test to obtain approval.

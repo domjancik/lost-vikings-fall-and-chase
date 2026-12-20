@@ -1,0 +1,27 @@
+{
+  "reviewVersion": 2,
+  "sourceGate": "accepted",
+  "runtimeGate": "accepted",
+  "aestheticGate": "accepted",
+  "artReview": "accepted",
+  "motionReview": "accepted",
+  "hashes": {
+    "erik-native.png": "2b0e9421b784c299c89cb44cd6fdb126d86a4f332beb7f268361b83335adf00f",
+    "baleog-native.png": "4e6c3679a6fce85b8b859a2730d522d51340f7c427fdf372ac85ba5edcf3b960",
+    "olaf-native.png": "ebd3faf897f98dc1d5c478b4f4306e0fc89156aa1de8af74a240c59969440986",
+    "erik-swim-native.png": "67f042fcc822439d5f35a91096d0793171834baa22ff97dfbad722ff38cbb507",
+    "erik-climb.png": "63e8d0b5e79d37b72ee78ff1a27a0374a55b321cffb94daa8f08da93e790fffd",
+    "baleog-climb.png": "03a68ab805aa9451e482a55fc80c8a5dd28b69f6c95f9cca0027562d0397544e",
+    "olaf-climb.png": "12be8501e1336eefa011f36f2b7803cabc461b076957df6d51d03401293fd4e8"
+  },
+  "evidence": [
+    "REVIEW.md",
+    "poses.png",
+    "1x-right-front-strip.png",
+    "2x-left-front-strip.png",
+    "mobile-right-front-strip.png",
+    "mobile-swim.png",
+    "2x-states.png",
+    "walk.gif"
+  ]
+}

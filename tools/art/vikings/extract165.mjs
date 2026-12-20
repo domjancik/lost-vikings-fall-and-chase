@@ -2,8 +2,9 @@ import fs from 'node:fs';
 import {dir,plans,read,write} from './poses165.mjs';
 import {PNG} from 'pngjs';
 import {ladderContacts} from '../../../src/heroes/ladder-contacts.js';
-const current=process.argv[2]==='166';
-const dest=current?'assets/vikings166':dir;
+const tied=process.argv[2]==='167';
+const current=tied||process.argv[2]==='166';
+const dest=current?'assets/vikings'+process.argv[2]:dir;
 const registry={};
 const index=(a,n,x,y)=>4*((Math.floor(n/(a.width/80))*80+y)*a.width+n%(a.width/80)*80+x);
 const pixel=(a,n,x,y)=>a.data.readUInt32BE(index(a,n,x,y));
@@ -29,6 +30,8 @@ function build(name,climbing=false){
  const [cols,w,h,keys]=climbing?[8,44,52,Array.from({length:31},(_,i)=>i)]:plans[name];
  const modern=current&&hero!=='olaf';
  const raw=name+(climbing?'-ladder':'4'),file=climbing?(hero==='olaf'?'shield':'armor'):raw,a=read(modern&&!climbing?dest+'/'+name+'-raw.png':dir+'/'+file+'-raw.png');
+ const pool=tied&&name==='erik'&&!climbing?read(dest+'/swim-raw.png'):null;
+ const original=tied&&name==='baleog'&&!climbing?read('assets/vikings166/baleog-raw.png'):null;
  const prev=read('assets/vikings'+(climbing?(hero==='baleog'?161:159):163)+'/'+hero+(climbing?'-climb':'-native')+'.png');
  const out=sheet(),swim=new PNG({width:320,height:160}),oldSwim=read('assets/water115/erik-swim-native.png');
  registry[raw]=[];
@@ -39,9 +42,15 @@ function build(name,climbing=false){
   let sole=0;
   for(let y=0;y<80;y++)for(let x=0;x<80;x++)if(pixel(ref,k,x,y))sole=y+1;
   const contact=climbing&&n<26?ladderContacts((n+5-22)*2,0,2,name==='raised'):null;
+   // Left edge of each visible near eye, measured under the visor.
+   // Tilted, profile and occluded faces retain their original expression.
+   const anchors=hero==='erik'?
+    [4344,4444,4543,4443,4444,4544,4443,4343,4243,4243,4242,4243,,,,,,,4243,4141,4143,4145,4146,4145,,,4244,4244,4344,4244,4244,4244]:
+    [4042,4042,4041,4041,4042,4042,4041,4041,3941,3941,3941,3941,,,,,,,4040,3939,3941,4043,4145,4043,3941,3643,3742,3642,4042,4544,4445,4043,3842,3842,3842,3842,3942,3942];
+   const anchor=tied&&n>=64?[5251,5250,5250,5251,5351,5351,5250,5251][j]:n>=64?[5251,5351,5350,5351,5351,5351,5349,5251][j]:anchors[n];
   let best;const phases=modern&&!climbing?8:hero==='olaf'&&!climbing?8:4;
   for(let ax=0;ax<phases;ax++)for(let ay=0;ay<phases;ay++){
-   const pts=sample(a,cols,climbing?8:cols,w,h,i+(climbing&&(name==='baleog'||name==='raised')?32:0),(ax+.5)/phases,(ay+.5)/phases,modern);
+   const pts=sample(pool&&n>=64?pool:original&&n>=8?original:a,cols,climbing?8:cols,w,h,i+(climbing&&(name==='baleog'||name==='raised')?32:0),(ax+.5)/phases,(ay+.5)/phases,modern);
    const feet=Math.max(...pts.map(p=>p[1]))+1;
    const deck=hero==='olaf'&&!climbing&&(n>=26&&n<=37||n===44||n>=56);
    if(deck&&Math.min(...pts.map(p=>p[1]))+sole-feet!==26)continue;
@@ -60,13 +69,13 @@ function build(name,climbing=false){
      }
      let score=0;
      const idle=!climbing&&(n>=9&&n<=11||hero==='olaf'&&n>=35&&n<=37);
-     const anchor=deck?26:front?0:8;
+     const idleKey=deck?26:front?0:8;
      for(const [u,v,c] of pts){
       const x=u+dx,y=v+dy;
       if(x<0||y<0||x>=80||y>=80){score-=100;continue}
       const target=pixel(ref,k,x,y);
       if(idle||deck&&n>26&&y<=31||front&&n>0&&x>=49){
-       const aligned=pixel(out,anchor,x,y+Number(n===10&&y<51&&(!front||x<47)));
+       const aligned=pixel(out,idleKey,x,y+Number(n===10&&y<51&&(!front||x<47)));
        score-=.003*(Math.abs((c>>>24)-(aligned>>>24))+Math.abs((c>>16&255)-(aligned>>16&255))+Math.abs((c>>8&255)-(aligned>>8&255)));
       }
       const weight=y<45?2:1;
@@ -74,6 +83,18 @@ function build(name,climbing=false){
       if(!target){score-=weight;continue}
       const diff=Math.abs((c>>>24)-(target>>>24))+Math.abs((c>>16&255)-(target>>16&255))+Math.abs((c>>8&255)-(target>>8&255));
       score+=weight*(1-diff/460);
+     }
+     // Prefer phases that already have the intended eyes, before local cleanup.
+     if(tied&&modern&&!climbing&&anchor&&(!original||n<8)){
+      const left=Math.floor(anchor/100),top=anchor%100,far=left+(hero==='erik'?4:5);
+      for(const [u,v,c] of pts){
+       const x=u+dx,y=v+dy;
+       if(x<left-1||x>far+1||y<top||y>top+2)continue;
+       const white=(c>>>24)>184&&(c>>16&255)>160&&(c>>8&255)>145;
+       const wanted=y<top+2&&(x===left||x===left+1||x===far);
+       if(white!==wanted)score-=14;
+       if(y<top+2&&(x===left+2||x===far+1)&&(c>>>24)>42)score-=6;
+      }
      }
      if(!best||score>best.score)best={score,dx,dy,ax,ay,pts};
     }
@@ -94,12 +115,6 @@ function build(name,climbing=false){
 
   if(modern&&!climbing){
    const target=n>=64?swim:out;
-   // Left edge of each visible near eye, measured under the visor.
-   // Tilted, profile and occluded faces retain their original expression.
-   const anchors=hero==='erik'?
-    [4344,4444,4543,4443,4444,4544,4443,4343,4243,4243,4242,4243,,,,,,,4243,4141,4143,4145,4146,4145,,,4244,4244,4344,4244,4244,4244]:
-    [4042,4042,4041,4041,4042,4042,4041,4041,3941,3941,3941,3941,,,,,,,4040,3939,3941,4043,4145,4043,3941,3643,3742,3642,4042,4544,4445,4043,3842,3842,3842,3842,3942,3942];
-   const anchor=n>=64?[5251,5351,5350,5351,5351,5351,5349,5251][j]:anchors[n];
    if(anchor){
     const left=Math.floor(anchor/100),top=anchor%100;
     const far=left+(hero==='erik'?4:5);

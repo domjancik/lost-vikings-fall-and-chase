@@ -9,7 +9,7 @@ function sprite(path){
  return (n,x,y)=>a.data.readUInt32BE(((Math.floor(n/8)*80+y)*640+n%8*80+x)*4);
 }
 // Historical checks require 163's exact pasted colours. See motion165 for generated poses.
-const [erik,baleog,olaf]=REVIEW_SHEETS.map(path=>sprite(path.replace('vikings166','vikings163')));
+const [erik,baleog,olaf]=REVIEW_SHEETS.map(path=>sprite(path.replace('vikings167','vikings163')));
 function rigid(p,poses,x0,y0,x1,y1){
  for(const [n,dx,dy] of poses)
   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)

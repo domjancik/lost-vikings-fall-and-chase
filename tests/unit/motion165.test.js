@@ -5,7 +5,7 @@ import {plans,read,dir as previous} from '../../tools/art/vikings/poses165.mjs';
 import {REVIEW_SHEETS} from '../browser/review-skin.mjs';
 import {animationFor} from '../../src/heroes/sprite-render.js';
 import {isBacking} from '../../tools/art/vikings/key166.mjs';
-const dir='assets/vikings166';
+const dir='assets/vikings167';
 const log=JSON.parse(fs.readFileSync(dir+'/registration.json'));
 const pixel=(a,n,x,y)=>a.data.readUInt32BE(4*((Math.floor(n/(a.width/80))*80+y)*a.width+n%(a.width/80)*80+x));
 const [erik,baleog,olaf]=REVIEW_SHEETS.map(read);
@@ -16,12 +16,13 @@ test('every distinct pose comes directly from its full ImageGen cell plus logged
   const climb=key.endsWith('-ladder'),raised=key==='raised-ladder';
   const hero=raised?'olaf':key.split('-')[0].replace('4','');
   const source=climb?(hero==='olaf'?'shield':'armor'):key;
-  const raw=sources[source]??=read((climb||hero==='olaf'?previous+'/'+source:dir+'/'+hero)+'-raw.png');
+  const sourceSheet=sources[source]??=read((climb||hero==='olaf'?previous+'/'+source:dir+'/'+hero)+'-raw.png');
   const [cols,w,h]=climb?[8,44,52]:plans[hero];
   const sheet=read(dir+'/'+hero+(climb?'-climb':'-native')+'.png');
   const swim=hero==='erik'?read(dir+'/erik-swim-native.png'):null;
   assert.equal(records.length,climb?31:{erik:36,baleog:34,olaf:49}[hero]);
   for(const {i,n,dx,dy,ax,ay,phases,fixes} of records){
+   const raw=n>=64?(sources.pool??=read(dir+'/swim-raw.png')):key==='baleog4'&&n>=8?(sources.retained??=read('assets/vikings166/baleog-raw.png')):sourceSheet;
    const cell=i+(climb&&(hero==='baleog'||raised)?32:0);
    const patches=new Map(fixes.map(([x,y,why,c])=>[x+80*y,c??0]));
    const strings=fixes.filter(f=>f[2]==='bowstring');
@@ -118,5 +119,37 @@ test('no isolated transparent pixel in the two re-keyed heroes',()=>{
   for(let n=0;n<a.width*a.height/6400;n++)for(let y=1;y<79;y++)for(let x=1;x<79;x++){
    if(!pixel(a,n,x,y)&&pixel(a,n,x-1,y)&&pixel(a,n,x+1,y)&&pixel(a,n,x,y-1)&&pixel(a,n,x,y+1))assert.fail([name,n,x,y].join(' '));
   }
+ }
+});
+test('near boot sweeps back on the ground then comes forward above the far boot',()=>{
+ const track=[];
+ for(let n=0;n<8;n++){
+  let sx=0,sy=0,count=0;
+  for(let y=60;y<70;y++)for(let x=20;x<60;x++){
+   const c=pixel(baleog,n,x,y);
+   if((c>>>24)>170&&(c>>16&255)>96&&(c>>8&255)<115){sx+=x;sy+=y;count++;}
+  }
+  assert.ok(count>=4,'near cuff lost at key '+n);
+  track.push([sx/count,sy/count]);
+ }
+ for(let n=1;n<=5;n++)assert.ok(track[n][0]<track[n-1][0]);
+ assert.ok(track[5][0]<track[6][0]&&track[6][0]<track[7][0]);
+ assert.ok(track[0][0]-track[4][0]>10);
+ assert.ok(track[2][1]-track[6][1]>2);
+ assert.ok(Math.abs(track[0][0]-track[7][0])<3);
+});
+test('Baleog keeps all previously approved non-walking keys',()=>{
+ const old=read('assets/vikings166/baleog-native.png');
+ assert.deepEqual(baleog.data.subarray(80*640*4),old.data.subarray(80*640*4));
+});
+test('Erik keeps a visible fist through his run and a low gold tie at rest',()=>{
+ for(let n=0;n<12;n++){
+  const running=n<8,center=running?[30,32,37,43,46,45,38,32][n]:42;
+  let pixels=0;
+  for(let y=running?49:60;y<(running?59:67);y++)for(let x=center-5;x<=center+5;x++){
+   const c=pixel(erik,n,x,y),r=c>>>24,g=c>>16&255,b=c>>8&255;
+   if(running?r>185&&g>105&&b>68:r>190&&g>145&&b<120)pixels++;
+  }
+  assert.ok(pixels>=4,'missing hand or knot on key '+n);
  }
 });

@@ -3,7 +3,8 @@
 // Retain supplied idle portrait and pauldrons from 162 in their original grid.
 import fs from 'node:fs';
 const releaseGuide=process.argv[2]==='guide166';
-const guide=process.argv[2]==='guide165';
+const stride=process.argv[2]==='stride167';
+const guide=stride||process.argv[2]==='guide165';
 import {PNG} from 'pngjs';
 const sheet=PNG.sync.read(fs.readFileSync('assets/vikings162/baleog-native.png'));
 const address=(n,x,y)=>4*((Math.floor(n/8)*80+y)*sheet.width+n%8*80+x);
@@ -41,11 +42,11 @@ function limb(points,p){
  }
 }
 function leg(hx,hy,[k,y,x,sole,roll],near){
- const p=near?wool:shade;
+ const p=stride?(near?colors('0c111a 182234 273e57 416386 6691ac 98bed2'):colors('090d16 101526 182338 23334a 2d455a 426079')):near?wool:shade;
  const ankle=sole-(roll?4:3);
  limb([[hx,hy,3.8],[k,y,3.75],[x,ankle-1,2.72]],p);
  stamp(k-2,y-2,[' 332','34432',' 4532','  321'],p);
- const leather=near?hide:brown;
+ const leather=stride?(near?colors('1a0e0d 582410 9f461a db7d2e ffb748 ffe09e'):colors('110c11 261113 402021 60341f 834928 a8632f')):near?hide:brown;
  if(roll)stamp(x-3,sole-7,['  12231',' 134321',' 12211','012321',' 012431','  012430','   00000'],leather);
  else stamp(x-3,sole-7,[' 12321','0124320',' 12111',' 12421','01235410','012332210','000000000'],leather);
 }
@@ -89,7 +90,10 @@ function sword([x,y,degrees]){
 }
 // Hip shift, compression, lean, near elbow and knuckles, far elbow and
 // sword pivot, angle, then near/far knee, ankle x, sole and toe roll.
-const steps=[
+const steps=stride?[
+ [45,60,47,70],[44,61,44,70],[42,60,40,70],[40,60,36,70],
+ [38,60,33,70,1],[40,59,33,66,1],[44,58,38,64,1],[47,58,45,66]
+]:[
  [43,60,46,70],[43,61,43,70],[41,60,40,70],[39,60,37,70],
  [38,60,34,70,1],[40,60,34,67,1],[45,58,guide?30:36,65,1],[46,58,44,67]
 ];
@@ -211,4 +215,11 @@ const crouch=[[38,62,36,70],[48,61,46,70]];
  [0,1,0,31,49,37,49,50,49,56,49]])
 ].forEach((p,i)=>render(i+32,[...p,null,[36,60,35,70],[46,60,46,70]]));
 fs.mkdirSync('assets/vikings163',{recursive:true});
-fs.writeFileSync(releaseGuide?'output/bow166.png':guide?'output/baleog165-guide.png':'assets/vikings163/baleog-native.png',PNG.sync.write(sheet));
+if(stride){
+ const board=new PNG({width:4*56*5,height:2*48*5});
+ for(let i=0;i<8;i++)for(let y=0;y<240;y++)for(let x=0;x<280;x++){
+  const c=sheet.data.readUInt32BE(address(i,14+Math.floor(x/5),26+Math.floor(y/5)));
+  board.data.writeUInt32BE(c||0x36b2aaff,4*((Math.floor(i/4)*240+y)*board.width+i%4*280+x));
+ }
+ fs.writeFileSync('assets/vikings167/baleog-stride.png',PNG.sync.write(board));
+}else fs.writeFileSync(releaseGuide?'output/bow166.png':guide?'output/baleog165-guide.png':'assets/vikings163/baleog-native.png',PNG.sync.write(sheet));

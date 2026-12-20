@@ -77,24 +77,29 @@ function render(n){
  leg(false);
  leg(true);
 
- // Cloak turns around the shoulder. The trailing edge follows the body
- // one beat later, revealing the shaded lower edge of the tunic.
- const trail=gait>=0?[0,-1,-1,0,0,1,1,0][gait]:0;
- paint(28+trail,43+dy,[
-  '       kkkkkkkkk','     kkCDEEDCCBkk','    kCEEDDCBAAABk','   kDFEDDCBAAAAk',
-  '  kDEDCBCAAAAAAk',' kCEECBDCAAAAAAk',' kDDCBCDBAAAAAAk','kCECABCCBAAAAAAk',
-  'kDDBABCBBAAAAAAk','kDCAACCBBAAAAAAk','kCCABCBBAAAAAAAk','kBCABCBBAAAAAAAk',
-  'kBCABCBBAAAAAAAk','kABABCCBAAAAAAAk',' kABABCBBAAAAAk',' kABBBBCBAAAAk',
-  '  kABABBBBAAk','   kkAAAAAkk','     kkkkk'
- ]);
- const core=33+roll;
- paint(core,43+dy,[
-  '    kkkkkkkkkk','  kkCCCBBBBBAAk',' kDEEDCBBAAAABAk','kDEDCBBAAAAAABBAk',
-  'kEDCCCBBAAAAACCBk','kEDCDDCCBAAABDDCBk','kDCCDEEECBABCEDCBk',
-  'kCCDEEFEDCBCEFEDCBk','kBCDEEEEDDBDEEDDCBk','kBCDEEDDDDCDEDDCCBk',
-  'kBCDDDDCCCBDDDCCBAk','kABCCCBBBAACCCBBAAk',
-  ' kAdxxxdddddxxxxdk',' kdxboooaglgboobxk',' kAdxbbbaBxgbbxxdk',
-  '  kAABBBmggmBBBAk','   kAABBBBBBAAAk','    kkkkkkkkkkk'
+ // Single wool silhouette from shoulder to hem. The belt curves under
+ // the belly, following the same roll as the head and hips.
+ paint(28+roll,43+dy,[
+  '       kkkkkkkkkkk',
+  '     kkDDCCBBBBBAAkk',
+  '    kDEEDDCBBAAAABBAk',
+  '   kDEEDCCBAAAAAABCCBk',
+  '  kDEDDDCBBAAAABBCDDCBk',
+  '  kDCCCDDDCCBBBCDEEDCBk',
+  ' kCCCDEEEEDDDCCDEEEDDCBk',
+  ' kBCDEEFFEEEEDDEEEEDDCBk',
+  ' kBCDEEEEEEEEEEEEEDDDCBk',
+  ' kBCDDDEEEEEEEEEDDDCCBAk',
+  ' kABCCDDDDDDDDDDDDCCBBAk',
+  ' kdxBBCCCCCDDDDCCCCBBxdk',
+  ' kxbxxAABBBBBBBBBBAxxbxk',
+  ' kAxboxxxddddmaglmxbobxk',
+  '  kAxxboooooomgBgmobxxk',
+  '  kBAAxxbbbbbmgggmxxAAk',
+  '   kBBBAAAddddmmmddBBk',
+  '    kAABBCCBBBABBBBAk',
+  '     kkkAAAAAAAAAkkk',
+  '        kkkkkkkkk'
  ]);
  // Far arm passes behind the helmet. Brace against the underside of
  // the rim with bent elbows and rolled cuffs.

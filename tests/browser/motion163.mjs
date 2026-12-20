@@ -83,6 +83,37 @@ for(const [name,width,height,zoom] of [['1x',1440,900,1],['2x',1440,900,2],['mob
  });
  fs.writeFileSync(out+'/'+name+'-land-hurt-climb.png',Buffer.from(extra.data,'base64'));
  records.push({key:'land-hurt-climb',frames:extra.frames});
+ // Move across fractional positions under the real camera filter. The
+ // opaque centre of the shield should be identical in screen coordinates.
+ if(name==='2x'){
+  const tracking=await page.evaluate(()=>{
+   const {s,draw}=gait(),h=s.heroes[2],game=document.querySelector('#game');
+   s.active=2;
+   Object.assign(h,{ground:true,face:1,vx:130,shieldUp:false,shieldPose:.4,climbing:false,hurt:0,land:0});
+   let now=performance.now(),left,pixels;
+   performance.now=()=>now;
+   const positions=[],changes=[];
+   try{
+    for(let i=0;i<112;i++){
+     now+=1000/60;
+     h.prevX=h.x=640+i*130/60;
+     h.walk=i*130/540;
+     draw();
+     if(i<64)continue;
+     const view=JSON.parse(game.dataset.camera),x=2*Math.round(h.x/2)-view.x;
+     positions.push(x);
+     left??=x+20;
+     const sample=game.getContext('2d').getImageData(left,h.y-view.y,18,16).data;
+     pixels??=sample;
+     changes.push(sample.some((c,j)=>pixels[j]!==c));
+    }
+   }finally{delete performance.now;}
+   return {positions,changes};
+  });
+  assert.equal(new Set(tracking.positions).size,1,JSON.stringify(tracking.positions));
+  assert.ok(!tracking.changes.some(Boolean),'shield centre changed while tracking');
+  records.push({key:'tracking',...tracking});
+ }
  assert.deepEqual(errors,[]);assert(Object.keys(sheets).length>=3);fs.writeFileSync(out+'/'+name+'.json',JSON.stringify({sheets,records,errors},null,2));console.log(name,records.length,records[0].frames[0].camera,Object.keys(sheets));await page.close();
 }
 }finally{await browser.close();server.close();}

@@ -1,4 +1,4 @@
-import {prepareMotion,integrateMotion} from '../../core/movement.js?v=vikings70';
+import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js?v=vikings70';
 import {segmentHit} from '../../core/projectile-collision.js?v=vikings70';
 import {damage} from '../../core/health.js?v=arc46';
 import {ladderAtHero} from '../../core/ladder-context.js?v=look58';
@@ -131,7 +131,7 @@ export function waterStep(s,input,dt){
  const surfaces=waterSurfaces(s).filter(p=>!(a.id===0&&input.down&&p.support==='water-pontoon'));
  integrateMotion(s,surfaces,walls,dt);
  const o=s.heroes[2];if(o.waterFloat&&!o.climbing&&!o.ground){o.support='water';o.walk=(o.walk||0)+Math.abs(o.x-o.prevX)/9;}
- for(const {h,x,y}of climbs){h.x=x;h.y=y;h.vy=0;h.ground=true;h.support='ladder';h.climbMoving=h.id===s.active&&(input.up||input.down);}
+ for(const {h,x,y}of climbs)finishClimb(s,h,x,y,input);
  for(const h of s.heroes)if(h.id!==2&&h.support===2&&o.waterFloat)h.y=o.y-36-44;
  const erik=s.heroes[0];setSwimming(s,erik);
  breathing(s,dt);

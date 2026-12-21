@@ -8,7 +8,7 @@ import {wardenLevel,setupWarden,wardenStep,wardenObjects,wardenSurfaces} from '.
 import {clockworkLevel,setupClockwork,clockworkStep,clockObjects,clockSurfaces} from '../../levels/clockwork/campaign.js?v=clockwork71';
 import {waterLevel,setupWater,waterStep,waterObjects,waterSurfaces} from '../../levels/water/campaign.js?v=orbit116';
 import {momentumLevel,setupMomentum,momentumStep,momentumObjects,momentumSurfaces} from '../../levels/momentum/campaign.js?v=momentum72';
-import {prepareMotion,integrateMotion} from '../../core/movement.js?v=vikings70';
+import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js?v=vikings70';
 import {segmentHit} from '../../core/projectile-collision.js?v=arc46';
 import {damage} from '../../core/health.js?v=arc46';
 import {ladderAtHero} from '../../core/ladder-context.js?v=look58';
@@ -106,7 +106,7 @@ export function cycleStep(s,input,dt){
  // occupants keep their own support and must step aboard at its edge.
  const c=g.carrier;
  for(const h of riders)if(h.ground&&Math.abs(h.y+44-c.y)<2&&h.x+15>c.x&&h.x-15<c.x+c.w&&!h.climbing)h.support='cycle-carrier';
- for(const {h,y}of climbers){h.x=650;h.y=y;h.vy=0;h.ground=true;h.support='ladder';h.climbMoving=h.id===s.active&&(input.up||input.down);}
+ for(const {h,y}of climbers)finishClimb(s,h,650,y,input);
  // Missed boarding remains a real fall; never relocate a hero or the cradle.
  for(const h of s.heroes)if(h.y>1170)damage(s,h,3,true);
  s.power=g.highArrival;s.won=!s.failed&&s.power&&s.heroes.every(h=>Math.abs(h.x-2600)<85&&Math.abs(h.y+44-260)<4);

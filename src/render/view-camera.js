@@ -15,3 +15,16 @@ export function trackingCameraX(cameraX,heroX,limit){
  if(cameraX<=0||cameraX>=limit)return snapPixel(cameraX);
  return Math.max(0,Math.min(snapPixel(limit),snapPixel(heroX)-snapPixel(heroX-cameraX)));
 }
+
+// Match the camera to the held ladder drawing. Quantize the separation
+// once, so the camera cannot slide past a grip and snap back on each pull.
+export function trackingClimbY(cameraY,focus,painted,top,bottom,alpha){
+ const limit=Math.floor(bottom/2)*2;
+ const ordinary=Math.min(snapPixel(cameraY),limit);
+ if(!painted||(!painted.ladderContact&&!painted.ladderPassenger)||limit<=top)return ordinary;
+ const y=focus.y+((focus.prevY??focus.y)-focus.y)*(1-alpha);
+ const offset=painted.y-snapPixel(y-cameraY)-ordinary;
+ const room=Math.max(0,Math.min(cameraY-top,limit-cameraY));
+ const weight=Math.min(1,room/24);
+ return Math.min(limit,Math.max(snapPixel(top),ordinary+snapPixel(offset*weight)));
+}

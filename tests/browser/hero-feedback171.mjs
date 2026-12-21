@@ -28,7 +28,7 @@ try{
    const proto=CanvasRenderingContext2D.prototype,original=proto.drawImage;
    let origin;
    proto.drawImage=function(image,...args){
-    if((image.src?.endsWith('/vikings168/erik-native.png')||image.src?.endsWith('/vikings170/rest.png')&&args[0]<160)&&args.length===8){
+    if((image.src?.endsWith('/vikings173/erik-native.png')||image.src?.endsWith('/vikings173/rest.png')&&args[0]<160)&&args.length===8){
      const m=this.getTransform();origin=[m.e*2,m.f*2];
     }
     return original.call(this,image,...args);

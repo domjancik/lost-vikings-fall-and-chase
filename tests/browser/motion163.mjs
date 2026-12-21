@@ -14,17 +14,54 @@ for(const [name,width,height,zoom] of [['1x',1440,900,1],['2x',1440,900,2],['mob
  if(process.argv[3]&&!process.argv[3].includes(name))continue; const page=await browser.newPage({viewport:{width,height},isMobile:name==='mobile',hasTouch:name==='mobile'});
  const errors=[],sheets={};
  page.on('pageerror',e=>errors.push(String(e)));
- page.on('response',async r=>{const url=new URL(r.url()).pathname;if(url.endsWith("/rest.png")||url.endsWith("/bow-walk.png")||/\/(erik|olaf|baleog)-native.png/.test(url))sheets[url]=createHash('sha256').update(await r.body()).digest('hex');});
+ page.on('response',async r=>{const url=new URL(r.url()).pathname;if(url.endsWith("/erik-swim-native.png")||url.endsWith("/rest.png")||url.endsWith("/bow-walk.png")||/\/(erik|olaf|baleog)-native.png/.test(url))sheets[url]=createHash('sha256').update(await r.body()).digest('hex');});
  await page.addInitScript(z=>{localStorage.setItem('last-call-zoom',String(z));localStorage.setItem('last-call-story-cards','off');localStorage.setItem('last-call-sound','off')},zoom);
  await page.route('**/src/app/game.js*',async route=>{
  const response=await route.fetch(),body=(await response.text()).replace('function loop(now){','function loop(now){if(window.lockGait){draw();requestAnimationFrame(loop);return;}');
- await route.fulfill({response,body:body+'\nwindow.gait=()=>({s,draw});'});
+ await route.fulfill({response,body:body+'\nwindow.gait=()=>({s,draw,paintTick(input){step(s,input,1/120);step(s,input,1/120);renderAlpha=1;cameraTime=performance.now()-1000/60;draw();}});'});
  });
  await reviewNavigate(page,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
  await page.locator('#start-picker .level-card[data-round="3"]').click();
  await page.waitForFunction(z=>{const d=document.querySelector('#game').dataset;return window.gait&&d.round==='3'&&d.transition==='idle'&&JSON.parse(d.heroArt||'{}').ready&&JSON.parse(d.cycleArt||'{}').ready&&JSON.parse(d.camera).zoom===z;},zoom,{timeout:25000}).catch(async e=>{console.log(errors,await page.evaluate(()=>{const d=document.querySelector('#game').dataset;return [d.round,d.transition,d.heroArt,d.cycleArt?.slice(0,180),d.camera]}));throw e});
  await page.evaluate(()=>{window.lockGait=true;const {s}=gait();s.active=1;for(const h of s.heroes)Object.assign(h,{x:160+h.id*94,prevX:160+h.id*94,y:756,prevY:756,ground:true,vy:0,land:0,turn:false});});
  await page.waitForTimeout(500);
+ if(process.argv.includes('--passengers')){
+  const result=await page.evaluate(z=>{
+   const {s,paintTick}=gait(),[e,b,o]=s.heroes,game=document.querySelector('#game');
+   Object.assign(o,{x:412,y:950,ground:true,shield:true,shieldUp:true,shieldPose:1});
+   for(const h of [e,b])Object.assign(h,{x:412+(h.id?16:-16),y:870,support:2,ground:true});
+   s.active=2;
+   const proto=CanvasRenderingContext2D.prototype,old=proto.drawImage;
+   const deck=[],frames=[],board=document.createElement('canvas');board.width=8*120*z;board.height=4*210*z;
+   const g=board.getContext('2d');g.imageSmoothingEnabled=false;g.scale(z,z);
+   proto.drawImage=function(image,...args){
+    if(args.length===8&&args[6]===160&&/\/(olaf-climb|rest)\.png/.test(image.src)){
+     const m=this.getTransform();deck.push([2*m.e,2*m.f]);
+    }
+    return old.call(this,image,...args);
+   };
+   try{
+    for(let i=0;i<240;i++){
+     deck.length=0;
+     paintTick(i<120?{up:true}:i<150?{}:{down:true});
+     const [carrier,left,right]=deck;
+     if(!right||left[0]!==carrier[0]-16||right[0]!==carrier[0]+16||left[1]!==carrier[1]-80||right[1]!==carrier[1]-80)throw Error(JSON.stringify({i,deck}));
+     frames.push(carrier[1]);
+     if(i%7===0&&i<224){
+      const j=i/7;
+      g.drawImage(game,carrier[0]-60,carrier[1]-150,120,210,j%8*120,Math.floor(j/8)*210,120,210);
+     }
+    }
+    Object.assign(o,{y:339});deck.length=0;paintTick({up:true});paintTick({up:true});
+    if(o.y!==336||deck.at(-1)[1]!==deck.at(-3)[1]-80)throw Error('deck contact');
+   }finally{proto.drawImage=old}
+   return {frames,data:board.toDataURL().split(',')[1]};
+  },zoom);
+  fs.writeFileSync(out+'/'+name+'-passengers.png',Buffer.from(result.data,'base64'));
+  const cruise=result.frames.slice(60,116),spread=Math.max(...cruise)-Math.min(...cruise);
+  console.log(name,'vertical spread',spread);assert.ok(spread<=2);
+  assert.deepEqual(errors,[]);await page.close();continue;
+ }
  if(process.argv.includes('--rest')){
   const data=await page.evaluate(z=>{
    const {s,draw}=gait(),game=document.querySelector('#game'),board=document.createElement('canvas');
@@ -41,8 +78,8 @@ for(const [name,width,height,zoom] of [['1x',1440,900,1],['2x',1440,900,2],['mob
    }
    return board.toDataURL().split(',')[1];
   },zoom);
-  const hash=sheets['/assets/vikings170/rest.png'];
-  assert.equal(hash,createHash('sha256').update(fs.readFileSync('assets/vikings170/rest.png')).digest('hex'));
+  const hash=sheets['/assets/vikings173/rest.png'];
+  assert.equal(hash,createHash('sha256').update(fs.readFileSync('assets/vikings173/rest.png')).digest('hex'));
   fs.writeFileSync(out+'/'+name+'-rest.json',JSON.stringify({hash,zoom,sheets}));
   fs.writeFileSync(out+'/'+name+'-rest.png',Buffer.from(data,'base64'));
   const rider=await page.evaluate(async z=>{

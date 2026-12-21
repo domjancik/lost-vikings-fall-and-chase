@@ -1,4 +1,4 @@
-import {prepareMotion,integrateMotion} from '../../core/movement.js?v=orbit113';
+import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js?v=orbit113';
 
 import {pickupItem,useItem,message} from '../../core/inventory.js?v=alehall135';
 
@@ -174,7 +174,7 @@ export function orbitStep(s,input,dt){const g=s.machine,a=s.heroes[s.active];s.t
 
  integrateMotion(s,orbitSurfaces(s),[{x:3310,w:60,top:200,bottom:300,on:g.exitPose<.99}],dt);s.heroes[2].shieldUp=shieldUp;resolveSteelCollisions(s);
 
- for(const h of attached){h.walk=attachedWalk.get(h);magneticPoint(h,magneticRails(s).find(p=>p.id===h.magnet.plateId));}for(const {h,x,y}of climbs){h.x=x;h.y=y;h.vy=0;h.ground=true;h.support='ladder';h.climbMoving=h.id===s.active&&(input.up||input.down);}
+ for(const h of attached){h.walk=attachedWalk.get(h);magneticPoint(h,magneticRails(s).find(p=>p.id===h.magnet.plateId));}for(const {h,x,y}of climbs)finishClimb(s,h,x,y,input);
 
  for(const h of s.heroes)recoverFreeRotation(h,dt);
 

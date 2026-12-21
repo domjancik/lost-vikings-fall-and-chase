@@ -1,4 +1,4 @@
-import {prepareMotion,integrateMotion} from '../../core/movement.js?v=vikings70';
+import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js?v=vikings70';
 import {ladderAtHero} from '../../core/ladder-context.js?v=look58';
 import {segmentHit} from '../../core/projectile-collision.js?v=arc46';
 import {damage} from '../../core/health.js?v=arc46';
@@ -122,7 +122,7 @@ export function clockworkStep(s,input,dt){
  integrateMotion(s,clockSurfaces(s),cupWalls,dt);
  if(cupOpen)for(const h of s.heroes){const dx=h.x-b.x,floor=b.y+clockCupFloor(dx);if(Math.abs(dx)<=40.01&&!h.climbing&&(cupWalkers.has(h)||h.vy>=0&&h.prevY+44<=floor+2&&h.y+44>=floor)){if(!h.ground)h.walk=(h.walk||0)+Math.abs(h.x-h.prevX)/9;h.y=floor-44;h.vy=0;h.ground=true;h.support='clock-cup';}}
  if(g.pushContact){const o=s.heroes[2];o.x=Math.max(o.x,g.half.x+122);o.vx=g.half.vx;}
- for(const {h,l,y}of climbers){h.x=l.x;h.y=y;h.vy=0;h.ground=true;h.support='ladder';h.climbMoving=h.id===s.active&&(input.up||input.down);}
+ for(const {h,l,y}of climbers)finishClimb(s,h,l.x,y,input);
  for(const h of riders){const c=h.support==='clock-counter'?g.counter:g.carrier;if(h.ground&&h.x+14>c.x&&h.x-14<c.x+c.w&&Math.abs(h.y+44-c.y)<3&&!h.climbing)h.support=c.support;}
  if(b.occupied){const e=s.heroes[b.occupant??0],targetY=b.y+clockCupFloor(0)-44;e.x=g.half.mode==='join'?approach(e.x,b.x,120*dt):b.x;e.y=g.half.mode==='join'?approach(e.y,targetY,120*dt):targetY;e.vy=0;e.vx=s.active===e.id?(Number(!!input.right)-Number(!!input.left))*160:0;e.ground=true;e.climbing=false;e.support='clock-wheel';e.walk=(e.walk||0)+Math.abs(e.vx)*dt/9;}
  g.steamClock+=dt;if(b.mode==='docked'&&!g.exitLatched&&steamPhase(g.steamClock)==='live')for(const h of s.heroes)if(h.id!==(b.occupant??0)&&Math.abs(h.x-2140)<38&&h.y+44>800&&h.y<930){const o=s.heroes[2];if(!(o.shieldUp&&Math.abs(o.x-2140)<24&&h.y>=o.y-36&&h.y+44<=o.y+44))damage(s,h,1);}

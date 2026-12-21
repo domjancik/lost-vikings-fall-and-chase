@@ -1,4 +1,4 @@
-import {prepareMotion,integrateMotion} from '../../core/movement.js?v=vikings70';
+import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js?v=vikings70';
 import {ladderAtHero} from '../../core/ladder-context.js?v=look58';
 import {damage} from '../../core/health.js?v=arc46';
 import {shieldHit,segmentHit} from '../../core/projectile-collision.js?v=arc46';
@@ -105,7 +105,7 @@ export function momentumStep(s,input,dt){
    if(Math.abs(h.x-b.x)<BALL_RADIUS+reach&&h.y+44>b.y-10&&h.y<b.y+BALL_RADIUS-4){h.x=b.x+side*(BALL_RADIUS+reach);h.vx=0;}}
  }
  for(const h of liftRiders)if(h.ground&&Math.abs(h.y+44-g.carrier.y)<2&&h.x>g.carrier.x-14&&h.x<g.carrier.x+g.carrier.w+14)h.support=g.carrier.support;
- for(const {h,l,y}of climbers){h.x=l.x;h.y=y;h.vy=0;h.ground=true;h.support='ladder';h.climbMoving=h===a&&(input.up||input.down);}
+ for(const {h,l,y}of climbers)finishClimb(s,h,l.x,y,input);
  if(!g.highReached&&s.heroes.some(h=>h.ground&&h.x>=1780&&h.x<=2020&&Math.abs(h.y+44-508)<4))g.highReached=true;
  if(g.highReached){g.recovery=approach(g.recovery,1,dt/2);const l={x:1900,top:508,bottom:508+612*g.recovery};s.level.ladders=[...momentumLevel.ladders,l];}
  for(const t of g.tiles){

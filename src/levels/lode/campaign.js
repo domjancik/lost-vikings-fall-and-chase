@@ -1,4 +1,4 @@
-import {prepareMotion,integrateMotion} from '../../core/movement.js';
+import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js';
 import {pickupItem,useItem,message} from '../../core/inventory.js?v=alehall135';
 import {damage} from '../../core/health.js';
 import {segmentHit,shieldHit} from '../../core/projectile-collision.js';
@@ -121,7 +121,7 @@ export function lodeStep(s,input,dt){
  const up=s.heroes[2].shieldUp;if(Math.abs(s.heroes[2].rotation||0)>.05)s.heroes[2].shieldUp=false;
  integrateMotion(s,lodeSurfaces(s),[],dt);s.heroes[2].shieldUp=up;resolveSteelCollisions(s);
  for(const a of attached){a.walk=walk.get(a);magneticPoint(a,g.plates[a.magnet.plateId]);}
- for(const {a,x,y}of climbs){a.x=x;a.y=y;a.vy=0;a.ground=true;a.support='ladder';a.climbMoving=a.id===s.active&&(input.up||input.down);}
+ for(const {a,x,y}of climbs)finishClimb(s,a,x,y,input);
  for(const a of s.heroes)recoverFreeRotation(a,dt);
  projectiles(s,dt);s.power=g.banked&&g.plates[2].y===340;
  s.won=!s.failed&&s.power&&s.heroes.every(a=>Math.abs(a.x-2480)<80&&Math.abs(a.y+44-316)<4);

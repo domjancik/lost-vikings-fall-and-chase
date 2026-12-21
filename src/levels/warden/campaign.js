@@ -1,4 +1,4 @@
-import {prepareMotion,integrateMotion} from '../../core/movement.js?v=warden89';
+import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js?v=warden89';
 import {startBash,bashImpact} from '../../core/bash.js?v=warden89';
 import {segmentHit} from '../../core/projectile-collision.js?v=warden89';
 import {ladderAtHero} from '../../core/ladder-context.js?v=warden89';
@@ -111,7 +111,7 @@ export function wardenStep(s,input,dt){
   if(h.climbing){const l=ladderAtHero(s.level,h);if(!l){h.climbing=false;continue;}const dir=h.id===s.active?Number(!!input.down)-Number(!!input.up):0;climbers.push({h,l,y:Math.max(l.top-44,Math.min(l.bottom-44,h.y+dir*150*dt))});h.moveX=0;h.vy=0;}}
  const passengers=s.heroes.filter(h=>h.support==='warden-lift'),floor=wardenSurfaces(s);
  integrateMotion(s,floor,[{x:mechanism.x,w:22,top:mechanism.y-34,bottom:mechanism.y+34,on:!g.disabled}],dt);
- for(const {h,l,y}of climbers){h.x=l.x;h.y=y;h.vy=0;h.ground=true;h.support='ladder';h.climbMoving=h.id===s.active&&(input.up||input.down);}
+ for(const {h,l,y}of climbers)finishClimb(s,h,l.x,y,input);
  // The pitched walking rim is authoritative; preserve smooth carried contact.
  for(const {h}of oldSpine)if(!h.climbing&&h.vy>=0&&h.x>950&&h.x<1510&&Math.abs(h.y+44-wardenSpineY(s,h.x))<7){h.y=wardenSpineY(s,h.x)-44;h.ground=true;h.vy=0;h.support='warden-spine';}
  for(const h of passengers)if(h.ground&&!h.climbing&&h.x+14>g.cargo.x&&h.x-14<g.cargo.x+300&&Math.abs(h.y+44-g.cargo.y)<3)h.support='warden-lift';

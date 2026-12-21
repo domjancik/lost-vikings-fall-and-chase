@@ -1,4 +1,4 @@
-import {prepareMotion,integrateMotion} from '../../core/movement.js?v=freight109';
+import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js?v=freight109';
 import {segmentHit,shieldHit} from '../../core/projectile-collision.js?v=freight109';
 import {damage} from '../../core/health.js?v=freight109';
 import {ladderAtHero} from '../../core/ladder-context.js?v=freight109';
@@ -95,7 +95,7 @@ export function freightStep(s,input,dt){const g=s.machine,a=s.heroes[s.active];s
   }
  }
  integrateMotion(s,freightSurfaces(s),[{x:464,w:32,top:860,bottom:940,on:!g.ventOpen},{x:2284,w:32,top:120,bottom:200,on:!g.exhaustOpen},{x:2658,w:64,top:264,bottom:360-g.shutter*100,on:g.shutter<1}],dt);
- for(const {h,x,y}of climbs){h.x=x;h.y=y;h.vy=0;h.ground=true;h.support='ladder';h.climbMoving=h.id===s.active&&(input.up||input.down);}
+ for(const {h,x,y}of climbs)finishClimb(s,h,x,y,input);
  inspectors(s,dt);fireSources(s,dt);shots(s,dt);items(s,dt);
  for(const e of g.inspectors)if(e.hp>0&&g.purge<.95&&!g.safety)for(const h of s.heroes)if(Math.abs(h.x-e.x)<32&&Math.abs(h.y+44-e.floor)<40){
   if(h.id===2&&!h.shieldUp&&(e.x-h.x)*h.face>=0)e.x=Math.max(e.left,Math.min(e.right,e.x+h.face*30*dt));

@@ -1,4 +1,4 @@
-import {prepareMotion,integrateMotion} from '../../core/movement.js?v=loom96';
+import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js?v=loom96';
 import {shieldHit,segmentHit} from '../../core/projectile-collision.js?v=loom96';
 import {ladderAtHero} from '../../core/ladder-context.js?v=loom96';
 import {damage} from '../../core/health.js?v=loom96';
@@ -89,7 +89,7 @@ export function loomStep(s,input,dt){
  const riders=s.heroes.filter(h=>typeof h.support==='string'&&h.support.startsWith('loom-'));
  integrateMotion(s,loomSurfaces(s),[{x:1840,w:120,top:680,bottom:940-g.clutchPose*280,on:g.clutchPose<1},{x:2780,w:168,top:928,bottom:1120-g.exitPose*192,on:g.exitPose<1}],dt);
  for(const h of riders){const p=loomSurfaces(s).find(p=>p.support===h.support);if(p&&h.ground&&Math.abs(h.y+44-p.y)<2&&h.x+15>p.x&&h.x-15<p.x+p.w)h.support=p.support;}
- for(const {h,x,y}of climbers){h.x=x;h.y=y;h.vy=0;h.ground=true;h.support='ladder';h.climbMoving=h.id===s.active&&(input.up||input.down);}
+ for(const {h,x,y}of climbers)finishClimb(s,h,x,y,input);
  if(g.owner!==null&&!g.docked){const hand=bobbinHand(s.heroes[g.owner]),dx=hand.x-g.bobbin.x,dy=hand.y-g.bobbin.y,d=Math.hypot(dx,dy),move=Math.min(d,900*dt);
   if(d){g.bobbin.x+=dx/d*move;g.bobbin.y+=dy/d*move;}threadSweep(s,handBefore,g.bobbin);
  }

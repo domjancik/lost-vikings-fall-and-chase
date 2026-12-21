@@ -8,7 +8,7 @@ import {isBacking} from '../../tools/art/vikings/key166.mjs';
 const dir='assets/vikings168';
 const log=JSON.parse(fs.readFileSync(dir+'/registration.json'));
 const pixel=(a,n,x,y)=>a.data.readUInt32BE(4*((Math.floor(n/(a.width/80))*80+y)*a.width+n%(a.width/80)*80+x));
-const [erik,baleog,olaf]=REVIEW_SHEETS.map(read);
+const [erik,baleog,olaf]=REVIEW_SHEETS.map(p=>read(p.replace('vikings173','vikings168')));
 
 test('every distinct pose comes directly from its full ImageGen cell plus logged pixel repairs',()=>{
  const sources={};

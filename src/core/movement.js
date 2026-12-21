@@ -20,6 +20,16 @@ export function prepareMotion(s,input,dt){
   h.takeoff=Math.max(0,(h.takeoff||0)-dt);
  }
 }
+// Apply the rail snap and final ladder displacement to existing riders.
+export function finishClimb(s,h,x,y,input){
+ const dx=x-h.x;
+ h.x=x;h.y=y;h.vy=0;h.ground=true;h.support='ladder';
+ h.climbMoving=h.id===s.active&&(input.up||input.down);
+ if(h.id!==2||!h.shieldUp)return;
+ for(const r of s.heroes)if(r.support===2&&!r.climbing&&!r.dead){
+  r.x+=dx;r.y=y+SHIELD.upTop-44;r.vy=0;r.ground=true;
+ }
+}
 export function integrateMotion(s,floors,walls,dt,pub=false){
  // Include displacement already applied by a moving platform this frame.
  // prepareMotion records this origin before platforms carry their passengers.
@@ -28,6 +38,10 @@ export function integrateMotion(s,floors,walls,dt,pub=false){
   if(h.id!==2&&h.support===2&&o.shieldUp){h.x+=o.x-ox;h.y=o.y+SHIELD.upTop-44;}
   const prev=h.y,impact=h.vy;h.x+=h.moveX||0;const right=(s.level.worldWidth??1440)-25;if(h.x<20||h.x>right)h.vx=0;h.x=Math.max(20,Math.min(right,h.x));
   for(const wall of walls)if(wall.on&&h.y+44>(wall.top??510)&&h.y<(wall.bottom??Infinity)&&h.x+16>wall.x&&h.x-16<wall.x+wall.w){h.x=h.x<wall.x+wall.w/2?wall.x-16:wall.x+wall.w+16;h.vx=0;}
+  // Preserve shield support through crossing decks. Jump clears it earlier.
+  if(h.support===2&&o.climbing&&o.shieldUp&&!h.climbing&&!h.magnetSole&&Math.abs(h.x-o.x)<SHIELD.upWidth/2+15){
+   h.vy=0;h.ground=true;h.walk=(h.walk||0)+Math.abs(h.moveX||0)/9;continue;
+  }
   h.vy=Math.min(900,h.vy+1250*dt);if(h.id===2&&h.shieldUp)h.vy=Math.min(100,h.vy);h.y+=h.vy*dt;h.ground=false;h.support=null;
   const surfaces=h.id!==2&&o.shieldUp?[{x:o.x-SHIELD.upWidth/2,y:o.y+SHIELD.upTop,w:SHIELD.upWidth,support:2},...floors]:floors;
   for(const p of surfaces)if(h.x+15>p.x&&h.x-15<p.x+p.w&&prev+44<=p.y+2&&h.y+44>=p.y&&h.vy>=0){if(impact>130)h.land=.12;h.y=p.y-44;h.vy=0;h.ground=true;h.support=p.support??null;}

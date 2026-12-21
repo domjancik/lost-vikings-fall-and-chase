@@ -4,18 +4,24 @@ import {createState,step} from '../../src/core/engine.js';
 import {sewerLights} from '../../src/levels/sewer/light.js';
 import {createSoundEvents} from '../../src/audio/audio-events.js';
 
-test('the Orb doubles back, misses once, then leaves the way lit',()=>{
+test('the Orb fabricates three usable supplies in sequence with no phantom light',()=>{
  const s=createState(10,'cycle'),g=s.machine.globe;
- let peak=0,back=0,miss,lit;
- for(let i=0;i<800;i++){
+ const expected=['inspectionLamp','lampOil','bullseyeLens'];
+ const portable=()=>sewerLights(s).filter(l=>l.portable).length;
+ assert.deepEqual(s.items,[]);assert.equal(portable(),0);
+ let count=0;
+ for(let i=0;i<1200;i++){
   step(s,{},1/120);
-  peak=Math.max(peak,g.x);back=Math.max(back,peak-g.x);
-  if(g.spark)miss??=s.time;
-  if(g.kindled)lit??=s.time;
+  if(g.phase==='make')assert.equal(g.made,s.items.length);
+  if(count!==s.items.length){
+   assert.equal(s.items.length,++count);
+   assert.deepEqual(s.items.map(a=>a.type),expected.slice(0,count));
+   assert.equal(portable(),1);
+  }
  }
- assert.ok(back>36);assert.ok(lit>miss+.3);assert.equal(g.phase,'gone');
- const count=sewerLights(s).length;
- g.kindled=false;assert.equal(sewerLights(s).length,count-1);
+ assert.equal(g.phase,'gone');assert.equal(count,3);
+ assert.deepEqual(s.items.map(a=>[a.x,a.y]),[[390,716],[445,716],[500,716]]);
+ assert.ok(!sewerLights(s).some(l=>l.id==='creation'));
 });
 test('door, Warden and mill play one visitor cue per first arrival',()=>{
  for(const [id,key] of [[11,'door'],[5,'visitorAt'],[13,'rang']]){

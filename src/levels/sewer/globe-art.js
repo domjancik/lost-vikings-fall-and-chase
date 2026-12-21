@@ -1,3 +1,4 @@
+import {fabrication} from './globe.js';
 import {loadImage} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {orbitRaster} from '../orbit/raster.js';
@@ -33,7 +34,47 @@ function component(c,index,x,y,radians=0){
  if(raster)c.drawImage(raster,q(x-32),q(y-32),64,64);
 }
 function drawLeg(c,leg){const row=leg.near?0:4;component(c,row,leg.hip.x,leg.hip.y,angle(leg.hip,leg.knee));component(c,row+1,leg.knee.x,leg.knee.y,angle(leg.knee,leg.ankle));component(c,row+3,leg.knee.x,leg.knee.y);component(c,row+2,leg.ankle.x,leg.ankle.y);}
-export function drawSewerGlobe(c,s){
+// Fold the two small brass manipulators into opposite sides of the casing.
+// The final wrist segment spans 16 world units, with two hinged links behind it.
+function maker(c,g,p,item){
+ const {x,bottom,height,reach,progress,n}=p;
+ const seam=bottom-height*progress;
+ // Refract a small band behind the forming edge, before painting the tool.
+ // Read directly from the native scene raster without a CPU pixel readback.
+ if(progress>0&&progress<1){
+  const m=c.getTransform();
+  for(let row=-4;row<=4;row++){
+   const dx=q(x)-26,dy=q(seam)+row*2;
+   const shift=Math.round(2*Math.sin(31*g.phaseTime+row*.65)*(1-row*row/20));
+   if(shift)c.drawImage(c.canvas,Math.round(dx*m.a+m.e)+shift,Math.round(dy*m.d+m.f),26,1,dx,dy,52,2);
+  }
+ }
+ if(progress>0){
+  c.save();c.beginPath();c.rect(q(x)-32,q(seam),64,56);c.clip();
+  item(c,n,x,bottom);c.restore();
+ }
+ if(reach<=0)return;
+ for(const side of [-1,1]){
+  const root=point(g.x-12,g.y+side*10);
+  const tip=point(mix(g.x-14,g.x-44,reach),mix(root.y,side<0?Math.max(676,seam+2):706,reach));
+  const wrist=point(tip.x+16,tip.y);
+  const elbow=knee(root,wrist,side);
+  component(c,0,root.x,root.y,angle(root,elbow));
+  component(c,1,elbow.x,elbow.y,angle(elbow,wrist));
+  component(c,0,wrist.x,wrist.y,Math.PI);
+  for(const joint of [root,elbow,wrist])component(c,3,joint.x,joint.y);
+ }
+ if(progress>0&&progress<1){
+  const y=q(seam);
+  c.fillStyle='#ffdd89';c.fillRect(q(x)-12,y,26,2);
+  for(let i=0;i<8;i++){
+   const f=(g.phaseTime*5+i*.37)%1;
+   c.fillStyle=i%2?'#fff5cd':'#fa9133';
+   c.fillRect(q(x+(i%2?1:-1)*(9+f*18)),q(y-22*f+24*f*f+i%3*3),2,2);
+  }
+ }
+}
+export function drawSewerGlobe(c,s,item){
  const g=s.machine.globe;if(!g||g.phase==='gone')return null;
  c.save();c.imageSmoothingEnabled=false;
  const legs=sewerGlobeRig(g);if(g.legs>.01)for(const leg of legs.filter(a=>!a.near))drawLeg(c,leg);
@@ -51,7 +92,9 @@ export function drawSewerGlobe(c,s){
   c.save();c.beginPath();c.rect(g.x-80,q(g.y+20-8*g.legs),160,120);c.clip();
   for(const leg of legs.filter(a=>a.near))drawLeg(c,leg);c.restore();
  }
+ const pose=fabrication(g);
+ if(pose&&item)maker(c,g,pose,item);
  c.restore();return sewerGlobeArtState(s);
 }
 
-export function sewerGlobeArtState(s){const g=s.machine.globe;if(!g||g.phase==='gone')return null;const legs=sewerGlobeRig(g);return {phase:g.phase,ready:body.complete&&body.naturalWidth>0&&parts.every(a=>a.complete&&a.naturalWidth>0),nativePixel:2,bodyDiameter:40,legCount:g.legs>.01?6:0,legs:legs.map(a=>({...a,visible:g.legs>.01}))};}
+export function sewerGlobeArtState(s){const g=s.machine.globe;if(!g||g.phase==='gone')return null;const legs=sewerGlobeRig(g);return {phase:g.phase,work:fabrication(g),ready:body.complete&&body.naturalWidth>0&&parts.every(a=>a.complete&&a.naturalWidth>0),nativePixel:2,bodyDiameter:40,legCount:g.legs>.01?6:0,legs:legs.map(a=>({...a,visible:g.legs>.01}))};}

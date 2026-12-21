@@ -18,6 +18,12 @@ Fixed story props in existing world layers, registered in native pixels. Cup 16�
 
 ## Story scope
 
-The earlier beats are optional. Existing controls, inventories and victory conditions remain. The tavern uses the existing serving motion and an arcing cup transfer. The Orb turns back and strikes twice at a new starter light before the jet. Water service resumes as the water drops. The freight lights follow the rooftop exhaust release, when the skyline is in view. The visitor, snore and answer use tones, noise and captions. Orbit uses a timed distant gear strike. The replacement core appears in a small inset in the machine wall. The Nursery tracks the cup alongside the existing spindle through four fields. The handoff follows Olaf's approach without blocking a fast exit.
+The earlier beats are optional. Existing controls, inventories and victory conditions remain. The tavern uses the existing serving motion and an arcing cup transfer. The Orb assembles the inspection lamp, oil can and lens before the jet. Its working light goes with it. Water service resumes as the water drops. The freight lights follow the rooftop exhaust release, when the skyline is in view. The visitor, snore and answer use tones, noise and captions. Orbit uses a timed distant gear strike. The replacement core appears in a small inset in the machine wall. The Nursery tracks the cup alongside the existing spindle through four fields. The handoff follows Olaf's approach without blocking a fast exit.
 
 The later rescue, fourth portrait and hillside ending remain story plans.
+
+## Sewer fabrication revision
+
+Source gate accepted. The existing 20×22 glass shell, 16×16 brass joint cells and 32×32 inventory cells stay on their original grid. No new lamp art is used. Each item is revealed with a moving clip and a small refractive band.
+
+Runtime gate accepted after moving the work away from the oil reservoir. Run `node tests/browser/sewer-fabrication.mjs 1`, repeat with `2` and `1.5 --phone`. Check the unfolding arms against masonry, three separate assembly events and the settled items. The full simulation route waits for control to return before collecting all three items and using the lens. It clears at 60 and 120 Hz.

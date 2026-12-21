@@ -1,4 +1,3 @@
-import {memory} from '../../render/keepsakes.js';
 import {loadImage} from '../../render/image-loader.js';
 import {drawSewerSpray} from './stream-render.js?v=sewer136';
 import {drawSewerGlobe,sewerGlobeArtState} from './globe-art.js?v=pub139';
@@ -67,7 +66,7 @@ export function drawSewerWorld(c,s,camera,view){const g=s.machine,contacts=[],li
  crop(c,grounded,96,0,96,72,424,628);contacts.push({kind:'oil-supply',x:520,sole:760,sourceSole:66});
  for(const a of g.lamps){crop(c,props,148,129,22,8,a.x-22,a.y+42);item(c,0,a.x,a.y+12);item(c,1,a.x,a.y+60);pipe(c,a.x,a.y+12,a.y+30);const light=lights.find(l=>l.id===a.id);flame(c,light?.x??a.x,light?.y??a.y,s.time,a.lit);if(a.oil&&a.fill<1)for(let n=0;n<4;n++){c.fillStyle='#d5ab64';c.fillRect(q(a.x+14),q(a.y+24+(s.time*40+n*5)%28),2,4);}contacts.push({kind:'wick',...a,reservoirBottom:a.y+60,mount:'rear-masonry-bracket'});}
  for(const h of g.hooks){crop(c,environment,146,68,12,8,h.x-12,h.y-44);c.fillStyle='#8b7960';c.fillRect(q(h.x)-2,q(h.y-30),4,22);contacts.push({kind:'lamp-hook',...h,occupied:g.lamp.hookId===h.id});}
- for(const a of s.items){const n={inspectionLamp:0,lampOil:1,bullseyeLens:2}[a.type];if(n!==undefined)item(c,n,a.x,a.y+44);}
+ for(const a of s.items){const n={inspectionLamp:0,lampOil:1,bullseyeLens:2}[a.type];if(n!==undefined&&(n!==0||!g.lamp.lit))item(c,n,a.x,a.y+44);}
  for(const l of lights.filter(a=>a.portable&&!a.spill)){item(c,0,l.housingX,l.housingY+12);flame(c,l.x,l.y,s.time);if(g.lamp.lens){c.fillStyle='#a4c9cd';c.fillRect(q(l.housingX+l.face*10),q(l.housingY-6),4,6);}}
  for(const e of g.lurkers){if(!e.hp){contacts.push(deadLurker(c,e,s.time));continue;}const gait=drawLurkerWalk(c,props,e);contacts.push({kind:'lurker',id:e.id,x:e.x,sole:e.y,phase:e.phase,warning:e.warning,gait});}
  // Moisture has no self-light: it only becomes visible inside real lamp pools.
@@ -75,12 +74,12 @@ export function drawSewerWorld(c,s,camera,view){const g=s.machine,contacts=[],li
  // The retained pipe mouth belongs behind the entering current and actors.
  // No foreground masonry curtain hides their actual route into its aperture.
  cell(c,environment,12,SEWER_OUTLET.sprite.x,SEWER_OUTLET.sprite.y);
- const outlet=flow(c,s);memory(c,s);const globeArt=sewerGlobeArtState(s);contacts.push({kind:'creation-globe',...globeArt});contacts.push({kind:'water-outlet',...outlet,captureX:SEWER_OUTLET.captureX,stream:g.stream,captured:[...g.captured],travel:[...g.escapeTravel],actors:s.heroes.map(h=>({id:h.id,pose:h.escapePose||null,hidden:!!h.sweptAway}))});
+ const outlet=flow(c,s);const globeArt=sewerGlobeArtState(s);contacts.push({kind:'creation-globe',...globeArt});contacts.push({kind:'water-outlet',...outlet,captureX:SEWER_OUTLET.captureX,stream:g.stream,captured:[...g.captured],travel:[...g.escapeTravel],actors:s.heroes.map(h=>({id:h.id,pose:h.escapePose||null,hidden:!!h.sweptAway}))});
  return{ready:[environment,props,items,grounded].every(ready)&&contacts.filter(a=>a.kind==='valve'||a.kind==='inspection-winch').every(a=>a.ready)&&(!globeArt||globeArt.ready),mechanic:'sewer',release:'sewer141',contacts,lamps:sewerLights(s),blackAmbient:false,occludedAmbient:true};
 }
 let mask;
 export function drawSewerDarkness(c,s,camera,view){if(s.level.mechanic!=='sewer')return null;
- const globeArt=drawSewerGlobe(c,s);
+ const globeArt=drawSewerGlobe(c,s,item);
  // Small wakes travel with the submerged actor. They never act as an opaque
  // cover: position, rotation and recession carry the Viking into the throat.
  for(const h of s.heroes)if(s.machine.captured[h.id]&&!h.sweptAway){

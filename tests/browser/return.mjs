@@ -46,7 +46,7 @@ try{
   const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=800;
   const c=canvas.getContext('2d');c.imageSmoothingEnabled=false;
   const shots=[
-   [11,1240,670,{seatAt:1}],[10,466,654,{globe:{phase:'gone',kindled:true}}],
+   [11,1240,670,{seatAt:1}],[10,466,654,{globe:{phase:'make',made:0,x:424,y:716,legs:1,distance:216,phaseTime:.56}}],
    [4,1840,840,{waterY:940,pailAt:4}],[2,620,630,{ball:{x:600,y:664,angle:0,branch:'upper'}}],
    [3,560,720,{joined:true,half:{mode:'joined'},wheel:{mode:'rolling',x:560,y:720,angle:0}}],
    [7,2550,438,{streetAt:2}],[5,1860,800,{release:1}],[8,1100,532,{}],

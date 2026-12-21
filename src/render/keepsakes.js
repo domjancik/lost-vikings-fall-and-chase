@@ -19,15 +19,6 @@ export function memory(c,s,ox=0,oy=0){
   draw(1,1314,760);draw(0,1076+238*a,704+30*a-48*Math.sin(a*Math.PI));
   break;
  }
- case 'sewer':{
-  const g=m.globe,d=g.age-g.turnAt;
-  c.globalAlpha=g.kindled?1:.36;draw(2,474,696);c.globalAlpha=1;
-  for(const start of [.65,1.03]){
-   const u=(d-start)*4;
-   if(u>=0&&u<1)for(let i=-2;i<=2;i++)pixel(c,474+16*i*u,674-40*u+36*u*u+4*i,4,4,'#ffdc7c');
-  }
-  break;
- }
  case 'water':{
   const d=at('pailAt'),a=ease(d)-ease(d-1.8);
   for(const x of [1818,1882]){

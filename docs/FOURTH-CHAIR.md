@@ -7,7 +7,7 @@ The first twelve chapters now carry the following story beats. This document rec
 ## Act I • Something made for one person
 
 1. **The Familiar Hearth.** Start Olaf's beer run with three identical mugs and one with a low, crooked handle bound in two copper staples. The handle clears his shield rim perfectly. Have Astrid take that one off the drying rack and set it at the empty place. “Still saving his seat?” “He always comes in late.” In the back room the little Orb discards immaculate mugs as fast as it can make them. Keep the fisher's find line.
-2. **The Last Lamplighter.** The fleeing Orb doubles back to light the lamp above the first dangerous drop, then flees from the sound of boots. Its tiny arms take two tries to strike a spark. The player learns to trust one light in the darkness.
+2. **The Last Lamplighter.** The Orb stops, unfolds two small brass arms and makes the inspection lamp, oil can and bullseye lens. Each tumbles into reach. It knows what they need before they do.
 3. **The Drowned Regulator.** As the last water recedes, let the return pipe fill a trough seen through a grille. A hand reaches in to fill a pail. Allow one breath of quiet before the exit. Someone upstairs still depends on this machinery.
 
 ## Act II • When does a repair end?

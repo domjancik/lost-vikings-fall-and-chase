@@ -1,3 +1,4 @@
+import {fabrication} from './globe.js';
 import {lightWallHit} from './optics.js?v=sewer132';
 import {snapPixel} from '../../render/pixel-grid.js';
 import {segmentHit} from '../../core/projectile-collision.js';
@@ -43,7 +44,16 @@ export function sewerLightCone(l){const endX=l.x+l.face*l.radius,endY=l.y+l.face
 export function sewerLights(s){
  const g=s.machine,walls=sewerOccluders(s),out=g.lamps.filter(a=>a.lit).map(a=>fireLight(s,{...a,radius:215,focused:false,face:1},a.id,walls));
  if(g.introTime<2.8)out.push(fireLight(s,{x:230,y:390,radius:300,focused:false,face:1,tavern:true},'tavern',walls,Math.min(1,(2.8-g.introTime)/1.2)));
- if(g.globe?.kindled)out.push(fireLight(s,{x:474,y:670,radius:184,focused:false,face:1},'kindled',walls));
+ const work=fabrication(g.globe);
+ if(work||g.globe?.phase==='run'){
+  const orb=g.globe;
+  const reach=work?.reach??0;
+  const x=orb.x-56*reach,y=orb.y-24*reach;
+  out.push(fireLight(s,{x,y,radius:100+72*reach,focused:false,face:-1,id:'creation'},'creation',walls,.66+.34*reach));
+  if(work?.n===0&&work.progress>.8){
+   out.push(fireLight(s,{x:work.x,y:work.bottom-12,radius:205,focused:false,face:1},'inspection-lamp',walls,(work.progress-.8)*5));
+  }
+ }
  if(!g.lamp.lit)return out;
  let point,origin;
  if(g.lamp.hookId)point=g.hooks.find(a=>a.id===g.lamp.hookId);

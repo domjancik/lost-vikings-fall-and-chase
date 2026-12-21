@@ -33,5 +33,11 @@ for i in range(2):
     cell=source.crop((627*i,0,627*(i+1),460))
     sheet.paste(cell.crop(cell.getbbox()).resize((27,25),Image.Resampling.NEAREST),(27*i,0))
 sheet.save(root/'carriers.png')
-cell=source.crop((0,480,705,1254))
-cell.crop(cell.getbbox()).resize((96,96),Image.Resampling.NEAREST).save(root/'parent.png')
+# Black keys out the interior so the live refracted scene shows through.
+glass=Image.open(root/'source'/'glass.png').convert('RGBA')
+glass=glass.resize((96,96),Image.Resampling.NEAREST)
+for y in range(96):
+    for x in range(96):
+        if max(glass.getpixel((x,y))[:3])<12:
+            glass.putpixel((x,y),(0,0,0,0))
+glass.save(root/'parent.png')

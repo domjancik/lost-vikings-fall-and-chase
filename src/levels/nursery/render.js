@@ -1,5 +1,6 @@
 import {loadImage} from '../../render/image-loader.js';
 import {snapPixel as q,snapAngle} from '../../render/pixel-grid.js';
+import {drawCreationGlass} from './glass.js';
 import {fields,span,patternAt} from './campaign.js';
 
 const [hall,world,kit,actors,parent,carriers]=['source/hall','source/world','kit','forms','parent','carriers'].map(n=>loadImage('assets/nursery/'+n+'.png'));
@@ -45,9 +46,9 @@ function region(c,i,t,camera){
 }
 function thread(c,i,t){
  const [x,y,color]=fields[i];
- let px=1000,py=738;
+ let px=1000,py=766;
  for(let j=1;j<=38;j++){
-  const f=j/38,u=1000+(x-1000)*.63*f,v=738+(y-738)*.69*f+Math.sin(f*7+t*2)*18*f;
+  const f=j/38,u=1000+(x-1000)*.63*f,v=766+(y-766)*.69*f+Math.sin(f*7+t*2)*18*f;
   line(c,px,py,u,v,color,6);line(c,px,py,u,v,'#ffffeb',2);
   if((j-Math.floor(t*28))%15===0)box(c,u-5,v-5,10,10,'#fffedd');
   px=u;py=v;
@@ -97,12 +98,23 @@ export function drawNursery(c,s,cam,view){
  const size=Math.max(1800,w+240,h*2+240);
  if(ready(hall))c.drawImage(hall,q(cam.x*.86-(size-w)*.16),q(cam.y*.86-22),size,size/2);
  box(c,cam.x,cam.y,w,h,'#030b2144');
+ c.save();c.globalAlpha=.85;
  for(let i=0;i<4;i++)thread(c,i,t);
+ c.restore();
  for(let i=0;i<4;i++)if(Math.abs(fields[i][0]-cam.x-w/2)<w/2+400&&Math.abs(fields[i][1]-cam.y-h/2)<h/2+230)region(c,i,t,camera);
- for(const x of [110,764,1000,1890])beam(c,x,540,1080);
+ for(const x of [110,764,1890])beam(c,x,540,1080);
+ beam(c,1000,868,1080);
  for(const x of [90,480,840,1160,1520,1900])beam(c,x,1080,1260);
- gear(c,1000,738,t*.32,246);if(ready(parent))c.drawImage(parent,904,642,192,192);
+ c.save();c.translate(0,28);
+ if(cam.x<1102&&cam.x+w>898&&cam.y<868&&cam.y+h>664){
+  // A ring gear leaves a clear optical path through the center.
+  c.save();c.beginPath();c.rect(896,634,208,208);
+  c.moveTo(1066,738);c.arc(1000,738,66,0,Math.PI*2);
+  c.clip('evenodd');gear(c,1000,738,t*.32,204);c.restore();
+  if(ready(parent))drawCreationGlass(c,parent,t,g=>part(g,2,0,24,20,18));
+ }
  for(const x of [920,1080])gear(c,x,866,-t*.62,76);
+ c.restore();
  for(const y of [600,1140]){
   track(c,80,y,1840);
   for(let j=0;j<16;j++)cup(c,80+(j*115+t*62)%1840,y);

@@ -19,3 +19,15 @@ The paths below describe the first iteration. The processed images and captures 
 **Runtime gate — pending.** Inspected `output/nursery/stairs-1.png`, `stairs-1.5.png` and `stairs-2.png` at 1280×720 with imagegen90. The three HUD scales and visible fields differ. The mason stands on the deck and the stair meets the landing. No obvious magenta fringe. The carrier's legs and brass body merge at 1×. The accompanying review JSON confirms hero readiness but omits camera zoom and world view dimensions. Verify these at capture and show mirrored action and contact frames before signoff.
 
 **Aesthetic gate — pending.** The larger orb retains convincing glass depth and brass relief against the dark gallery. The miniature carrier loses that separation against the factory windows. Recheck its legs, cup and body at the same gameplay size after regeneration.
+
+## Glass parent replacement · review version 2
+
+This supersedes only the sapphire parent verdict above.
+
+**Source gate — accepted.** Compared `assets/nursery/source/glass.png` (1254×1254) at full and native size with `assets/nursery/parent.png` (96×96). The stepped ivory rim, curved glint and bronze clasp retain distinct clusters. The transparent center is clean.
+
+**Runtime gate — accepted.** Checked `output/nursery/glass-{1,1.5,2}.png` at 1280×720 and `phone-glass-1.5.png` at 844×390 with imagegen90. Camera receipts show 1404×790, 937×527, 702×395 and 1140×527 respectively. The foot meets the truss and the arms remain legible through the glass. The 2× HUD overlaps the crown. Both lower zooms and the phone show the complete rim.
+
+**Aesthetic gate — accepted.** Compared with `assets/alehall135/globe-native-review.png` (288×288, four poses), the upper-left reflection, dark interior and low studded foot give the same impression of depth. Replacing the saturated blue facets makes the crossing light paths and central mechanism easier to distinguish.
+
+After review the orb, base and connections moved down 28 world units. The updated 2× look-up capture clears the HUD. The browser regression also verifies magnification of a moving stripe on both sides of the lens and unchanged pixels outside it.

@@ -24,6 +24,39 @@ try{
   await page.screenshot({path});
   fs.writeFileSync(path+'.camera.json',JSON.stringify(cam));
  };
+ if(process.argv.includes('--glass')){
+  // A moving stripe behind the shell must be magnified, remain crisp, and
+  // leave the pixels just outside the glass unchanged.
+  const samples=await page.evaluate(async built=>{
+   const {drawCreationGlass}=await import(built?'/nursery-glass.js':'/src/levels/nursery/glass.js');
+   const canvas=document.createElement('canvas'),shell=document.createElement('canvas');
+   canvas.width=canvas.height=110;
+   const c=canvas.getContext('2d');
+   c.imageSmoothingEnabled=false;
+   c.setTransform(.5,0,0,.5,-445,-314);
+   return [12,-12].map(dx=>{
+    c.fillStyle='#000';c.fillRect(890,628,220,220);
+    c.fillStyle='#00ff00';c.fillRect(1000+dx*2,628,4,220);
+    drawCreationGlass(c,shell,0,()=>{});
+    const pixels=c.getImageData(0,0,110,110).data;
+    const stripe=y=>Array.from({length:110},(_,i)=>i-55).filter(x=>pixels[(110*y+x+55)*4+1]>75);
+    return {inside:stripe(50),outside:stripe(2)};
+   });
+  },phone);
+  assert.deepEqual(samples[0].outside,[12,13]);
+  assert.deepEqual(samples[1].outside,[-12,-11]);
+  assert.ok(samples[0].inside.length>2&&samples[0].inside[0]>13);
+  assert.ok(samples[1].inside.length>2&&samples[1].inside[0]<-12);
+
+  await page.keyboard.down('ArrowUp');
+  for(let i=0;i<(phone?1:3);i++){
+   await page.waitForTimeout(550);
+   await shot('glass');
+   if(!phone)await page.locator('#zoom').click();
+  }
+  await page.keyboard.up('ArrowUp');
+  assert.deepEqual(errors,[]);
+ }else{
  await shot('start');
  await page.keyboard.down('ArrowLeft');
  await page.waitForFunction(()=>JSON.parse(document.querySelector('#game').dataset.heroes)[0].x<350);
@@ -67,5 +100,6 @@ try{
  }
  await wait(()=>document.querySelector('#game').dataset.won==='true');
  assert.deepEqual(errors,[]);
+ }
  }
 }finally{await browser.close();server.close();}

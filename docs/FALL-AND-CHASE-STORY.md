@@ -1,6 +1,6 @@
-# The Fall & The Chase — finale direction
+# The Fall & The Chase — campaign progression
 
-Story planning only. The details of the encounter are open.
+**Ending spoilers.** Chapters 1–12 are playable. The foreshadowing below, the job system and chapters 13–18 are design proposals. Chapter numbers follow the picker. Preserve stable level IDs when extending the campaign. The guest lineups are provisional.
 
 ## The person inside
 
@@ -8,11 +8,68 @@ The Creation Orb is controlled by an old friend of the three Vikings. He is lock
 
 AI addiction is the underlying theme. Give his work real beauty and usefulness so the player can feel why he wants to stay. Let his friends recognise him in what he makes before they see his face.
 
-## Possible encounter mechanic
+## Chapters 1–10 • Give the player a reason to recognise him
 
-The Lemming explodes and becomes pure energy. The player still has control and can travel somewhere a body could never reach. This could be how one friend gets inside the Creation Orb during the final confrontation.
+| Chapter | Story beat to weave into play |
+| --- | --- |
+| 1. The Familiar Hearth | Leave a fourth chair empty. Astrid keeps a handmade mug with a crooked handle beside it. Show it while Olaf carries the drinks. |
+| 2. The Last Lamplighter | The fleeing Orb pauses to relight one lamp for the trio before it runs on. |
+| 3. The Drowned Regulator | Show what the machines once did for people. Draining the chamber brings a public water supply back to life. |
+| 4. The Momentum Works | A rejected part is still perfectly usable. The trio put it to work. |
+| 5. Inside the Clockwork | As the wheel closes, a Viking recognises the way its maker joins two halves. |
+| 6. The Ember Freight | Keep the rooftop city reveal. Give the player time to admire what this work has made possible. |
+| 7. The Fourfold Warden | Its service cradle can carry people in. Someone has ordered it to keep visitors out. |
+| 8. Scrap Orbit | The debris includes dozens of working variations of the same invention. |
+| 9. The Lode Engine | Each discarded improvement powers the factory that replaces it. |
+| 10. The Cycle of Depths | Let the passengers see a machine dismantling and rebuilding its own finished work on every circuit. |
 
-One option to prototype is to let the other two hold a route open and prepare a safe place to reform. Teach the return journey somewhere safe first. Keep the destination legible and let a failed attempt be recoverable.
+## Chapters 11–18 • The worlds he made
+
+The creator is trying to recreate the games he loved. Each world should be beautiful enough to make staying tempting. Keep the campaign's art, physics and controls across changing genres. For each field, show an object crossing first, let a hero retreat and make the border change the scenery as well as the traveller.
+
+| Chapter | Erik | Baleog | Olaf | Cooperative progression |
+| --- | --- | --- | --- | --- |
+| 11. The Clockwork Orchard | Dizzy | Samurai | Lemming | Dig out the clay, ride the mill, ring the bell and cut the knot. The orchard resembles somewhere the four once knew. |
+| 12. The Pattern Nursery | Field-dependent | Field-dependent | Field-dependent | Keep the existing shared fields and Build/Block lesson. The perfect copies include one cup with the crooked handle. The trio now suspect who is inside. |
+| 13. The Drowned Kingdom | Link | Submarine pilot | Lemming | Hook a submerged sluice, tow it open and uncover a drain. Introduce counted jobs with a safe choice between digging and building. |
+| 14. The Hanging Gardens | Prince of Persia | Dizzy | Lemming | Run along crumbling ledges, roll through the counterweight chute and float down to build the return staircase. |
+| 15. The Iron Cathedral | Mega Man | Samurai | Lemming | Absorb a shot, redirect it into the furnace and bash horizontally through the softened seam. |
+| 16. The Unfinished Kingdom | Returning forms | Returning forms | Lemming and returning forms | Overlapping fields interrupt familiar routes. Carry a creation between worlds and practise routing a spark back to a body before risking a friend. |
+| 17. One More Thing | Physical controls | Physical controls | Lemming, then energy | Their friend speaks directly, endlessly revising the room to delay them. The last job opens the way into the source of the fields. |
+| 18. The Fourth Chair | Erik | Baleog | Olaf | Enter together in their own bodies. Recognise the false tavern, reach their friend and bring him out despite his resistance. |
+
+## How Olaf changes jobs
+
+**Collect the assignments as objects. Choose the job from a small strip of counted skill icons.** This is the nod to Lemmings. The player assigns a job to a single controllable traveller. Normal movement and ladder use stay available to everyone.
+
+* **Find.** A little press stamps brass tiles with a moving silhouette of the job. Show the press performing the action once in miniature. Any hero can carry a stamped tile to Olaf using the existing bag and transfer controls. A packet of stairs means one staircase, not one brick.
+* **Load.** With Olaf selected, use the item button or Q to load a tile into his chapter's job strip. Free the bag slot immediately. The strip survives leaving and re-entering a field. Only a Lemming can spend an assignment. Direct chapter entry supplies the same starting equipment as campaign play.
+* **Choose.** With the Lemming active, show two or three relevant icons and remaining counts beside the portrait. Highlight the current job and show its name on Action. Tap an icon or press Alt Action to cycle available jobs. Selecting costs nothing. Leave the regular bag shortcuts alone. In the Orchard, start with Dig selected and keep the existing three strikes. In the Nursery, preserve direct Build and Block controls. Teach selection in chapter 13.
+* **Commit.** Preview the first step, cut or landing at Olaf's position. Action starts the selected job. Debit it only when the first brick lands, material breaks, a block engages or a chute opens. Invalid attempts keep the count. Hold Action through a deliberate arming animation for Bomber. Releasing early cancels for free.
+* **Recover.** A job finishes at its natural limit. Let the player release a blocker. If the last assignment strands someone, reset the local puzzle, including terrain, travellers and counts, at the press. Offer the same reset from the pause menu if the press is out of reach. Never require a chapter restart. Show spent tiles returning to the press.
+
+| Job | What one assignment buys | Readable cue |
+| --- | --- | --- |
+| Digger | One downward excavation | Loose clay crumbles beneath the pick |
+| Builder | One finite staircase in the facing direction | A stack of bricks and the first projected tread |
+| Blocker | One stance that turns walkers or redirects a carrier until released | Outstretched arms and a turning carrier |
+| Floater | One controlled descent | An umbrella catches the air |
+| Basher | One horizontal tunnel through a continuous soft seam | A cracked side face sheds chips |
+| Bomber | One five-count blast and transfer into live circuitry | A pulsing fuse and a conductor leading away from the wall |
+
+**First choice in the Drowned Kingdom.** Give Olaf one Builder and one Digger. A low tide exposes a clay plug under a broken stair. Digging first drains the pool and grounds Baleog's submarine. Building first lets Erik reach the sluice, so Baleog can tow it open and keep a navigable channel when Olaf digs. Let the player see the hull settle and refill the basin at the press. The question is when to spend a useful job.
+
+## From one Lemming to three Vikings
+
+1. At the final barrier in chapter 17 the press stamps its first Bomber tile. After the player arms it, count down visibly from five. The wall breaks. Olaf's portrait goes dark, then pulses in time with a spark moving in an exposed cable.
+2. Keep control with Olaf. Follow the spark into the circuit, steering through junctions, powering machinery and crossing short gaps. A missed jump returns him to the last live node. Give the player a safe first loop to open the way for the other two.
+3. Erik and Baleog walk through the breach. One holds a contact closed while the other rotates a conductor. Show its movement from inside the circuit. Olaf crosses to the reconstruction apparatus and powers it from within.
+4. Rebuild Olaf in front of his friends. The apparatus now projects a doorway to the origin of every transformation. Let the player walk all three through it. Only then load chapter 18.
+5. The same three emerge at the hearth. The fire is warm and their old friend sits in the fourth chair. A sunny welcome gives way to odd repetitions. Rain at the window repeats every seven seconds, the lute player knows four notes and the mugs refill themselves.
+
+> “There you are. I've been getting this just right.”
+
+Give him time to resist. Let the trio use what they learned about returning someone to a body. Leave room for the friend to feel the loss of the place he made.
 
 ## Last shot
 

@@ -141,6 +141,8 @@ python tools/art/pixel/setup-pixel-fixer.py
 
 ## Repository and release layout
 
+The [Fall & The Chase campaign plan](docs/FALL-AND-CHASE-STORY.md) includes ending spoilers and proposed Lemming mechanics.
+
 Start with the [architecture guide](docs/ARCHITECTURE.md). Runtime code lives in
 `src/`, tests in `tests/`, maintained commands in `tools/`, and historical records
 in `docs/history/` and `archive/`. Historical patch scripts are development records,

@@ -1,3 +1,5 @@
+import {echoHero,echoPortrait} from '../levels/echo/render.js';
+import {echoNames,echoForms} from '../levels/echo/campaign.js';
 import {orchardHero,orchardPortrait} from '../levels/orchard/render.js';
 import {orchardForms} from '../levels/orchard/campaign.js';
 import {nurseryHero} from '../levels/nursery/render.js';
@@ -83,16 +85,18 @@ setHeroSkin(selectedSkin);
 function syncHeroArt(){for(const h of s.heroes){h.lookDirection=s.level.mechanic==='alehall'&&s.machine.phase==='inspect'&&Math.abs(h.vx)<5?1:h.id===s.active&&!(s.level.mechanic==="orbit"&&s.machine.operator===s.active)?cameraLookDirection(s,{up:controls.has("up"),down:controls.has("down")},paused):0;syncShieldArtPose(h,selectedSkin,animationFor(h));}}
 syncHeroArt();
 function hero(g,h,x,y,scale=1){
+ if(scale===1&&s.level.mechanic==='echo')return echoHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,scale));
  const sweep=s.level.mechanic==='sewer'?sweptHeroPose(h,s.machine.captured[h.id]?s.machine.escapeTravel[h.id]:null):null;if(scale===1&&sweep)drawMagneticHero(g,{...h,...sweep,skin:selectedSkin},sweep.scale??1);else if(scale===1&&h.magnetSole&&!h.dead)drawMagneticHero(g,{...h,skin:selectedSkin});else if(scale===1&&s.level.mechanic==='orchard')orchardHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,scale));else if(scale===1&&s.level.mechanic==='nursery')nurseryHero(g,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,scale));else drawSprite(g,{...h,skin:selectedSkin},x,y,scale);}
 for(const card of document.querySelectorAll('.hero-card')){const info=card.querySelector('div');info.classList.add('hero-info');const bag=document.createElement('span');bag.className='hud-bag';bag.setAttribute('role','group');bag.setAttribute('aria-label','Carried items');for(let slot=0;slot<4;slot++){const icon=document.createElement('canvas');icon.width=16;icon.height=16;icon.dataset.slot=String(slot);icon.setAttribute('role','img');bag.append(icon);}info.append(bag);mountHeroResource(card);}
 function updateHudBag(h,card){let badge=card.querySelector('.magnet-status');if(!badge){badge=document.createElement('span');badge.className='magnet-status';card.append(badge);}badge.hidden=!h.inventory.includes('magneticShoes');badge.textContent=h.boots?'MAG ON':'MAG OFF';badge.classList.toggle('on',!!h.boots);badge.title=h.boots?'Magnetic shoes engaged. Use their inventory slot to release.':'Use magnetic shoes from their inventory slot to engage.';const icons=card.querySelectorAll('.hud-bag canvas');icons.forEach((icon,slot)=>{const type=h.inventory[slot],selected=slot===h.itemSlot,label=(type?itemTypes[type].name:'Empty')+(selected?' · selected':'')+(type==='magneticShoes'&&h.boots?' · equipped':'');icon.dataset.item=type||'';icon.classList.toggle('selected',selected);icon.setAttribute('aria-label','Slot '+(slot+1)+': '+label);icon.title=label;const key=campaign+':'+(type||'empty')+(type==='magneticShoes'?String(!!h.boots):'');if(icon.dataset.painted!==key){const g=icon.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,16,16);if(!type||(campaign==='story'?drawStoryItem(g,type,8,14,12,12):drawItemSprite(g,itemTypes[type].icon,8,14,12,12))){icon.dataset.painted=key;if(type==='magneticShoes'&&h.boots){g.fillStyle='#8edee5';g.fillRect(1,15,14,1);g.fillRect(1,14,1,1);g.fillRect(14,14,1,1);}}}});}
 let orchardFaces='';
 function paintPortraits(){for(let i=0;i<3;i++){const g=document.querySelector('#portrait'+i).getContext('2d');g.clearRect(0,0,64,64);g.imageSmoothingEnabled=false;
- const alternate=s.level.mechanic==='orchard'&&s.heroes[i].form===i;
+ const alternate=['orchard','echo'].includes(s.level.mechanic)&&s.heroes[i].form===i;
  const card=document.querySelector('[data-hero="'+i+'"]');
- const name=alternate?['DIZZY','SAMURAI','LEMMING'][i]:['ERIK','BALEOG','OLAF'][i];
+ const name=alternate?(echoNames[s.level.echo]||['DIZZY','SAMURAI','LEMMING'])[i]:['ERIK','BALEOG','OLAF'][i];
  card.querySelector('.hero-name').lastChild.nodeValue=name;
  card.setAttribute('aria-label','Select '+name);
+ if(alternate&&s.level.mechanic==='echo'&&echoPortrait(g,s,i))continue;
  if(alternate&&orchardPortrait(g,i))continue;
  hero(g,{id:i,face:1,shield:i===2,shieldUp:false,ground:true},32,25,.7);}}
 whenHeroesReady().then(paintPortraits).catch(console.error);
@@ -145,7 +149,7 @@ function draw(){
   actor.x=x;actor.y=y;
  }
  canvas.dataset.camera=JSON.stringify({x:camera,y:vertical,width:viewWidth,height:sceneHeight,zoom,look});ctx.clearRect(0,0,canvas.width,sceneHeight);ctx.save();ctx.translate(-camera,-vertical);canvas.dataset.heroArt=JSON.stringify({ready:!!heroesReady(),release:63});canvas.dataset.campaign=campaign;canvas.dataset.paused=String(paused);canvas.dataset.simTime=String(s.time);canvas.dataset.enemies=JSON.stringify(s.enemies||[]);canvas.dataset.activeHero=String(s.active);canvas.dataset.won=String(s.won);canvas.dataset.failed=String(s.failed);canvas.dataset.items=JSON.stringify(s.items);canvas.dataset.bombs=JSON.stringify(s.bombs);canvas.dataset.round=String(s.round);canvas.dataset.speed=String(Math.round(s.heroes[s.active].vx));canvas.dataset.pose=animationFor(s.heroes[s.active]).pose;canvas.dataset.frame=String(animationFor(s.heroes[s.active]).frame);canvas.dataset.heroes=JSON.stringify(s.heroes.map(h=>({id:h.id,form:h.form,skin:h.skin,shieldArtPose:h.shieldArtPose,rotation:h.rotation,magnet:h.magnet,magnetSole:h.magnetSole,magV:h.magV,boots:h.boots,x:h.x,y:h.y,vx:h.vx,vy:h.vy,ground:h.ground,hp:h.hp,dead:!!h.dead,inventory:h.inventory,itemSlot:h.itemSlot,shieldUp:h.shieldUp,shield:h.shield,face:h.face,support:h.support,climbing:!!h.climbing,air:h.air,underwater:h.underwater,inAirPocket:h.inAirPocket,swimming:h.swimming,swimDistance:h.swimDistance,waterFloat:h.waterFloat,sweptAway:!!h.sweptAway})));canvas.dataset.puzzle=JSON.stringify({crate:s.crate,fuse:s.fuse,key:s.key,power:s.power,latch:s.latch,bridge:s.bridge,relay:s.relay,runeA:s.runeA,runeB:s.runeB,altar:s.altar,turret:s.turret,machine:s.machine});
- const faces=s.level.mechanic==='orchard'?s.heroes.map(h=>h.form).join(','):'';
+ const faces=['orchard','echo'].includes(s.level.mechanic)?s.round+':'+s.heroes.map(h=>h.form).join(','):'';
  if(faces!==orchardFaces){orchardFaces=faces;paintPortraits()}
  document.body.classList.toggle('orchard-exit',!!faces&&focus.x>1270);
  const scene=drawScene(ctx,s,{x:camera,y:vertical},viewport,campaignFamily(campaign)==='cycle'?text:worldText);for(const key of ['cycleArt','storyBackground','parallax','backgroundEffects','background']){if(scene[key])canvas.dataset[key]=JSON.stringify(scene[key]);else delete canvas.dataset[key];}
@@ -239,7 +243,7 @@ function advanceLevelTransitions(dt){
  if(arrival){if(!paused){arrival.elapsed+=dt;if(arrival.elapsed>=ENTRY_DURATION){arrival=null;transit.hidden=true;document.body.classList.remove('level-arrival');controls.clear();accumulator=0;canvas.dataset.transition='idle';delete canvas.dataset.transitionDetail;}}}
  else if(completion?.phase==='exit'){completion.elapsed+=dt;if(s.level.mechanic==='alehall')alehallStep(s,{},dt);}
 }
-let actionLabelMode=null;function updateActionLabels(){const form=(s.level.mechanic==='orchard'?orchardForms:forms)[s.heroes[s.active].form];const mode=form?form[0]:s.level.mechanic==="orbit"&&s.machine.operator===s.active?"hook":String(s.active);if(mode===actionLabelMode)return;actionLabelMode=mode;if(form){
+let actionLabelMode=null;function updateActionLabels(){const form=(s.level.mechanic==='echo'?echoForms[s.level.echo]:s.level.mechanic==='orchard'?orchardForms:forms)[s.heroes[s.active].form];const mode=form?form[0]:s.level.mechanic==="orbit"&&s.machine.operator===s.active?"hook":String(s.active);if(mode===actionLabelMode)return;actionLabelMode=mode;if(form){
  document.querySelector('[data-key=primary]').innerHTML='ACTION<small>'+form[0]+' · SPACE/F</small>';
  document.querySelector('[data-key=secondary]').innerHTML='ALT<small>'+form[1]+' · D</small>';
 }else if(s.level.mechanic==="orbit"&&s.machine.operator===s.active){document.querySelector("[data-key=primary]").innerHTML="ACTION<small>CLAMP · SPACE/F</small>";document.querySelector("[data-key=secondary]").innerHTML="ALT<small>RELEASE · D</small>";}else{document.querySelector("[data-key=primary]").innerHTML="ACTION<small>"+["JUMP","SWORD","SHIELD ↑"][s.active]+" · SPACE/F</small>";document.querySelector("[data-key=secondary]").innerHTML="ALT<small>"+["BASH","BOW","SHIELD →"][s.active]+" · D</small>";}}

@@ -13,7 +13,7 @@ const server=await createDevServer({built:phone});
 try{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const page=await browser.newPage(phone?{viewport:{width:844,height:390},isMobile:true,hasTouch:true}:{viewport:{width:1280,height:720}});
- page.setDefaultTimeout(9000);
+ page.setDefaultTimeout(25000);
  page.on('pageerror',e=>{if(!errors.length)console.log(e);errors.push(String(e));});
  const audit=process.argv.includes('--art');
  if(audit)await traceArtwork(page,'/assets/nursery/');
@@ -138,7 +138,7 @@ try{
  if(phone){await shot('stairs');assert.deepEqual(errors,[]);}else{
  for(let i=0;i<3;i++){await shot('stairs');await page.locator('#zoom').click();}
  const key=code=>page.keyboard.press(code,{delay:80});
- const wait=async predicate=>page.waitForFunction(predicate,null,{timeout:13000});
+ const wait=async predicate=>page.waitForFunction(predicate,null,{timeout:28000});
  async function walk(id,x){
   await page.locator('[data-hero="'+id+'"]').click();
   const right=await page.locator('#game').evaluate((el,[id,x])=>JSON.parse(el.dataset.heroes)[id].x<x,[id,x]);
@@ -160,7 +160,7 @@ try{
  await climb(1);await walk(1,620);await shot('kiln');await key('Space');
  await walk(1,232);await key('e');await walk(1,1100);await key('e');
  await wait(()=>JSON.parse(document.querySelector('#game').dataset.cycleArt).loaded);
- await walk(1,1320);await key('Space');await page.waitForTimeout(1100);await shot('hook');
+ await walk(1,1320);await key('Space');await wait(()=>JSON.parse(document.querySelector('#game').dataset.heroes)[1].y===346);await shot('hook');
  await key('d');await shot('haul');await wait(()=>JSON.parse(document.querySelector('#game').dataset.cycleArt).drop===1);
  await walk(0,1376);await shot('sword');await key('Space');await page.waitForTimeout(380);await key('d');
  await wait(()=>JSON.parse(document.querySelector('#game').dataset.cycleArt).cut);

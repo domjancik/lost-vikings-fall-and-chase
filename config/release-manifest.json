@@ -4,6 +4,8 @@
     "index.html"
   ],
   "modules": [
+    { "source": "src/levels/echo/campaign.js", "output": "echo-campaign.js" },
+    { "source": "src/levels/echo/render.js", "output": "echo-render.js" },
     { "source": "src/levels/orchard/campaign.js", "output": "orchard-campaign.js" },
     { "source": "src/levels/orchard/render.js", "output": "orchard-render.js" },
     { "source": "src/levels/nursery/campaign.js", "output": "nursery-campaign.js" },
@@ -747,6 +749,10 @@
     }
   ],
   "assets": [
+    "assets/echo/distance.png",
+    "assets/echo/arcades.png",
+    "assets/echo/kit.png",
+    "assets/echo/travel.png",
     "assets/orchard/valley.png",
     "assets/orchard/aqueduct.png",
     "assets/orchard/masonry.png",

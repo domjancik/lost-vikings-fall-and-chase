@@ -6,3 +6,4 @@
 *.patch text eol=lf whitespace=-blank-at-eol
 *.png binary
 assets/concepts/orchard/*.txt text eol=lf
+assets/concepts/echo/*.txt text eol=lf

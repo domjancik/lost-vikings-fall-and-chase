@@ -7,9 +7,9 @@ export const campaignChoices=[
  {id:'cycle',name:'Machine Rooms',levels:cycleLevels},
  {id:'arcade',name:'Arcade Collection',levels}
 ];
-const machineViews=[[540,780],[1030,690],[800,920],[1000,800],[1300,780],[1380,650],[1820,830],[1060,700],[1000,780],[1160,950],[420,660],[1080,680],[1000,740],[836,470]];
+const machineViews=[[540,780],[1030,690],[800,920],[1000,800],[1300,780],[1380,650],[1820,830],[1060,700],[1000,780],[1160,950],[420,660],[1080,680],[1000,740],[836,470],[836,470],[836,470],[836,470]];
 export function previewFrame(s){
- const [width,height]=s.level.mechanic==='orchard'?[1672,940]:s.level.mechanic==='nursery'?[1960,1102]:s.campaign==='cycle'&&s.round===5?[1120,630]:s.campaign==='cycle'&&[3,8,9].includes(s.round)?[1080,608]:[720,404];
+ const [width,height]=['orchard','echo'].includes(s.level.mechanic)?[1672,940]:s.level.mechanic==='nursery'?[1960,1102]:s.campaign==='cycle'&&s.round===5?[1120,630]:s.campaign==='cycle'&&[3,8,9].includes(s.round)?[1080,608]:[720,404];
  const top=s.level.worldTop||0,bottom=s.level.worldBottom||790;
  const [cx,cy]=s.campaign==='cycle'?machineViews[s.round]:[700,s.round===5&&s.campaign==='story'?750:470];
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));

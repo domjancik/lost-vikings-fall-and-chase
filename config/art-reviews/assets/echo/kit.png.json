@@ -1,0 +1,1906 @@
+{
+  "reviewVersion": 3,
+  "kind": "sprite",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "68e6e75a57498ee68aaa9f449c6164aec3dc92dac0a7c2fae5012cfbc7fa9f04",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/echo/kit.png",
+    "sha256": "8135804a6032cdcea543075b1c63708dfc6623029731bc44a8d2cc31ed4ab43c"
+  },
+  "prompt": {
+    "path": "assets/concepts/echo/kit.txt",
+    "sha256": "5f5bef8bb08d4178137d2b93845b69de229d82bc73d2579e049dbc1a70cd5ddf"
+  },
+  "comparison": "Compared with the Orchard at native pitch and the three source studies. Dark outlines separate interactive pieces from the open arcade and distant skyline.",
+  "artReviewer": "echo_art",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Bronze fittings, umbrella, diving pod and ember rock read independently. Inventory versions use dedicated sizes."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Checked across all three chapters and three scales including phone. All traced crops match native destinations."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Bronze fittings, umbrella, diving pod and ember rock read independently. Inventory versions use dedicated sizes."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 142,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/14-1-hook.png",
+        "sha256": "7c92f36495af21e3ae1a84be0b515151e44b793741bb3ae3ecdffee9fcac3043"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            14,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 256,
+        "y": 150,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/14-1-tow.png",
+        "sha256": "cd6ed803e4b630f0f3bc5b047e15b653221bbb919c05c132520b8cfbdd1aa02f"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            14,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/15-1-leap.png",
+        "sha256": "c4eae1797879102ce6688a17de682da38520aaa2c0c639a38ee144d538231c8d"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            28,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 268,
+        "y": 0,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/15-1-float.png",
+        "sha256": "2db58f8d8872bd3a5af0bdf01052a0e80ee48dbf6e6a573b3773bc6203ec92bd"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            28,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 212,
+        "y": 150,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/16-1-strike.png",
+        "sha256": "a98f8513ccde45041ca044299ede0725dae60bc880a0426faff0a8f6414c82d4"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            42,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 150,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/16-1-charge.png",
+        "sha256": "86814641d63a31c327864f155275205d25f75943ca1ce2c9f2457f7b15f473a7"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            42,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 90,
+        "y": 292,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/14-1.5-hook.png",
+        "sha256": "752e0c115468f57e89b23e6a74c6b8202df4309193a32bc2fccc8029aa22313a"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            14,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 394,
+        "y": 412,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/14-1.5-tow.png",
+        "sha256": "880dec971f86b404c8126224b645f5074e3d7d8f035c5f08568b823a72c9b559"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            14,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 110,
+        "y": 152,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/15-1.5-leap.png",
+        "sha256": "541f6d5a759323a81f426ebbe2c2e59e09a69cee1c33882afefd42d2c04d16ec"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            28,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 450,
+        "y": 100,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/15-1.5-float.png",
+        "sha256": "ec2d931281a8006771bfb9f98778c2c54955e160233c93eab323993cb89556be"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            28,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 344,
+        "y": 412,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/16-1.5-strike.png",
+        "sha256": "8483bbc677e0f6d8b0f4c33c2083333e54dfb2b21e1c4891f04b60b6c5d82a01"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            42,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 412,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/16-1.5-charge.png",
+        "sha256": "2877f44286f3ea7bf08d0621ee134eb64d480923f4c62bbc10a5a539b50f675f"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            42,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 306,
+        "y": 368,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/14-2-hook.png",
+        "sha256": "6389bb4485a76400474190791b3c968823eba982e9f324cfab942b5168be3f2c"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 604,
+        "y": 544,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/14-2-tow.png",
+        "sha256": "6654e6923bd781950f4a643956b0df3e6dc5519bb2c43d0d6a005542ccc7ff34"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 320,
+        "y": 224,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/15-2-leap.png",
+        "sha256": "eeef49d15d1c264f47eaaa0c56037849d7578ed3da645c2e3d2163d595c050ad"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            28,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 658,
+        "y": 170,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/15-2-float.png",
+        "sha256": "520b42ee23fc3195704c6f07cfaddf88afede7e1fa32c7b0aa4e305c94c4d19c"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            28,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            48,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 554,
+        "y": 544,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/16-2-strike.png",
+        "sha256": "18879de54a81be9846e437d73c6a951f15f7cf706d355c84d3f8b3704615a9b9"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            42,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 160,
+        "y": 544,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/16-2-charge.png",
+        "sha256": "5d3f58aeb00dffc26e46c236867281f7f82e1033e9926dae59f8d2e7df901e48"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            48,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            144,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            0,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            96,
+            96,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/kit.png",
+          "crop": [
+            42,
+            204,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

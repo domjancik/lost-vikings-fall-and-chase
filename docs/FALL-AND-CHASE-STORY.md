@@ -1,6 +1,6 @@
 # The Fall & The Chase — campaign progression
 
-**Ending spoilers.** Chapters 1–12 are playable. The foreshadowing below, the job system and chapters 13–18 are design proposals. Chapter numbers follow the picker. Preserve stable level IDs when extending the campaign. The guest lineups are provisional.
+**Ending spoilers.** Chapters 1–15 are playable. See [the earlier chapter proposals](FOURTH-CHAIR.md) for the story pass. Chapters 16–18 and the extended job system remain proposals. Chapter numbers follow the picker. Preserve stable level IDs when extending the campaign. The guest lineups are provisional.
 
 ## The person inside
 
@@ -59,7 +59,7 @@ The creator is trying to recreate the games he loved. Each world should be beaut
 | Basher | One horizontal tunnel through a continuous soft seam | A cracked side face sheds chips |
 | Bomber | One five-count blast and transfer into live circuitry | A pulsing fuse and a conductor leading away from the wall |
 
-**First choice in the Drowned Kingdom.** Give Olaf one Builder and one Digger. A low tide exposes a clay plug under a broken stair. Digging first drains the pool and grounds Baleog's submarine. Building first lets Erik reach the sluice, so Baleog can tow it open and keep a navigable channel when Olaf digs. Let the player see the hull settle and refill the basin at the press. The question is when to spend a useful job.
+**First choice in the Drowned Kingdom.** Give Olaf one Builder and one Digger. A low tide exposes a clay plug under a broken stair. In the current build the drain stays protected until towing is complete. In a future reversible version, digging first drains the pool and grounds Baleog's submarine. Building first lets Erik reach the sluice, so Baleog can tow it open and keep a navigable channel when Olaf digs. Let the player see the hull settle and refill the basin at the press. The question is when to spend a useful job.
 
 ## From one Lemming to three Vikings
 

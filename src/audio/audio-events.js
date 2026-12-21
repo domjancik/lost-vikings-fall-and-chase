@@ -6,6 +6,15 @@ export function createSoundEvents(){let previous=null,state=null,lastStep=[0,0,0
  const current={mechanisms:mechanismSnapshot(s),time:s.time,heroes,g,shots:s.shots.map(p=>({ref:p,kind:p.kind})),bombs:s.bombs.length,blast:s.blast?.time,impact:s.impact?.time,fuse:s.fuse,power:s.power,turret:s.turret,crate:s.crate,failed:s.failed,won:s.won,feedback:s.feedback?.sequence};
  if(state!==s){state=s;previous=current;lastStep=[s.time,s.time,s.time];lastFuse=lastMachine=lastAmbient=s.time;return [];}
  const events=[],add=(name,x=s.heroes[s.active].x,id=s.active)=>events.push({name,x,id}),p=previous;
+ if(s.level.mechanic==='echo'){
+  if(g.hook&&!p.g.hook||g.coupled&&!p.g.coupled||g.latch&&!p.g.latch)add('chain');
+  if(Math.floor(g.stairs)!==Math.floor(p.g.stairs)||g.bashing&&!p.g.bashing)add('bash');
+  if(g.draining&&!p.g.draining)add('pump');
+  if(g.wound&&!p.g.wound||g.basket&&!p.g.basket)add('lift');
+  if(g.charged&&!p.g.charged||g.flower&&!p.g.flower)add('pickup');
+  if(g.shot&&!p.g.shot||g.reflected&&!p.g.reflected)add('arrow');
+  if(g.heat&&!p.g.heat||s.power&&!p.power)add('portal');
+ }
  if(s.level.mechanic==='orchard'){
   if(g.dig!==p.g.dig)add(g.dig===3?'pump':'bash',350);
   if(g.bell==='held'&&p.g.bell!=='held')add('pickup',896);

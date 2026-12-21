@@ -1,3 +1,5 @@
+import {traveller} from '../echo/render.js';
+import {transformed} from '../orchard/render.js';
 import {loadImage} from '../../render/image-loader.js';
 import {snapPixel as q,snapAngle} from '../../render/pixel-grid.js';
 import {drawCreationGlass} from './glass.js';
@@ -184,11 +186,9 @@ export function nurseryHero(c,h,normal){
  if(!ready(actors))return normal(c);
  const x=q(h.x),y=q(h.y+44),i=(x<1000?0:2)+(y-34<710?0:1);
  crossing(c,x,y-34,80,84,normal,g=>{
-  const action=h.roll||h.block||h.hook||h.poseTime>0||h.hauling||h.laying;
-  const frame=action?3:Math.abs(h.vx)>5?[0,1,0,2][Math.floor(h.walk*.7)%4]:0;
-  g.save();g.translate(x,y);g.scale(h.face,1);
-  if(h.roll){g.translate(0,-19);g.rotate(snapAngle(h.spin||0));g.translate(0,19);}
-  g.drawImage(actors,frame*32,i*32,32,32,-32,-64,64,64);
-  g.restore();
+  if(i===0)return traveller(g,h,3,x,y,h.roll);
+  if(i===1)return transformed(g,{...h,id:2,tool:h.laying?.56-(h.animTime% .56):0},x,y);
+  if(i===2)return traveller(g,h,0,x,y,h.hook||h.hauling);
+  return transformed(g,{...h,id:1,tool:h.poseTime?.28:0},x,y);
  });
 }

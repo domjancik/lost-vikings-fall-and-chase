@@ -20,7 +20,7 @@ const rows=[
  [166,197,[19,59,100,140,181,222,262,303]],
  [202,237,[16,55,96,139,176,215,258,300]]
 ];
-function transformed(c,h,x,y){
+export function transformed(c,h,x,y){
  c.save();c.translate(q(x),q(y));c.scale(h.climbing?1:h.face,1);
  if(h.climbing&&h.id!==2){
   // Two handholds per cycle. Index by height so reversing retraces the
@@ -61,7 +61,7 @@ export function orchardHero(c,s,h,normal){
  crossContour(c,x,y-34,112,92,normal,g=>transformed(g,h,x,y),orchardRows,'#ffbe52');
 }
 let sample;
-function field(c,t){
+export function field(c,t){
  const m=c.getTransform(),{width,height}=c.canvas;
  if(!sample)sample=document.createElement('canvas');
  if(sample.width!==width||sample.height!==height){sample.width=width;sample.height=height}
@@ -81,7 +81,7 @@ function field(c,t){
   }
  }
 }
-function cable(c,x,y,u,v,red=false){
+export function cable(c,x,y,u,v,red=false){
  c.beginPath();c.moveTo(x,y);c.lineTo(u,v);
  for(const [w,col] of [[10,'#391528'],[6,red?'#d52e23':'#bc773d'],[2,red?'#ff9282':'#ffe28f']]){
   c.strokeStyle=col;c.lineWidth=w;c.stroke();

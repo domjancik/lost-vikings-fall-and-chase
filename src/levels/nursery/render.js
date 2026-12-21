@@ -1,0 +1,201 @@
+import {loadImage} from '../../render/image-loader.js';
+import {snapPixel as q,snapAngle} from '../../render/pixel-grid.js';
+import {fields,span,patternAt} from './campaign.js';
+
+const [hall,world,kit,actors,parent,carriers]=['source/hall','source/world','kit','forms','parent','carriers'].map(n=>loadImage('assets/nursery/'+n+'.png'));
+const ready=i=>i.complete&&i.naturalWidth>0;
+function part(c,n,x,y,w,h=w){
+ if(n===1&&ready(carriers)){
+  const stride=Math.floor(x/14)%2;
+  c.drawImage(carriers,stride*27,0,27,25,q(x-w/2),q(y-h+4),w,h-4);
+  return;
+ }
+ if(ready(kit))c.drawImage(kit,n%4*48,(n>>2)*48,48,48,q(x-w/2),q(y-h),w,h);
+}
+function line(c,x,y,u,v,color,width=4){
+ c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(q(x),q(y));c.lineTo(q(u),q(v));c.stroke();
+}
+function box(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(q(x),q(y),q(w),q(h));}
+const edges=fields.map(([,cy],i)=>{
+ const rows=[];
+ for(let y=cy-216;y<=cy+216;y+=4)rows.push([y,...span(i,y).map(q)]);
+ return rows;
+});
+function region(c,i,t,camera){
+ const [x,y,color]=fields[i],rows=edges[i];
+ c.save();c.beginPath();
+ for(const [v,l,r] of rows)c.rect(l,v,r-l,4);
+ c.clip();
+ const dx=q((camera.x+camera.width*.5-x)*.035),dy=q((camera.y+camera.height*.5-y)*.06);
+ if(ready(world))c.drawImage(world,(i>>1)*768+4,(i%2)*512+4,760,504,x-420+dx,y-278+dy,840,556);
+ box(c,x-420,y-240,840,480,'#14152e40');
+ for(let j=0;j<26;j++){
+  const f=(j*93+t*24)%410;
+  box(c,x-310+(j*83)%620+Math.sin(f*.04+j)*14,y+(i===1?205-f:f-205),6,4,color);
+ }
+ c.restore();
+ for(const [v,l,r] of rows){
+  const k=Math.sin(v*47+Math.floor(t*9)),w=k>.84?18:4;
+  for(const u of [l,r]){
+   box(c,u-w,v,w*2,4,color);
+   box(c,u-2,v,4,4,'#fffae0');
+   if(k<-.86)box(c,u+8,v,14,2,color);
+  }
+ }
+}
+function thread(c,i,t){
+ const [x,y,color]=fields[i];
+ let px=1000,py=738;
+ for(let j=1;j<=38;j++){
+  const f=j/38,u=1000+(x-1000)*.63*f,v=738+(y-738)*.69*f+Math.sin(f*7+t*2)*18*f;
+  line(c,px,py,u,v,color,6);line(c,px,py,u,v,'#ffffeb',2);
+  if((j-Math.floor(t*28))%15===0)box(c,u-5,v-5,10,10,'#fffedd');
+  px=u;py=v;
+ }
+}
+function gear(c,x,y,t,size){
+ c.save();c.translate(x,y);c.rotate(snapAngle(t));part(c,6,0,size/2,size);c.restore();
+}
+function deck(c,x,y,w){
+ box(c,x,y,w,38,'#101828');
+ for(let u=x;u<x+w;u+=40){
+  if((u-x)%160===0)part(c,9,u+20,y+40,40);
+  else{
+   box(c,u,y+10,40,22,'#283546');box(c,u,y+10,40,4,'#556170');
+   box(c,u+6,y+18,28,10,'#14212c');box(c,u+4,y+34,36,2,'#86502a');
+  }
+ }
+ box(c,x,y,w,4,'#ffdc81');box(c,x,y+4,w,4,'#855334');
+}
+function track(c,x,y,w){
+ box(c,x,y,w,14,'#111322');box(c,x,y,w,4,'#d69848');
+ for(let u=x;u<x+w-12;u+=16)box(c,u,y+6,8,4,'#77828c');
+}
+function beam(c,x,y,end){
+ for(let v=y;v<end;v+=64)part(c,13,x,v+64,68);
+}
+function cup(c,x,y){
+ const f=patternAt(x,y-10),tile=[3,8,7,11][f]??2;
+ const i=(x<1000?0:2)+(y<710?0:1),r=span(i,y-10);
+ if(!r||Math.min(Math.abs(r[0]-x),Math.abs(r[1]-x))>30){
+  part(c,tile,x,y,28,26);return;
+ }
+ for(let v=y-26;v<y;v+=2){
+  const row=span(i,v);
+  if(!row)continue;
+  const d=q(4*Math.sin(v*25+x*.1));
+  for(const [l,u,n] of [[0,row[0],2],[row[0],row[1],[3,8,7,11][i]],[row[1],2000,2]]){
+   c.save();c.beginPath();c.rect(q(l)+d,v,q(u)-q(l),2);c.clip();
+   part(c,n,x,y,28,26);c.restore();
+  }
+ }
+}
+export function drawNursery(c,s,cam,view){
+ const t=s.time,m=s.machine,camera={...cam,...view},ok=[hall,world,kit,actors,parent,carriers].every(ready);
+ const w=view.width,h=view.height;
+ box(c,cam.x,cam.y,w,h,'#081426');
+ const size=Math.max(1800,w+240,h*2+240);
+ if(ready(hall))c.drawImage(hall,q(cam.x*.86-(size-w)*.16),q(cam.y*.86-22),size,size/2);
+ box(c,cam.x,cam.y,w,h,'#030b2144');
+ for(let i=0;i<4;i++)thread(c,i,t);
+ for(let i=0;i<4;i++)if(Math.abs(fields[i][0]-cam.x-w/2)<w/2+400&&Math.abs(fields[i][1]-cam.y-h/2)<h/2+230)region(c,i,t,camera);
+ for(const x of [110,764,1000,1890])beam(c,x,540,1080);
+ for(const x of [90,480,840,1160,1520,1900])beam(c,x,1080,1260);
+ gear(c,1000,738,t*.32,246);if(ready(parent))c.drawImage(parent,904,642,192,192);
+ for(const x of [920,1080])gear(c,x,866,-t*.62,76);
+ for(const y of [600,1140]){
+  track(c,80,y,1840);
+  for(let j=0;j<16;j++)cup(c,80+(j*115+t*62)%1840,y);
+ }
+ for(const x of [1670,1810]){
+  line(c,x,390,x,540,'#132b35',24);
+  line(c,x,390,x,540,'#ae8754',12);
+  line(c,x,390,x,540,'#ffe5a5',4);
+  part(c,9,x,540,38);
+ }
+ for(const p of [...s.level.floors,...s.level.platforms])deck(c,p.x,p.y,p.w);
+ for(let y=540;y<880;y+=52)part(c,12,764,y+54,58,56);
+ const n=m.steps;
+ for(let j=0;j<10;j++){
+  const y=1060-j*20;
+  if(j<n){
+   part(c,8,376+j*32,y+24,34,26);
+   box(c,360+j*32,y,32,4,'#ffda92');
+   if(j>0)line(c,360+j*32,y+24,328+j*32,y+44,'#774132',8);
+  }else box(c,360+j*32,y,28,2,'#fff3c590');
+ }
+ if(m.building&&n<10&&m.bricks){
+  const f=m.lay/.27;
+  part(c,8,326+(50+n*32)*f,1058-20*n*f-60*Math.sin(f*Math.PI),34,22);
+ }
+ const blocking=s.heroes.some(h=>h.block&&Math.abs(h.x-344)<76&&h.y===1036);
+ const carrier=blocking?158+132*m.feed:158+132*(1-Math.abs(2*m.feed-1));
+ part(c,1,carrier,1080,54);
+ if(m.bricks+m.steps===0)part(c,8,carrier,1028,36,26);
+ for(let j=0;j<m.bricks;j++){
+  const f=Math.min(1,Math.max(0,(t-m.unloadAt-j*.032)*4));
+  if(f>0)part(c,8,290+(6+j%2*26)*f,1028+(52-16*(j>>1))*f-24*Math.sin(Math.PI*f),28,18);
+ }
+ // Pressure linkage and retractable die.
+ line(c,496,402,916,402,'#462935',10);line(c,496,400,916,400,'#efbe70');
+ line(c,916,400,916,534,'#946637',6);
+ gear(c,916,402,m.press*1.6,44);
+ part(c,10,494,540-44*m.press,102,126);
+ box(c,874,530+6*m.press,84,10,'#ad652d');box(c,874,528+6*m.press,84,4,'#ffe797');
+ if(!m.loaded&&m.owner===null)part(c,3,232,540,32,48);
+ if(m.owner!==null){const a=s.heroes[m.owner];part(c,3,a.x,a.y-26,20,28);}
+ for(const x of [1196,1304]){
+  line(c,x,540,x,1080,'#392936',12);line(c,x,540,x,1080,'#a47545',4);
+  gear(c,x,572,m.drop*12,38);
+ }
+ track(c,1194,1080,412);
+ if(m.drop>0&&m.drop<.67)track(c,1194,m.cartY,112);
+ part(c,4,m.cartX,m.cartY,114,68);
+ if(m.loaded)part(c,3,m.cartX,m.cartY-42,26,42);
+ part(c,7,1740,280,54);line(c,1740,220,1740,0,'#b8864e',8);
+ if(m.haul!==null){
+  const h=s.heroes[m.haul];line(c,h.x,h.y+18,m.cartX,m.cartY-48,'#45212a',8);
+  c.setLineDash([8,4]);line(c,h.x,h.y+18,m.cartX,m.cartY-48,'#ffdc86');c.setLineDash([]);
+ }
+ for(const h of s.heroes)if(h.hook)line(c,h.x,h.y+20,1740,270,'#ffe7a4');
+ for(let i=0;i<3;i++)part(c,14,1350,1080-i*72,56,76);
+ line(c,1540,580,1540,m.cut?734:800,'#49242a',12);
+ line(c,1540,580,1540,m.cut?734:800,'#ffcf7c',6);
+ part(c,11,1540,m.weightY,80,86);
+ for(const p of s.shots)line(c,p.x,p.y,p.x-Math.sign(p.v)*32,p.y,'#ffdf97');
+ if(m.open){
+  part(c,5,1000,1080,q(130*m.open),140);
+  // The imperfect cup follows the returning maker out of the glowing arch.
+  const walk=Math.min(1,(t-(m.openedAt??t))*.65);
+  const pos=1000+walk*132;
+  part(c,1,pos,1080,48);
+  c.save();c.translate(q(pos),1034);c.rotate(-.22);part(c,2,0,0,32,32);c.restore();
+ }
+ else for(let j=0;j<3;j++)part(c,1,906+j*92,1080,40,40);
+ return {ready:ok,bricks:m.bricks,steps:n,loaded:m.loaded,drop:m.drop,cut:m.cut,form:s.heroes[s.active].form};
+}
+export function nurseryHero(c,h,normal){
+ if(!ready(actors))return normal();
+ const x=q(h.x),y=q(h.y+44),i=(x<1000?0:2)+(y<710?0:1);
+ const clip=new Path2D();let overlap=false,inside=true;
+ for(let v=y-72;v<y+8;v+=2){
+  const r=span(i,v);
+  if(!r||r[0]>x+46||r[1]<x-46){inside=false;continue;}
+  overlap=true;
+  if(r[0]>x-46||r[1]<x+46)inside=false;
+  const d=q(5*Math.sin(v*25+x*.1+y*.4));
+  clip.rect(q(r[0])+d,v,q(r[1])-q(r[0]),2);
+ }
+ if(!overlap)return normal();
+ if(!inside){
+  const outside=new Path2D(clip);outside.rect(x-84,y-100,168,122);
+  c.save();c.clip(outside,'evenodd');normal();c.restore();
+ }
+ c.save();if(!inside)c.clip(clip);
+ const action=h.roll||h.block||h.hook||h.poseTime>0||h.hauling||h.laying;
+ const frame=action?3:Math.abs(h.vx)>5?[0,1,0,2][Math.floor(h.walk*.7)%4]:0;
+ c.translate(x,y);c.scale(h.face,1);
+ if(h.roll){c.translate(0,-19);c.rotate(snapAngle(h.spin||0));c.translate(0,19);}
+ c.drawImage(actors,frame*32,i*32,32,32,-32,-64,64,64);
+ c.restore();
+}

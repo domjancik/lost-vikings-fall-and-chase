@@ -1,6 +1,8 @@
 # The Pattern Nursery — transformation level brainstorm
 
-Status: concept exploration, not an implemented or playtested level. Generated
+Implementation update — The Fall & The Chase chapter 11 (stable ID 12) is
+playable locally. See [the implemented route](../PATTERN-NURSERY.md).
+The following text preserves the original preproduction brainstorm. Generated
 boards illustrate possibilities; they are not runtime sprite sheets or proof of
 clearability. Do not add this level to the campaign manifest yet.
 

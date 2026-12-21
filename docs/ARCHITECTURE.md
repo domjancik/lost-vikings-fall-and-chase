@@ -9,7 +9,7 @@
 | `src/campaigns/arcade/` | Original arcade/inventory/vertical worlds |
 | `src/campaigns/story/` | Story campaign, enemies, machinery, world layout and custody |
 | `src/campaigns/machines/` | Machine Rooms dispatch and shared mechanisms |
-| `src/levels/` | Norse pub, clockwork, sewer, water, Warden, Loom, freight, momentum, refraction, orbit and lode; local mechanics/render/art together |
+| `src/levels/` | Norse pub, clockwork, sewer, water, Warden, Loom, freight, momentum, refraction, orbit, lode and Pattern Nursery; local mechanics/render/art together |
 | `src/heroes/` | Viking animation, procedural and generated skin registration |
 | `src/render/` | Scene composition, terrain, parallax, camera, text and pixel grid |
 | `src/audio/` | Shared sound event processing and recipes |
@@ -40,7 +40,7 @@ URLs. No build copies every historical asset or relies on stale output.
 
 `src/campaigns/machines/cycle-order.js` controls campaign membership, menu,
 navigation and continuation order. The Fall & The Chase (`fall`) uses stable IDs
-11,10,4,2,3,7,5,8,9,0; Machine Rooms (`cycle`) retains IDs 1 and 6.
+11,10,4,2,3,7,5,8,9,0,12; Machine Rooms (`cycle`) retains IDs 1 and 6.
 `src/app/campaign-progress.js` maps both groups to the existing `cycle` simulation
 family, gives each its own save key, and migrates valid legacy machine saves.
 Level arrays remain indexed by stable ID; displayed counts use campaign order

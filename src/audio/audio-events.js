@@ -6,7 +6,15 @@ export function createSoundEvents(){let previous=null,state=null,lastStep=[0,0,0
  const current={mechanisms:mechanismSnapshot(s),time:s.time,heroes,g,shots:s.shots.map(p=>({ref:p,kind:p.kind})),bombs:s.bombs.length,blast:s.blast?.time,impact:s.impact?.time,fuse:s.fuse,power:s.power,turret:s.turret,crate:s.crate,failed:s.failed,won:s.won,feedback:s.feedback?.sequence};
  if(state!==s){state=s;previous=current;lastStep=[s.time,s.time,s.time];lastFuse=lastMachine=lastAmbient=s.time;return [];}
  const events=[],add=(name,x=s.heroes[s.active].x,id=s.active)=>events.push({name,x,id}),p=previous;
- for(const h of heroes){const old=p.heroes[h.id];if(h.hp<old.hp)add(h.hp<=0?'death':'hurt',h.x,h.id);if(h.hp>old.hp)add('heal',h.x,h.id);
+ if(s.level.mechanic==='nursery'){
+  if(g.steps>p.g.steps)add('land',360+32*g.steps);
+  if(g.loaded&&!p.g.loaded)add('pickup',1100);
+  if(g.cut&&!p.g.cut)add('sword',1540);
+  if(g.open&&!p.g.open)add('bash',1540);
+  if(g.haul!==null&&p.g.haul===null)add('chain',1740);
+ }
+ for(const h of heroes){const old=p.heroes[h.id];
+  if(h.form!==old.form||h.hook&&!old.hook)add(h.hook?'chain':'portal',h.x,h.id);if(h.hp<old.hp)add(h.hp<=0?'death':'hurt',h.x,h.id);if(h.hp>old.hp)add('heal',h.x,h.id);
   if(old.ground&&!h.ground&&h.vy<-100)add('jump',h.x,h.id);if(!old.ground&&h.ground&&old.vy>130)add('land',h.x,h.id);
   if(h.ground&&Math.abs(h.vx)>35&&Math.abs(h.x-old.x)>.01&&s.time-lastStep[h.id]>(h.id===2?.32:.23)){add('step',h.x,h.id);lastStep[h.id]=s.time;}
   if(h.swing>0&&!(old.swing>0))add('sword',h.x,h.id);if(h.bash>0&&!(old.bash>0))add('bash',h.x,h.id);

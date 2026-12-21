@@ -29,6 +29,42 @@
       "height": 1024,
       "sha256": "e3086426898cf83abd41bb6a55a4ef3503c23b31aa1db1810651ca715453e262",
       "promptSha256": "6dc869dfb62ba70a664e902bf2265bd5c93acf9c672c639bb97aac440febbf49"
+    },
+    {
+      "image": "assets/concepts/pattern-nursery/04-kiln.png",
+      "prompt": "assets/concepts/pattern-nursery/04-kiln.prompt.txt",
+      "originalGeneratedFilename": "exec-523b5018-04af-4ff9-87d2-908cb28a233d.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "d51489957ad58da9212a8e1494b99112a21c863847bf6a5e174b682e7f7abf8b",
+      "promptSha256": "bd3b06d32cbb154decb4deeb765aa887693e170a293357bcb7dcea94f8bc98d5"
+    },
+    {
+      "image": "assets/concepts/pattern-nursery/05-masons.png",
+      "prompt": "assets/concepts/pattern-nursery/05-masons.prompt.txt",
+      "originalGeneratedFilename": "exec-3a7fae90-6b61-4f7e-8add-fa024463fc0d.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "32295f92583a66bdeb7dfb84c5801984efca6e1000fa8098621fe0f09e53ea99",
+      "promptSha256": "d4333f25b281af280462f0b5482ae1501d14426a9151db42fd65ffd69f173626"
+    },
+    {
+      "image": "assets/concepts/pattern-nursery/06-haul.png",
+      "prompt": "assets/concepts/pattern-nursery/06-haul.prompt.txt",
+      "originalGeneratedFilename": "exec-fd023481-c6de-47ed-a605-4187229f9d47.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "c3abe0016abde0d45c9b29107d4eb193386b50cbfe47e0eb0203efbe8f6f558c",
+      "promptSha256": "f69857b706da173f4267b2439388d1a69c26b7303ca897a5caa7b5b8cdea7763"
+    },
+    {
+      "image": "assets/concepts/pattern-nursery/07-cut.png",
+      "prompt": "assets/concepts/pattern-nursery/07-cut.prompt.txt",
+      "originalGeneratedFilename": "exec-c21f48fb-541a-4610-9dcd-69624d5db0a2.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "4ddbef5e88dae023cdf0d9afc971f30d2bff654ddf4d2bc51d3b0e3824c0947f",
+      "promptSha256": "d881b89735cc35451f69188213aee977b7f0cd2c0266f971e498a0173994bfb5"
     }
   ]
 }

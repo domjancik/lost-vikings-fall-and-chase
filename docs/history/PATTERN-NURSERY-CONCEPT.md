@@ -159,3 +159,67 @@ Vikings. These paintings are not native-density-approved runtime art.
 
 These are design references only. No sprites, level geometry or campaign order
 have been changed by this brainstorm.
+
+## Four chamber studies · second visual pass
+
+These are built-in ImageGen pitch boards. The proposal below tests keeping
+all four forms by making the fourth the payoff of the third. No runtime art
+or level has been approved. Exact prompts and hashes are in
+[the concept index](../../assets/concepts/pattern-nursery/concepts.json).
+
+### The seam
+
+Show a cup going through first. A crooked handle identifies the same cup
+through every change. Keep the brass nursery visible on one side. A bright
+hairline runs continuously from a shaped overhead die into a matching floor
+slot. Each side has its own silhouettes, ambient motion and soundscape.
+Give it a quiet idle state so it reads as a passage rather than a laser.
+
+Draw the incoming and outgoing poses sharing one grounded pivot and motion
+phase. Clip each to its own side in world space. In a narrow strip around
+the intersection, stagger 1–3 native-pixel rows horizontally by 1–4 pixels,
+exchanging tiny fragments of the two palettes. Drive the displacement from
+crossing distance. Freeze the split on a stop, unwind it on reversal and
+settle the last fragments over about 100 ms after clearance. A short granular
+sound resolves into the destination material. No screen-wide shake or flash.
+The same rule applies to a carried object at its own position, even when it
+crosses before the carrier. Never duplicate a payload or restart its velocity.
+
+Keep level footing clear for the larger shape on both sides. Commit the
+ability change once the pivot crosses with a small hysteresis band. Let a
+fast crossing leave a brief pixel wake. Test creeping, jumping, reversing,
+two simultaneous crossings and a stopped belt at 1×, phone 1.5× and 2×.
+The six-legged makers keep their own form. Show one walking back through
+untouched after placing a cup on the belt. That exception hints at who
+controls the process.
+
+### One workpiece through four rooms
+
+1. [Seed Kiln](../../assets/concepts/pattern-nursery/04-kiln.png).
+   Bent oak, honey light, rounded porcelain. The cup becomes glazed. Roll
+   as a porcelain seed under the press to retrieve the hollow core. A
+   teammate holds the treadle in its raised position from the nursery.
+   Replace the board's extra human operator with that teammate. Seat the
+   core on the empty carriage so the casting can form around it.
+2. [Marching Kilns](../../assets/concepts/pattern-nursery/05-masons.png).
+   Cobalt sky, sawtooth factories, brick steps. Cups become bricks. As the
+   mason, turn the carriers toward the hoist, then lay a permanent stair
+   to the upper landing. Missed bricks recirculate on the lower belt.
+   Show the fork and lift connecting both runs more clearly than the board.
+3. [Tide Vault](../../assets/concepts/pattern-nursery/06-haul.png).
+   Jade spirals, pale moving caustics and deep arches. The cup handle
+   expands into a haul ring, a change missing in the board. From the new
+   landing the diver hooks fixed ceiling hoops to traverse, then pulls the
+   carriage by its hinged eye. Olaf pushes from the nursery until the wheels
+   engage the track. A pawl catches each axle so the diver can let go.
+4. [Cutting Pattern](../../assets/concepts/pattern-nursery/07-cut.png).
+   Ink mountains, lacquer uprights and paper screens. A cup unfolds into a
+   paper bird that rides the updraft along the wall-kick route. The masked
+   climber springs off a post and cuts the rope above the waiting carriage.
+   Align the load directly over the ramp mouth, unlike the painting.
+   A missed drop rolls into a catch basin with a return winch. A clean
+   drop seats the casting around the ceramic core. The carriage now fits
+   the parent spindle and raises the crew to the makers' bench.
+
+There, every orb produces the same perfect cup except the one with the
+chipped band. Its crooked cup is the one we saw crossing the first seam.

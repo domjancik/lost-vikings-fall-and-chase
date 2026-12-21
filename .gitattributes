@@ -7,3 +7,4 @@
 *.png binary
 assets/concepts/orchard/*.txt text eol=lf
 assets/concepts/echo/*.txt text eol=lf
+assets/nursery/source/*.txt text eol=lf

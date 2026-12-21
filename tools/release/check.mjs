@@ -1,3 +1,4 @@
+import {checkArt} from './art-check.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -15,6 +16,7 @@ export async function checkRelease(root=repositoryRoot){
   if(sha(await fs.readFile(path.join(root,file.source)))!==record.sourceSha256)throw Error('Source changed; rebuild '+file.source);
   if(sha(await fs.readFile(path.join(root,'dist',file.output)))!==record.sha256)throw Error('Output changed; rebuild '+file.output);
  }
+ await checkArt(root,declared.map(f=>emitted.get(f.output)));
  return{files:stamp.files.length,manifest:stamp};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){const result=await checkRelease();console.log(`Release verified: ${result.files} files match current source and build hashes`);}

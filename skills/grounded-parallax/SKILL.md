@@ -53,3 +53,15 @@ Review complete layers, then actual gameplay 1x/2x and mobile with x/y camera
 travel, upper routes, left/right edges and every support. Reject gaps, distorted
 scale, doubled transparent planes, edge halos and native-grid drift. Record
 specific evidence under the repo's [visual gate](../../docs/standards/VISUAL-REVIEW-GATE.md).
+
+## Plane sampling gate
+
+For every camera size, check a high-contrast edge on the original, isolated
+crop, prepared raster and moving scene. Include the outermost columns of each
+atlas cell. Reject contaminated source edges. Sample only inside that cell,
+including filter taps. Prepare at the actual overscanned plane dimensions
+with prepareScenePixels from src/render/scene-resolution.js, cached per size,
+or author at native size. Draw the result 1:1. Disabling smoothing alone cannot
+remove a baked fringe or stop uneven decimation. Trace the preparation and
+final blit separately, including offscreen canvases. Check both scroll axes
+and stationary camera limits at 1×, 1.5× phone and 2×.

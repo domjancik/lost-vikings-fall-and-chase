@@ -125,3 +125,22 @@ For new rooms, apply [cooperative-world-design](../cooperative-world-design/SKIL
 Use procedural drawing only for motion guides. Render every replacement pose as a complete character with ImageGen, including visible hands, boots, face, equipment and clothing. Plan contact rows, handedness, near and far limbs, weight transfer, body volume and lighting in the guide. Refine the guide if the intended movement is ambiguous.
 
 Keep the prompt, exact guide, raw result, cell map and reproducible extraction steps. Use one native grid per sheet and whole-pose translation for registration. Corrections are limited to individual defective pixels. Record coordinates and reasons. Reject pasted heads, sliced torsos, redrawn or stamped limbs, and palette flattening. Regenerate a failed pose with its neighbors. Retain the previous release until both independent signoffs in docs/standards/VISUAL-REVIEW-GATE.md pass.
+
+## Registration and material checks before scaling production
+
+1. Measure the effective raster after nested canvas transforms. Budget separate
+   cells for each final prop size. Draw variants for large and small gears,
+   corner joints and posts. Never squeeze a square tile into a machine's bounds.
+2. Compare a single raw pose, a reach and a stride with the actual target grid.
+   Reject any output whose resolved pixel clusters exceed the budget. A prompt
+   specifying cell counts is no guarantee. Keep richer material references
+   (Clockwork parts and Freight inspector) visible. Preserve occlusion, a lit
+   bevel, midtone and reflected light. Avoid reducing the palette to fix density.
+3. Register the entire sequence to one guide, pitch, origin and baseline.
+   Forbid per-pose alpha-box fitting. Leave room for extended tools and recoil.
+   Compare head height, shoulder span, pelvis, soles, grip and torso masks
+   excluding equipment. Investigate a one-pixel shift of a fixed landmark or
+   unexplained volume change. Inspect both directions, pauses and loop seams.
+4. Stop at one playable example. Submit raw, processed and actual draw evidence
+   to the [per-asset check](../../docs/standards/VISUAL-REVIEW-GATE.md#per-asset-check).
+   Record rejected variants alongside the accepted source and prompt.

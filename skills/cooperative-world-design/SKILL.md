@@ -65,3 +65,14 @@ and every movement envelope using [VISUAL-REVIEW-GATE](../../docs/standards/VISU
 Use normal controls for a complete route with all three alive, plus relevant
 failure/retry and state captures at 1x/2x/mobile. A successful flag, debug teleport
 or static spawn screenshot cannot establish clearability or visual quality.
+
+## Transformation rooms
+
+Write a traveller-by-chamber matrix before drawing. Give each traveller a
+recognisable silhouette, retained personal detail and distinct way of
+manipulating the same physical system. Show one solo opportunity, a pair
+handoff and a three-person solution. Explain access through reach, load,
+clearance or momentum. Demonstrate the rule with a safe first interaction.
+Storyboard an object crossing the field, partial activation, retreat and
+recovery. Review the moving pilot with all three visible before multiplying
+costumes. Keep regional palettes distinct under the same material lighting.

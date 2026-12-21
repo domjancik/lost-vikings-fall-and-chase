@@ -327,3 +327,44 @@ Assign two reviewers with separate clean contexts. Supply the same candidate has
 * Art reviewer compares full ImageGen sources, native extraction, the strongest earlier generated reference and the shipped set at equal size. Inspect isolated keys including the passing poses. Reject loss of facial identity, volume, material depth, shoulder anatomy, hand articulation or weapon weight. Check for procedural substitutions against the raw poses.
 * Motion reviewer traces both hands and boots, gaze, handedness, contacts, weapon arc, grip, cloth and mass through mirrored loops at playback speed and frame by frame. Include idle transitions, stopping, reversal, lift and recovery. Compare timing and weight transfer to the approved choreography. Reject a polished sequence that pops, drifts or changes anatomy.
 * Both inspect real 1×, 2× and phone 1.5× captures. Record separate source, runtime and aesthetic findings and outstanding issues. Revisit changed keys and adjacent transitions after corrections. A failed gate keeps the last accepted set live. Never weaken a test to obtain approval.
+
+## Per-asset check
+
+The orchestrator records a row per asset, crop, use and animation state. Include
+target world size, effective native raster, baseline/pivot, material reference,
+owner, source verdict and runtime verdict. Show a pilot in context before batch
+production. Review every row, even when many share a sheet. A hero shot of a
+finished orb says nothing about the joints or the gear behind it.
+
+For new or changed shipped images, npm run release:check reads
+config/art-reviews/<source path>.json, e.g. config/art-reviews/assets/nursery/kit.png.json.
+Use version 3 with these fields. Keep evidence in version control outside dist.
+
+- reviewVersion 3, kind (sprite, animation, scenery or interface), sha256 of
+  shipped source bytes, captureSkin imagegen90, publicationAllowed true only after approval.
+- raw and prompt each contain path relative to repository root and sha256.
+  Hash actual bytes in lowercase hex. Use stable LF endings for prompt files.
+- sourceGate, runtimeGate and aestheticGate each contain verdict "accepted"
+  plus the reviewer's findings. Include comparison naming the reference and
+  explaining what survived at gameplay size.
+- For animation include distinct artReviewer and motionReviewer identifiers,
+  motionGate with verdict "accepted" and evidence containing path and sha256
+  of the reviewed sequence. For scenery specify preparation "native" or
+  "prepareScenePixels" and include the isolated edge comparison.
+- views contain distinct desktop 1×, desktop 2× and mobile 1.5× captures.
+  Each view has mobile (boolean), camera (zoom, width, height from game data),
+  capture (path and sha256), and draws. Each draw has asset (source path),
+  crop [x,y,width,height] in source pixels, dest [width,height] in native
+  raster pixels after canvas transforms, and smoothing false. Include every
+  use. For prepared scenery measure the cached plane's final blit. Keep the
+  original preparation trace separately. See tests/build/art-check.test.js
+  for structural tests and tests/browser/art-trace.mjs for direct image draws.
+
+The frozen 9a40dd0 list permits unchanged historical bytes only. Never extend it.
+The release check validates supplied records and hashes. It cannot establish
+that every state appeared, detect a renderer-only regression or judge quality.
+Run the affected browser scenes again after renderer changes. For Pattern
+Nursery run npm run art:nursery with Playwright and Chrome available. This
+strict diagnostic samples the arrival look-up view, including the built phone
+version, and exits nonzero on mismatches. Supplement it with all moving states,
+offscreen blits and each chamber before signing off.

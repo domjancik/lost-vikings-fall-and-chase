@@ -31,3 +31,37 @@ This supersedes only the sapphire parent verdict above.
 **Aesthetic gate — accepted.** Compared with `assets/alehall135/globe-native-review.png` (288×288, four poses), the upper-left reflection, dark interior and low studded foot give the same impression of depth. Replacing the saturated blue facets makes the crossing light paths and central mechanism easier to distinguish.
 
 After review the orb, base and connections moved down 28 world units. The updated 2× look-up capture clears the HUD. The browser regression also verifies magnification of a moving stripe on both sides of the lens and unchanged pixels outside it.
+
+## Reopened after the draw audit at 9a40dd0
+
+**Source gate failed for the shared kit and transformation set. Runtime gate
+failed for the level.** The glass review does not cover adjacent machinery.
+The previous approval is insufficient for using this level as an art reference.
+
+The shortfall is traceable to asset decisions. Freight used dedicated machine
+and cart budgets and excluded rejected cells. Here tools/art/prepare-nursery.py
+fits isolated alpha bounds into standard cells. The renderer resizes again.
+The replacement forms2 prompt asked for extremely low resolution NES art and
+eight colours per character. That changed the material treatment along with
+the density. A shared 32-pixel box leaves less body room when tools extend.
+Diver widths are 22, 20, 19 and 32 with 382, 360, 354 and 431 opaque pixels.
+Equipment contributes to those counts. Compare torso masks before inferring
+the amount of body shrinkage.
+
+The arrival camera audit found 29 distinct draw mismatches across scales,
+including repeated uses. These are effective native samples at 1×.
+
+| Use | Input | Draw | Consequence |
+|---|---|---|---|
+| Press | 48×48 | 51×63 | Vertical stretch |
+| Cart | 48×48 | 57×34 | Flatter silhouette |
+| Gear | 48×48 | 102×102, 38×38, 22×22, 19×19 | Mixed densities |
+| Joint | 48×48 | 20×20 or 19×19 | Unequal sample intervals even though square |
+| Field | 760×504 | 420×278 | Direct reduction bypasses scene preparation |
+| Hall | 1774×887 | 910×455 | Same bypass |
+
+Smoothing was off. The Grapplink fringe needs an isolated source comparison
+before blaming adjacent atlas cells. Compare source, isolated crop and
+contrast-aware prepared raster under motion. Reopen the kit with dedicated
+sizes, fixed registration and a separate motion review for press and cart.
+The trace diagnoses risk. It does not prove which frame causes every glitch.

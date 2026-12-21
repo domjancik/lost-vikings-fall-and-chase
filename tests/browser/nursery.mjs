@@ -1,3 +1,4 @@
+import {traceArtwork} from './art-trace.mjs';
 import {reviewNavigate} from './review-skin.mjs';
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
@@ -14,6 +15,8 @@ try{
  const page=await browser.newPage(phone?{viewport:{width:844,height:390},isMobile:true,hasTouch:true}:{viewport:{width:1280,height:720}});
  page.setDefaultTimeout(9000);
  page.on('pageerror',e=>{if(!errors.length)console.log(e);errors.push(String(e));});
+ const audit=process.argv.includes('--art');
+ if(audit)await traceArtwork(page,'/assets/nursery/');
  await reviewNavigate(page,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
  await page.locator('#start-picker .level-card[data-round="12"]').click();
  await page.waitForFunction(()=>document.querySelector('#game').dataset.transition==='idle'&&JSON.parse(document.querySelector('#game').dataset.cycleArt||'{}').ready);
@@ -24,7 +27,27 @@ try{
   await page.screenshot({path});
   fs.writeFileSync(path+'.camera.json',JSON.stringify(cam));
  };
- if(process.argv.includes('--fields')){
+ if(audit){
+  const scales=new Set();
+  for(let i=0;i<(phone?1:3);i++){
+   await page.evaluate(()=>window.resetArtDraws());
+   await page.keyboard.down('ArrowUp');
+   await page.waitForTimeout(600);
+   await shot('audit');
+   const {zoom,draws}=await page.evaluate(()=>({
+    zoom:JSON.parse(document.querySelector('#game').dataset.camera).zoom,draws:window.readArtDraws()
+   }));
+   assert.ok(!scales.has(zoom));scales.add(zoom);
+   assert.ok(draws.some(d=>d.asset.endsWith('kit.png')));
+   fs.writeFileSync('output/nursery/'+(phone?'phone-':'')+'draws-'+zoom+'.json',JSON.stringify(draws,null,2));
+   if(!phone){
+    await page.locator('#zoom').click();
+    await page.waitForFunction(z=>JSON.parse(document.querySelector('#game').dataset.camera).zoom!==z,zoom);
+   }
+  }
+  await page.keyboard.up('ArrowUp');
+  assert.deepEqual(errors,[]);
+ }else if(process.argv.includes('--fields')){
   const checks=await page.evaluate(async built=>{
    const {crossing,refractBorders,contours}=await import(built?'/nursery-field-optics.js':'/src/levels/nursery/field-optics.js');
    const canvas=document.createElement('canvas');

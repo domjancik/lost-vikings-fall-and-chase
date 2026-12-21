@@ -11,7 +11,10 @@ export async function reviewNavigate(page,url,...options){
    const game=page.locator('#game');let evidence={skin:REVIEW_SKIN,sheets:REVIEW_SHEETS,url:page.url(),viewport:page.viewportSize()};
    if(await game.count()){
     await page.waitForFunction(()=>{const c=document.querySelector('#game');return !c?.dataset.heroes||JSON.parse(c.dataset.heroArt||'{}').ready;});
-    const heroes=await game.evaluate(c=>JSON.parse(c.dataset.heroes||'[]'));
+    const {heroes,camera,round}=await game.evaluate(c=>({
+     heroes:JSON.parse(c.dataset.heroes||'[]'),camera:JSON.parse(c.dataset.camera||'null'),round:c.dataset.round
+    }));
+    evidence.camera=camera;evidence.round=round;
     if(heroes.length&&heroes.some(h=>h.skin!=='imagegen90'))throw Error('Review screenshot has a mixed/legacy Viking set');
     evidence={...evidence,resolvedHeroes:heroes.map(h=>({id:h.id,skin:h.skin})),ready:true};
    }

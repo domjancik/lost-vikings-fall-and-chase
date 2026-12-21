@@ -29,3 +29,12 @@ For environment layers and camera-relative scenery, apply
 For level concepts, story/worldbuilding and cooperative puzzle work, apply
 [cooperative-world-design](skills/cooperative-world-design/SKILL.md).
 The existing native-sprite-art skill also defines the preferred pixel-art quality.
+
+## Art handoff
+
+Before commissioning a level, list every prop, terrain joint, actor and plane
+with actual native draw sizes by state. Assign an owner for raw art, runtime
+integration and independent review. Approve one playable vertical slice before
+expanding the set. Follow the [per-asset check](docs/standards/VISUAL-REVIEW-GATE.md#per-asset-check).
+A concept, a passing puzzle test or a single approved prop cannot sign off its neighbours.
+Repeat runtime review for render-only changes even when image bytes stay fixed.

@@ -144,3 +144,7 @@ Keep the prompt, exact guide, raw result, cell map and reproducible extraction s
 4. Stop at one playable example. Submit raw, processed and actual draw evidence
    to the [per-asset check](../../docs/standards/VISUAL-REVIEW-GATE.md#per-asset-check).
    Record rejected variants alongside the accepted source and prompt.
+
+## Environment continuity
+
+Use Ember Freight and Inside the Clockwork as campaign comparators for material detail, contrast and pixel pitch. A different setting or transformation may change the palette and motifs while retaining this rendering system. Follow grounded-parallax before commissioning. Separate camera planes, supporting architecture, terrain finishes and moving components at source. A full composition is a reference only. Inspect raw and prepared layers independently and in motion through openings before approval.

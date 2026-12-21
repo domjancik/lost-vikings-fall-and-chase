@@ -368,3 +368,7 @@ Nursery run npm run art:nursery with Playwright and Chrome available. This
 strict diagnostic samples the arrival look-up view, including the built phone
 version, and exits nonzero on mismatches. Supplement it with all moving states,
 offscreen blits and each chamber before signing off.
+
+## Layer separation gate for every campaign slice
+
+Reject a flattened environment even if a still looks finished. Compare the scene to Ember Freight and Inside the Clockwork at equal zoom. Inspect the source and native planes alone. Record draws for independent far and middle scenery, world-locked architecture, terrain, local trim, mechanisms and actors. Check horizontal travel, vertical ascent and reversal with the latest skin at 1×, 2× and phone scale. Verify distinct displacement, complete coverage, grounded pillars, anchored sockets, clear interactions and intentional foreground occlusion. Check both edges of transformation regions. Fail if precomposed gameplay art replaces any of these systems or a fallback reintroduces it.

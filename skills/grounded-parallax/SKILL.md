@@ -65,3 +65,9 @@ or author at native size. Draw the result 1:1. Disabling smoothing alone cannot
 remove a baked fringe or stop uneven decimation. Trace the preparation and
 final blit separately, including offscreen canvases. Check both scroll axes
 and stationary camera limits at 1×, 1.5× phone and 2×.
+
+## Required scene separation
+
+Write a depth plan before commissioning a scene. Specify each layer's native dimensions, alpha openings, camera response, overscan, registration and occlusion order. Generate an uninterrupted distant landscape and a separate transparent middle silhouette with complete foundations. Check the view through holes in the middle layer. Use different horizontal and vertical camera responses. Keep structural sockets and walkable surfaces in world space. Render terrain with the shared terrain system and attach separate local surface finishes and foreground trim. Keep operating parts independent. A composite concept can guide placement. Reject a runtime painting containing the landscape, platforms and foreground together.
+
+Review each plane alone and together at the camera extremes, during a climb and reversal, and across realm boundaries. Include a full level preview. Keep the same native detail pitch and avoid stretching to hide gaps.

@@ -3,6 +3,12 @@ import {ladderAtHero} from '../../core/ladder-context.js';
 import {startBash} from '../../core/bash.js';
 import {snapPixel} from '../../render/pixel-grid.js';
 
+// Camera compensation in world units. Only detached scenery travels.
+export function orchardLayers({x,y}){
+ const offset=(u,v)=>({x:snapPixel(x*u),y:snapPixel(y*v)});
+ return {far:offset(.8,.62),middle:offset(.34,.16)};
+}
+
 export const orchardForms=[['TUMBLE','DROP'],['SLASH','SLASH'],['DIG','DIG']];
 export const deck=794, axle={x:628,y:550}, ladder={x:254,top:152,bottom:deck};
 export const orchardLevel={

@@ -4,9 +4,9 @@ import fs from 'node:fs';
 import {PNG} from 'pngjs';
 import {prepareScenePixels} from '../../src/render/scene-resolution.js';
 fs.mkdirSync('assets/orchard',{recursive:true});
-for(const [id,w,h] of [['stage',836,470],['native-wheel',512,512],['native-poses',324,243],['native-parts',320,213]]){
+for(const [id,w,h] of [['valley',836,470],['aqueduct',836,470],['masonry',836,470],['native-wheel',512,512],['native-poses',324,243],['native-parts',320,213]]){
  const raw=PNG.sync.read(fs.readFileSync('assets/concepts/orchard/'+id+'.png'));
- const data=Buffer.from(prepareScenePixels(raw.data,raw.width,raw.height,w,h,{preserveAlpha:id!=='stage'}));
+ const data=Buffer.from(prepareScenePixels(raw.data,raw.width,raw.height,w,h,{preserveAlpha:id!=='valley'}));
  // The climb row was drawn on a coarser pitch than the machinery.
  // Keep its eight cells together on the same ~30-pixel body grid as the walk.
  if(id==='native-parts'){
@@ -17,6 +17,12 @@ for(const [id,w,h] of [['stage',836,470],['native-wheel',512,512],['native-poses
  for(let i=3;i<data.length;i+=4)data[i]=data[i]<125?0:255;
  fs.writeFileSync('assets/orchard/'+id+'.png',PNG.sync.write({width:w,height:h,data}));
 }
+
+// Isolate the hanging garden below the walkable lip. No sky or stage
+// architecture from the composition study is part of this foreground crop.
+const study=PNG.sync.read(fs.readFileSync('assets/concepts/orchard/stage.png'));
+const garden=prepareScenePixels(study.data,study.width,study.height,836,470).subarray(399*836*4);
+fs.writeFileSync('assets/orchard/garden.png',PNG.sync.write({width:836,height:71,data:Buffer.from(garden)}));
 
 // Pack only the two visible vault margins. Each row follows the gameplay
 // contour exactly. Sample the whole plate before cropping to avoid edge bleed.

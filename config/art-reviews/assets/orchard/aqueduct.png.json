@@ -1,0 +1,311 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "677df119dda4aa6a4116c2a504dfbc6fd394594cf75424f1adeba744e055107b",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/orchard/aqueduct.png",
+    "sha256": "e6fee1606fe7db183d266eb316fbee894c3c7bea7d42d0efab4aa0ca902e3f11"
+  },
+  "prompt": {
+    "path": "assets/concepts/orchard/aqueduct.txt",
+    "sha256": "ca61ceae7e7592d6ecf46c70389d2610f429b0ffe06b3bdb42734c324b4889e8"
+  },
+  "comparison": "Compared to the earlier Orchard stage at matching pitch. Separate mountain and mill planes retain the waterfall detail through open masonry.",
+  "artReviewer": "campaign_art",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "The middle silhouette preserves mill windows, trees and openings under the bridge."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Entry, dig1 and restored checked at all three scales. Fixed feet and both vault boundaries meet the walkway. Differential X and Y displacement verified in play."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "The pale stone walkway and hanging fruit preserve the warm garden against the cool vault. Mill and valley stay distinct behind the wheel."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 150,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/layers-entry-1.png",
+        "sha256": "478cd82f91891eeddf126f2a6484cefdc5a4191a89f9715acae299da9bd2438b"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/aqueduct.png",
+          "crop": [
+            0,
+            0,
+            836,
+            470
+          ],
+          "dest": [
+            836,
+            470
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/layers-dig1-1.png",
+        "sha256": "00feccb6db784efe543fdeff9b325fe7946bf92a33a1ccb3efa6fb0f8c2d94f9"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/aqueduct.png",
+          "crop": [
+            0,
+            0,
+            836,
+            470
+          ],
+          "dest": [
+            836,
+            470
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 268,
+        "y": 150,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/layers-restored-1.png",
+        "sha256": "5c29983c96c890ec7b5c314ce827e795f2fc089db9bbe65f563bb07bf20b7711"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/aqueduct.png",
+          "crop": [
+            0,
+            0,
+            836,
+            470
+          ],
+          "dest": [
+            836,
+            470
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 412,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/layers-entry-1.5.png",
+        "sha256": "1d7633987af050321b2c9a32d0b5fdd51d5b1d2432a154382fe0344ea1cabac5"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/aqueduct.png",
+          "crop": [
+            0,
+            0,
+            836,
+            470
+          ],
+          "dest": [
+            836,
+            470
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/layers-dig1-1.5.png",
+        "sha256": "9649683e64ecced6a0ad0d8d0f2edeb15c97236110082221a044a9bed88c36a3"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/aqueduct.png",
+          "crop": [
+            0,
+            0,
+            836,
+            470
+          ],
+          "dest": [
+            836,
+            470
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 532,
+        "y": 412,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/layers-restored-1.5.png",
+        "sha256": "8086e3df8ce8618a605e788a1a37bf92b1243eee06e91e27aae42772b0fca385"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/aqueduct.png",
+          "crop": [
+            0,
+            0,
+            836,
+            470
+          ],
+          "dest": [
+            836,
+            470
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 544,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/layers-entry-2.png",
+        "sha256": "ac4d860b4249a0c133c07bbcc5d09da7196f83e2dd9408189ebe6add8de0de68"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/aqueduct.png",
+          "crop": [
+            0,
+            0,
+            836,
+            470
+          ],
+          "dest": [
+            836,
+            470
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/layers-dig1-2.png",
+        "sha256": "e2b1d85cf6f9682a15818f9cecb3e6c2d95759666d34a3b873f672203ef87bd5"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/aqueduct.png",
+          "crop": [
+            0,
+            0,
+            836,
+            470
+          ],
+          "dest": [
+            836,
+            470
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 970,
+        "y": 544,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/layers-restored-2.png",
+        "sha256": "562537639935e1684bbd57324b567f0014eaa7fa0408eecd9b2b4195cd3fe517"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/aqueduct.png",
+          "crop": [
+            0,
+            0,
+            836,
+            470
+          ],
+          "dest": [
+            836,
+            470
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

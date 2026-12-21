@@ -6,8 +6,38 @@ import {cycleLevels} from '../../src/campaigns/machines/cycle-campaign.js';
 import {selectHudHero} from '../../src/app/controls.js';
 import {PNG} from 'pngjs';
 import {readFileSync} from 'node:fs';
-import {scoop,deck,orchardRows} from '../../src/levels/orchard/campaign.js';
+import {scoop,deck,orchardRows,orchardLayers} from '../../src/levels/orchard/campaign.js';
 import {objective} from '../../src/core/interactions.js';
+test('Orchard scenery covers the camera and keeps supports independently grounded',()=>{
+ const file=name=>readFileSync(new URL('../../'+name,import.meta.url));
+ const manifest=JSON.parse(file('config/release-manifest.json'));
+ const assets=JSON.stringify(manifest);
+ assert.ok(!assets.includes('assets/orchard/stage.png'));
+ for(const id of ['valley','aqueduct','masonry','garden']){
+  const path='assets/orchard/'+id+'.png';
+  assert.ok(assets.includes(path));
+  const {width,height,data}=PNG.sync.read(file(path));
+  assert.deepEqual([width,height],[836,id==='garden'?71:470]);
+  const alpha=data.filter((_,i)=>i%4===3);
+  if(id==='masonry'||id==='aqueduct'){
+   assert.ok(alpha.includes(0)&&alpha.includes(255));
+   if(id==='masonry')for(const x of [100,178,530,702])
+    assert.equal(alpha[394*width+x],255,'foundation at '+x);
+  }else assert.ok(alpha.every(a=>a===255));
+ }
+ for(const [w,h] of [[1672,940],[1404,790],[702,396],[1140,528]]){
+  for(const x of [0,1672-w])for(const y of [0,940-h]){
+   const {far,middle}=orchardLayers({x,y});
+   for(const p of [far,middle]){
+    assert.ok(p.x<=x&&p.y<=y&&p.x+1672>=x+w&&p.y+940>=y+h);
+    assert.ok(p.x%2===0&&p.y%2===0);
+   }
+   if(x)assert.ok(far.x>middle.x&&middle.x>0);
+   if(y)assert.ok(far.y>middle.y&&middle.y>0);
+  }
+ }
+});
+
 function game(){
  const s=createState(13,'cycle'),m=s.machine;
  const select=i=>selectHudHero(s,i);

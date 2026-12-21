@@ -1,11 +1,12 @@
 import {loadImage} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {crossContour} from '../nursery/field-optics.js';
-import {deck,axle,ladder,orchardRows,scoop,streamX} from './campaign.js';
-const [stage,wheel,poses,parts]=['stage','native-wheel','native-poses','native-parts'].map(n=>loadImage('assets/orchard/'+n+'.png'));
+import {drawTerrain,terrainReady} from '../../render/terrain-render.js';
+import {orchardLayers,deck,axle,ladder,orchardRows,scoop,streamX} from './campaign.js';
+const [valley,aqueduct,masonry,garden,wheel,poses,parts]=['valley','aqueduct','masonry','garden','native-wheel','native-poses','native-parts'].map(n=>loadImage('assets/orchard/'+n+'.png'));
 const vault=loadImage('assets/orchard/vault.png');
 const rails=loadImage('assets/platform56/ladder.png');
-const ready=()=>[stage,vault,wheel,poses,parts,rails].every(i=>i.complete&&i.naturalWidth);
+const ready=()=>terrainReady()&&[valley,aqueduct,masonry,garden,vault,wheel,poses,parts,rails].every(i=>i.complete&&i.naturalWidth);
 function crop(c,im,x,y,w,h,u,v){
  c.drawImage(im,x,y,w,h,q(u),q(v),2*w,2*h);
 }
@@ -142,10 +143,28 @@ function gate(c,s){
 export function drawOrchard(c,s,camera,view,text){
  if(!ready())return {ready:false};
  const m=s.machine;
- c.drawImage(stage,0,0,1672,940);
+ const layers=orchardLayers(camera);
+ c.drawImage(valley,layers.far.x,layers.far.y,1672,940);
+ c.drawImage(aqueduct,layers.middle.x,layers.middle.y,1672,940);
+ // Last solid foundation row is 394, with a one-pixel buried foot.
+ crop(c,masonry,0,0,836,395,0,deck-790);
  const margin=vault.naturalWidth/2;
- crop(c,vault,0,0,margin,470,0,0);
- crop(c,vault,margin,0,margin,470,1672-margin*2,0);
+ crop(c,vault,0,0,margin,deck/2,0,0);
+ crop(c,vault,margin,0,margin,deck/2,1672-margin*2,0);
+ // One continuous collision lip. Clip only the finish, so no end caps
+ // appear in the walkway where the two materials meet.
+ drawTerrain(c,{campaign:'story',round:0},0,deck,1672,146);
+ c.drawImage(garden,0,deck+4,1672,142);
+ c.save();c.beginPath();
+ for(let i=deck/2;i<470;i++){
+  const [y,left,right]=orchardRows[i];
+  c.rect(0,y,left,2);c.rect(right,y,1672-right,2);
+ }
+ c.clip();
+ drawTerrain(c,{campaign:'story',round:1},0,deck,1672,146);
+ crop(c,vault,0,399,margin,71,0,deck+4);
+ crop(c,vault,margin,399,margin,71,1672-margin*2,deck+4);
+ c.restore();
  c.save();c.beginPath();c.rect(0,0,1672,deck);c.clip();
  // Oak trestle seated on the deck, braced behind the moving spokes.
  for(const sign of [-1,1]){
@@ -177,5 +196,5 @@ export function drawOrchard(c,s,camera,view,text){
   text('JUMP',h.x,h.y-50,'#ffef9c',14);
  if(m.bell!=='tree'&&Math.abs(h.x-1062)<88&&h.y===750&&(!m.wind||m.bell==='held')&&!s.power)
   text(m.bell==='held'?'USE · HANG BELL':'USE · RING',1062,540,'#ffef9c',14);
- return {ready:true,forms:s.heroes.map(h=>h.form),dig:m.dig,gate:m.gate,bell:m.bell,ride:s.heroes[0].scoop};
+ return {ready:true,layers,forms:s.heroes.map(h=>h.form),dig:m.dig,gate:m.gate,bell:m.bell,ride:s.heroes[0].scoop};
 }

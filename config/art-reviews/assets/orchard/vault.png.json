@@ -13,19 +13,19 @@
     "path": "assets/concepts/orchard/vault.txt",
     "sha256": "352cc26359a6ee47fe82bf6f2b9de53dcbef5caa90528975f762b65bdc0cafd9"
   },
-  "comparison": "Orchard plate and vault compared at shared deck height. Steel and cyan light distinguish the untransformed side from the warm masonry and foliage.",
+  "comparison": "Compared to the earlier Orchard stage at matching pitch. Separate mountain and mill planes retain the waterfall detail through open masonry.",
   "artReviewer": "campaign_art",
   "sourceGate": {
     "verdict": "accepted",
-    "findings": "Brass fittings, steel ribs and cyan conduits retain clusters at the 836 by 470 scene grid."
+    "findings": "Packed brass and cyan margins retain steel ribs and fittings above and below the shared deck."
   },
   "runtimeGate": {
     "verdict": "accepted",
-    "findings": "Both 112-pixel margins align at entry, reversal and the open arch across all three scales. Edge coverage matches every transformation row."
+    "findings": "Entry, dig1 and restored checked at all three scales. Fixed feet and both vault boundaries meet the walkway. Differential X and Y displacement verified in play."
   },
   "aestheticGate": {
     "verdict": "accepted",
-    "findings": "The two environments share the walkway and aperture without visible gaps or colour bleed."
+    "findings": "The pale stone walkway and hanging fruit preserve the warm garden against the cool vault. Mill and valley stay distinct behind the wheel."
   },
   "views": [
     {
@@ -39,8 +39,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/orchard/vault-entry-1.png",
-        "sha256": "b21f4fe110f182c1cbe4dacd42766c7341d93fce0ad8155967e6dd70c8470248"
+        "path": "config/art-reviews/assets/orchard/layers-entry-1.png",
+        "sha256": "478cd82f91891eeddf126f2a6484cefdc5a4191a89f9715acae299da9bd2438b"
       },
       "draws": [
         {
@@ -49,11 +49,11 @@
             0,
             0,
             112,
-            470
+            397
           ],
           "dest": [
             112,
-            470
+            397
           ],
           "smoothing": false
         },
@@ -63,11 +63,112 @@
             112,
             0,
             112,
-            470
+            397
           ],
           "dest": [
             112,
-            470
+            397
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            0,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            112,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/layers-dig1-1.png",
+        "sha256": "00feccb6db784efe543fdeff9b325fe7946bf92a33a1ccb3efa6fb0f8c2d94f9"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            0,
+            0,
+            112,
+            397
+          ],
+          "dest": [
+            112,
+            397
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            112,
+            0,
+            112,
+            397
+          ],
+          "dest": [
+            112,
+            397
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            0,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            112,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
           ],
           "smoothing": false
         }
@@ -84,8 +185,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/orchard/vault-restored-1.png",
-        "sha256": "94804e6679395da37203873054ea17f8d1a98a39b34998c2aa60f08a75895ed2"
+        "path": "config/art-reviews/assets/orchard/layers-restored-1.png",
+        "sha256": "5c29983c96c890ec7b5c314ce827e795f2fc089db9bbe65f563bb07bf20b7711"
       },
       "draws": [
         {
@@ -94,11 +195,11 @@
             0,
             0,
             112,
-            470
+            397
           ],
           "dest": [
             112,
-            470
+            397
           ],
           "smoothing": false
         },
@@ -108,11 +209,39 @@
             112,
             0,
             112,
-            470
+            397
           ],
           "dest": [
             112,
-            470
+            397
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            0,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            112,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
           ],
           "smoothing": false
         }
@@ -129,8 +258,8 @@
       },
       "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/orchard/vault-entry-1.5.png",
-        "sha256": "7faea7b9ad85b44f69934143679df0a42b6af846d82afe3364d763598455fe24"
+        "path": "config/art-reviews/assets/orchard/layers-entry-1.5.png",
+        "sha256": "1d7633987af050321b2c9a32d0b5fdd51d5b1d2432a154382fe0344ea1cabac5"
       },
       "draws": [
         {
@@ -139,11 +268,11 @@
             0,
             0,
             112,
-            470
+            397
           ],
           "dest": [
             112,
-            470
+            397
           ],
           "smoothing": false
         },
@@ -153,11 +282,112 @@
             112,
             0,
             112,
-            470
+            397
           ],
           "dest": [
             112,
-            470
+            397
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            0,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            112,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/layers-dig1-1.5.png",
+        "sha256": "9649683e64ecced6a0ad0d8d0f2edeb15c97236110082221a044a9bed88c36a3"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            0,
+            0,
+            112,
+            397
+          ],
+          "dest": [
+            112,
+            397
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            112,
+            0,
+            112,
+            397
+          ],
+          "dest": [
+            112,
+            397
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            0,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            112,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
           ],
           "smoothing": false
         }
@@ -174,8 +404,8 @@
       },
       "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/orchard/vault-restored-1.5.png",
-        "sha256": "960e41b42a7f3e6fd94cb56b64de5eaa3b3154ec72fea79d4fb4a00efeaa8aa9"
+        "path": "config/art-reviews/assets/orchard/layers-restored-1.5.png",
+        "sha256": "8086e3df8ce8618a605e788a1a37bf92b1243eee06e91e27aae42772b0fca385"
       },
       "draws": [
         {
@@ -184,11 +414,11 @@
             0,
             0,
             112,
-            470
+            397
           ],
           "dest": [
             112,
-            470
+            397
           ],
           "smoothing": false
         },
@@ -198,11 +428,39 @@
             112,
             0,
             112,
-            470
+            397
           ],
           "dest": [
             112,
-            470
+            397
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            0,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            112,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
           ],
           "smoothing": false
         }
@@ -219,8 +477,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/orchard/vault-entry-2.png",
-        "sha256": "a0ced8f15c34a45f911be3814eb1d3cc237b6cbf01214f50ee3bc07fb5e29960"
+        "path": "config/art-reviews/assets/orchard/layers-entry-2.png",
+        "sha256": "ac4d860b4249a0c133c07bbcc5d09da7196f83e2dd9408189ebe6add8de0de68"
       },
       "draws": [
         {
@@ -229,11 +487,11 @@
             0,
             0,
             112,
-            470
+            397
           ],
           "dest": [
             112,
-            470
+            397
           ],
           "smoothing": false
         },
@@ -243,11 +501,112 @@
             112,
             0,
             112,
-            470
+            397
           ],
           "dest": [
             112,
-            470
+            397
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            0,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            112,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/layers-dig1-2.png",
+        "sha256": "e2b1d85cf6f9682a15818f9cecb3e6c2d95759666d34a3b873f672203ef87bd5"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            0,
+            0,
+            112,
+            397
+          ],
+          "dest": [
+            112,
+            397
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            112,
+            0,
+            112,
+            397
+          ],
+          "dest": [
+            112,
+            397
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            0,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            112,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
           ],
           "smoothing": false
         }
@@ -264,8 +623,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/orchard/vault-restored-2.png",
-        "sha256": "167d9989af67ad3e0700b11909a9b4c6237a826125fb936489823a85260c3f76"
+        "path": "config/art-reviews/assets/orchard/layers-restored-2.png",
+        "sha256": "562537639935e1684bbd57324b567f0014eaa7fa0408eecd9b2b4195cd3fe517"
       },
       "draws": [
         {
@@ -274,11 +633,11 @@
             0,
             0,
             112,
-            470
+            397
           ],
           "dest": [
             112,
-            470
+            397
           ],
           "smoothing": false
         },
@@ -288,11 +647,39 @@
             112,
             0,
             112,
-            470
+            397
           ],
           "dest": [
             112,
-            470
+            397
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            0,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/vault.png",
+          "crop": [
+            112,
+            399,
+            112,
+            71
+          ],
+          "dest": [
+            112,
+            71
           ],
           "smoothing": false
         }

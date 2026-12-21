@@ -52,6 +52,8 @@ try{
   await tap(p.locator('#zoom'));await wait(210);
  }
  await p.evaluate(()=>window.resetArtDraws());await wait(460);await shot('entry');
+ const layers=()=>p.locator('#game').evaluate(c=>JSON.parse(c.dataset.cycleArt).layers);
+ const start=await layers();
  assert.deepEqual((await state()).h.map(h=>h.form),[-1,-1,-1]);
  await walk(2,171);await shot('cross');
  await walk(2,252);await shot('lemming');
@@ -60,6 +62,8 @@ try{
  await walk(2,252);
  await hold('up',s=>s.h[2].y<450);await shot('ladder');
  await hold('up',s=>s.h[2].y===108);await walk(2,322);
+ const high=await layers();
+ assert.ok(start.far.y-high.far.y>start.middle.y-high.middle.y&&start.middle.y>high.middle.y);
  for(let i=1;i<=3;i++){
   await key('primary');await until(s=>s.m.dig===i);await shot('dig'+i);await wait(250);
  }
@@ -79,7 +83,10 @@ try{
   await select(0);await key('interact');await until(s=>s.m.wind>0);
  }
  await until(s=>s.m.gate===1);await shot('open');
- await walk(1,1558);await shot('restored');assert.equal((await state()).h[1].form,-1);
+ await walk(1,1558);await shot('restored');
+ const end=await layers();
+ assert.ok(end.far.x-start.far.x>end.middle.x-start.middle.x&&end.middle.x>start.middle.x);
+ assert.equal((await state()).h[1].form,-1);
  await walk(0,1540);await walk(2,254);await hold('down',s=>s.h[2].y===750);
  await walk(2,1580);await until(s=>s.won);await shot('won');assert.deepEqual((await state()).h.map(h=>h.form),[-1,-1,-1]);
  fs.writeFileSync(dir+'draws.json',JSON.stringify(await p.evaluate(()=>window.readArtDraws()),null,2));

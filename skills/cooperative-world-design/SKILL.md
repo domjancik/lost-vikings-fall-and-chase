@@ -76,3 +76,7 @@ clearance or momentum. Demonstrate the rule with a safe first interaction.
 Storyboard an object crossing the field, partial activation, retreat and
 recovery. Review the moving pilot with all three visible before multiplying
 costumes. Keep regional palettes distinct under the same material lighting.
+
+## Depth plan for the first playable build
+
+Include a pass diagram in the puzzle brief. Mark inert distance, middle scenery, mounted architecture, terrain contacts, interactive parts, actors and foreground occluders. Identify what moves with the camera, what grounds the puzzle and which silhouettes must stay readable during each handoff. Use the campaign engine and shared renderers from the start. Reject a single illustrated playfield even for a short slice. Apply grounded-parallax before art production.

@@ -65,8 +65,9 @@ try{
    await page.waitForTimeout(450);
    const {data,frames}=await page.evaluate(()=>{
     const {s,draw,tick}=ladderReview(),h=s.heroes[s.active],game=document.querySelector('#game');
-    const board=document.createElement('canvas');board.width=13*84;board.height=3*128;
+    const board=document.createElement('canvas');const z=JSON.parse(game.dataset.camera).zoom;board.width=13*84*z;board.height=3*128*z;
     const ctx=board.getContext('2d'),frames=[];
+    ctx.imageSmoothingEnabled=false;ctx.scale(z,z);
     function capture(stage,index){
      window.climbTrace=[];window.rungs=[];draw();
      const d=game.dataset,camera=JSON.parse(d.camera),pose=JSON.parse(d.animations)[h.id];
@@ -91,7 +92,7 @@ try{
    if(!baseline){
     assert.equal(changes,0,'a stopped grip changed');
     assert.equal(mismatch,0,'reversing changed the pose at the same height');
-    const sheet=source('assets/vikings168/'+label.split('-')[0]+'-climb.png');
+    const sheet=source('assets/vikings'+(id===2?170:168)+'/'+label.split('-')[0]+'-climb.png');
     const phases=new Set();
     for(const f of frames){
      const phase=((f.y+44-380-rungTop*2)/2%26+26)%26;
@@ -100,7 +101,7 @@ try{
      assert.ok(file,'missing actual ladder sheet draw');
      assert.deepEqual([w,h,dw,dh,scaleX,scaleY],[80,80,160,160,.5,.5]);
      assert.equal(sy/80*8+sx/80,phase+(up?32:0));
-     const left=phase<11||phase>=24,bootX=left?44:35,palmX=left?33:46,offset=phase%13>=11?13:0;
+     const left=phase<11||phase>=24,bootX=left?44:35,palmX=up?47:left?33:46,offset=phase%13>=11?13:0;
      assert.deepEqual(f.contacts,{cell:phase+(up?32:0),handX:palmX,handY:46-phase%13+offset,bootX,sole:70-phase%13+offset});
      for(const [part,x,y] of [['boot',bootX,70-phase%13+offset],['palm',palmX,46-phase%13+offset]]){
       const actualX=tx+dx*scaleX+x,actualY=ty+dy*scaleY+y;
@@ -117,7 +118,7 @@ try{
   }
   assert.deepEqual(errors,[]);
   if(!baseline)for(const hero of ['erik','baleog','olaf'])for(const kind of ['native','climb']){
-   const path='assets/vikings168/'+hero+'-'+kind+'.png';
+   const path='assets/vikings'+(hero==='olaf'&&kind==='climb'?170:168)+'/'+hero+'-'+kind+'.png';
    assert.equal(sheets['/'+path],createHash('sha256').update(fs.readFileSync(path)).digest('hex'));
   }
   fs.writeFileSync(out+'/'+name+'.json',JSON.stringify({sheets,records,errors},null,2));

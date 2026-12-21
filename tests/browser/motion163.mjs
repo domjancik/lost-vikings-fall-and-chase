@@ -14,7 +14,7 @@ for(const [name,width,height,zoom] of [['1x',1440,900,1],['2x',1440,900,2],['mob
  if(process.argv[3]&&!process.argv[3].includes(name))continue; const page=await browser.newPage({viewport:{width,height},isMobile:name==='mobile',hasTouch:name==='mobile'});
  const errors=[],sheets={};
  page.on('pageerror',e=>errors.push(String(e)));
- page.on('response',async r=>{const url=new URL(r.url()).pathname;if(url.endsWith("/bow-walk.png")||/\/(erik|olaf|baleog)-native.png/.test(url))sheets[url]=createHash('sha256').update(await r.body()).digest('hex');});
+ page.on('response',async r=>{const url=new URL(r.url()).pathname;if(url.endsWith("/rest.png")||url.endsWith("/bow-walk.png")||/\/(erik|olaf|baleog)-native.png/.test(url))sheets[url]=createHash('sha256').update(await r.body()).digest('hex');});
  await page.addInitScript(z=>{localStorage.setItem('last-call-zoom',String(z));localStorage.setItem('last-call-story-cards','off');localStorage.setItem('last-call-sound','off')},zoom);
  await page.route('**/src/app/game.js*',async route=>{
  const response=await route.fetch(),body=(await response.text()).replace('function loop(now){','function loop(now){if(window.lockGait){draw();requestAnimationFrame(loop);return;}');
@@ -25,6 +25,51 @@ for(const [name,width,height,zoom] of [['1x',1440,900,1],['2x',1440,900,2],['mob
  await page.waitForFunction(z=>{const d=document.querySelector('#game').dataset;return window.gait&&d.round==='3'&&d.transition==='idle'&&JSON.parse(d.heroArt||'{}').ready&&JSON.parse(d.cycleArt||'{}').ready&&JSON.parse(d.camera).zoom===z;},zoom,{timeout:25000}).catch(async e=>{console.log(errors,await page.evaluate(()=>{const d=document.querySelector('#game').dataset;return [d.round,d.transition,d.heroArt,d.cycleArt?.slice(0,180),d.camera]}));throw e});
  await page.evaluate(()=>{window.lockGait=true;const {s}=gait();s.active=1;for(const h of s.heroes)Object.assign(h,{x:160+h.id*94,prevX:160+h.id*94,y:756,prevY:756,ground:true,vy:0,land:0,turn:false});});
  await page.waitForTimeout(500);
+ if(process.argv.includes('--rest')){
+  const data=await page.evaluate(z=>{
+   const {s,draw}=gait(),game=document.querySelector('#game'),board=document.createElement('canvas');
+   board.width=8*96*z;board.height=4*112*z;
+   const ctx=board.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.scale(z,z);
+   for(let j=0;j<4;j++)for(let i=0;i<8;i++){
+    const h=s.heroes[Math.min(2,j)],up=j===3;
+    Object.assign(h,{vx:0,face:i<4?1:-1,shieldUp:up,shieldPose:up?1:.4,shield:h.id===2,
+     animTime:(4+i%4+.2-[0,1.4,2.8][h.id])/[2.7,2.2,2.4][h.id]});
+    draw();
+    const cam=JSON.parse(game.dataset.camera),p=JSON.parse(game.dataset.animations)[h.id];
+    if(p.pose!==(up?'overhead':'idle')||p.frame!==i%4)throw Error(JSON.stringify(p));
+    ctx.drawImage(game,h.x-cam.x-48,h.y-cam.y-56,96,112,i*96,j*112,96,112);
+   }
+   return board.toDataURL().split(',')[1];
+  },zoom);
+  const hash=sheets['/assets/vikings170/rest.png'];
+  assert.equal(hash,createHash('sha256').update(fs.readFileSync('assets/vikings170/rest.png')).digest('hex'));
+  fs.writeFileSync(out+'/'+name+'-rest.json',JSON.stringify({hash,zoom,sheets}));
+  fs.writeFileSync(out+'/'+name+'-rest.png',Buffer.from(data,'base64'));
+  const rider=await page.evaluate(async z=>{
+   const {cycleStep}=await import('/src/campaigns/machines/cycle-campaign.js');
+   const {s,draw}=gait(),game=document.querySelector('#game'),[e,b,o]=s.heroes;
+   Object.assign(o,{x:254,prevX:254,face:1});s.active=2;
+   Object.assign(b,{x:100,prevX:100});
+   Object.assign(e,{x:254,prevX:254,y:o.y-80,prevY:o.y-80,support:2});
+   const board=document.createElement('canvas');board.width=4*96*z;board.height=192*z;
+   const g=board.getContext('2d');g.imageSmoothingEnabled=false;g.scale(z,z);
+   const seen=new Set();
+   for(let i=0;i<240;i++){
+    cycleStep(s,{},1/120);
+    if(e.support!==2||e.y+44!==o.y-36)throw Error('passenger slipped');
+    if(i%6)continue;
+    draw();
+    const cam=JSON.parse(game.dataset.camera),p=JSON.parse(game.dataset.animations)[2];
+    if(seen.has(p.frame)||p.pose!=='overhead')continue;
+    seen.add(p.frame);
+    g.drawImage(game,o.x-cam.x-48,o.y-cam.y-136,96,192,p.frame*96,0,96,192);
+   }
+   if(seen.size!==4)throw Error('incomplete overhead cycle');
+   return board.toDataURL().split(',')[1];
+  },zoom);
+  fs.writeFileSync(out+'/'+name+'-rider.png',Buffer.from(rider,'base64'));
+  assert.deepEqual(errors,[]);await page.close();continue;
+ }
  if(process.argv.includes('--bow-walk')){
   const result=await page.evaluate(async()=>{
    const {cycleStep}=await import('/src/campaigns/machines/cycle-campaign.js');

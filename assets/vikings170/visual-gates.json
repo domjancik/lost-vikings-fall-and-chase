@@ -1,0 +1,13 @@
+{
+  "reviewVersion": 2,
+  "sourceGate": "accepted",
+  "runtimeGate": "accepted",
+  "aestheticGate": "accepted",
+  "artReview": "accepted",
+  "motionReview": "accepted",
+  "hashes": {
+    "olaf-climb.png": "2c4bf539a52f5139e4b5bbcdd4271b6f281f5f7043c944b035c772b2080d12c0",
+    "rest.png": "f904b0f77e5088528e1940a279e1c34e20054288768045487fe7f2cb489c1dd8"
+  },
+  "evidence": ["guide.png", "raw.png", "1x-olaf-up.png", "2x-olaf-up.png", "mobile-olaf-up.png", "1x-rest.png", "2x-rest.png", "mobile-rest.png", "ladder.gif"]
+}

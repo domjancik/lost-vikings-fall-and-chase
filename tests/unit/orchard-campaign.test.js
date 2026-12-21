@@ -4,7 +4,9 @@ import {createState,step} from '../../src/core/engine.js';
 import {campaignNext,campaignOrder} from '../../src/campaigns/machines/cycle-order.js';
 import {cycleLevels} from '../../src/campaigns/machines/cycle-campaign.js';
 import {selectHudHero} from '../../src/app/controls.js';
-import {scoop,deck} from '../../src/levels/orchard/campaign.js';
+import {PNG} from 'pngjs';
+import {readFileSync} from 'node:fs';
+import {scoop,deck,orchardRows} from '../../src/levels/orchard/campaign.js';
 import {objective} from '../../src/core/interactions.js';
 function game(){
  const s=createState(13,'cycle'),m=s.machine;
@@ -71,4 +73,18 @@ test('Orchard • ordinary actions, expired ring, second pull and group completi
  walk(2,254);until(()=>s.heroes[2].y===750,{down:true});walk(2,1550);
  assert.equal(s.won,true);
  assert.deepEqual(s.heroes.map(h=>h.form),[-1,-1,-1]);
+});
+
+test('Orchard • machine hall coverage matches both transformation edges on every native row',()=>{
+ const {width,height,data}=PNG.sync.read(readFileSync(new URL('../../assets/orchard/vault.png',import.meta.url)));
+ const margin=width/2;
+ assert.equal(height*2,orchardRows.at(-1)[0]);
+ for(let y=0;y<height;y++){
+  const [,left,right]=orchardRows[y];
+  assert.ok(left<=margin*2&&1672-right<=margin*2);
+  for(let col=0;col<width;col++){
+   const x=2*(col<margin?col:836-width+col);
+   assert.equal(data[4*(y*width+col)+3],x<left||x>=right?255:0);
+  }
+ }
 });

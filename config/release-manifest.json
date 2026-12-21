@@ -748,6 +748,7 @@
   ],
   "assets": [
     "assets/orchard/stage.png",
+    "assets/orchard/vault.png",
     "assets/orchard/native-wheel.png",
     "assets/orchard/native-poses.png",
     "assets/orchard/native-parts.png",

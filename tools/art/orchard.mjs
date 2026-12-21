@@ -1,4 +1,5 @@
 // One scale per source. All crops and pivots are on the destination grid.
+import {orchardRows} from '../../src/levels/orchard/campaign.js';
 import fs from 'node:fs';
 import {PNG} from 'pngjs';
 import {prepareScenePixels} from '../../src/render/scene-resolution.js';
@@ -16,3 +17,18 @@ for(const [id,w,h] of [['stage',836,470],['native-wheel',512,512],['native-poses
  for(let i=3;i<data.length;i+=4)data[i]=data[i]<125?0:255;
  fs.writeFileSync('assets/orchard/'+id+'.png',PNG.sync.write({width:w,height:h,data}));
 }
+
+// Pack only the two visible vault margins. Each row follows the gameplay
+// contour exactly. Sample the whole plate before cropping to avoid edge bleed.
+const vault=PNG.sync.read(fs.readFileSync('assets/concepts/orchard/vault.png'));
+const plate=Buffer.from(prepareScenePixels(vault.data,vault.width,vault.height,836,470));
+const strip=112,edges=Buffer.alloc(2*strip*470*4);
+for(const [y,left,right] of orchardRows){
+ if(y>=940)break;
+ const a=left/2,b=(1672-right)/2;
+ if(Math.max(a,b)>strip)throw Error('Orchard contour exceeds vault margins');
+ const line=y/2*836;
+ plate.copy(edges,4*y*strip,4*line,4*(line+a));
+ plate.copy(edges,4*((y+2)*strip-b),4*(line+836-b),4*(line+836));
+}
+fs.writeFileSync('assets/orchard/vault.png',PNG.sync.write({width:2*strip,height:470,data:edges}));

@@ -18,8 +18,8 @@ test and npm run release:check separately.
 
 ## Campaign art and control checks
 
-Rebuild with node tools/art/orchard.mjs. Only the four files in assets/orchard
-ship. The 836×470 plate uses prepareScenePixels. The 512² mill, 324×243 hero
+Rebuild with node tools/art/orchard.mjs. Only the five files in assets/orchard
+ship. Both 836×470 scenery plates use prepareScenePixels. The outside hall stores two 112-pixel margins masked by orchardRows. Check entry, retreat and the cleared arch at every zoom. Regenerate the margins when changing the transformation contour. The 512² mill, 324×243 hero
 and 320×213 prop atlases have registered native crops drawn at two world
 units per sample. The climbing sequence has its own source pitch. Compare the
 wrist and boots on both sides of the Samurai's blade in the slash atlas.

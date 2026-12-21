@@ -3,8 +3,9 @@ import {snapPixel as q} from '../../render/pixel-grid.js';
 import {crossContour} from '../nursery/field-optics.js';
 import {deck,axle,ladder,orchardRows,scoop,streamX} from './campaign.js';
 const [stage,wheel,poses,parts]=['stage','native-wheel','native-poses','native-parts'].map(n=>loadImage('assets/orchard/'+n+'.png'));
+const vault=loadImage('assets/orchard/vault.png');
 const rails=loadImage('assets/platform56/ladder.png');
-const ready=()=>[stage,wheel,poses,parts,rails].every(i=>i.complete&&i.naturalWidth);
+const ready=()=>[stage,vault,wheel,poses,parts,rails].every(i=>i.complete&&i.naturalWidth);
 function crop(c,im,x,y,w,h,u,v){
  c.drawImage(im,x,y,w,h,q(u),q(v),2*w,2*h);
 }
@@ -142,6 +143,9 @@ export function drawOrchard(c,s,camera,view,text){
  if(!ready())return {ready:false};
  const m=s.machine;
  c.drawImage(stage,0,0,1672,940);
+ const margin=vault.naturalWidth/2;
+ crop(c,vault,0,0,margin,470,0,0);
+ crop(c,vault,margin,0,margin,470,1672-margin*2,0);
  c.save();c.beginPath();c.rect(0,0,1672,deck);c.clip();
  // Oak trestle seated on the deck, braced behind the moving spokes.
  for(const sign of [-1,1]){

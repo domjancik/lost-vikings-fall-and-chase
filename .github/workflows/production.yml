@@ -1,0 +1,54 @@
+name: Production game
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vikings-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build and verify game
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          npm run release:check
+      - name: Prepare the verified static site
+        run: |
+          mkdir -p .vercel/output
+          printf '%s\n' '{"projectId":"prj_VU5uRrQ1n2zLRZOpDfThco28Wkr6","orgId":"team_Te9RMLqpJ4704ThHwxAnKuFk"}' > .vercel/project.json
+          printf '%s\n' '{"version":3,"routes":[{"handle":"filesystem"}]}' > .vercel/output/config.json
+          cp -R dist .vercel/output/static
+          npx --yes vercel@69.6.1 --version
+      - name: Publish to vikings.domj.net
+        id: publish
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::warning::Build verified. Deployment skipped until VERCEL_TOKEN is set in the production environment."
+            echo "Deployment skipped. Add VERCEL_TOKEN to the production environment and rerun." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          npx --yes vercel@69.6.1 deploy --prebuilt --prod --yes --scope domjanciks-projects --token "$VERCEL_TOKEN"
+          echo "published=true" >> "$GITHUB_OUTPUT"
+      - name: Verify production
+        if: steps.publish.outputs.published == 'true'
+        run: |
+          curl --fail --silent --show-error --retry 3 "https://vikings.domj.net/release-manifest.json?rev=$GITHUB_SHA" | cmp - dist/release-manifest.json

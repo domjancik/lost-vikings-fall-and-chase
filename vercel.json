@@ -1,1 +1,1 @@
-{"buildCommand":"npm run build","outputDirectory":"dist","cleanUrls":true}
+{"buildCommand":"npm run build && npm run release:check","outputDirectory":"dist","cleanUrls":true}

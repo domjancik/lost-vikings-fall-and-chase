@@ -51,7 +51,7 @@ export function storyStep(s,input,dt){
  const g=s.machine,a=s.heroes[s.active],o=s.heroes[2];s.time+=dt;s.cooldown=Math.max(0,s.cooldown-dt);for(const h of s.heroes)h.swing=Math.max(0,(h.swing||0)-dt);
  prepareMotion(s,a.transferred?{}:input,dt);startBash(s,dt);const melee=(x,y)=>(x-a.x)*a.face>0&&Math.abs(x-a.x)<85&&Math.abs(y-a.y)<62;
  if(input.sword&&a.id===1&&!a.transferred&&s.cooldown===0){a.swing=.24;s.cooldown=.3;for(const e of s.enemies)if(melee(e.x,e.y))hurtEnemy(s,e);for(const c of g.cuts)if(!c.cut&&melee(c.x,c.y)){c.cut=true;c.cutAt=s.time;c.payload.released=true;}for(const t of g.targets)if(!t.hit&&melee(t.x,t.y-20)){t.hit=true;t.hitAt=s.time;}}
- if(input.action&&a.id===1&&!a.transferred&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y+20,v:a.face*580});}
+ if(input.action&&a.id===1&&!a.transferred&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580});}
  if(a.id===0&&a.bash>0)for(const e of s.enemies)if(melee(e.x,e.y)){hurtEnemy(s,e);bashImpact(s,e.x,e.y);}
  if(input.interact){const obj=storyObjects(s).filter(v=>close(a,v.x,v.y,v.radius)).sort((u,v)=>Math.abs(a.x-u.x)-Math.abs(a.x-v.x))[0];if(a.transferred)message(s,obj?.run()||'Use your cradle to step out.');else if(!pickupItem(s))message(s,obj?(obj.ready?obj.run():obj.reason):'No reachable handle or loose item here.');}
  if(input.item&&!a.transferred)useItem(s);goals(s,dt);advanceDeviceVisuals(g,dt);g.workPose=(g.workPose||0)+Math.sign(g.work-(g.workPose||0))*Math.min(Math.abs(g.work-(g.workPose||0)),dt/.8);advanceMechanisms(g,s.heroes,dt);

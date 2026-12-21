@@ -102,7 +102,7 @@ export function wardenStep(s,input,dt){
   g.capTimer=.8;g.exposure=8.5;g.impactAt=s.time;a.x=mechanism.x-26;a.vx=0;a.moveX=0;a.bash=0;bashImpact(s,mechanism.x,mechanism.y);feedback(s,'Impact latch held. The shutters are retracting.');
  }
  if(a.id===1&&input.sword&&s.cooldown===0){a.swing=.24;s.cooldown=.3;g.impactAt=s.time;}
- if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y+20,v:a.face*580});}
+ if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580});}
  for(const p of s.shots){const old=p.x;p.x+=p.v*dt;const hit=wardenArrow(s,p,old,p.x);if(hit)p.dead=true;}
  s.shots=s.shots.filter(p=>!p.dead&&p.x>0&&p.x<3000);
  if(input.interact){const object=wardenObjects(s).find(o=>o.ready&&Math.abs(a.x-o.x)<o.radius&&Math.abs(a.y-o.y)<65);if(object)feedback(s,object.run());}

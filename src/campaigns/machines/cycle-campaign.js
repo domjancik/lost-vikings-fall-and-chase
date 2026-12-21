@@ -78,11 +78,11 @@ export function cycleStep(s,input,dt){
  if(input.interact){const o=cycleObjects(s).find(o=>Math.abs(a.x-o.x)<o.radius&&Math.abs(a.y-o.y)<60);if(o)feedback(s,o.run());}
  if(a.id===1&&input.sword&&s.cooldown===0){a.swing=.24;s.cooldown=.3;
   if(!g.released&&Math.abs(a.x-450)<75&&Math.abs(a.y-896)<60){g.released=true;g.cutAt=s.time;feedback(s,'Shipping restraint cut. The passenger circuit is moving.');}
-  if(!g.damperReleased&&(1324-a.x)*a.face>=0&&Math.abs(a.x-1324)<75&&Math.abs(a.y+20-476)<35){g.damperReleased=true;feedback(s,'Damper catch released.');}
+  if(!g.damperReleased&&(1324-a.x)*a.face>=0&&Math.abs(a.x-1324)<75&&Math.abs(a.y+20-456)<35){g.damperReleased=true;feedback(s,'Damper catch released.');}
  }
- if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y+20,v:a.face*580});}
+ if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580});}
  for(const p of s.shots){const px=p.x;p.x+=p.v*dt;
-  if(!g.damperReleased&&segmentHit(px,p.y,p.x,p.y,{x:1312,y:464,w:24,h:24})){g.damperReleased=true;p.dead=true;}
+  if(!g.damperReleased&&segmentHit(px,p.y,p.x,p.y,{x:1312,y:444,w:24,h:24})){g.damperReleased=true;p.dead=true;}
  }s.shots=s.shots.filter(p=>!p.dead&&p.x>0&&p.x<2800);
  g.brakePose=approach(g.brakePose,g.brake?1:0,dt/.6);
  g.damper=approach(g.damper,g.damperReleased?1:0,dt/1.2);

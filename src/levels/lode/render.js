@@ -61,7 +61,6 @@ export function drawLodeWorld(c,s,camera,view){const g=s.machine,contacts=[];c.i
  contacts.push(lever(c,s,'call'),lever(c,s,'cabin'));
  const e=g.sentry,n=e.hp?5+Math.floor(e.clock*5)%2:7;part(c,n,e.x-64,e.y-108,e.dir<0);contacts.push({kind:'sentry',x:e.x,sole:e.y,hp:e.hp});
  if(e.warning>0&&e.hp){c.fillStyle='#d28e66';for(let n=0;n<3;n++)c.fillRect(q(e.x-12+n*10),594,6,q(e.warning*10+2));}
- for(const shot of s.shots){c.save();c.translate(q(shot.x),q(shot.y));c.rotate(Math.atan2(shot.vy||0,shot.vx));c.fillStyle=shot.kind==='arrow'?'#e0c595':'#a3e9e2';c.fillRect(-18,-2,22,4);c.fillRect(0,-4,6,8);c.restore();}
  gate.draw(c,0,2416,188,128,128);drawCycleGateField(c,{active:!!s.power,frame:Math.floor(s.time*12),glow:.72+.18*Math.sin(s.time*4),aperture:{x:2480,y:264,w:40,h:80}});
  contacts.push(drawShoeRack(c,s));
  return{ready:[far,middle,stator,kit,hardware,plate,gate.image].every(ready)&&shoeRackReady(),release:'lode123',planes,contacts,brakePose:g.brakePose,bridgeAngle:p.angle,liftY:g.plates[2].y,bankPose:g.bankPose};

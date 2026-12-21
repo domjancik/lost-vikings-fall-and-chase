@@ -108,13 +108,13 @@ function target(c,s,n){
 }
 function craneBrake(c,s){
  const g=s.machine,r=orbitRope(s,4),t=g.brakePose,source=cell(4);
- // Short exposed fiber is exactly the physical588..612 span, between iron ferrules.
- beam(c,2062,2110,566);pier(c,2110,566,588);metal(c,14,22,0,12,5,2098,578);metal(c,14,22,45,12,5,2098,612+Math.round(t*8));
- if(source){c.drawImage(source,29,14,4,6,2106,588,8,12);c.drawImage(source,29,20,4,6,2106,600+q(t*12),8,12);}
- const route=[[2110,624+q(t*8)],[2160,624+q(t*8)],[2160,170],[2210,170]];drawConnection(c,route,'cable');
+ // Short exposed fiber is exactly the physical 608..632 span, between iron ferrules.
+ beam(c,2062,2110,566);pier(c,2110,566,608);metal(c,14,22,0,12,5,2098,598);metal(c,14,22,45,12,5,2098,632+Math.round(t*8));
+ if(source){c.drawImage(source,29,14,4,6,2106,608,8,12);c.drawImage(source,29,20,4,6,2106,620+q(t*12),8,12);}
+ const route=[[2110,644+q(t*8)],[2160,644+q(t*8)],[2160,170],[2210,170]];drawConnection(c,route,'cable');
  // Two actual brake shoes open away from the trolley rail after tension releases.
  for(const side of [-1,1])metal(c,14,22,0,16,9,2164+q(side*t*14),side<0?128:154+q(t*10));
- return{kind:'crane-brake',rope:[2110,588,612],position:[2110,600],pose:t,released:g.ropeCut[4],enabled:t>=.999,cable:route};
+ return{kind:'crane-brake',rope:[2110,608,632],position:[2110,620],pose:t,released:g.ropeCut[4],enabled:t>=.999,cable:route};
 }
 function panel(c,s){const g=s.machine;const art=kitCell(5);if(art)c.drawImage(art,1666,524,128,128);const t=g.panelPose,n=t<.2?5:t<.72?6:7,floor=n===7?650:634;if(t<1)iron.draw(c,n,1666,floor-122,128,128);if(g.panelOpen){c.fillStyle=g.operator===null?'#689eac':'#bce4d9';c.fillRect(1742,584,6,8);}return{kind:'panel',x:1730,bottom:650,base:60,panelOpen:g.panelOpen,coverPose:t,operator:g.operator,port:[1742,588]};}
 export function drawOrbitWorld(c,s,camera,view){const g=s.machine,contacts=[],planes=orbitPlaneOffsets(camera),v=visual(s);c.imageSmoothingEnabled=false;c.fillStyle='#0a172c';c.fillRect(camera.x,camera.y,view.width,view.height);

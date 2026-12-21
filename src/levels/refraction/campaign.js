@@ -51,8 +51,8 @@ export function refractionStep(s,input,dt){
  const release=()=>{if(g.catchBroken)return;g.catchBroken=true;g.targets[0]=true;g.cutAt=s.time;feedback(s,'Glass catch shattered. The mirror and vent damper are swinging free.');};
  if(input.interact){const o=refractionObjects(s).find(o=>Math.abs(a.x-o.x)<o.radius&&Math.abs(a.y-o.y)<60);if(o)o.run();}
  if(a.id===1&&input.sword&&s.cooldown===0){a.swing=.24;s.cooldown=.3;if((600-a.x)*a.face>=0&&Math.abs(600-a.x)<75&&Math.abs(a.y+20-876)<35)release();}
- if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y+20,v:a.face*580});}
- for(const p of s.shots){const old=p.x;p.x+=p.v*dt;if(!g.catchBroken&&segmentHit(old,p.y,p.x,p.y,{x:588,y:864,w:24,h:24})){release();p.dead=true;}}
+ if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580});}
+ for(const p of s.shots){const old=p.x;p.x+=p.v*dt;if(!g.catchBroken&&segmentHit(old,p.y,p.x,p.y,{x:588,y:844,w:24,h:44})){release();p.dead=true;}}
  s.shots=s.shots.filter(p=>!p.dead&&p.x>0&&p.x<2800);
  g.poses=g.poses.map((v,i)=>approach(v,g.targets[i]?1:0,dt/.8));g.draft=g.poses[0]===1;
  const connected=g.poses.every(v=>v===1);g.charge=connected?Math.min(1,g.charge+dt/1.2):0;s.power=g.charge===1;

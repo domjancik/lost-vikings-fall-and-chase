@@ -110,7 +110,7 @@ export function lodeStep(s,input,dt){
  prepareMotion(s,input,dt);
  if(input.item)useItem(s);
  if(input.interact&&!pickupItem(s)){const o=lodeObjects(s).filter(o=>Math.abs(h.x-o.x)<=o.radius&&Math.abs(h.y-o.y)<64).sort((a,b)=>Math.hypot(h.x-a.x,h.y-a.y)-Math.hypot(h.x-b.x,h.y-b.y))[0];if(o)message(s,o.ready?o.run():o.reason);}
- if(h.id===1&&input.action&&s.cooldown===0){const muzzle=localHeroPoint(h,h.face*25,-24),a=h.rotation||0;s.shots.push({kind:'arrow',...muzzle,vx:Math.cos(a)*h.face*580,vy:Math.sin(a)*h.face*580,life:4});h.bow=.28;s.cooldown=.35;}
+ if(h.id===1&&input.action&&s.cooldown===0){const muzzle=localHeroPoint(h,h.face*25,-44),a=h.rotation||0;s.shots.push({kind:'arrow',...muzzle,vx:Math.cos(a)*h.face*580,vy:Math.sin(a)*h.face*580,life:4});h.bow=.28;s.cooldown=.35;}
  if(h.id===1&&input.sword&&s.cooldown===0){h.swing=.24;s.cooldown=.3;const from=localHeroPoint(h,h.face*18,-24),to=localHeroPoint(h,h.face*84,-24);if(!g.brakeCut&&segmentHit(from.x,from.y,to.x,to.y,{x:1988,y:654,w:16,h:44})){g.brakeCut=true;emit(s,'chain',1996);}}
  mechanisms(s,dt);
  const previous=new Map(s.heroes.filter(h=>h.magnet).map(h=>[h.id,{...h.magnet}]));

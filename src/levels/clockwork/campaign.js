@@ -107,9 +107,9 @@ export function steamPhase(t){const p=((t%5)+5)%5;return p<3.2?'off':p<4?'charge
 export function clockworkStep(s,input,dt){
  s.time+=dt;s.cooldown=Math.max(0,s.cooldown-dt);const g=s.machine,b=g.wheel,a=s.heroes[s.active];for(const h of s.heroes)h.swing=Math.max(0,(h.swing||0)-dt);
  const captive=b.occupied&&b.mode!=='released';prepareMotion(s,captive&&s.active===(b.occupant??0)?{}:input,dt);
- if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y+20,v:a.face*580});}
+ if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580});}
  if(a.id===1&&input.sword&&s.cooldown===0){a.swing=.24;s.cooldown=.3;if(g.exitLatched&&!g.pinBroken&&(2830-a.x)*a.face>=0&&Math.abs(a.x-2830)<75&&Math.abs(a.y+20-510)<45){g.pinBroken=true;g.pinAt=s.time;feedback(s,'Retaining stem broken. The ratchet holds the lift.');}}
- for(const p of s.shots){const old=p.x;p.x+=p.v*dt;if(!g.chainCut&&segmentHit(old,p.y,p.x,p.y,{x:1070,y:360,w:20,h:48})){g.chainCut=true;g.half.mode='fall';g.cutAt=s.time;p.dead=true;feedback(s,'Chain severed. The upper half is falling to the service shelf.');}}
+ for(const p of s.shots){const old=p.x;p.x+=p.v*dt;if(!g.chainCut&&segmentHit(old,p.y,p.x,p.y,{x:1070,y:344,w:20,h:64})){g.chainCut=true;g.half.mode='fall';g.cutAt=s.time;p.dead=true;feedback(s,'Chain severed. The upper half is falling to the service shelf.');}}
  s.shots=s.shots.filter(p=>!p.dead&&p.x>0&&p.x<3300);
  if(input.interact){const o=clockObjects(s).find(o=>Math.abs(a.x-o.x)<o.radius&&Math.abs(a.y-o.y)<66&&o.ready);if(o)feedback(s,o.run());}
  const climbers=[];for(const h of s.heroes){if(h.id===s.active&&!(h.id===0&&captive)){const l=ladderAtHero(s.level,h);if((input.up||input.down)&&l)h.climbing=true;if(input.left||input.right||input.jump)h.climbing=false;}

@@ -91,7 +91,7 @@ export function momentumStep(s,input,dt){
  if(input.interact){const obj=momentumObjects(s).find(o=>Math.abs(a.x-o.x)<o.radius&&Math.abs(a.y-o.y)<60);if(obj)s.feedback={message:obj.run(),sequence:(s.feedback?.sequence||0)+1};}
  if(a.id===1&&input.sword&&s.cooldown===0){a.swing=.24;s.cooldown=.3;if((970-a.x)*a.face>=0&&Math.abs(a.x-970)<85&&Math.abs(a.y+20-932)<40){g.guideHold=2;g.steerHit++;}}
  if(a.id===0&&a.bash>.12&&(970-a.x)*a.face>=0&&Math.abs(a.x-970)<60&&Math.abs(a.y+20-932)<40){g.guideHold=2;g.steerHit++;}
- if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y+20,v:a.face*580});}
+ if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580});}
  g.guideHold=Math.max(0,g.guideHold-dt);g.guide=approach(g.guide,g.guideHold>0?1:0,dt/.25);
  const riders=new Set(s.heroes.filter(h=>h.support==='momentum-ball'&&h.ground));const oldBall=advanceBall(s,input,dt);
  const liftRiders=s.heroes.filter(h=>h.support==='momentum-lift'&&h.ground);advanceLift(s,dt);

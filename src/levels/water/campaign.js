@@ -91,7 +91,7 @@ export function waterStep(s,input,dt){
  g.shelter+=(waterShelterTarget(s)-g.shelter)*(1-Math.exp(-6*dt));
  if(input.interact){const object=waterObjects(s).find(o=>Math.abs(a.x-o.x)<o.radius&&Math.abs(a.y-o.y)<65);if(object)object.run();}
  if(input.sword&&a.id===1&&s.cooldown===0){a.swing=.24;s.cooldown=.3;if(!g.chainCut&&Math.abs(a.x-1660)<82&&Math.abs(a.y-956)<65&&(1660-a.x)*a.face>=-12){g.chainCut=true;g.chainAt=s.time;feedback(s,'Retaining chain cut. The drain wheel is free.');}}
- if(input.action&&a.id===1&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y+20,v:a.face*580});}
+ if(input.action&&a.id===1&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580});}
  for(const p of s.shots){const px=p.x;p.x+=p.v*dt*(p.y>g.waterY?.5:1);if(g.valvePose<.999&&segmentHit(px,p.y,p.x,p.y,{x:752,y:0,w:44,h:850-400*g.valvePose}))p.dead=true;}s.shots=s.shots.filter(p=>!p.dead&&p.x>0&&p.x<2400);
  const winding=g.operator===s.active&&Math.abs(a.x-1660)<62&&Math.abs(a.y-956)<65&&a.ground;
  if(g.operator!==null&&s.heroes[g.operator].x!==undefined&&(Math.abs(s.heroes[g.operator].x-1660)>70||Math.abs(s.heroes[g.operator].y-956)>75))g.operator=null;

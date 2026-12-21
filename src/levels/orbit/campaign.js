@@ -62,7 +62,7 @@ const restraintOrder=[0,2,3];
 
 function ropeCommand(s,n){const g=s.machine;if(n===4)return true;if(n===1)return g.hookDocked&&s.time%5.4<2.4;const index=restraintOrder.indexOf(n),angle=g.plates[0].angle-index*Math.PI/2;return !g.ropeCut[n]&&g.plates[0].phase==='orbit'&&Math.abs(Math.sin(angle/2))<.28;}
 
-export function orbitRope(s,n){const g=s.machine,[x,y]=[[1360,626],[3180,248],[1168,914],[880,722],[2110,600]][n];return{x,y,w:n===4?16:n===1?36:64,h:n===4?24:n===1?80:64,kind:n===4?'brake-rope':n===1?'exit-rope':'impact-switch',aperture:g.ropeAperture[n],open:g.ropeAperture[n]>=.9999&&ropeCommand(s,n),cut:g.ropeCut[n]};}
+export function orbitRope(s,n){const g=s.machine,[x,y]=[[1360,626],[3180,248],[1168,914],[880,722],[2110,620]][n];return{x,y,w:n===4?16:n===1?36:64,h:n===4?24:n===1?80:64,kind:n===4?'brake-rope':n===1?'exit-rope':'impact-switch',aperture:g.ropeAperture[n],open:g.ropeAperture[n]>=.9999&&ropeCommand(s,n),cut:g.ropeCut[n]};}
 
 function strikeRope(s,n,from,to){const r=orbitRope(s,n);if(r.cut||!segmentHit(from.x,from.y,to.x,to.y,{x:r.x-r.w/2,y:r.y-r.h/2,w:r.w,h:r.h}))return false;
 
@@ -161,7 +161,7 @@ export function orbitStep(s,input,dt){const g=s.machine,a=s.heroes[s.active];s.t
 
  if(!operating&&a.id===1&&input.sword&&s.cooldown===0){a.swing=.24;s.cooldown=.3;const from=localHeroPoint(a,a.face*18,-24),to=localHeroPoint(a,a.face*84,-24);for(let n=0;n<5;n++)strikeRope(s,n,from,to);}
 
- if(!operating&&a.id===1&&input.action&&s.cooldown===0){const muzzle=localHeroPoint(a,a.face*25,-24),angle=a.rotation||0;a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:muzzle.x,y:muzzle.y,v:Math.cos(angle)*a.face*580,vx:Math.cos(angle)*a.face*580,vy:Math.sin(angle)*a.face*580,life:4});}
+ if(!operating&&a.id===1&&input.action&&s.cooldown===0){const muzzle=localHeroPoint(a,a.face*25,-44),angle=a.rotation||0;a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:muzzle.x,y:muzzle.y,v:Math.cos(angle)*a.face*580,vx:Math.cos(angle)*a.face*580,vy:Math.sin(angle)*a.face*580,life:4});}
 
  if(g.operator!==null)parkOperator(s.heroes[g.operator]);
  mechanisms(s,input,dt);const attached=magneticMotion(s,operating?{}:input,dt),attachedWalk=new Map(attached.map(h=>[h,h.walk])),climbs=[];

@@ -24,7 +24,7 @@ export function step(s,input,dt){
  startBash(s,dt);
  if(a.id===0&&a.bash>0&&s.crate&&(455-a.x)*a.face>0&&Math.abs(a.x-455)<60&&a.y>500){s.crate=false;bashImpact(s,455,566);}
  if(input.sword&&a.id===1&&s.cooldown===0){s.cooldown=.3;a.swing=.24;if(s.crate&&melee(455,566))s.crate=false;const o=s.heroes[2];if(s.turret&&melee(1200,566)&&o.shield&&!o.shieldUp&&o.face===1&&o.x<1180&&Math.abs(o.y+20-586)<26)s.turret=false;}
- if(input.action&&a.id===1&&s.cooldown===0){s.cooldown=.35;if(a.id===1){if(s.crate&&melee(455,566)){s.crate=false;a.swing=.24;}a.bow=.28;s.shots.push({x:a.x+a.face*25,y:a.y+20,v:a.face*580,kind:'arrow'});}}
+ if(input.action&&a.id===1&&s.cooldown===0){s.cooldown=.35;if(a.id===1){if(s.crate&&melee(455,566)){s.crate=false;a.swing=.24;}a.bow=.28;s.shots.push({x:a.x+a.face*25,y:a.y,v:a.face*580,kind:'arrow'});}}
  if(!s.fuse&&a.id===0&&Math.abs(a.x-675)<45&&Math.abs(a.y-148)<55)s.fuse=true;
  if(input.interact)useInteraction(s);
  s.bridge=false;

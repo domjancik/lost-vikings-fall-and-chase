@@ -19,11 +19,11 @@ export function makeStoryMachines(round){
  const gates=(...v)=>g.gates=v,cut=(id,x,p)=>{g.cuts.push({id,x,y:566,payload:p,cut:false});g.payloads.push(p);};
  switch(round){
  case 0:gates(gate('sluice',800),gate('wafer',1750),gate('weight',2600));g.treads=[{x:500,y:610,gate:'sluice'}];cut('thread',2350,payload('weight','weight',2410,430,2410,590));break;
- case 1:gates(gate('arrival',2250,250));g.lifts=[lift('packet',1850,610,250)];g.targets=[{id:'diaphragm',x:1100,y:586,hit:false}];g.payloads=[payload('packet','packet',1150,570,1660,570,4)];break;
+ case 1:gates(gate('arrival',2250,250));g.lifts=[lift('packet',1850,610,250)];g.targets=[{id:'diaphragm',x:1100,y:566,hit:false}];g.payloads=[payload('packet','packet',1150,570,1660,570,4)];break;
  case 2:gates(gate('isolation',1950),gate('residents',2650));cut('reed',2050,payload('reed','reed',2110,570,2420,570,3));break;
- case 3:gates(gate('stamp',1200),gate('canopy',2600,250));g.lifts=[lift('ceramic',1500,610,250)];cut('stamp',850,payload('stamp','stamp',900,440,900,590,2));g.targets=[{id:'canopy',x:2420,y:226,hit:false}];break;
+ case 3:gates(gate('stamp',1200),gate('canopy',2600,250));g.lifts=[lift('ceramic',1500,610,250)];cut('stamp',850,payload('stamp','stamp',900,440,900,590,2));g.targets=[{id:'canopy',x:2420,y:206,hit:false}];break;
  case 4:gates(gate('inhabited',2100),gate('archive',2700));g.treads=[{x:1800,y:610,gate:'inhabited'}];break;
- case 5:gates(gate('sky',2870,130));g.lifts=[lift('screen',1850,610,130),lift('return',2700,810,130)];cut('screen',1250,payload('screen','gill',1310,490,1310,570));g.targets=[{id:'screen',x:1500,y:586,hit:false}];g.treads=[{x:2530,y:810,gate:'sky'}];break;
+ case 5:gates(gate('sky',2870,130));g.lifts=[lift('screen',1850,610,130),lift('return',2700,810,130)];cut('screen',1250,payload('screen','gill',1310,490,1310,570));g.targets=[{id:'screen',x:1500,y:566,hit:false}];g.treads=[{x:2530,y:810,gate:'sky'}];break;
  case 6:gates(gate('ownership',1500));break;
  case 7:gates(gate('hatch',1600),gate('rain',2700));g.lifts=[lift('marquee',1000,610,330)];cut('gutter',2050,payload('gutter','gill',2110,490,2110,570));g.treads=[{x:2400,y:610,gate:'rain'},{x:2500,y:610,gate:'rain'}];break;
  }return g;

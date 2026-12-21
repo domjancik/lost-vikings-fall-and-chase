@@ -78,7 +78,7 @@ export function freightStep(s,input,dt){const g=s.machine,a=s.heroes[s.active];s
   for(const e of g.inspectors)if((e.x-a.x)*a.face>=0&&Math.abs(e.x-a.x)<85&&Math.abs(a.y+44-e.floor)<40)hitInspector(s,e);
   for(const [n,x,y]of [[0,620,640],[1,1840,360]])if(!g.rescue[n]&&(x-a.x)*a.face>=-8&&Math.abs(a.x-x)<80&&Math.abs(a.y+44-y)<25){g.rescue[n]=true;message(s,'The tied return ladder unrolls into the recovery gallery.');}
  }
- if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y+20,v:a.face*580,life:4});}
+ if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580,life:4});}
  if(input.interact&&!pickupItem(s)){const object=freightObjects(s).find(o=>Math.abs(a.x-o.x)<o.radius&&Math.abs(a.y-o.y)<60);if(object)message(s,object.run());}
  if(input.item)useItem(s);
  g.ventPose=approach(g.ventPose,g.ventOpen?1:0,dt/.5);g.exhaustPose=approach(g.exhaustPose,g.exhaustOpen?1:0,dt/.5);

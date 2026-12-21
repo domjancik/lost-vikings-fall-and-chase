@@ -14,7 +14,7 @@ for(const [name,width,height,zoom] of [['1x',1440,900,1],['2x',1440,900,2],['mob
  if(process.argv[3]&&!process.argv[3].includes(name))continue; const page=await browser.newPage({viewport:{width,height},isMobile:name==='mobile',hasTouch:name==='mobile'});
  const errors=[],sheets={};
  page.on('pageerror',e=>errors.push(String(e)));
- page.on('response',async r=>{const url=new URL(r.url()).pathname;if(/\/(erik|olaf|baleog)-native.png/.test(url))sheets[url]=createHash('sha256').update(await r.body()).digest('hex');});
+ page.on('response',async r=>{const url=new URL(r.url()).pathname;if(url.endsWith("/bow-walk.png")||/\/(erik|olaf|baleog)-native.png/.test(url))sheets[url]=createHash('sha256').update(await r.body()).digest('hex');});
  await page.addInitScript(z=>{localStorage.setItem('last-call-zoom',String(z));localStorage.setItem('last-call-story-cards','off');localStorage.setItem('last-call-sound','off')},zoom);
  await page.route('**/src/app/game.js*',async route=>{
  const response=await route.fetch(),body=(await response.text()).replace('function loop(now){','function loop(now){if(window.lockGait){draw();requestAnimationFrame(loop);return;}');
@@ -25,6 +25,38 @@ for(const [name,width,height,zoom] of [['1x',1440,900,1],['2x',1440,900,2],['mob
  await page.waitForFunction(z=>{const d=document.querySelector('#game').dataset;return window.gait&&d.round==='3'&&d.transition==='idle'&&JSON.parse(d.heroArt||'{}').ready&&JSON.parse(d.cycleArt||'{}').ready&&JSON.parse(d.camera).zoom===z;},zoom,{timeout:25000}).catch(async e=>{console.log(errors,await page.evaluate(()=>{const d=document.querySelector('#game').dataset;return [d.round,d.transition,d.heroArt,d.cycleArt?.slice(0,180),d.camera]}));throw e});
  await page.evaluate(()=>{window.lockGait=true;const {s}=gait();s.active=1;for(const h of s.heroes)Object.assign(h,{x:160+h.id*94,prevX:160+h.id*94,y:756,prevY:756,ground:true,vy:0,land:0,turn:false});});
  await page.waitForTimeout(500);
+ if(process.argv.includes('--bow-walk')){
+  const result=await page.evaluate(async()=>{
+   const {cycleStep}=await import('/src/campaigns/machines/cycle-campaign.js');
+   const {s,draw}=gait(),h=s.heroes[1],game=document.querySelector('#game');
+   const board=document.createElement('canvas'),frames=[];
+   const scale=JSON.parse(game.dataset.camera).zoom,w=152*scale,b=106*scale;
+   board.width=8*w;board.height=12*b;
+   const g=board.getContext('2d');g.imageSmoothingEnabled=false;
+   for(const crew of [s.heroes[0],s.heroes[2]])crew.prevX=crew.x=50+crew.id*12;
+   for(let i=0;i<96;i++){
+    cycleStep(s,{right:i<42,left:i>=42&&i<84,action:[9,32,58,82].includes(i)},1/60);
+    draw();
+    const cam=JSON.parse(game.dataset.camera),pose=JSON.parse(game.dataset.animations)[1];
+    frames.push({i,face:h.face,x:h.x,vx:h.vx,ground:h.ground,walk:h.walk,shots:JSON.parse(game.dataset.shots),...pose});
+    g.drawImage(game,Math.round(h.x-cam.x)-(h.face===1?48:104),Math.round(h.y-cam.y)-54,152,106,i%8*w,Math.floor(i/8)*b,w,b);
+   }
+   return {data:board.toDataURL().split(',')[1],frames};
+  });
+  const hash=sheets['/assets/vikings169/bow-walk.png'];
+  assert.equal(hash,createHash('sha256').update(fs.readFileSync('assets/vikings169/bow-walk.png')).digest('hex'));
+  fs.writeFileSync(out+'/'+name+'-moving.png',Buffer.from(result.data,'base64'));
+  fs.writeFileSync(out+'/'+name+'-moving.json',JSON.stringify({hash,zoom,frames:result.frames}));
+  for(const face of [-1,1]){
+   const run=result.frames.filter(f=>f.face===face&&f.pose==='bow'&&f.ground&&Math.abs(f.vx)>7);
+   assert.ok(new Set(run.map(f=>Math.floor(f.walk*72/112)%8)).size>=3);
+   const arrows=run.flatMap(f=>f.shots).filter(p=>p.kind==='arrow'&&Math.sign(Math.cos(p.angle))===face);
+   assert.ok(arrows.length>0);
+   assert.ok(arrows.every(p=>p.y===756&&Math.abs(Math.sin(p.angle))<1e-6));
+  }
+  assert.deepEqual(errors,[]);
+  await page.close();continue;
+ }
  if(process.argv.includes('--erik-turn')){
   const turn=await page.evaluate(async()=>{
    const {cycleStep}=await import('/src/campaigns/machines/cycle-campaign.js');

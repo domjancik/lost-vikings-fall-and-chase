@@ -1,3 +1,4 @@
+import {walkFrame} from './hero-frames.js?v=orbit121';
 import {drawHeroArt} from './hero-art.js?v=orbit121';
 export {heroesReady,whenHeroesReady} from './hero-art.js?v=orbit121';
 
@@ -27,8 +28,7 @@ export function animationFor(h){
   pose=h.turn?'turn':'run';
   // walk is accumulated travel / 9, not elapsed time. A full left/right
   // stride needs room for contact, compression, passing and flight.
-  const strideDistance=[128,112,104][h.id];
-  frame=Math.floor((h.walk||0)*72/strideDistance+1e-8)%8;
+  frame=walkFrame(h);
  }
  else if(h.id===2&&h.lookDirection&&h.ground&&!h.climbing&&!h.shieldUp&&(!h.skin||['current','native85','imagegen88','imagegen90'].includes(h.skin))){pose=h.lookDirection<0?'look-up':'look-down';frame=0;}
  else if(h.id===2&&h.shieldUp){pose='overhead';}

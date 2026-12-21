@@ -24,6 +24,7 @@ try{
    const status=await p.locator('#status').textContent();
    const count=Number(status.match(/\/(\d+)/)[1]);
    if(action==='sword')assert.equal(count,6);
+   if(action==='bow-walk')assert.equal(count,48);
    await p.evaluate(n=>{
     const canvas=document.querySelector('#art'),g=canvas.getContext('2d');
     for(let i=0;i<n;i++){

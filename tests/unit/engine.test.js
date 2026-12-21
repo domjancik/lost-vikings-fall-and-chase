@@ -17,6 +17,23 @@ test('the full level is solvable through movement and abilities without teleport
  move(0,1340);move(1,1340);move(2,1340);assert.equal(s.won,true);
 });
 
+test('a running pub shot stays at glove height and shuts down the grounded turret',()=>{
+ for(const hz of [60,120]){
+  const s=createState();
+  Object.assign(s,{active:1,crate:false,power:true});
+  for(let i=0;i<hz;i++)step(s,{right:true},1/hz);
+  const h=s.heroes[1];
+  assert.ok(h.ground&&h.vx>0&&s.grounded);
+  step(s,{right:true,action:true},1/hz);
+  assert.equal(s.shots[0].y,h.y);
+  for(let i=0;i<2*hz&&s.turret;i++){
+   for(const shot of s.shots)if(shot.kind==='arrow')assert.equal(shot.y,566);
+   step(s,{right:true},1/hz);
+  }
+  assert.equal(s.turret,false);
+ }
+});
+
 test('the pub exit explains that the rogue arcade must be shut down first',()=>{const s=createState();s.power=true;s.heroes.forEach(h=>{h.x=1335;h.y=566;});step(s,{},1/60);assert.equal(s.won,false);});
 test('Baleog has a distinct melee sword attack without firing an arrow',()=>{const s=createState();s.active=1;s.heroes[1].x=405;s.heroes[1].y=566;step(s,{sword:true},1/60);assert.equal(s.crate,false);assert.ok(s.heroes[1].swing>0);assert.equal(s.shots.filter(p=>p.kind==='arrow').length,0);});
 test('sword hits only targets in front and within melee range',()=>{const s=createState();s.active=1;s.heroes[1].x=405;s.heroes[1].y=566;s.heroes[1].face=-1;step(s,{sword:true},1/60);assert.equal(s.crate,true);});

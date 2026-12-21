@@ -23,7 +23,7 @@ function useQuestItem(s,type,h,slot){const g=s.machine,consume=()=>h.inventory[s
 }
 export function inventoryStep(s,input,dt){s.time+=dt;s.cooldown=Math.max(0,s.cooldown-dt);const a=s.heroes[s.active],g=s.machine,o=s.heroes[2];for(const h of s.heroes)h.swing=Math.max(0,(h.swing||0)-dt);prepareMotion(s,input,dt);startBash(s,dt);
  if(input.sword&&a.id===1&&s.cooldown===0){a.swing=.24;s.cooldown=.3;for(const item of s.items)if(item.locked&&(item.x-a.x)*a.face>0&&Math.abs(item.x-a.x)<85&&Math.abs(item.y-a.y)<60){item.locked=false;message(s,'Container opened. USE to collect the item.');}if(s.round===7&&near(a,930)){g.motor=true;message(s,'Pendulum drive severed. Passage safe.');}}
- if(input.action&&a.id===1&&s.cooldown===0){s.cooldown=.35;a.bow=.28;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y+20,v:a.face*580});}
+ if(input.action&&a.id===1&&s.cooldown===0){s.cooldown=.35;a.bow=.28;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580});}
  if(input.interact&&!pickupItem(s)){const obj=inventoryObjects(s).filter(obj=>near(a,obj.x,obj.y)).sort((a1,b)=>Math.abs(a.x-a1.x)-Math.abs(a.x-b.x))[0];message(s,obj?obj.run():'No nearby object. Use beside an item or machine.');}
  if(input.item)useItem(s);
  const walls=s.round===6?[{x:1240,w:24,top:0,on:!s.power}]:s.round===7?[{x:700,w:24,top:0,on:!g.sunset},{x:1100,w:24,top:0,on:!g.ocean}]:[{x:820,w:28,top:450,on:!g.gate}];

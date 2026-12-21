@@ -18,7 +18,7 @@ export function campaignStep(s,input,dt){
   if(m==='portals'&&g.mirror&&!g.seal&&(870-a.x)*a.face>0&&Math.abs(a.x-870)<85){g.seal=true;feedback(s,'Vines severed. Door B now connects to the last chamber.');}
   if(m==='forge'&&!g.ore&&(940-a.x)*a.face>0&&Math.abs(a.x-940)<85&&a.y>520){g.ore=true;g.oreCutAt=s.time;feedback(s,'Release chain cut! The basket is falling and tipping ore into the crucible. Position Olaf before pumping the bellows.');}
  }
- if(input.action&&a.id===1&&s.cooldown===0){s.cooldown=.3;a.bow=.28;s.shots.push({x:a.x+a.face*25,y:a.y+20,v:a.face*580,vy:0,kind:'arrow'});}
+ if(input.action&&a.id===1&&s.cooldown===0){s.cooldown=.3;a.bow=.28;s.shots.push({x:a.x+a.face*25,y:a.y,v:a.face*580,vy:0,kind:'arrow'});}
  const walls=[];
  if(m==='cargo'){
   const before=g.liftY;

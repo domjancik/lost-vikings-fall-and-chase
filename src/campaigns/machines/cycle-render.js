@@ -74,7 +74,7 @@ return decor;});
  drawConnectionTile(ctx,c.high===260?31:30,850,542,1);
  drawConnectionTile(ctx,g.brakePose<.5?30:31,1134,364);
  // The hinge lens stays exposed at the actual projectile collision position.
- atlas.draw(ctx,4+Math.min(3,Math.floor(g.damper*3.99)),1268,456,64,64);
+ atlas.draw(ctx,4+Math.min(3,Math.floor(g.damper*3.99)),1268,436,64,64);
  fan.drawGrounded(ctx,fanFrame,fanRect,fanSurfaces);
  const draft=g.brakePose===1&&g.damper===1;
  if(draft)for(let n=0;n<18;n++){const y=940-((s.time*180+n*43)%680),x=1298+(n*26)%128;box('#a0e5e5',x,y,2,12);}

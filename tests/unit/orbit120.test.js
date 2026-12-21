@@ -31,9 +31,9 @@ test('three impact switches reset together after one actual revolution from the 
  assert.equal(g.sequence,1);assert.equal(g.sequenceStartAngle,p.angle);p.angle+=Math.PI*2+.01;tick(s);assert.equal(g.sequence,0);assert.deepEqual([g.ropeCut[0],g.ropeCut[2],g.ropeCut[3]],[false,false,false]);
 });
 test('ceiling brake is a short real rope that floor-level arrows miss',()=>{
- const s=createState(8,'cycle'),g=s.machine,r=orbitRope(s,4);assert.equal(r.kind,'brake-rope');assert.ok(r.h<=24);assert.equal(r.y,600);
- g.ropeAperture[4]=1;s.shots=[{kind:'arrow',x:r.x-2,y:626,vx:580,vy:0,life:2}];tick(s);assert.equal(g.ropeCut[4],false);
- s.shots=[{kind:'arrow',x:r.x-2,y:600,vx:580,vy:0,life:2}];tick(s);assert.equal(g.ropeCut[4],true);assert.ok(g.brakePose<1);
+ const s=createState(8,'cycle'),g=s.machine,r=orbitRope(s,4);assert.equal(r.kind,'brake-rope');assert.ok(r.h<=24);assert.equal(r.y,620);
+ g.ropeAperture[4]=1;s.shots=[{kind:'arrow',x:r.x-2,y:606,vx:580,vy:0,life:2}];tick(s);assert.equal(g.ropeCut[4],false);
+ s.shots=[{kind:'arrow',x:r.x-2,y:620,vx:580,vy:0,life:2}];tick(s);assert.equal(g.ropeCut[4],true);assert.ok(g.brakePose<1);
 });
 test('crane wheel angular displacement corresponds to horizontal rail travel',()=>{
  const a=craneWheelAngle({x:2540}),b=craneWheelAngle({x:2556});assert.equal(b-a,1);assert.equal(craneWheelAngle({x:2540,y:300}),a);

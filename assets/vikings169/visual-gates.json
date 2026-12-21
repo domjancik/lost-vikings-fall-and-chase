@@ -1,0 +1,12 @@
+{
+  "reviewVersion": 2,
+  "sourceGate": "accepted",
+  "runtimeGate": "accepted",
+  "aestheticGate": "accepted",
+  "artReview": "accepted",
+  "motionReview": "accepted",
+  "hashes": {
+    "bow-walk.png": "f790fed19e66f6dde24016853089477c33144c4390b3302a63964f9f4e8df998"
+  },
+  "evidence": ["guide.png", "raw.png", "poses.png", "1x-moving.png", "2x-moving.png", "mobile-moving.png", "walk-bow.gif"]
+}

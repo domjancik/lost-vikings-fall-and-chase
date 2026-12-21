@@ -7,7 +7,7 @@ import {LOOM_GUIDE} from './guide.js?v=loom98';
 import {startBash} from '../../core/bash.js?v=loom96';
 const approach=(a,b,d)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),d);
 export const loomGuides=[{x:1640,y:720},{x:2210,y:722}];
-export const loomTargets=[{x:1390,y:716},{x:1830,y:716}];
+export const loomTargets=[{x:1390,y:696},{x:1830,y:696}];
 export function loomTargetPose(s,n){const p=loomTargets[n];return{...p,y:p.y-(n===0?s.machine.latchPose*64:0)};}
 export const loomLevel={name:'THE STORM LOOM',subtitle:'Three hands mend the sky.',
  story:['The arcade has stopped drawing weather. It weaves it, one sky at a time.','A loose thread has reached the great loom. Its last storm will keep repeating until someone carries the pattern through.'],
@@ -75,7 +75,7 @@ export function loomStep(s,input,dt){
  g.shuttle2.x=1960+175*(1-Math.cos(g.phase+.8));g.shuttle2.y=860+20*Math.sin(g.phase+.8);
  carry(s,g.shuttle,old);carry(s,g.shuttle2,old2);
  if(a.id===1&&input.sword&&s.cooldown===0){a.swing=.24;s.cooldown=.3;}
- if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y+20,v:a.face*580});}
+ if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580});}
  for(const shot of s.shots){const x=shot.x;shot.x+=shot.v*dt;for(const n of [0,1]){const p=loomTargetPose(s,n);if(segmentHit(x,shot.y,shot.x,shot.y,{x:p.x-14,y:p.y-14,w:28,h:28})){
   shot.dead=true;if(n===0&&!g.released){g.released=true;feedback(s,'The bobbin pawl is withdrawn.');}if(n===1){g.clutchUntil=s.time+12;feedback(s,'The clutch is held open.');}break;
  }}}s.shots=s.shots.filter(p=>!p.dead&&p.x>=0&&p.x<3200);

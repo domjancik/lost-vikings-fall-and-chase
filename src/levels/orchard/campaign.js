@@ -107,7 +107,7 @@ export function orchardStep(s,input,dt){
  const climbing=[];
  for(const h of s.heroes){
   const k=h===a?input:{},rail=ladderAtHero(s.level,h);
-  if(rail&&h.form===2&&(k.up||k.down)&&!h.tool)h.climbing=true;
+  if(rail&&(k.up||k.down)&&!h.tool)h.climbing=true;
   if(h.climbing&&(k.left||k.right||!rail))h.climbing=false;
   if(h.climbing){
    const dir=Number(!!k.down)-Number(!!k.up);

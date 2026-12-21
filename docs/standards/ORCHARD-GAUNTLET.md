@@ -26,7 +26,12 @@ optics remain independent. The stage study supplies only the bottom 71 rows
 of garden trim. Never ship the composite. Compare entry, dig1 and restored
 for differential motion, contact and coverage. All scenery uses prepareScenePixels. The outside hall stores two 112-pixel margins masked by orchardRows. Check entry, retreat and the cleared arch at every zoom. Regenerate the margins when changing the transformation contour. The 512² mill, 324×243 hero
 and 320×213 prop atlases have registered native crops drawn at two world
-units per sample. The climbing sequence has its own source pitch. Compare the
+units per sample. All three forms share the ladder. The Lemming climbs from the parts atlas.
+Dizzy and the Samurai use the rear-facing climb atlas (176×88, 44×44 cells).
+Its reference is assets/orchard/native-poses.png. The egg uses a separate
+source pitch. Inspect rows 10–12 of the engine strip for ascent, hold and
+reversal. Compare dizzy and samurai captures at all three scales. Check that
+the top landing remains accessible and that digging remains Lemming-only. Compare the
 wrist and boots on both sides of the Samurai's blade in the slash atlas.
 Check the wheel support, scoop trajectory, bell seating before ringing, weight
 clearance and the phone picker at the exit. Review the saved v3 evidence in

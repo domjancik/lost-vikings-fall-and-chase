@@ -1,0 +1,478 @@
+{
+  "reviewVersion": 3,
+  "kind": "animation",
+  "captureSkin": "imagegen90",
+  "sha256": "f7e43d9fb24e717cc9b061da0fa3b8988023431f5ed6c0732702aa940900805f",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/orchard/climb.png",
+    "sha256": "647aa9bb5c7dcbf7708efb6a1dc8e3b7eff0d10ce9867ac73043a5494462b304"
+  },
+  "prompt": {
+    "path": "assets/concepts/orchard/climb.txt",
+    "sha256": "18c938b5a66083f9a6caac1bcc04e46c78ad95e898710631c017a0c367b254a9"
+  },
+  "comparison": "Compared rear silhouettes and materials with native-poses walk and native-parts ladder at equal world scale.",
+  "artReviewer": "campaign_art",
+  "motionReviewer": "campaign_motion",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Rear views preserve red gloves, soles, topknot, shaded shoulders and opposite knee lift."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "All four cells per character render at 1:1 grid pitch without spill in desktop and phone tests."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Dizzy spans 23–29 native pixels and the Samurai 32–37, consistent with their walking silhouettes."
+  },
+  "motionGate": {
+    "verdict": "accepted",
+    "findings": "Height-based alternating grips hold still at rest. Five sampled descent frames retrace ascent. Both landings tested through input.",
+    "evidence": {
+      "path": "config/art-reviews/assets/orchard/climb-motion.png",
+      "sha256": "9a35ea43f38f03aaa00031aac5380ac115b29d386878d524368924218e85b6ac"
+    }
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 64,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/climb-dizzy-1.png",
+        "sha256": "9aaee97be40ec0f84abca8bb1e5c9582f53507498102a16f690ec4598a4d8566"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            44,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            132,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            88,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            0,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 64,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/climb-samurai-1.png",
+        "sha256": "7058f3953e64c87bac42bb83d9e94bd9e9ac5dae58a2748e08c6799782ef0af8"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            44,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            132,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            88,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            0,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 208,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/climb-dizzy-1.5.png",
+        "sha256": "6b4b9ad8971b50503317e164be8b936056978e59af51d942928dbd6e1a355c82"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            44,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            132,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            88,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            0,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 208,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/climb-samurai-1.5.png",
+        "sha256": "3f69dc665cbfdaa645911ad9e356f44f10a78d2f1f3c0c4cc94ee50d83d569be"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            44,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            132,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            88,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            0,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 288,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/climb-dizzy-2.png",
+        "sha256": "65eb5bc7bb5a41cbc3cd273a145ad0529ab68365338876ceaa532f5078d8675a"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            44,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            132,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            88,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            0,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 292,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/climb-samurai-2.png",
+        "sha256": "8ca4308a3f8bd8a3ca5db5824bfd099a1fe2c90aa1241bbb461d7ccd7c58a124"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            44,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            132,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            88,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/climb.png",
+          "crop": [
+            0,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

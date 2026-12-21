@@ -80,6 +80,22 @@ test('Orchard • stable chapter 11, reversible individual forms, original contr
  }
  assert.equal(s.heroes[2].shield,true);
 });
+for(const id of [0,1,2])test('Orchard • ladder round trip and midair handoff for form '+id,()=>{
+ const {s,m,tick,select,walk,until}=game(),h=s.heroes[id];
+ walk(id,254);tick({up:true},120);
+ assert.equal(h.support,'ladder');assert.equal(h.x,254);
+ const y=h.y;
+ tick({},60);assert.equal(h.y,y);
+ select((id+1)%3);tick({down:true},60);assert.equal(h.y,y);
+ select(id);tick({down:true},36);tick({up:true},36);
+ assert.ok(Math.abs(h.y-y)<1e-7);
+ until(()=>h.y===108,{up:true});assert.ok(!h.climbing);
+ walk(id,320);tick({jump:true});tick({},140);
+ assert.equal(m.dig,id===2?1:0);assert.equal(m.bell,'tree');
+ walk(id,254);until(()=>h.y===750,{down:true});
+ assert.ok(!h.climbing);assert.equal(h.x,254);
+ assert.ok(!m.water);assert.ok(!s.power);
+});
 test('Orchard • early slash and an idle ride cannot skip cooperation',()=>{
  const {s,m,walk,tick,startWheel,board,until}=game();
  walk(1,1358);tick({sword:true});tick({},75);

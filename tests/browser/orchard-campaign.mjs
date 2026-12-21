@@ -59,6 +59,17 @@ try{
  await walk(2,252);await shot('lemming');
  assert.equal((await state()).h[2].form,2);
  await walk(2,98);assert.equal((await state()).h[2].form,-1);await shot('return');
+ for(const id of [0,1]){
+  await walk(id,254);
+  await hold('up',s=>s.h[id].y<494);
+  const stopped=(await state()).h[id].y;
+  await wait(220);assert.equal((await state()).h[id].y,stopped);
+  await shot(id?'samurai':'dizzy');
+  await hold('down',s=>s.h[id].y>560);
+  await hold('up',s=>s.h[id].y===108);
+  await hold('down',s=>s.h[id].y===750);
+  await walk(id,205);
+ }
  await walk(2,252);
  await hold('up',s=>s.h[2].y<450);await shot('ladder');
  await hold('up',s=>s.h[2].y===108);await walk(2,322);

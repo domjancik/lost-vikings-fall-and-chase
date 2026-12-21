@@ -12,15 +12,17 @@ try{
  const film=await p.evaluate(async()=>{
   const {orchardHero,orchardPortrait}=await import('/orchard-render.js');
   const {createState,step}=await import('/engine.js');
-  const reel=document.createElement('canvas');reel.width=16*64;reel.height=10*48;
+  const reel=document.createElement('canvas');reel.width=16*64;reel.height=12*48;
   const c=reel.getContext('2d');c.imageSmoothingEnabled=false;
   const s=createState(13,'cycle');
   for(let i=0;i<100&&!orchardPortrait(c,0);i++)await new Promise(r=>setTimeout(r,50));
+  let rail;
   function frame(h,i,j){
    const x=i*64,y=j*48;
    c.save();c.fillStyle=i%2?'#4c4358':'#42384c';c.fillRect(x,y,64,48);
    c.beginPath();c.rect(x,y,64,48);c.clip();
    c.setTransform(.5,0,0,.5,x+32-Math.round(h.x/2),y+43-Math.round((h.y+44)/2));
+   if(h.climbing)for(let top=152;top<794;top+=26)c.drawImage(rail,230,top,48,26);
    orchardHero(c,s,h,()=>{throw Error('missing form')});c.restore();
   }
   for(const h of s.heroes){
@@ -37,10 +39,14 @@ try{
     frame(h,i,6+h.id);
    }
   }
-  const h=s.heroes[2];h.x=254;
-  for(let i=0;i<16;i++){
-   for(let n=0;n<10;n++)step(s,i<9?{up:true}:i<11?{}:{down:true},1/120);
-   frame(h,i,9);
+  rail=new Image();rail.src='/assets/platform56/ladder.png';await rail.decode();
+  for(const h of s.heroes){
+   s.active=h.id;Object.assign(h,{x:254,y:750,tool:0,vx:0,vy:0,ground:true});
+   for(let i=0;i<16;i++){
+    for(let n=0;n<10;n++)step(s,i<9?{up:true}:i<11?{}:{down:true},1/120);
+    if(!h.climbing)throw Error('missed ladder');
+    frame(h,i,9+h.id);
+   }
   }
   return reel.toDataURL();
  });

@@ -4,9 +4,18 @@ import fs from 'node:fs';
 import {PNG} from 'pngjs';
 import {prepareScenePixels} from '../../src/render/scene-resolution.js';
 fs.mkdirSync('assets/orchard',{recursive:true});
-for(const [id,w,h] of [['valley',836,470],['aqueduct',836,470],['masonry',836,470],['native-wheel',512,512],['native-poses',324,243],['native-parts',320,213]]){
+for(const [id,w,h] of [['climb',176,88],['valley',836,470],['aqueduct',836,470],['masonry',836,470],['native-wheel',512,512],['native-poses',324,243],['native-parts',320,213]]){
  const raw=PNG.sync.read(fs.readFileSync('assets/concepts/orchard/'+id+'.png'));
  const data=Buffer.from(prepareScenePixels(raw.data,raw.width,raw.height,w,h,{preserveAlpha:id!=='valley'}));
+ // Register the egg separately. Its shell spans fewer source blocks
+ // than the swordsman's silhouette on the same sheet.
+ if(id==='climb'){
+  const eggs=prepareScenePixels(raw.data,raw.width,raw.height/2,208,52,{preserveAlpha:true});
+  for(let i=0;i<4;i++)for(let y=0;y<44;y++){
+   const from=((y+4)*208+i*52+4)*4;
+   data.set(eggs.subarray(from,from+176),(y*w+i*44)*4);
+  }
+ }
  // The climb row was drawn on a coarser pitch than the machinery.
  // Keep its eight cells together on the same ~30-pixel body grid as the walk.
  if(id==='native-parts'){

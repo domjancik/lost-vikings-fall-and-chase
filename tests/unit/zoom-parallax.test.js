@@ -11,33 +11,31 @@ test('labels follow the vertical camera at 2x zoom',()=>{const p=labelLayout({x:
 test('zoom cycles overview, intermediate and exploration and restores every option',()=>{assert.deepEqual([1,1.5,2].map(nextZoom),[1.5,2,1]);for(const z of [1,1.5,2])assert.equal(storedZoom(String(z)),z);for(const z of [null,'','bad','0','3'])assert.equal(storedZoom(z),1.5);});
 test('fractional zoom has stable integer canvas dimensions on desktop and mobile',()=>{for(const [w,h] of [[1440,900],[844,390],[430,780]]){const v=viewportSize(w,h,1.5);assert.ok(Number.isInteger(v.width));assert.ok(Number.isInteger(v.height));assert.ok(Math.abs(v.height-790/1.5)<1);assert.ok(Math.abs(v.width/v.height-w/h)<.002);}});
 
-import {trackingCameraX} from '../../src/render/view-camera.js';
-test('tracking keeps a carried shield still across fractional walking positions',()=>{
- for(const direction of [-1,1]){
-  const positions=new Set();
-  for(let i=0;i<120;i++){
-   const x=900+i*direction*130/60;
-   positions.add(Math.round(x/2)*2-trackingCameraX(x-352.8,x,1200));
-  }
-  assert.equal(positions.size,1);
- }
- assert.equal(trackingCameraX(0,331,780),0);
- assert.equal(trackingCameraX(780,951,780),780);
- assert.equal(trackingCameraX(-50,520,-100),-50);
-});
-
-import {trackingGlideY} from '../../src/render/view-camera.js';
-test('diagonal glide keeps a constant screen offset with fractional simulation positions',()=>{
- for(const direction of [-1,1])for(const hz of [60,90,120,144]){
+import {cameraAxis,trackedActor} from '../../src/render/view-camera.js';
+test('walking and diagonal gliding retain steady screen offsets at cruising speed',()=>{
+ for(const speed of [130,150])for(const sign of [-1,1])for(const hz of [60,90,120,144]){
   const positions=new Set();
   for(let i=0;i<hz;i++){
-   const x=850+direction*150*i/hz,y=625+100*i/hz;
-   const u=Math.round(x/2)*2-trackingCameraX(x-341.23, x,1600);
-   const v=Math.round(y/2)*2-trackingGlideY(y-279.82,y,120,915);
-   positions.add(u+','+v);
+   const x=850+sign*speed*i/hz,y=625+100*i/hz;
+   const cx=x-(speed===130?352.8:341.23),cy=y-279.82;
+   const u=cameraAxis(cx,0,1600),v=cameraAxis(cy,120,915);
+   positions.add([trackedActor(x,cx,u,cx,0,1600)-u,trackedActor(y,cy,v,cy,120,915)-v].join());
   }
   assert.equal(positions.size,1);
  }
- assert.equal(trackingGlideY(120,300,120,915),120);
- assert.equal(trackingGlideY(915,1100,120,915),914);
+});
+test('a moving actor cannot pull a settled camera off any world edge',()=>{
+ for(const [min,max] of [[0,780],[0,781],[120,915],[-110,790]]){
+  for(const target of [min,max]){
+   const side=target===min?1:-1;
+   const edge=target===min?min:Math.floor(max/2)*2;
+   for(let i=0;i<300;i++){
+    const actor=331+i*.29,position=target+side*.99*Math.exp(-i/30);
+    const screen=cameraAxis(position,min,max);
+    assert.equal(screen,edge);
+    assert.equal(trackedActor(actor,position,screen,target,min,max),Math.round(actor/2)*2);
+   }
+  }
+ }
+ assert.equal(cameraAxis(-50,0,-100),-50);
 });

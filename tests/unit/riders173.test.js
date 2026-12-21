@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createState,step} from '../../src/core/engine.js';
 import {climbKey} from '../../src/heroes/ladder-contacts.js';
-import {trackingClimbY} from '../../src/render/view-camera.js';
+import {cameraAxis} from '../../src/render/view-camera.js';
 for(const hz of [60,120])for(const ids of [[0],[1],[0,1]]){
  test('ladder passengers '+ids+' at '+hz+' Hz retain their offsets through deck crossings and reversal',()=>{
   const s=createState(3,'cycle'),o=s.heroes[2];
@@ -26,15 +26,23 @@ for(const hz of [60,120])for(const ids of [[0],[1],[0,1]]){
   }
  });
 }
-test('camera keeps every held ladder key fixed on screen at cruising speed',()=>{
- for(const sign of [-1,1])for(const alpha of [0,.25,.5,.75,1]){
-  const ys=new Set();
-  for(let i=0;i<120;i++){
-   const y=650+sign*i*1.25,prevY=y-sign*1.25,p=prevY+(y-prevY)*alpha;
-   const grip=climbKey(p,380,2,true);
-   const camera=trackingClimbY(p-221.4,{y,prevY},{y:grip.y,ladderContact:grip},0,1000,alpha);
-   ys.add(grip.y-camera);
+test('ladder pulls and reversals leave the camera on the smooth motion path',()=>{
+ for(const hz of [60,90,120,144])for(const alpha of [0,.25,.5,.75,1]){
+  let y=650,prevCamera,prevGrip,pulls=0;
+  for(const direction of [-1,0,1])for(let i=0;i<hz;i++){
+   const prev=y;y+=direction*150/hz;
+   const sample=prev+(y-prev)*alpha,grip=climbKey(sample,380,2,true);
+   const camera=cameraAxis(sample-221.4,0,1000);
+   if(prevCamera!==undefined){
+    const shift=camera-prevCamera;
+    assert.ok(Math.abs(shift)<=2*Math.ceil(75/hz));
+    if(direction)assert.ok(shift*direction>=0);
+    else if(i>0)assert.equal(shift,0);
+    if(grip.y!==prevGrip)pulls++;
+   }
+   assert.ok(Math.abs(camera-(sample-221.4))<=1);
+   prevCamera=camera;prevGrip=grip.y;
   }
-  assert.equal(ys.size,1);
+  assert.ok(pulls>18);
  }
 });

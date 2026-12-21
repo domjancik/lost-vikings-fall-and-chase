@@ -25,3 +25,19 @@ test('tracking keeps a carried shield still across fractional walking positions'
  assert.equal(trackingCameraX(780,951,780),780);
  assert.equal(trackingCameraX(-50,520,-100),-50);
 });
+
+import {trackingGlideY} from '../../src/render/view-camera.js';
+test('diagonal glide keeps a constant screen offset with fractional simulation positions',()=>{
+ for(const direction of [-1,1])for(const hz of [60,90,120,144]){
+  const positions=new Set();
+  for(let i=0;i<hz;i++){
+   const x=850+direction*150*i/hz,y=625+100*i/hz;
+   const u=Math.round(x/2)*2-trackingCameraX(x-341.23, x,1600);
+   const v=Math.round(y/2)*2-trackingGlideY(y-279.82,y,120,915);
+   positions.add(u+','+v);
+  }
+  assert.equal(positions.size,1);
+ }
+ assert.equal(trackingGlideY(120,300,120,915),120);
+ assert.equal(trackingGlideY(915,1100,120,915),914);
+});

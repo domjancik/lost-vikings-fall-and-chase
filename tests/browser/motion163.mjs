@@ -25,6 +25,36 @@ for(const [name,width,height,zoom] of [['1x',1440,900,1],['2x',1440,900,2],['mob
  await page.waitForFunction(z=>{const d=document.querySelector('#game').dataset;return window.gait&&d.round==='3'&&d.transition==='idle'&&JSON.parse(d.heroArt||'{}').ready&&JSON.parse(d.cycleArt||'{}').ready&&JSON.parse(d.camera).zoom===z;},zoom,{timeout:25000}).catch(async e=>{console.log(errors,await page.evaluate(()=>{const d=document.querySelector('#game').dataset;return [d.round,d.transition,d.heroArt,d.cycleArt?.slice(0,180),d.camera]}));throw e});
  await page.evaluate(()=>{window.lockGait=true;const {s}=gait();s.active=1;for(const h of s.heroes)Object.assign(h,{x:160+h.id*94,prevX:160+h.id*94,y:756,prevY:756,ground:true,vy:0,land:0,turn:false});});
  await page.waitForTimeout(500);
+ if(process.argv.includes('--glide')){
+  const result=await page.evaluate(()=>{
+   const {s,paintTick}=gait(),o=s.heroes[2],game=document.querySelector('#game');
+   s.active=2;
+   Object.assign(o,{x:1920,y:490,ground:false,shieldUp:true,shield:true,shieldPose:1,vx:150,vy:100});
+   const proto=CanvasRenderingContext2D.prototype,old=proto.drawImage,frames=[];
+   let point;
+   proto.drawImage=function(image,...args){
+    if(image.src?.endsWith('/olaf-native.png')&&args[1]===560){
+     const m=this.getTransform();
+     point=[m.e,m.f];
+    }
+    return old.call(this,image,...args);
+   };
+   try{
+    for(let i=0;i<270;i++){
+     point=null;
+     paintTick(i<120?{right:true}:{left:true});
+     if(!point)throw Error('missing glide '+i+' '+JSON.stringify([o.x,o.y,o.vx,o.vy]));
+     frames.push(point);
+    }
+   }finally{proto.drawImage=old}
+   return [[80,120],[220,270]].map(([a,b])=>[0,1].map(axis=>{
+    const positions=frames.slice(a,b).map(p=>p[axis]);
+    return Math.max(...positions)-Math.min(...positions);
+   }));
+  });
+  console.log(name,result);assert.deepEqual(result,[[0,0],[0,0]]);
+  assert.deepEqual(errors,[]);await page.close();continue;
+ }
  if(process.argv.includes('--passengers')){
   const result=await page.evaluate(z=>{
    const {s,paintTick}=gait(),[e,b,o]=s.heroes,game=document.querySelector('#game');

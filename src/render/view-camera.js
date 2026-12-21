@@ -28,3 +28,12 @@ export function trackingClimbY(cameraY,focus,painted,top,bottom,alpha){
  const weight=Math.min(1,room/24);
  return Math.min(limit,Math.max(snapPixel(top),ordinary+snapPixel(offset*weight)));
 }
+
+// During a glide the sprite moves continuously in both axes. Round the
+// camera-to-sprite distance once, keeping the viewport inside the level.
+export function trackingGlideY(cameraY,heroY,top,bottom){
+ const limit=Math.floor(bottom/2)*2;
+ if(limit<=top)return limit;
+ if(cameraY<=top||cameraY>=bottom)return Math.min(limit,snapPixel(cameraY));
+ return Math.max(snapPixel(top),Math.min(limit,snapPixel(heroY)-snapPixel(heroY-cameraY)));
+}

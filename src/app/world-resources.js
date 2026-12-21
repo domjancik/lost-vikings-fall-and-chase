@@ -18,7 +18,8 @@ export function worldResources(s,scale=1){
  return rs;
 }
 export function drawWorldResources(ctx,s,text,scale=1){
- const rs=worldResources(s,scale).filter(Boolean),heroColors=['#edab77','#bfc4df','#add2b2'];
+ const resources=worldResources(s,scale);
+ const rs=resources.filter(Boolean),heroColors=['#edab77','#bfc4df','#add2b2'];
  for(const r of rs)if(r.y!==r.anchorY){ctx.fillStyle=heroColors[r.heroId];ctx.fillRect(r.x,r.y+8,2,r.anchorY-r.y);}
  for(const r of rs){
   const x=r.x-r.width/2,y=r.y,color=r.critical?'#ee886b':r.kind==='air'?'#91d4dc':r.kind==='recover'?'#a5cda1':'#dfbd70';
@@ -28,4 +29,5 @@ export function drawWorldResources(ctx,s,text,scale=1){
   if(r.tag){ctx.fillStyle=heroColors[r.heroId];ctx.fillRect(x-2,y-2,4,8);}
   text((r.tag?r.tag+' · ':'')+r.label+' '+Math.ceil(r.remaining)+'s',r.x,y-4,color,8);
  }
+ return resources;
 }

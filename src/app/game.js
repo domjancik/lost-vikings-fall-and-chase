@@ -14,8 +14,8 @@ import {createSewerSounds} from '../levels/sewer/audio.js?v=sewer136';
 import {sweptHeroPose} from '../levels/sewer/water-transit.js?v=sewer150';
 import {createLodeSounds} from '../levels/lode/audio.js?v=lode123';
 import {drawMagneticAttraction} from '../levels/orbit/field-optics.js?v=lode123';
-import {drawWorldResources,worldResources} from "./world-resources.js?v=orbit116";
-import {drawHeroFeedback} from "./hero-feedback.js?v=sewer150";
+import {drawWorldResources} from "./world-resources.js?v=orbit116";
+import {drawHeroFeedback,renderedHero} from "./hero-feedback.js?v=sewer150";
 import {createOrbitSounds} from "../levels/orbit/audio.js?v=orbit120";
 import {orbitCameraFocus,orbitViewport} from "../levels/orbit/view.js?v=alehall135";
 import {drawMagneticHero} from "../heroes/magnetic-render.js?v=sewer150";
@@ -109,14 +109,15 @@ function draw(){
  const shadows=s.heroes.map(h=>arrival&&arrival.method.kind!=='fall'||h.sweptAway||(s.level.mechanic==='sewer'&&s.machine.captured[h.id])?null:groundShadow(s,{x:(h.prevX??h.x)+(h.x-(h.prevX??h.x))*renderAlpha,y:(h.prevY??h.y)+(h.y-(h.prevY??h.y))*renderAlpha},platforms));canvas.dataset.shadows=JSON.stringify(shadows);
  for(const shadow of shadows){if(!shadow)continue;ctx.fillStyle=`rgba(6,10,17,${shadow.opacity})`;ctx.beginPath();ctx.ellipse(snapPixel(shadow.x),snapPixel(shadow.y-1),snapPixel(shadow.radius),4,0,0,Math.PI*2);ctx.fill();}
  const attraction=drawMagneticAttraction(ctx,s);if(attraction)canvas.dataset.magneticAttraction=JSON.stringify(attraction);else delete canvas.dataset.magneticAttraction;
- for(const h of heroDrawOrder(s.heroes)){if(h.sweptAway||arrival&&arrival.method.kind!=='fall'||s.won&&completion&&s.level.mechanic!=='alehall')continue;ctx.save();if(h.dead){ctx.translate(snapPixel(h.x),snapPixel(h.y+44));ctx.rotate(-Math.PI/2);hero(ctx,h,-22,-22);text('FALLEN',h.x,h.y-25,'#ff8d7f',12);}else{if(h.transferred)ctx.globalAlpha=.3;else if(h.hurt>0&&Math.floor(s.time*16)%2)ctx.globalAlpha=.4;hero(ctx,h,(h.prevX??h.x)+(h.x-(h.prevX??h.x))*renderAlpha,(h.prevY??h.y)+(h.y-(h.prevY??h.y))*renderAlpha);}ctx.restore();}
+ const painted={heroes:s.heroes.map(h=>renderedHero(h,renderAlpha)),level:s.level,machine:s.machine,active:s.active};
+ for(const h of heroDrawOrder(painted.heroes)){if(h.sweptAway||arrival&&arrival.method.kind!=='fall'||s.won&&completion&&s.level.mechanic!=='alehall')continue;ctx.save();if(h.dead){ctx.translate(snapPixel(h.x),snapPixel(h.y+44));ctx.rotate(-Math.PI/2);hero(ctx,h,-22,-22);text('FALLEN',h.x,h.y-25,'#ff8d7f',12);}else{if(h.transferred)ctx.globalAlpha=.3;else if(h.hurt>0&&Math.floor(s.time*16)%2)ctx.globalAlpha=.4;hero(ctx,h,h.x,h.y);}ctx.restore();}
  drawAlehallOverlay(ctx,s,{x:camera,y:vertical},viewport,text);drawBashEffects(ctx,s,box,text);drawWaterOverlay(ctx,s);const wardenOptics=drawWardenOverlay(ctx,s);if(wardenOptics)canvas.dataset.wardenOptics=JSON.stringify(wardenOptics);else delete canvas.dataset.wardenOptics;
  const magneticOptics=scene.cycleArt?.magneticOptics;if(magneticOptics)canvas.dataset.magneticOptics=JSON.stringify(magneticOptics);else delete canvas.dataset.magneticOptics;
  const sewerDarkness=drawSewerDarkness(ctx,s,{x:camera,y:vertical},viewport);if(sewerDarkness)canvas.dataset.sewerDarkness=JSON.stringify(sewerDarkness);else delete canvas.dataset.sewerDarkness;
  const travel=arrival||completion?.phase==='exit'&&completion;if(travel){const anchor={x:(travel.anchor.x-camera)/2,y:(travel.anchor.y-vertical)/2};canvas.dataset.transitionOptics=JSON.stringify(drawTransitionWarp(ctx,surface,travel.method,travel.phase,travel.elapsed,anchor));}else delete canvas.dataset.transitionOptics;
- if(!cinematic)drawHeroFeedback(s,box,text);
+ if(!cinematic)drawHeroFeedback(painted,box,text);
 
-if(!cinematic)drawWorldResources(ctx,s,text,viewport.uiScale);canvas.dataset.worldResources=JSON.stringify(cinematic?[]:worldResources(s,viewport.uiScale));
+ canvas.dataset.worldResources=JSON.stringify(cinematic?[]:drawWorldResources(ctx,painted,text,viewport.uiScale));
  if(travel)labelQueue=[];
  if(paused&&started&&!s.won&&!cinematic){const split=clockworkView(s,viewport).split,badgeWidth=Math.min(viewWidth-20,split?72:220),badgeY=vertical+(split&&viewport.mobile?clockworkView(s,viewport).inset.y+clockworkView(s,viewport).inset.h+8:split?42:60),badgeX=split?camera+8:camera+(viewWidth-badgeWidth)/2;box('#0e181bee',badgeX,badgeY,badgeWidth,split?18:40);text(split?'PAUSED':'PAUSED · ESC / Ⅱ',badgeX+badgeWidth/2,badgeY+(split?12:25),'#d5ef83',split?8:12);}
  ctx.restore();const clockView=clockworkView(s,viewport);canvas.dataset.clockView=JSON.stringify(clockView);drawClockworkInset(ctx,s,clockView);screen.clearRect(0,0,canvas.width,canvas.height);screen.drawImage(surface,0,0,surface.width*WORLD_PIXEL,surface.height*WORLD_PIXEL);drawLabels(labels,labelQueue,camera,canvas.clientHeight/sceneHeight,window.devicePixelRatio||1,vertical);

@@ -1,4 +1,18 @@
 import {orbitHeroIndicator,soleIndicatorPixels} from '../levels/orbit/hero-indicator.js?v=orbit117';
+import {snapPixel} from '../render/pixel-grid.js?v=arc46';
+
+// Sample once per paint. The sprite, health, selection and timed meters
+// must all cross each native pixel boundary on the same frame.
+export function renderedHero(h,alpha){
+ if(h.dead)return h;
+ if(h.magnetSole){
+  // Magnetic sprites pivot around the current snapped sole, without lerp.
+  const {x,y}=h.magnetSole,sole={x:snapPixel(x),y:snapPixel(y)};
+  return {...h,magnetSole:sole,x:sole.x+(h.x-x),y:sole.y+(h.y-y)};
+ }
+ const sample=(prev,current)=>snapPixel(prev==null?current:prev+(current-prev)*alpha);
+ return {...h,x:sample(h.prevX,h.x),y:sample(h.prevY,h.y)};
+}
 const colors=['#db6b3d','#69b5b2','#dfb952'];
 // World-space feedback is composited after water/laser/stomp refraction. It
 // must never become part of the scene texture sampled by those optical passes.

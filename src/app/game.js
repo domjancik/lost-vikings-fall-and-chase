@@ -168,7 +168,13 @@ function draw(){
  canvas.dataset.worldResources=JSON.stringify(cinematic?[]:drawWorldResources(ctx,painted,text,viewport.uiScale));
  if(travel)labelQueue=[];
  if(paused&&started&&!s.won&&!cinematic){const split=clockworkView(s,viewport).split,badgeWidth=Math.min(viewWidth-20,split?72:220),badgeY=vertical+(split&&viewport.mobile?clockworkView(s,viewport).inset.y+clockworkView(s,viewport).inset.h+8:split?42:60),badgeX=split?camera+8:camera+(viewWidth-badgeWidth)/2;box('#0e181bee',badgeX,badgeY,badgeWidth,split?18:40);text(split?'PAUSED':'PAUSED · ESC / Ⅱ',badgeX+badgeWidth/2,badgeY+(split?12:25),'#d5ef83',split?8:12);}
- ctx.restore();const clockView=clockworkView(s,viewport);canvas.dataset.clockView=JSON.stringify(clockView);drawClockworkInset(ctx,s,clockView);screen.clearRect(0,0,canvas.width,canvas.height);screen.drawImage(surface,0,0,surface.width*WORLD_PIXEL,surface.height*WORLD_PIXEL);drawLabels(labels,labelQueue,camera,canvas.clientHeight/sceneHeight,window.devicePixelRatio||1,vertical);
+ ctx.restore();const clockView=clockworkView(s,viewport);canvas.dataset.clockView=JSON.stringify(clockView);drawClockworkInset(ctx,s,clockView);screen.clearRect(0,0,canvas.width,canvas.height);screen.drawImage(surface,0,0,surface.width*WORLD_PIXEL,surface.height*WORLD_PIXEL);if(viewport.mobile&&labelQueue.some(l=>l.kind==='speech')){
+  const crew=document.querySelector('.crew')?.getBoundingClientRect(),bounds=canvas.getBoundingClientRect();
+  if(crew?.width&&crew.left>bounds.left+bounds.width*.5){
+   for(const l of labelQueue)if(l.kind==='speech')l.rightLimit=crew.left-bounds.left;
+  }
+ }
+ drawLabels(labels,labelQueue,camera,canvas.clientHeight/sceneHeight,window.devicePixelRatio||1,vertical);
 }
 function toast(t){document.querySelector('#toast').textContent=t;document.querySelector('#toast').classList.add('show');document.querySelector('#message-label').textContent='MESSAGE';if(hintsVisible)document.querySelector('#clue').classList.add('new-clue');toastUntil=performance.now()+5500;}
 import {createFreightSounds} from '../levels/freight/audio.js?v=orbit113';

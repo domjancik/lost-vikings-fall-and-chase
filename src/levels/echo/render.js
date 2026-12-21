@@ -7,12 +7,21 @@ import {crossContour} from '../nursery/field-optics.js';
 import {basketY,echoSurfaces} from './campaign.js';
 
 const [far,mid,kit,travel,vault,gate]=['echo/distance','echo/arcades','echo/kit','echo/travel','orchard/vault','orchard/native-wheel'].map(x=>loadImage('assets/'+x+'.png'));
-const ready=()=>terrainReady()&&[far,mid,kit,travel,vault,gate].every(i=>i.naturalWidth);
+const actions=loadImage('assets/echo/actions.png');
+const ready=()=>actions.naturalWidth&&terrainReady()&&[far,mid,kit,travel,vault,gate].every(i=>i.naturalWidth);
 function prop(c,n,x,y){
  const bottom=[41,45,44,42,45,46,45,41,44,41,42,44,43,43,43,43][n];
  c.drawImage(kit,n%4*48,(n>>2)*48,48,48,q(x)-48,q(y)-2*(bottom+1),96,96);
 }
 export function traveller(c,h,row,x,y,action=false){
+ if(row<3&&action&&actions.naturalWidth){
+  const phase=row===1?(h.ground?5:h.vy<-480?0:h.vy<-300?1:h.vy<-40?2:h.vy<200?3:4)
+   :row===0?(h.hauling?[3,4,5,4][Math.floor(h.animTime*9)%4]:Math.min(5,Math.floor((h.hook?.t??h.cast??0)*6)))
+   :h.tool?Math.min(5,2+Math.floor((.32-h.tool)*12)):h.catch?Math.min(2,Math.floor((1.25-h.catch)*8)):[2,3,4,3][Math.floor(h.animTime*6)%4];
+  const pivot=[[22,22,22,21,22,22],[21,19,20,21,21,21],[22,22,21,21,22,22]][row][phase];
+  c.save();c.translate(q(x),q(y));c.scale(h.face,1);
+  c.drawImage(actions,phase*44,row*44,44,44,-pivot*2,row===1&&phase===3?-98:-86,88,88);c.restore();return;
+ }
  const frame=action?5:Math.abs(h.vx)>4?1+Math.floor(h.walk*.6)%4:0;
  const x0=[[24,25,24,22,22,20],[23,24,23,21,19,20],[23,24,23,21,20,19],[22,22,21,20,18,19]][row][frame];
  const base=row===3?[38,38,39,37,38,38][frame]:row===1&&frame===5?42:41;
@@ -22,7 +31,7 @@ export function traveller(c,h,row,x,y,action=false){
 }
 function variant(c,s,h,x,y){
  const m=s.machine,i=s.level.echo;
- if(h.id===0)traveller(c,h,i,x,y,h.tool||i===0&&m.hook>0&&m.hook<1||i===1&&!h.ground||i===2&&(h.catch||m.charged)&&Math.abs(h.vx)<4);
+ if(h.id===0)traveller(c,{...h,cast:m.hook},i,x,y,h.tool||i===0&&m.hook>0&&m.hook<1||i===1&&(!h.ground||h.land>0)||i===2&&(h.catch||m.charged)&&Math.abs(h.vx)<4);
  else if(h.id===1&&i===0){
   const lift=podLift(h,m);
   c.save();c.translate(x,y-lift);c.scale(m.coupled?1:h.face,1);prop(c,0,0,0);c.restore();
@@ -66,7 +75,7 @@ function tide(c,s){
  cable(c,854,top,1088,top);
  shaft(c,858,0,top);
  prop(c,1,858,top+62-58*m.hook);
- if(m.hook&&m.hook<1)cable(c,q(link.x+30),q(link.y-6),858,q(top+34-58*m.hook));
+ if(m.hook&&m.hook<1){const frame=Math.min(5,Math.floor(m.hook*6));cable(c,q(link.x+[18,26,34,34,28,18][frame]*link.face),q(link.y+[4,2,-8,-8,2,6][frame]),858,q(top+34-58*m.hook));}
  shaft(c,1094,top,deck-84-160*m.tow);
  prop(c,2,1094,deck-160*m.tow);
  if(m.hook===1&&m.tow<1)cable(c,1050,deck-54-160*m.tow,m.coupled?q(sub.x+40):970,m.coupled?q(sub.y+4-podLift(sub,m)):702);

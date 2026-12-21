@@ -1,3 +1,4 @@
+import {memory} from '../../render/keepsakes.js';
 import {loadImage} from '../../render/image-loader.js';
 import {drawDepthMidground,drawDepthWallFaces,depthReady} from '../../render/depth-render94.js?v=depth146';
 import {CLOCK_RADIUS,clockRail,clockLiftPlacement,clockCatchPose,clockGearCenters,clockGearPath,steamPhase} from './campaign.js?v=clockwork71';
@@ -65,6 +66,7 @@ export function drawClockworkWorld(ctx,s,camera,viewport){const g=s.machine,b=g.
   else if(b.mode==='opening')parts.draw(ctx,1,b.x-96,b.y-96-b.open*80,192,192);
  }else{
   const wheel=wheelRaster(b.angle);if(wheel)ctx.drawImage(wheel,snapPixel(b.x-112),snapPixel(b.y-112),224,224);
+  memory(ctx,s);
  }
  const springFrame=b.mode==='loading'?Math.min(1,Math.floor(b.load/.3)):b.mode==='flight'&&s.time-g.launchAt<.35?2:3;parts.draw(ctx,4+springFrame,1544,812,192,192);drawConnection(ctx,[[1630,1004],[1630,1260]],'rail');
  // Steam windup and plume are attached to the valve's measured mouth.

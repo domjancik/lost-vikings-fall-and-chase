@@ -2,7 +2,7 @@
 
 ![The mug, the lamp, the city and the returning cup](../assets/concepts/echo/fourth-chair.png)
 
-These are ideas for the earlier chapters. Keep them optional, visible during ordinary play and recoverable on a second visit. The player who ignores all dialogue should still understand why the mug matters.
+The first twelve chapters now carry the following story beats. This document records the design intent. See [the return review](standards/RETURN-GAUNTLET.md) for implementation details and differences. Keep them optional, visible during ordinary play and recoverable on a second visit. The player who ignores all dialogue should still understand why the mug matters.
 
 ## Act I • Something made for one person
 

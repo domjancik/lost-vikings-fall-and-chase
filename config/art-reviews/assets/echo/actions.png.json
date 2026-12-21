@@ -1,0 +1,954 @@
+{
+  "reviewVersion": 3,
+  "kind": "animation",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "aee68cfccabbd0224e441d8abc074f025b8f7d29be65637aca456e5e4707b1e9",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/echo/actions.png",
+    "sha256": "3e1ab7d683456e033877ef96573d1ba8a8eb510538d8fa9b7aca1fc342f38533"
+  },
+  "prompt": {
+    "path": "assets/concepts/echo/actions.txt",
+    "sha256": "6ab827fa88109213c6de3a8666b646e791151a9f4f60db5cc714e6370b5eadaa"
+  },
+  "comparison": "Complete silhouettes from original guides. Ground contacts, head volumes and recoil phases read at native pitch.",
+  "artReviewer": "echo_art",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Complete silhouettes from original guides. Ground contacts, head volumes and recoil phases read at native pitch."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Checked cable contact against the glove, airborne tuck and cannon recoil in nine clear runs."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Complete silhouettes from original guides. Ground contacts, head volumes and recoil phases read at native pitch."
+  },
+  "motionReviewer": "echo_motion",
+  "motionGate": {
+    "verdict": "accepted",
+    "findings": "Takeoff, tuck, landing, cast, retract and charged shot with recovery.",
+    "evidence": {
+      "path": "config/art-reviews/assets/echo/actions-motion.png",
+      "sha256": "a37ae52d196d56bfa3c2e56ec76df208381cbe457701631667d7d236ecf97974"
+    }
+  },
+  "secondary": {
+    "path": "assets/concepts/echo/leap.png",
+    "sha256": "39cd7dc5841a7f8521574e122d192fac1d592d711cf43d4185e42512bf584419"
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 142,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/actions-hook-1.png",
+        "sha256": "e754fc62c864a6256bdca23756082751d6d98ada73b67cf5f436189af093e398"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            0,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            44,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            88,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            132,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            176,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            220,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 10,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/actions-leap-1.png",
+        "sha256": "af59b9deb4409409cf5ca649c134f4e0d208fa902d8e267d1284f7317b6e12b5"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            0,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            44,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            88,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            132,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            176,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            220,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 150,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/actions-charge-1.png",
+        "sha256": "04e545f634e2dd4d552fe6d89cd376f9de9b4cf5248e9c0c47e82c462391b822"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            0,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            44,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            88,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            132,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            176,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            220,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 94,
+        "y": 292,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/actions-hook-1.5.png",
+        "sha256": "edab9516edbcfc400ff14977c2044f17f5864f86f271edf46aecc89aad08079e"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            0,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            44,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            88,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            132,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            176,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            220,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 110,
+        "y": 156,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/actions-leap-1.5.png",
+        "sha256": "dc52bd41faf8410e94034ba1159f053ad6dbc665b0301152cb50a038e1348be3"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            0,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            44,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            88,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            132,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            176,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            220,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 412,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/actions-charge-1.5.png",
+        "sha256": "7f0ce1216485f24169caf0b450523eda24c0032abe146eef2019834c1c13a965"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            0,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            44,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            88,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            132,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            176,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            220,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 302,
+        "y": 368,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/actions-hook-2.png",
+        "sha256": "cb83f9a3ea2673b382d47e8e365d4e1ae7d8748387b272d85a68f2497e3e5ea7"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            0,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            44,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            88,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            132,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            176,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            220,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 324,
+        "y": 228,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/actions-leap-2.png",
+        "sha256": "46ae077f5bea02dfb5151cd07de91ae1ae613ef464a7010d75af8942eb4c34cd"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            0,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            44,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            88,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            132,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            176,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            220,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 160,
+        "y": 544,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/actions-charge-2.png",
+        "sha256": "0144f9dc0b0c98032df3c14cb62f226de768a644c2e993b68d673ddeaaa63120"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            0,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            44,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            88,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            132,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            176,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/actions.png",
+          "crop": [
+            220,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

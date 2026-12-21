@@ -11,8 +11,12 @@
     { "source": "src/levels/nursery/campaign.js", "output": "nursery-campaign.js" },
     { "source": "src/levels/nursery/field-optics.js", "output": "nursery-field-optics.js" },
     { "source": "src/levels/nursery/glass.js", "output": "nursery-glass.js" },
+    { "source": "src/levels/nursery/pitches.js", "output": "nursery-pitches.js" },
     { "source": "src/levels/nursery/render.js", "output": "nursery-render.js" },
     { "source": "src/heroes/ladder-contacts.js", "output": "ladder-contacts.js" },
+    {
+      "source": "src/render/keepsakes.js", "output": "keepsakes.js"
+    },
     {
       "source": "src/render/image-loader.js",
       "output": "image-loader.js"
@@ -752,6 +756,8 @@
     "assets/echo/distance.png",
     "assets/echo/arcades.png",
     "assets/echo/kit.png",
+    "assets/echo/actions.png",
+    "assets/echo/keepsakes.png",
     "assets/echo/travel.png",
     "assets/orchard/valley.png",
     "assets/orchard/aqueduct.png",
@@ -762,7 +768,7 @@
     "assets/orchard/native-poses.png",
     "assets/orchard/climb.png",
     "assets/orchard/native-parts.png",
-    "assets/nursery/source/hall.png",
+    "assets/nursery/grid.png",
     "assets/nursery/source/world.png",
     "assets/nursery/forms.png",
     "assets/nursery/kit.png",

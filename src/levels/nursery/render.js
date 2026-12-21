@@ -1,3 +1,4 @@
+import {relic} from '../../render/keepsakes.js';
 import {traveller} from '../echo/render.js';
 import {transformed} from '../orchard/render.js';
 import {loadImage} from '../../render/image-loader.js';
@@ -6,15 +7,19 @@ import {drawCreationGlass} from './glass.js';
 import {crossing,refractBorders,contours} from './field-optics.js';
 import {fields} from './campaign.js';
 
-const [hall,world,kit,actors,parent,carriers]=['source/hall','source/world','kit','forms','parent','carriers'].map(n=>loadImage('assets/nursery/'+n+'.png'));
+import {pitches} from './pitches.js';
+const [grid,parent,carriers]=['grid','parent','carriers'].map(n=>loadImage('assets/nursery/'+n+'.png'));
 const ready=i=>i.complete&&i.naturalWidth>0;
 function part(c,n,x,y,w,h=w){
- if(n===1&&ready(carriers)){
-  const stride=Math.floor(x/14)%2;
-  c.drawImage(carriers,stride*27,0,27,25,q(x-w/2),q(y-h+4),w,h-4);
+ if(n===1){
+  if(ready(carriers))c.drawImage(carriers,(Math.floor(x/14)%2)*27,0,27,25,q(x-27),q(y-50),54,50);
   return;
  }
- if(ready(kit))c.drawImage(kit,n%4*48,(n>>2)*48,48,48,q(x-w/2),q(y-h),w,h);
+ if(!ready(grid))return;
+ const cell=pitches.find(p=>p.id===n&&p.w===w&&p.h===h);
+ const scale=n===2&&w===20?1:2;
+ const dw=cell.width*scale,dh=cell.height*scale;
+ c.drawImage(grid,cell.x,1106+cell.y,cell.width,cell.height,q(x-dw/2),q(y-dh),dw,dh);
 }
 function line(c,x,y,u,v,color,width=4){
  c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(q(x),q(y));c.lineTo(q(u),q(v));c.stroke();
@@ -26,7 +31,7 @@ function region(c,i,t,camera){
  for(const [v,l,r] of rows)c.rect(l,v,r-l,2);
  c.clip();
  const dx=q((camera.x+camera.width*.5-x)*.035),dy=q((camera.y+camera.height*.5-y)*.06);
- if(ready(world))c.drawImage(world,(i>>1)*768+4,(i%2)*512+4,760,504,x-420+dx,y-278+dy,840,556);
+ if(ready(grid))c.drawImage(grid,(i>>1)*420,550+(i%2)*278,420,278,x-420+dx,y-278+dy,840,556);
  box(c,x-420,y-240,840,480,'#14152e40');
  for(let j=0;j<26;j++){
   const f=(j*93+t*24)%410;
@@ -80,12 +85,42 @@ function cup(c,x,y){
  const tile=[3,8,7,11][(x<1000?0:2)+(y<710?0:1)];
  crossing(c,x,y-12,32,30,g=>part(g,2,x,y,28,26),g=>part(g,tile,x,y,28,26));
 }
+// The low handle survives the transformations. Blanks fall out at each operation.
+function cupRoute(c,s){
+ const m=s.machine,t=s.time,o=s.heroes[2];
+ let x=290,y=1028;
+ function glide(u,tx,ty){
+  u=Math.min(1,Math.max(0,u));u=u*u*(3-2*u);
+  x+=(tx-x)*u;y+=(ty-y)*u-22*Math.sin(u*Math.PI);
+ }
+ if(m.stairAt!=null){
+  glide(m.steps/10,660,880);
+  if(m.builtAt!=null){glide(t-m.builtAt,764,540);glide(t-m.builtAt-1,232,494);}
+ }
+ if(m.owner!==null){
+  const h=s.heroes[m.owner];glide((t-m.coreAt)*4,h.x,h.y-56);
+ }
+ if(m.loaded){
+  const hands=s.heroes[m.seatedBy];
+  if(hands){x=hands.x;y=hands.y-56;glide((t-m.loadAt)*3,m.cartX,m.cartY-104);}
+  else{x=m.cartX;y=m.cartY-104;}
+  if(m.open){
+   const age=t-m.openedAt;
+   glide(age,1000+132*Math.min(1,age*.65),1034);
+   if(m.offerAt!=null)glide((t-Math.max(m.openedAt+1.55,m.offerAt))*2,o.x+o.face*26,o.y+6);
+  }
+ }
+ crossing(c,x,y-14,32,28,g=>relic(g,0,x,y));
+ for(const [start,u,v] of [[m.stairAt,340,1030],[m.coreAt,232,498],[m.lowerAt,1250,450],[m.freeAt,1540,908]]){
+  const age=t-start;
+  if(age>=0&&age<.72){c.save();c.globalAlpha=Math.min(1,(.72-age)*4);cup(c,u+age*94,v-90*age+320*age*age);c.restore();}
+ }
+}
 export function drawNursery(c,s,cam,view){
- const t=s.time,m=s.machine,camera={...cam,...view},ok=[hall,world,kit,actors,parent,carriers].every(ready);
+ const t=s.time,m=s.machine,camera={...cam,...view},ok=[grid,parent,carriers].every(ready);
  const w=view.width,h=view.height;
  box(c,cam.x,cam.y,w,h,'#081426');
- const size=Math.max(1800,w+240,h*2+240);
- if(ready(hall))c.drawImage(hall,q(cam.x*.86-(size-w)*.16),q(cam.y*.86-22),size,size/2);
+ if(ready(grid))c.drawImage(grid,0,0,1100,550,q(cam.x*.76-90),q(Math.max(cam.y+h-1098,cam.y*.68-40)),2200,1100);
  box(c,cam.x,cam.y,w,h,'#030b2144');
  c.save();c.globalAlpha=.85;
  for(let i=0;i<4;i++)thread(c,i,t);
@@ -158,37 +193,38 @@ export function drawNursery(c,s,cam,view){
  if(m.drop>0&&m.drop<.67)track(c,1194,m.cartY,112);
  crossing(c,m.cartX,m.cartY-42,114,84,g=>{
   part(g,4,m.cartX,m.cartY,114,68);
-  if(m.loaded)part(g,3,m.cartX,m.cartY-42,26,42);
+  if(m.loaded)part(g,3,m.cartX,m.cartY-64,26,42);
  });
- part(c,7,1740,280,54);line(c,1740,220,1740,0,'#b8864e',8);
+ part(c,7,1740,280,54);line(c,1740,232,1740,0,'#b8864e',8);
  if(m.haul!==null){
-  const h=s.heroes[m.haul];line(c,h.x,h.y+18,m.cartX,m.cartY-48,'#45212a',8);
-  c.setLineDash([8,4]);line(c,h.x,h.y+18,m.cartX,m.cartY-48,'#ffdc86');c.setLineDash([]);
+  const h=s.heroes[m.haul];line(c,h.x+h.face*26,h.y-8,m.cartX,m.cartY-48,'#45212a',8);
+  c.setLineDash([8,4]);line(c,h.x+h.face*26,h.y-8,m.cartX,m.cartY-48,'#ffdc86');c.setLineDash([]);
  }
- for(const h of s.heroes)if(h.hook)line(c,h.x,h.y+20,1740,270,'#ffe7a4');
+ for(const h of s.heroes)if(h.hook)line(c,h.x+h.face*26,h.y-8,1740,270,'#ffe7a4');
  for(let i=0;i<3;i++)part(c,14,1350,1080-i*72,56,76);
  line(c,1540,580,1540,m.cut?734:800,'#49242a',12);
  line(c,1540,580,1540,m.cut?734:800,'#ffcf7c',6);
  part(c,11,1540,m.weightY,80,86);
  for(const p of s.shots)crossing(c,p.x-Math.sign(p.v)*16,p.y,36,12,g=>line(g,p.x,p.y,p.x-Math.sign(p.v)*32,p.y,'#ffdf97'));
  if(m.open){
-  part(c,5,1000,1080,q(130*m.open),140);
+  c.save();c.beginPath();c.rect(1000-q(66*m.open),940,q(132*m.open),140);c.clip();
+  part(c,5,1000,1080,130,140);c.restore();
   // The imperfect cup follows the returning maker out of the glowing arch.
   const walk=Math.min(1,(t-(m.openedAt??t))*.65);
   const pos=1000+walk*132;
   part(c,1,pos,1080,48);
-  c.save();c.translate(q(pos),1034);c.rotate(-.22);part(c,2,0,0,32,32);c.restore();
  }
  else for(let j=0;j<3;j++)part(c,1,906+j*92,1080,40,40);
+ cupRoute(c,s);
  return {ready:ok,bricks:m.bricks,steps:n,loaded:m.loaded,drop:m.drop,cut:m.cut,form:s.heroes[s.active].form};
 }
 export function nurseryHero(c,h,normal){
- if(!ready(actors))return normal(c);
+ if(!ready(grid))return normal(c);
  const x=q(h.x),y=q(h.y+44),i=(x<1000?0:2)+(y-34<710?0:1);
  crossing(c,x,y-34,80,84,normal,g=>{
   if(i===0)return traveller(g,h,3,x,y,h.roll);
   if(i===1)return transformed(g,{...h,id:2,tool:h.laying?.56-(h.animTime% .56):0},x,y);
   if(i===2)return traveller(g,h,0,x,y,h.hook||h.hauling);
-  return transformed(g,{...h,id:1,tool:h.poseTime?.28:0},x,y);
+  return transformed(g,{...h,id:1,tool:h.poseTime?Math.min(.55,h.poseTime*1.55):0},x,y);
  });
 }

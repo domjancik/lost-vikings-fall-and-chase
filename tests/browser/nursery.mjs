@@ -16,7 +16,7 @@ try{
  page.setDefaultTimeout(25000);
  page.on('pageerror',e=>{if(!errors.length)console.log(e);errors.push(String(e));});
  const audit=process.argv.includes('--art');
- if(audit)await traceArtwork(page,'/assets/nursery/');
+ await traceArtwork(page,'/assets/nursery/');
  await reviewNavigate(page,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
  await page.locator('#start-picker .level-card[data-round="12"]').click();
  await page.waitForFunction(()=>document.querySelector('#game').dataset.transition==='idle'&&JSON.parse(document.querySelector('#game').dataset.cycleArt||'{}').ready);
@@ -38,7 +38,8 @@ try{
     zoom:JSON.parse(document.querySelector('#game').dataset.camera).zoom,draws:window.readArtDraws()
    }));
    assert.ok(!scales.has(zoom));scales.add(zoom);
-   assert.ok(draws.some(d=>d.asset.endsWith('kit.png')));
+   assert.ok(draws.some(d=>d.asset.endsWith('grid.png')&&d.crop[1]>=1106));
+   assert.ok(draws.some(d=>d.asset.endsWith('grid.png')&&d.crop[1]===0));
    fs.writeFileSync('output/nursery/'+(phone?'phone-':'')+'draws-'+zoom+'.json',JSON.stringify(draws,null,2));
    if(!phone){
     await page.locator('#zoom').click();
@@ -135,9 +136,9 @@ try{
  await page.keyboard.up('ArrowLeft');await shot('left');if(phone)await page.locator('[data-key=secondary]').tap();else await page.keyboard.press('d',{delay:80});
  await page.waitForFunction(()=>JSON.parse(document.querySelector('#game').dataset.cycleArt).bricks===10);if(phone)await page.locator('[data-key=primary]').tap();else await page.keyboard.press('Space',{delay:80});
  await page.waitForFunction(()=>JSON.parse(document.querySelector('#game').dataset.cycleArt).steps===10);
- if(phone){await shot('stairs');assert.deepEqual(errors,[]);}else{
+ if(phone)await shot('stairs');else
  for(let i=0;i<3;i++){await shot('stairs');await page.locator('#zoom').click();}
- const key=code=>page.keyboard.press(code,{delay:80});
+ const key=code=>phone?page.locator('[data-key="'+({Space:'primary',d:'secondary',e:'interact'})[code]+'"]').tap():page.keyboard.press(code,{delay:80});
  const wait=async predicate=>page.waitForFunction(predicate,null,{timeout:28000});
  async function walk(id,x){
   await page.locator('[data-hero="'+id+'"]').click();
@@ -171,7 +172,12 @@ try{
   await page.keyboard.up('ArrowDown');await walk(id,id===1?1000:1040);
  }
  await wait(()=>document.querySelector('#game').dataset.won==='true');
+ const all=await page.evaluate(()=>window.readArtDraws());
+ const mismatches=all.filter(d=>d.smoothing||d.dest[0]!==d.crop[2]||d.dest[1]!==d.crop[3]);
+ fs.writeFileSync('output/nursery/'+(phone?'phone-':'')+'route.json',JSON.stringify(all,null,2));
+ assert.ok(all.some(d=>d.crop[1]>=1106));
+ assert.deepEqual(mismatches,[]);
+ console.log('Cleared with',all.length,'distinct native draws.');
  assert.deepEqual(errors,[]);
- }
  }
 }finally{await browser.close();server.close();}

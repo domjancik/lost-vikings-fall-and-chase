@@ -1,3 +1,4 @@
+import {memory,storySpeech} from '../../render/keepsakes.js';
 import {drawEcho} from '../../levels/echo/render.js';
 import {drawOrchard} from '../../levels/orchard/render.js';
 import {drawNursery} from '../../levels/nursery/render.js';
@@ -29,6 +30,7 @@ const scene=load('scene'),ladder=loadImage('assets/platform56/ladder.png'),carri
 
 const fixed=createNativeSceneCache({width:2800,height:1200,limit:4});
 export function drawCycleWorld(ctx,s,camera,viewport,text=()=>{}){
+ storySpeech(s,text);
  if(s.level.mechanic==='echo')return drawEcho(ctx,s,camera,viewport,text);
  if(s.level.mechanic==='orchard')return drawOrchard(ctx,s,camera,viewport,text);
  if(s.level.mechanic==='nursery')return drawNursery(ctx,s,camera,viewport);
@@ -62,6 +64,7 @@ return decor;});
  // Inlaid signal chevrons indicate both the live circuit and travel direction.
  const signals=railSignals(rail.points,s.time,g.released);for(const p of signals){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rotation*Math.PI/2);for(const [color,offset]of [['#133331',2],['#b6fff0',0]]){ctx.fillStyle=color;for(let n=0;n<4;n++){ctx.fillRect(-6+n*2+offset,-6+n*2+offset,4,2);ctx.fillRect(-6+n*2+offset,6-n*2+offset,4,2);}}ctx.restore();}
  fixed.draw(ctx,'front',camera,viewport,staticReady,ctx=>{
+ memory(ctx,s);
  for(const p of s.level.floors)drawTerrain(ctx,{round:5,campaign:'story'},p.x,p.y,p.w,p.y===1120?80:64);
  for(const p of s.level.platforms)drawTerrain(ctx,{round:5,campaign:'story'},p.x,p.y,p.w,28);
  drawDepthWallFaces(ctx,s);

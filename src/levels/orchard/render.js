@@ -1,3 +1,4 @@
+import {memory} from '../../render/keepsakes.js';
 import {loadImage} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {crossContour} from '../nursery/field-optics.js';
@@ -153,6 +154,7 @@ export function drawOrchard(c,s,camera,view,text){
  const layers=orchardLayers(camera);
  c.drawImage(valley,layers.far.x,layers.far.y,1672,940);
  c.drawImage(aqueduct,layers.middle.x,layers.middle.y,1672,940);
+ memory(c,s,layers.middle.x,layers.middle.y);
  // Last solid foundation row is 394, with a one-pixel buried foot.
  crop(c,masonry,0,0,836,395,0,deck-790);
  const margin=vault.naturalWidth/2;

@@ -26,7 +26,7 @@ export function drawLabels(canvas,labels,camera,scale,dpr=1,cameraY=0){
  for(const label of [...labels].sort((a,b)=>(a.priority||0)-(b.priority||0))){const p=labelLayout(label,camera,scale,cameraY);if(p.x<0||p.x>width||p.y<0||p.y>height)continue;
   if(label.kind==='speech'){
    g.font=`700 ${p.fontSize}px ui-monospace, monospace`;
-   const panel=speechLabelLayout(label,camera,scale,{width,height},t=>g.measureText(t).width,cameraY);
+   const panel=speechLabelLayout(label,camera,scale,{width:Math.min(width,label.rightLimit??width),height},t=>g.measureText(t).width,cameraY);
    g.save();g.textAlign='left';g.strokeStyle='#b49a73';g.lineWidth=Math.max(1,Math.round(scale));g.beginPath();g.moveTo(panel.tail.x,panel.tail.y);g.lineTo(panel.anchor.x,panel.anchor.y);g.stroke();
    g.fillStyle='#141713ee';g.fillRect(panel.x,panel.y,panel.w,panel.h);g.strokeRect(panel.x,panel.y,panel.w,panel.h);
    g.lineWidth=2;g.strokeStyle='rgba(5,10,16,.95)';g.fillStyle=label.c;

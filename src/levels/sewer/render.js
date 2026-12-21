@@ -1,3 +1,4 @@
+import {memory} from '../../render/keepsakes.js';
 import {loadImage} from '../../render/image-loader.js';
 import {drawSewerSpray} from './stream-render.js?v=sewer136';
 import {drawSewerGlobe,sewerGlobeArtState} from './globe-art.js?v=pub139';
@@ -74,7 +75,7 @@ export function drawSewerWorld(c,s,camera,view){const g=s.machine,contacts=[],li
  // The retained pipe mouth belongs behind the entering current and actors.
  // No foreground masonry curtain hides their actual route into its aperture.
  cell(c,environment,12,SEWER_OUTLET.sprite.x,SEWER_OUTLET.sprite.y);
- const outlet=flow(c,s);const globeArt=sewerGlobeArtState(s);contacts.push({kind:'creation-globe',...globeArt});contacts.push({kind:'water-outlet',...outlet,captureX:SEWER_OUTLET.captureX,stream:g.stream,captured:[...g.captured],travel:[...g.escapeTravel],actors:s.heroes.map(h=>({id:h.id,pose:h.escapePose||null,hidden:!!h.sweptAway}))});
+ const outlet=flow(c,s);memory(c,s);const globeArt=sewerGlobeArtState(s);contacts.push({kind:'creation-globe',...globeArt});contacts.push({kind:'water-outlet',...outlet,captureX:SEWER_OUTLET.captureX,stream:g.stream,captured:[...g.captured],travel:[...g.escapeTravel],actors:s.heroes.map(h=>({id:h.id,pose:h.escapePose||null,hidden:!!h.sweptAway}))});
  return{ready:[environment,props,items,grounded].every(ready)&&contacts.filter(a=>a.kind==='valve'||a.kind==='inspection-winch').every(a=>a.ready)&&(!globeArt||globeArt.ready),mechanic:'sewer',release:'sewer141',contacts,lamps:sewerLights(s),blackAmbient:false,occludedAmbient:true};
 }
 let mask;

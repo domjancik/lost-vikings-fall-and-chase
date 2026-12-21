@@ -1,0 +1,591 @@
+{
+  "reviewVersion": 3,
+  "kind": "sprite",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "776b466aa747ebea7bcfa056382f17a4b099104dc3db3f511b1489ede0740b61",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/echo/keepsakes.png",
+    "sha256": "a181ec28026fc76baf61e3223d92c40343040ec9915232aaf78ac5080da68600"
+  },
+  "prompt": {
+    "path": "assets/concepts/echo/keepsakes.txt",
+    "sha256": "ead4cfb89c14bc3339ce8f5a4e2f38a6bae8d658ebedc7a042d11058046306d8"
+  },
+  "comparison": "Matched timber, fired enamel and burnished metal. Corrected the waterline, handle and reject die at native size.",
+  "artReviewer": "echo_art",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Matched timber, fired enamel and burnished metal. Corrected the waterline, handle and reject die at native size."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Checked chair and handled cup in the hall plus staged chapter views of the lamp, sluice, stamped ball, joint, windows, visitor bell, orbital debris, core, gear exchange, table and handoff."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Matched timber, fired enamel and burnished metal. Corrected the waterline, handle and reject die at native size."
+  },
+  "fixtures": {
+    "path": "config/art-reviews/assets/echo/keepsakes-chapters.png",
+    "sha256": "4cfb4ec0a5a170d1de83e07efa4f8b189e3b2a09df3d6bd32787f789d55551d4"
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 398,
+        "y": 288,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/keepsakes-keepsakes-1.png",
+        "sha256": "82f882a16bbdff3f9a52c6f53c56c354ef4893be4d82eaa0f7ec5b0b9316904a"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            56,
+            0,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            0,
+            0,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            112,
+            0,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            112,
+            80,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            0,
+            120,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            0,
+            40,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            56,
+            120,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            56,
+            40,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            112,
+            40,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            168,
+            120,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            168,
+            40,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            0,
+            80,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 530,
+        "y": 438,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/keepsakes-keepsakes-1.5.png",
+        "sha256": "a5142432a8abf2b9de5e4dd7364ddf52e402661daff63e6bbe32d9ab0d83b8b4"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            56,
+            0,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            0,
+            0,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            112,
+            0,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            112,
+            80,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            0,
+            120,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            0,
+            40,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            56,
+            120,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            56,
+            40,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            112,
+            40,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            168,
+            120,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            168,
+            40,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            0,
+            80,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 750,
+        "y": 512,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/keepsakes-keepsakes-2.png",
+        "sha256": "0646636c8ad3a895f7ca141461a3f06822957d2f9375b3b371896e9aa8cc5de4"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            56,
+            0,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            0,
+            0,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            112,
+            0,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            112,
+            80,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            0,
+            120,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            0,
+            40,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            56,
+            120,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            56,
+            40,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            112,
+            40,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            168,
+            120,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            168,
+            40,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/keepsakes.png",
+          "crop": [
+            0,
+            80,
+            56,
+            40
+          ],
+          "dest": [
+            56,
+            40
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

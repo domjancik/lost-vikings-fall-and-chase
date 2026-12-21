@@ -1,3 +1,4 @@
+import {memory} from '../../render/keepsakes.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {drawDepthMidground,drawDepthWallFaces,depthReady} from '../../render/depth-render94.js?v=depth146';
 import {drawCycleGateField} from '../../campaigns/machines/cycle-gate.js?v=gate61';
@@ -44,6 +45,7 @@ export function drawWaterWorld(c,s,camera,viewport){
  // A separate native flexible tow line terminates at the bell's left skid.
  const tow=water92Port(pontoonPlacement,WATER92.pontoon.tow);if(984-tow.y>=32)drawConnection(c,[[tow.x,tow.y],[tow.x-40,tow.y],[tow.x-40,984],[f.x-70,984]],'cable',{time:s.time*.25,phase:0});
  const cradle=drawWater92Cradle(c,f.x,1000);placements.push(cradle,drawWater92Bell(c,940,900),drawWater92Bell(c,f.x,1000,true));
+ memory(c,s);
  const pontoon=drawWater92Pontoon(c,f.x,f.y),valve=drawWater92Valve(c,1100,900,g.valvePose),crank=drawWater92Crank(c,1660,1000,{...g,time:s.time}),sluice=drawWater92Sluice(c,1900,1000,g.drainPose);
  placements.push(pontoon,valve,crank,sluice);
  // Portal is powered by the receding water, with a moving interior and fixed grounded pedestal.

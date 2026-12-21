@@ -14,7 +14,7 @@ Root owns guide, generation, extraction and integration. echo_art reviewed raw s
 - All poses for Link, Prince, Mega Man and Sonic use 44×44 registered crops including actions. Other forms use Orchard's existing registrations. The underwater diver uses the brass pod.
 - Pod, ring, grille, plug, gondola, pulley, umbrella, stone, furnace, emitter, seam and orb use 48×48 including motion. Job tiles use 48×48 in world and 12, 14 or 40 square in inventory. Cables and the waterline are drawn on the native grid.
 - Rebuild with node tools/art/echo-guides.mjs then node tools/art/echo.mjs. The guide is input to the saved ImageGen prompt alongside Orchard native-poses. The generated travel.png is the production source. No player-supplied sheets ship.
-- Run npm run build, then node tests/browser/echo.mjs 14 with no flag, --phone and --close separately. Repeat with 15 and 16. Run node tests/browser/echo-motion.mjs and node tests/browser/nursery.mjs. Final review accepted all four new atlases across the nine runs. Nursery legacy prop and scenery audit is still open.
+- Run npm run build, then node tests/browser/echo.mjs 14 with no flag, --phone and --close separately. Repeat with 15 and 16. Run node tests/browser/echo-motion.mjs and node tests/browser/nursery.mjs. Final review accepted all four new atlases across the nine runs. The follow-up Nursery audit and action review are recorded in RETURN-GAUNTLET.md.
 
 ## Review
 

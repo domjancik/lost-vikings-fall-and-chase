@@ -40,7 +40,7 @@ export function nurseryObjects(s){
  return [{id:'spindle',x:232,y:496,title:'PORCELAIN CORE',done:m.loaded||m.owner!==null,ready:m.owner===null&&!m.loaded,radius:62,
  run(){m.owner=s.active;return 'The core fits the empty carriage.';}},
  {id:'cradle',x:1100,y:496,title:'SEAT CORE',done:m.loaded,ready:m.owner===s.active,radius:68,
- run(){m.owner=null;m.loaded=true;return 'The ring rises. Pull from the high landing.';}}];
+ run(){m.seatedBy=m.owner;m.owner=null;m.loaded=true;return 'The ring rises. Pull from the high landing.';}}];
 }
 function drive(s,dt){
  const m=s.machine;

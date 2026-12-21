@@ -1,3 +1,4 @@
+import {memory,relic,workshopLights} from '../../render/keepsakes.js';
 import {loadImage} from '../../render/image-loader.js';
 import {createAtlas} from '../../render/sprite-atlas.js?v=freight109';
 import {snapPixel as q} from '../../render/pixel-grid.js?v=freight109';
@@ -59,7 +60,9 @@ export function drawFreightWorld(ctx,s,camera,view){const g=s.machine,contacts=[
  ctx.fillStyle='#0b192b';ctx.fillRect(camera.x,camera.y,view.width,view.height);
  const farX=q(camera.x*.82),farY=q(56+camera.y*.62),middleX=q(camera.x*.35),middleY=q(56+camera.y*.04);
  if(far.complete&&far.naturalWidth)for(let x=farX-1536;x<camera.x+view.width;x+=1536)ctx.drawImage(far,x,farY,1536,1024);
+ memory(ctx,s,farX,farY);
  if(middle.complete&&middle.naturalWidth)for(let x=middleX-1536;x<camera.x+view.width;x+=1536)ctx.drawImage(middle,x,middleY,1536,1024);
+ workshopLights(ctx,s,middleX,middleY);
  const wind=drawFreightWindRefraction(ctx,s,{...camera,...view});
  // Foreground gallery supports connect to the nearest actual lower deck at each x.
  for(const p of [...s.level.platforms,...s.level.floors.filter(f=>f.y!==1080)])for(const x of [p.x+20,p.x+p.w-20]){
@@ -72,7 +75,7 @@ export function drawFreightWorld(ctx,s,camera,view){const g=s.machine,contacts=[
  for(const p of s.level.floors)drawTerrain(ctx,{campaign:'story',round:5},p.x,p.y,p.w,p.y===1080?100:64);
  for(const p of s.level.platforms)drawTerrain(ctx,{campaign:'story',round:5},p.x,p.y,p.w,24);
  const c=g.cart,raster=cartFrame((c.x-840)/22);
- if(raster)ctx.drawImage(raster,q(c.x-64),528,384,256);
+ if(raster){ctx.drawImage(raster,q(c.x-64),528,384,256);relic(ctx,7,c.x+40,682);}
  contacts.push({kind:'trolley',x:c.x,deck:c.y,width:c.w,artDeck:528+56*2,sole:528+96*2,railTop:720});
  // Seat the connection in the measured copper inlet, behind both housings.
  const feed=drawConnection(ctx,freightFanFeedRoute(),'pipe',{time:s.time,phase:g.secondDraft*4});

@@ -1,0 +1,1185 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "0be1777ceacb687a9fbd0e7045362646b13464367ae1c141f93ddc7dfaa987d9",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/nursery/source/kit.png",
+    "sha256": "0a6dc5e4916c2c5c7c3e09169fe42e1c2305a9cb2a36c7dc6c9ff69b414f3543"
+  },
+  "prompt": {
+    "path": "assets/nursery/source/kit.txt",
+    "sha256": "d39feb4f240cf287380bf3498645eab9672e991b6e2662297bc3cd9be104249c"
+  },
+  "comparison": "Original hall, four distinct windows and native mechanisms. Gear teeth come from the original master.",
+  "artReviewer": "echo_art",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Original hall, four distinct windows and native mechanisms. Gear teeth come from the original master."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Checked mechanical edges, lifted press, carrier and door aperture against native draws across desktop and mobile."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Original hall, four distinct windows and native mechanisms. Gear teeth come from the original master."
+  },
+  "secondary": [
+    {
+      "path": "assets/nursery/source/world.png",
+      "sha256": "6df16966a2fd4a9f6d02240a04f187e440fb7f327e0146f56488d82739eb492b"
+    },
+    {
+      "path": "assets/nursery/source/hall.png",
+      "sha256": "ba2acf28f98296d1156f1cfcd9d4d26ed5213cc54418797c71157ee836cf3275"
+    }
+  ],
+  "views": [
+    {
+      "camera": {
+        "x": 228,
+        "y": 428,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": -1
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/nursery/grid-grid-1.png",
+        "sha256": "5feddf81a66dafb84d3d68478b54a2f6ffcf1120b55ea74de9e26b69925bbe89"
+      },
+      "draws": [
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            0,
+            1100,
+            550
+          ],
+          "dest": [
+            1100,
+            550
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            550,
+            420,
+            278
+          ],
+          "dest": [
+            420,
+            278
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            828,
+            420,
+            278
+          ],
+          "dest": [
+            420,
+            278
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            420,
+            550,
+            420,
+            278
+          ],
+          "dest": [
+            420,
+            278
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            420,
+            828,
+            420,
+            278
+          ],
+          "dest": [
+            420,
+            278
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            104,
+            1626,
+            34,
+            34
+          ],
+          "dest": [
+            34,
+            34
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            416,
+            1210,
+            102,
+            102
+          ],
+          "dest": [
+            102,
+            102
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1106,
+            20,
+            18
+          ],
+          "dest": [
+            20,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1314,
+            38,
+            38
+          ],
+          "dest": [
+            38,
+            38
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            104,
+            1106,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            312,
+            1106,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            312,
+            1314,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1418,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            312,
+            1522,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            104,
+            1522,
+            19,
+            19
+          ],
+          "dest": [
+            19,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1522,
+            20,
+            20
+          ],
+          "dest": [
+            20,
+            20
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1626,
+            29,
+            28
+          ],
+          "dest": [
+            29,
+            28
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            312,
+            1418,
+            18,
+            13
+          ],
+          "dest": [
+            18,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            104,
+            1314,
+            22,
+            22
+          ],
+          "dest": [
+            22,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            208,
+            1522,
+            63,
+            63
+          ],
+          "dest": [
+            63,
+            63
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            416,
+            1106,
+            16,
+            24
+          ],
+          "dest": [
+            16,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            208,
+            1314,
+            19,
+            19
+          ],
+          "dest": [
+            19,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            208,
+            1210,
+            57,
+            57
+          ],
+          "dest": [
+            57,
+            57
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            416,
+            1314,
+            27,
+            27
+          ],
+          "dest": [
+            27,
+            27
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            208,
+            1626,
+            38,
+            38
+          ],
+          "dest": [
+            38,
+            38
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            416,
+            1522,
+            40,
+            43
+          ],
+          "dest": [
+            40,
+            43
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 360,
+        "y": 578,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": -1
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/nursery/grid-grid-1.5.png",
+        "sha256": "c1d115e26a94eaf03901f54acfbdb317ae7070a3559fc49c9c7d48e7a180f32a"
+      },
+      "draws": [
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            0,
+            1100,
+            550
+          ],
+          "dest": [
+            1100,
+            550
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            828,
+            420,
+            278
+          ],
+          "dest": [
+            420,
+            278
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            420,
+            828,
+            420,
+            278
+          ],
+          "dest": [
+            420,
+            278
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            104,
+            1626,
+            34,
+            34
+          ],
+          "dest": [
+            34,
+            34
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            416,
+            1210,
+            102,
+            102
+          ],
+          "dest": [
+            102,
+            102
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1314,
+            38,
+            38
+          ],
+          "dest": [
+            38,
+            38
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            104,
+            1106,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            312,
+            1106,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            312,
+            1314,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1418,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            312,
+            1522,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            104,
+            1522,
+            19,
+            19
+          ],
+          "dest": [
+            19,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1522,
+            20,
+            20
+          ],
+          "dest": [
+            20,
+            20
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1626,
+            29,
+            28
+          ],
+          "dest": [
+            29,
+            28
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            312,
+            1418,
+            18,
+            13
+          ],
+          "dest": [
+            18,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            104,
+            1314,
+            22,
+            22
+          ],
+          "dest": [
+            22,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            208,
+            1522,
+            63,
+            63
+          ],
+          "dest": [
+            63,
+            63
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            416,
+            1106,
+            16,
+            24
+          ],
+          "dest": [
+            16,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            208,
+            1314,
+            19,
+            19
+          ],
+          "dest": [
+            19,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            208,
+            1210,
+            57,
+            57
+          ],
+          "dest": [
+            57,
+            57
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            416,
+            1314,
+            27,
+            27
+          ],
+          "dest": [
+            27,
+            27
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            208,
+            1626,
+            38,
+            38
+          ],
+          "dest": [
+            38,
+            38
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            416,
+            1522,
+            40,
+            43
+          ],
+          "dest": [
+            40,
+            43
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            550,
+            420,
+            278
+          ],
+          "dest": [
+            420,
+            278
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            420,
+            550,
+            420,
+            278
+          ],
+          "dest": [
+            420,
+            278
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1106,
+            20,
+            18
+          ],
+          "dest": [
+            20,
+            18
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 580,
+        "y": 656,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": -1
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/nursery/grid-grid-2.png",
+        "sha256": "24018ea881fa5e361ae8694e97b63dc5331f6ec9591e0a3da202b04d40be1ce5"
+      },
+      "draws": [
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            0,
+            1100,
+            550
+          ],
+          "dest": [
+            1100,
+            550
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            828,
+            420,
+            278
+          ],
+          "dest": [
+            420,
+            278
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            420,
+            828,
+            420,
+            278
+          ],
+          "dest": [
+            420,
+            278
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            104,
+            1626,
+            34,
+            34
+          ],
+          "dest": [
+            34,
+            34
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            416,
+            1210,
+            102,
+            102
+          ],
+          "dest": [
+            102,
+            102
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1106,
+            20,
+            18
+          ],
+          "dest": [
+            20,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1314,
+            38,
+            38
+          ],
+          "dest": [
+            38,
+            38
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            104,
+            1106,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            312,
+            1106,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            312,
+            1314,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1418,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            312,
+            1522,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            104,
+            1522,
+            19,
+            19
+          ],
+          "dest": [
+            19,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1522,
+            20,
+            20
+          ],
+          "dest": [
+            20,
+            20
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1626,
+            29,
+            28
+          ],
+          "dest": [
+            29,
+            28
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            312,
+            1418,
+            18,
+            13
+          ],
+          "dest": [
+            18,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            104,
+            1314,
+            22,
+            22
+          ],
+          "dest": [
+            22,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            208,
+            1522,
+            63,
+            63
+          ],
+          "dest": [
+            63,
+            63
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            416,
+            1106,
+            16,
+            24
+          ],
+          "dest": [
+            16,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            208,
+            1314,
+            19,
+            19
+          ],
+          "dest": [
+            19,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            208,
+            1210,
+            57,
+            57
+          ],
+          "dest": [
+            57,
+            57
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            416,
+            1314,
+            27,
+            27
+          ],
+          "dest": [
+            27,
+            27
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            208,
+            1626,
+            38,
+            38
+          ],
+          "dest": [
+            38,
+            38
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            416,
+            1522,
+            40,
+            43
+          ],
+          "dest": [
+            40,
+            43
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            550,
+            420,
+            278
+          ],
+          "dest": [
+            420,
+            278
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            420,
+            550,
+            420,
+            278
+          ],
+          "dest": [
+            420,
+            278
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

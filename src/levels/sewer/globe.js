@@ -19,11 +19,17 @@ export function stepSewerGlobe(s,dt){
   const sole=g.y+24+20*g.legs;
   if(g.vy>0&&sole>=760){g.y=716;g.vy=0;g.legs=1;g.phase='run';g.phaseTime=0;cue(s,'globeFeet',.3);}
  }else if(g.phase==='run'){
-  g.vx=approach(g.vx,210,250*dt);g.x+=g.vx*dt;g.y=716;g.rotation=0;
+  if(g.x>=500)g.turnAt??=g.age;
+  const delay=g.age-g.turnAt;
+  const target=delay<.5?-170:delay<1.25?0:260;
+  if(delay>=.65&&!g.spark){g.spark=true;cue(s,'lever',.3);}
+  if(delay>=1.03&&!g.kindled){g.kindled=true;cue(s,'forge',.36);}
+  g.vx=approach(g.vx,target,(Number.isFinite(delay)?1450:400)*dt);
+  g.x+=g.vx*dt;g.y=716;g.rotation=0;
   if(g.distance-g.stepAt>12){g.stepAt=g.distance;cue(s,'globeFeet',.12);}
   if(g.x>670){g.phase='gone';g.vx=0;}
  }
- g.distance+=Math.max(0,g.x-oldX);
+ g.distance+=g.x-oldX;
 }
 export const sewerGlobeIntro=s=>s.level.mechanic==='sewer'&&s.machine.globe?.phase!=='gone';
 export function sewerGlobeCamera(s,fallback){if(!sewerGlobeIntro(s))return fallback;const g=s.machine.globe;return {x:Math.min(425,270+Math.max(0,g.x-320)*.4),y:650,vx:0,vy:0};}

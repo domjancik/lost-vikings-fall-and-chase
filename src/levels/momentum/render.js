@@ -1,3 +1,4 @@
+import {memory} from '../../render/keepsakes.js';
 import {loadImage} from '../../render/image-loader.js';
 import {drawDepthMidground,drawDepthWallFaces,depthReady} from '../../render/depth-render94.js?v=depth146';
 import {railPoint,BALL_RADIUS,laserPhase,momentumLiftPlacement} from './campaign.js?v=momentum72';
@@ -44,6 +45,7 @@ export function drawMomentumWorld(ctx,s,camera,viewport){
  drawConnectionTile(ctx,g.guide>.55?31:30,1000,970);
  for(const [x,y,on]of [[330,720,b.mode==='return'||g.returnPending],[1350,1120,b.mode==='return'||g.returnPending],[2580,508,g.safety]])relay.draw(ctx,on?15:14,x-64,y-128,128,128);
  rollingBall.draw(ctx,((Math.round(b.angle/(Math.PI*2)*64)%64)+64)%64,snapPixel(b.x)-64,snapPixel(b.y)-64,128,128);
+ memory(ctx,s);
  contacts.push({name:'sphere',radius:BALL_RADIUS,center:[b.x,b.y],rail:[b.p,railPoint(b.p,b.branch).y],mode:b.mode,riders:s.heroes.filter(h=>h.support==='momentum-ball').map(h=>({id:h.id,x:h.x,feet:h.y+44}))});
  const phase=g.safety?'safe':g.highReached?laserPhase(g.clock):'off',emitterFrame=phase==='safe'?11:phase==='live'?10:phase==='charge'?9:8;
  drawConnection(ctx,[[2100,176],[2240,176],[2240,1120]],'rail');hazards.draw(ctx,emitterFrame,2088,176,128,128);

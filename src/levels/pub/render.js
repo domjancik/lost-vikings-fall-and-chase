@@ -1,4 +1,3 @@
-import {memory} from '../../render/keepsakes.js';
 import {loadImage} from '../../render/image-loader.js';
 import {PUB_PEOPLE,dialogueLayout} from './dialogue.js?v=pub151';
 import {drawAlehallHearth} from './hearth.js?v=pub139';
@@ -91,7 +90,7 @@ export function drawAlehallWorld(c,s,camera,view){const g=s.machine,contacts=[];
   else if(x===1460&&g.defense?.phase==='flight')frame=3;
   const p=sprite(c,patrons,row*4+frame,x,760,56);if(p)contacts.push({kind:'patron',name,row,x,bottom:p.visibleBottom});
  }
- sprite(c,props,1,1390,760);drawCups(c,s,'world');memory(c,s);sprite(c,props,11,620,760);
+ sprite(c,props,1,1390,760);drawCups(c,s,'world');sprite(c,props,11,620,760);
  beam(c,116,704,96);
  // The straw backstop and fenced empty lane keep shots away from inhabitants.
  for(const x of [120,220])column(c,x,650,760);
@@ -125,6 +124,6 @@ export function drawAlehallOverlay(c,s,camera,view,text=()=>{}){if(s.level.mecha
  for(const light of alehallRoomLights(globeBottom(s)-28)){const x=(light.x-camera.x)/2,y=(light.y-camera.y)/2,r=light.r/2,a=d.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,`rgba(0,0,0,${light.light})`);a.addColorStop(1,'rgba(0,0,0,0)');d.fillStyle=a;d.fillRect(x-r,y-r,r*2,r*2);}
  c.drawImage(darkness,camera.x,camera.y,w*2,h*2);fire(c,s.time,1850,704,.35);
  const speech=dialogueLayout(s,camera,view);
- if(speech&&!(s.time-g.seatAt<4))text(speech.text,speech.anchor.x,speech.anchor.y,'#e4d7b7',speech.size,0,100,{kind:'speech',maxWidth:speech.maxWidth,insetTop:speech.insetTop});
+ if(speech)text(speech.text,speech.anchor.x,speech.anchor.y,'#e4d7b7',speech.size,0,100,{kind:'speech',maxWidth:speech.maxWidth,insetTop:speech.insetTop});
  return {phase:g.phase,cups:mode,darkRoom:true,readbacks:0,speech};
 }

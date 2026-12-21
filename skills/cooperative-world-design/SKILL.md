@@ -80,3 +80,9 @@ costumes. Keep regional palettes distinct under the same material lighting.
 ## Depth plan for the first playable build
 
 Include a pass diagram in the puzzle brief. Mark inert distance, middle scenery, mounted architecture, terrain contacts, interactive parts, actors and foreground occluders. Identify what moves with the camera, what grounds the puzzle and which silhouettes must stay readable during each handoff. Use the campaign engine and shared renderers from the start. Reject a single illustrated playfield even for a short slice. Apply grounded-parallax before art production.
+
+## Story changes to existing rooms
+
+Apply the [whole-scene review](../../docs/standards/VISUAL-REVIEW-GATE.md#whole-scene-review) before sign-off. Start with the unchanged room and identify the player observation worth adding. Sketch how a local actor or existing machine can produce it. State why it happens here, why now, and why the player should notice. Preserve the established focal point and any quiet reveal.
+
+Prototype one room first. Show an independent reviewer ordinary play without explaining the lore. Record their interpretation of cause, interaction and consequence. Reject an unexplained symbol, an apparent objective with no interaction, or a visual metaphor that only works after reading the pitch. A repeated motif must earn its place in each room. Leave the room alone if it already tells the story better.

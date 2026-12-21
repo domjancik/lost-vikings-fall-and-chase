@@ -1,4 +1,3 @@
-import {relic} from '../../render/keepsakes.js';
 import {traveller} from '../echo/render.js';
 import {transformed} from '../orchard/render.js';
 import {loadImage} from '../../render/image-loader.js';
@@ -84,37 +83,6 @@ function beam(c,x,y,end){
 function cup(c,x,y){
  const tile=[3,8,7,11][(x<1000?0:2)+(y<710?0:1)];
  crossing(c,x,y-12,32,30,g=>part(g,2,x,y,28,26),g=>part(g,tile,x,y,28,26));
-}
-// The low handle survives the transformations. Blanks fall out at each operation.
-function cupRoute(c,s){
- const m=s.machine,t=s.time,o=s.heroes[2];
- let x=290,y=1028;
- function glide(u,tx,ty){
-  u=Math.min(1,Math.max(0,u));u=u*u*(3-2*u);
-  x+=(tx-x)*u;y+=(ty-y)*u-22*Math.sin(u*Math.PI);
- }
- if(m.stairAt!=null){
-  glide(m.steps/10,660,880);
-  if(m.builtAt!=null){glide(t-m.builtAt,764,540);glide(t-m.builtAt-1,232,494);}
- }
- if(m.owner!==null){
-  const h=s.heroes[m.owner];glide((t-m.coreAt)*4,h.x,h.y-56);
- }
- if(m.loaded){
-  const hands=s.heroes[m.seatedBy];
-  if(hands){x=hands.x;y=hands.y-56;glide((t-m.loadAt)*3,m.cartX,m.cartY-104);}
-  else{x=m.cartX;y=m.cartY-104;}
-  if(m.open){
-   const age=t-m.openedAt;
-   glide(age,1000+132*Math.min(1,age*.65),1034);
-   if(m.offerAt!=null)glide((t-Math.max(m.openedAt+1.55,m.offerAt))*2,o.x+o.face*26,o.y+6);
-  }
- }
- crossing(c,x,y-14,32,28,g=>relic(g,0,x,y));
- for(const [start,u,v] of [[m.stairAt,340,1030],[m.coreAt,232,498],[m.lowerAt,1250,450],[m.freeAt,1540,908]]){
-  const age=t-start;
-  if(age>=0&&age<.72){c.save();c.globalAlpha=Math.min(1,(.72-age)*4);cup(c,u+age*94,v-90*age+320*age*age);c.restore();}
- }
 }
 export function drawNursery(c,s,cam,view){
  const t=s.time,m=s.machine,camera={...cam,...view},ok=[grid,parent,carriers].every(ready);
@@ -213,9 +181,9 @@ export function drawNursery(c,s,cam,view){
   const walk=Math.min(1,(t-(m.openedAt??t))*.65);
   const pos=1000+walk*132;
   part(c,1,pos,1080,48);
+  c.save();c.translate(q(pos),1034);c.rotate(-.22);part(c,2,0,0,32,32);c.restore();
  }
  else for(let j=0;j<3;j++)part(c,1,906+j*92,1080,40,40);
- cupRoute(c,s);
  return {ready:ok,bricks:m.bricks,steps:n,loaded:m.loaded,drop:m.drop,cut:m.cut,form:s.heroes[s.active].form};
 }
 export function nurseryHero(c,h,normal){

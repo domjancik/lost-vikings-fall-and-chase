@@ -6,10 +6,6 @@ export function createSoundEvents(){let previous=null,state=null,lastStep=[0,0,0
  const current={mechanisms:mechanismSnapshot(s),time:s.time,heroes,g,shots:s.shots.map(p=>({ref:p,kind:p.kind})),bombs:s.bombs.length,blast:s.blast?.time,impact:s.impact?.time,fuse:s.fuse,power:s.power,turret:s.turret,crate:s.crate,failed:s.failed,won:s.won,feedback:s.feedback?.sequence};
  if(state!==s){state=s;previous=current;lastStep=[s.time,s.time,s.time];lastFuse=lastMachine=lastAmbient=s.time;return [];}
  const events=[],add=(name,x=s.heroes[s.active].x,id=s.active)=>events.push({name,x,id}),p=previous;
- if(g.door?.pose===1&&p.g.doorPose!==1&&s.level.mechanic==='alehall'||g.visitorAt!==p.g.visitorAt||g.rang&&!p.g.rang)add('visitor');
- current.g.doorPose=g.door?.pose;
- if(g.pauseAt!==p.g.pauseAt)add('snore');
- if(s.level.mechanic==='orbit'&&Math.floor(s.time/10)!==Math.floor(p.time/10))add('visitor',1120);
  if(s.level.mechanic==='echo'){
   if(g.hook&&!p.g.hook||g.coupled&&!p.g.coupled||g.latch&&!p.g.latch)add('chain');
   if(Math.floor(g.stairs)!==Math.floor(p.g.stairs)||g.bashing&&!p.g.bashing)add('bash');

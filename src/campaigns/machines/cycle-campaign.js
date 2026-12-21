@@ -66,30 +66,7 @@ export function advanceCycleCarrier(s,dt){
   if(c.segment===2&&c.high===260)g.highArrival=true;if(c.segment===0)c.laps++;
  }
 }
-export function cycleStep(s,input,dt){
- stepChapter(s,input,dt);
- const m=s.machine,t=s.time;
- // Preserve event times through camera changes, pause and character switches.
- switch(s.level.mechanic){
- case 'alehall': if(m.cups.mode==='loading')m.seatAt??=t;break;
- case 'water': if(m.waterY>850)m.pailAt??=t;break;
- case 'clockwork': if(m.joined)m.seamAt??=t;break;
- case 'freight': if(m.exhaustOpen)m.streetAt??=t;break;
- case 'warden': if(m.release>=1)m.visitorAt??=t;break;
- case 'lode': if(m.banked)m.copyAt??=t;break;
- case 'cycle': if(m.selector!==!!m.lastRoute){m.lastRoute=m.selector;m.pauseAt=t;}break;
- case 'orchard': if(m.wind)m.rang=true;break;
- case 'nursery':
-  if(m.steps)m.stairAt??=t;
-  if(m.steps===10)m.builtAt??=t;
-  if(m.owner!==null)m.coreAt??=t;
-  if(m.loaded)m.loadAt??=t;
-  if(m.drop)m.lowerAt??=t;
-  if(m.cut)m.freeAt??=t;
-  if(m.open&&Math.abs(s.heroes[2].x-1100)<190&&s.heroes[2].y>960)m.offerAt??=t;
- }
-}
-function stepChapter(s,input,dt){if(s.level.mechanic==='echo')return echoStep(s,input,dt);if(s.level.mechanic==='orchard')return orchardStep(s,input,dt);if(s.level.mechanic==='nursery')return nurseryStep(s,input,dt);
+export function cycleStep(s,input,dt){if(s.level.mechanic==='echo')return echoStep(s,input,dt);if(s.level.mechanic==='orchard')return orchardStep(s,input,dt);if(s.level.mechanic==='nursery')return nurseryStep(s,input,dt);
  if(s.level.mechanic==='alehall'){alehallStep(s,input,dt);return;}
  if(s.level.mechanic==='sewer'){sewerStep(s,input,dt);return;}
  if(s.level.mechanic==='lode'){lodeStep(s,input,dt);return;}

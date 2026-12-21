@@ -2,7 +2,7 @@
 
 ![The mug, the lamp, the city and the returning cup](../assets/concepts/echo/fourth-chair.png)
 
-The first twelve chapters now carry the following story beats. This document records the design intent. See [the return review](standards/RETURN-GAUNTLET.md) for implementation details and differences. Keep them optional, visible during ordinary play and recoverable on a second visit. The player who ignores all dialogue should still understand why the mug matters.
+These are historical proposals. Only the sewer fabrication sequence remains in play. The decorative additions were rejected after in-game review. Reconsider any future beat individually under the [whole-scene review](standards/VISUAL-REVIEW-GATE.md#whole-scene-review).
 
 ## Act I • Something made for one person
 

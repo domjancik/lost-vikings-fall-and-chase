@@ -372,3 +372,26 @@ offscreen blits and each chamber before signing off.
 ## Layer separation gate for every campaign slice
 
 Reject a flattened environment even if a still looks finished. Compare the scene to Ember Freight and Inside the Clockwork at equal zoom. Inspect the source and native planes alone. Record draws for independent far and middle scenery, world-locked architecture, terrain, local trim, mechanisms and actors. Check horizontal travel, vertical ascent and reversal with the latest skin at 1×, 2× and phone scale. Verify distinct displacement, complete coverage, grounded pillars, anchored sockets, clear interactions and intentional foreground occlusion. Check both edges of transformation regions. Fail if precomposed gameplay art replaces any of these systems or a fallback reintroduces it.
+
+## Whole-scene review
+
+Apply this blocking check to every changed room, including story-only additions, reused sprites, audio cues and render-only changes. A native-density sheet can pass its source review while the scene fails. Keep the previous version playable until the scene passes. Review one change in one room before extending a motif across chapters.
+
+1. Capture the existing and proposed room at matched camera positions, skin, zoom and gameplay states. Record ordinary entry, approach, trigger, motion and aftermath, including what the player sees when walking past without stopping. Show the full frame with HUD at 1×, 2× and phone scale. Include relevant water levels, camera extremes and moving occluders. Crops and forced fixtures can diagnose an issue. They cannot approve a scene.
+2. Give an independent reviewer the unlabeled gameplay first, with hints off and no proposed story explanation. Ask what changed, what caused it, what can be touched, what seems dangerous and where the eye goes next. Save the first answer before disclosing intent. A mystery may leave motives unresolved. The physical event must make sense immediately.
+3. Trace every moving part to a visible source, mount, support or demonstrated force through its entire stroke. Follow material from input to destination. Explain the timing and viewpoint of every sound. Verify depth, human scale, light direction, contact, atmosphere, material finish and occlusion in motion. Test changes in waterline and gravity. Ask why a person in that room would build or use this object there.
+4. Compare with the unchanged scene. Name the specific information gained and what it cost in readability, composition and pacing. Reject ambiguous pickups, apparent hazards, unexplained floating parts, disconnected gestures, generic overlaid tokens, and anything that weakens an existing reveal. If the unchanged room reads better, keep it. Prefer an existing machine changing in response to play.
+5. Record a separate verdict per room. Any missing evidence, failed physical explanation or unresolved design objection blocks publication of that change. Remove or redesign the addition and repeat the blind read on fresh play footage. A successful puzzle route or technical audit cannot override rejection.
+
+### Required scene record
+
+- Room, change, baseline revision, candidate revision and matched evidence paths
+- Independent reviewer and their first unaided reading
+- Trigger, source, physical path, destination and persistent result
+- What reads as interactive, dangerous or decorative on desktop and phone
+- What the changed scene adds, what it obscures and which version the reviewer prefers
+- Scene verdict (accepted, rejected or pending), reasons and any retest evidence
+
+### Calibration from the fourth-chair rollback
+
+Reject a bucket drawing water inside a flooded chamber, a stamp that reads as a stray ball, a detached bell with no visible striker, or a tool moving without a machine. Adding a thin bracket fixes contact alone. It cannot supply missing purpose. The sewer Orb is a useful contrast. Its arms make three visibly distinct supplies, each falls into reach, and the player uses the actual objects.

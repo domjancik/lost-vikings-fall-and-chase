@@ -1,7 +1,7 @@
 import {snapPixel as q} from '../../render/pixel-grid.js';
 export const PUB_PEOPLE={
  ASTRID:{x:1040,y:684,row:0,phase:.1},
- EINAR:{x:1370,y:684,row:1,phase:1.7},
+ EINAR:{x:1350,y:684,row:1,phase:1.7},
  HAKON:{x:1460,y:684,row:1,phase:3.2},
  RUNA:{x:1620,y:686,row:2,phase:2.3},
  TORSTEN:{x:440,y:684,row:1,phase:4.4},

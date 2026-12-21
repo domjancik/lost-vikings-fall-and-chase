@@ -42,3 +42,7 @@ Repeat runtime review for render-only changes even when image bytes stay fixed.
 ## Campaign rendering contract
 
 Every playable slice uses the shared engine and the same native pixel art and depth conventions as Ember Freight and Inside the Clockwork. Before generating art, specify separate far, middle, fixed architecture, collision terrain, mechanism, actor and foreground passes. Never ship a composite level painting as a substitute, including in prototypes promoted to campaign levels. Check independent parallax on both axes and grounded contacts in real play. Apply these requirements to both sides of transformation fields and to work delegated to other agents.
+
+## Whole-scene approval
+
+For changes to existing rooms, follow the [whole-scene review](docs/standards/VISUAL-REVIEW-GATE.md#whole-scene-review). Before rollout, require matched gameplay evidence and an independent, unprompted reading of each affected room. Record a separate scene verdict. Keep the unchanged room when a proposed detail is confusing or weakens the scene. Technical and asset approvals alone cannot clear this gate.

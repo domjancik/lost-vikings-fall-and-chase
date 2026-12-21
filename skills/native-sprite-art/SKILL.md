@@ -148,3 +148,7 @@ Keep the prompt, exact guide, raw result, cell map and reproducible extraction s
 ## Environment continuity
 
 Use Ember Freight and Inside the Clockwork as campaign comparators for material detail, contrast and pixel pitch. A different setting or transformation may change the palette and motifs while retaining this rendering system. Follow grounded-parallax before commissioning. Separate camera planes, supporting architecture, terrain finishes and moving components at source. A full composition is a reference only. Inspect raw and prepared layers independently and in motion through openings before approval.
+
+## Validate the scene at play size
+
+Apply the [whole-scene review](../../docs/standards/VISUAL-REVIEW-GATE.md#whole-scene-review) even to previously accepted art. Compare matched gameplay before and after the change. Have an independent reviewer identify the silhouette in context before showing them its name or enlarged crop. If a reject stamp looks like a loose ball, the art fails in that location. Check competing highlights, apparent pickups and hazards, local perspective, material and lighting. Preserve established detail and visual hierarchy. Record the scene verdict separately from the source and pixel checks.

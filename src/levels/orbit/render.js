@@ -1,4 +1,3 @@
-import {memory} from '../../render/keepsakes.js';
 import {loadImage} from '../../render/image-loader.js';
 import {drawShoeRack,shoeRackReady} from './shoe-rack-render.js?v=shoes124';
 import {drawMagneticRefraction} from './field-optics.js?v=lode123';
@@ -120,10 +119,8 @@ function craneBrake(c,s){
 function panel(c,s){const g=s.machine;const art=kitCell(5);if(art)c.drawImage(art,1666,524,128,128);const t=g.panelPose,n=t<.2?5:t<.72?6:7,floor=n===7?650:634;if(t<1)iron.draw(c,n,1666,floor-122,128,128);if(g.panelOpen){c.fillStyle=g.operator===null?'#689eac':'#bce4d9';c.fillRect(1742,584,6,8);}return{kind:'panel',x:1730,bottom:650,base:60,panelOpen:g.panelOpen,coverPose:t,operator:g.operator,port:[1742,588]};}
 export function drawOrbitWorld(c,s,camera,view){const g=s.machine,contacts=[],planes=orbitPlaneOffsets(camera),v=visual(s);c.imageSmoothingEnabled=false;c.fillStyle='#0a172c';c.fillRect(camera.x,camera.y,view.width,view.height);
  if(ready(far))for(let xx=planes.far.x-1536;xx<camera.x+view.width;xx+=1536)c.drawImage(far,xx,planes.far.y,1536,1024);const gears=[],scenery=orbitScrapDepthPlan(s.time,camera);
-
  drawScenery(c,scenery.far,true);drawScenery(c,scenery.middle);
  for(let xx=planes.middle.x-1536;xx<camera.x+view.width;xx+=1536){for(const item of orbitGearPlan(s.time)){const x=q(xx+item.x),y=q(planes.middle.y+item.y);pier(c,x,y,planes.middle.y+1024);if(x+256<camera.x||x-256>camera.x+view.width||y+256<camera.y||y-256>camera.y+view.height)continue;const b=orbitRaster(gear,item.angle,{size:256,pivotX:128,pivotY:128,brightness:.78});if(b)c.drawImage(b,x-256,y-256,512,512);gears.push({x,y,pitchRadius:228,angle:item.angle,foundation:planes.middle.y+1024});}if(ready(middle))c.drawImage(middle,xx,planes.middle.y,1536,1024);}
- memory(c,s,planes.far.x,planes.far.y);
  const distantScrap=scenery.middle,farSilhouettes=scenery.far;
  const magneticOptics=drawMagneticRefraction(c,s);const rooms=ORBIT_ROOMS.map(r=>roomWall(c,r,s.level));for(const p of orbitSupportPlan(s.level)){pier(c,p.x,p.top,p.bottom);contacts.push(p);}const fields=[];
  for(const [n,left,right,top,y]of [[0,900,1340,360,674],[1,2300,2780,200,444]]){for(const x of [left,right]){const bottom=base(s.level,x);pier(c,x,top,bottom);contacts.push({kind:'field-post',id:n,x,top,bottom});}beam(c,left,right,top);mountedCoil(c,left-14,y,-1,g.plates[n]);mountedCoil(c,right+14,y,1,g.plates[n]);fields.push({id:n,left,right,top,center:[n===0?1120:2540,y],phase:g.plates[n].phase,charge:g.plates[n].charge});if(n===0?g.sequence!==3:!g.hookDocked){for(let j=0;j<96;j++){const angle=j*Math.PI/48+s.time*.12,xx=(n===0?1120:2540)+Math.cos(angle)*(n===0?230:220),yy=y+Math.sin(angle)*(n===0?180:140);c.fillStyle=j%8<2?'#6a9eae':'#284351';c.fillRect(q(xx),q(yy),j%8<2?4:2,2);}}if(g.plates[n].phase!=='ground')for(let a=0;a<12;a++){const angle=s.time*.8+a*Math.PI/6,x=(n===0?1120:2540)+Math.cos(angle)*190,yy=y+Math.sin(angle)*170;c.fillStyle=a%3?'#426e80':'#80c2ce';c.fillRect(q(x),q(yy),4,a%3?4:6);}}

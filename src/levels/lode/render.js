@@ -1,4 +1,3 @@
-import {memory} from '../../render/keepsakes.js';
 import {loadImage} from '../../render/image-loader.js';
 import {drawShoeRack,shoeRackReady} from '../orbit/shoe-rack-render.js?v=shoes124';
 import {drawTerrain} from '../../render/terrain-render.js?v=depth146';
@@ -56,7 +55,6 @@ export function drawLodeWorld(c,s,camera,view){const g=s.machine,contacts=[];c.i
  // Rope ends visibly separate after the cut, while the bracket remains fixed.
  beam(c,1996,2100,612);pier(c,2100,612,1260);drawConnection(c,[[1996,724],[2100,724]],'cable');part(c,g.brakeCut?11:10,1932,618);if(g.brakeCut){c.fillStyle='#c4a166';const t=g.brakePose;c.fillRect(q(1996+Math.sin(t*4)*8),q(676+t*16),4,12);}
  part(c,g.recovery?9:8,1076,584);for(const l of s.level.ladders)if(ready(ladder))for(let y=l.top;y<l.bottom;y+=26){const h=Math.min(26,l.bottom-y);c.drawImage(ladder,0,0,24,h/2,1756,q(y),48,h);}drawConnection(c,[[1140,700],[1140,778],[1780,778],[1780,700]],'cable');
- memory(c,s);
  part(c,1,3160-54,600-24);part(c,0,ballast.x-64,ballast.y-26);contacts.push({kind:'ballast',wheelTop:ballast.y-2,contactPlane:ballast.y,bottom:ballast.y+92,banked:g.banked,worldX:ballast.x,worldY:ballast.y});
  // Fixed hoist pulleys turn with the actual opposing displacement, not a clock.
  for(const x of [3040,3160])spinningWheel(c,x,180,(576-g.plates[2].y)/32*(x===3040?1:-1));

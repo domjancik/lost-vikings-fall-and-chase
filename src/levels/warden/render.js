@@ -1,4 +1,3 @@
-import {memory} from '../../render/keepsakes.js';
 import {drawBraceSweat} from './strain-effects.js?v=warden105';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {CART_ART,cartPlacement,cartPort,cartWheelPlacement,createCartPieces} from './cart-art.js?v=warden105';
@@ -111,7 +110,7 @@ export function drawWardenWorld(c,s,camera,viewport){
  const capFrame=Math.min(3,Math.floor(g.stroke*3+.25));if(imageReady(plunger))c.drawImage(grade(plunger),capFrame*80,0,80,64,1340,q(p.plunger.y-76),160,128);
  // Visible sprung actuator and pipe enter the optic's maintenance port.
  drawConnection(c,[[1420,q(p.plunger.y+8)],[1454,q(p.plunger.y+8)],[1454,q(p.eye.y-80)],[1572,q(p.eye.y-80)]],'cable');
- cargo(c,s,p.cargo);memory(c,s);
+ cargo(c,s,p.cargo);
  // Human service fixtures give both ledges and recall controls a purpose.
  for(const [x,y] of [[650,760],[1720,940],[2310,500]]){const frame=g.disabled?2:0,place=tower.placement(frame,{x:x-64,y:y-192,w:128,h:192},floors);if(place&&imageReady(tower.image))c.drawImage(grade(tower.image),0,frame===2?tower.image.height/2:0,tower.image.width/2,tower.image.height/2,place.x,place.y,place.w,place.h);}
  const portal={x:2736,y:372,w:128,h:128},place=gate.placement(0,portal,floors);

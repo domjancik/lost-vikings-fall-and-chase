@@ -4,11 +4,11 @@ export const waterFlowPhase = (y,time) => ((Math.floor(y/4-time*24)%7)+7)%7;
 
 // World-space strips on the two-unit native grid. Neither destination nor
 // source samples cross a bank, viewport edge, surface or dry bell interior.
-export function waterRefractionBands(surface,pockets,time,view) {
-  const left=grid(Math.max(WATER_BASIN.left,view.x));
-  const right=Math.floor(Math.min(WATER_BASIN.right,view.x+view.width)/2)*2;
+export function waterRefractionBands(surface,pockets,time,view,basin=WATER_BASIN) {
+  const left=grid(Math.max(basin.left,view.x));
+  const right=Math.floor(Math.min(basin.right,view.x+view.width)/2)*2;
   const top=grid(Math.max(surface,view.y));
-  const bottom=Math.floor(Math.min(WATER_BASIN.bottom,view.y+view.height)/2)*2;
+  const bottom=Math.floor(Math.min(basin.bottom,view.y+view.height)/2)*2;
   const bands=[];
   for(let y=top;y<bottom;y+=4){
     const h=Math.min(4,bottom-y),offset=2*Math.round(Math.sin(y*.045-time*2.3)*1.5+Math.sin(y*.017+time*1.1));

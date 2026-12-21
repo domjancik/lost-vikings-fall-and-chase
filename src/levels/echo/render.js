@@ -1,4 +1,4 @@
-import {width,height,high,banks,rings,borders,afloat} from './kingdom.js';
+import {width,height,high,lockBasin,ferryDeck,banks,rings,borders} from './kingdom.js';
 import {loadImage} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawTerrain,terrainReady} from '../../render/terrain-render.js';
@@ -130,8 +130,29 @@ function tide(c,s,camera,view){
  for(let y=844;y<1008;y+=20)cable(c,602,y,686,y);
  c.fillStyle='#13829b';c.fillRect(608,946,72,62);
 
- stream(706,1008-m.hook*54,m.hook,Y);
- if(m.hook){c.fillStyle='#65eaffbd';c.fillRect(616,1008-q(54*m.hook),104,q(54*m.hook));}
+ // Follow the lip and bend each ribbon into the fall. Stop at the tide.
+ if(m.hook&&Y>sluice){
+  const depth=q(54*m.hook);
+  c.save();c.beginPath();c.rect(608,900,210,Y-894);c.clip();
+  for(let j=0;j<depth;j+=4){
+   const lip=1004-j,reach=48+j*.76;
+   for(let u=0;u<184;u+=4){
+    const d=Math.max(0,u-56);
+    const x=q(610+Math.min(u,56)+reach*(1-Math.exp(-d/reach)));
+    const y=q(lip+d*d*.016+Math.sin(u*.1-t*7+j)*2);
+    if(y>=Y)break;
+    const fleck=Math.sin(u*.1-t*9+j*4);
+    c.fillStyle=j>=depth-4||fleck>.93?'#bdffffdd':fleck>.1?'#40ceeacd':'#168fbecf';
+    c.fillRect(x,y,6,6+q(d*.13));
+   }
+  }
+  for(let j=0;j<32;j++){
+   const f=(j*.373+t*2.4)%1;
+   c.fillStyle=j%2?'#c4ffff':'#7de7ff';
+   c.fillRect(q(712+Math.cos(j)*f*52),Y-q(52*f*(1-f)),6,6);
+  }
+  c.restore();
+ }
  prop(c,2,644,sluice);
  // The upper aqueduct drains through the clay at the lip of the east bank.
  drawTerrain(c,mat,1840,high+54,340,256);
@@ -148,20 +169,16 @@ function tide(c,s,camera,view){
  }
  stream(1698,710,m.drain,Y);
  const sea=c.createLinearGradient(0,Y,0,Y+460);
- sea.addColorStop(0,'#039cb488');sea.addColorStop(.44,'#075079ce');sea.addColorStop(1,'#03142ceb');
- c.fillStyle=sea;c.fillRect(680,Y,1050,height-Y);
- for(let x=680;x<1730;x+=6){
-  const d=q(Math.sin(x*.056+t*2.6)*3+Math.cos(x*.018-t*3)*3);
-  c.fillStyle='#baffff';c.fillRect(x,Y+d,6,4);
-  c.fillStyle='#79ecff84';c.fillRect(x,Y+d+6,6,4);
- }
+ sea.addColorStop(0,'#039cb488');sea.addColorStop(.44,'#07507995');sea.addColorStop(1,'#03142ccc');
+ c.fillStyle=sea;c.fillRect(lockBasin.left,Y,lockBasin.right-lockBasin.left,height-Y);
  for(let i=0;i<125;i++){
   const u=(t*.14+i*.183)%1,x=q(688+i*79%1016+Math.sin(i+t)*6);
   c.fillStyle=i%3?'#75deff80':'#dafbffab';c.fillRect(x,Y+q(370*(1-u)),4,4);
  }
- if(afloat(sub)||m.landed){
-  const x=m.landed?1650:q(sub.x);
-  drawTerrain(c,mat,x-80,Y,160,22);
+ const raft=ferryDeck(s);
+ if(raft){
+  const x=raft.x+80;
+  drawTerrain(c,mat,raft.x,Y,raft.w,raft.h);
   if(!m.landed)for(const dx of [-58,58]){cable(c,x+dx,Y+18,x+Math.sign(dx)*22,Y+44)}
   glow(c,x,Y+42,90,'#fbb84580');
  }

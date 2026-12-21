@@ -2,6 +2,12 @@ import {integrateMotion} from '../../core/movement.js';
 import {advanceHook} from './travellers.js';
 
 export const width=2180,height=1480,low=1140,mid=780,high=390;
+export const lockBasin={left:680,right:1730,bottom:height};
+export function ferryDeck(s){
+ const h=s.heroes[1];
+ if(!s.machine.landed&&!afloat(h))return null;
+ return {x:s.machine.landed?1570:2*Math.round(h.x/2)-80,y:2*Math.round(s.machine.surface/2),w:160,h:22};
+}
 export const banks=[
  {x:0,y:low,w:680},{x:358,y:mid,w:164},{x:514,y:high,w:166},
  {x:1730,y:mid,w:450},{x:1730,y:high,w:450}

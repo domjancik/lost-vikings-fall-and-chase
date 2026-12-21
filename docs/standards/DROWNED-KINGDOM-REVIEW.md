@@ -23,3 +23,9 @@ Baseline `28f6ee7`. This pass replaces the tow-and-drain corridor in chapter 13.
 - **Other rooms**. The independent reader held Gardens and Cathedral until the Prince held the ring visibly, the wheel connected to the door, and the cold furnace and seam visibly heated. Revised frames passed. The miner overlaps the furnace during the swing. Neither room has had a complete spatial redesign. Keep both on the redesign list.
 - **Lamplighter**. Run `node tests/browser/sewer-fabrication.mjs 1`, repeat at `2` and `1.5 --phone`. The camera frames the workshop during fabrication while movement is available. The departure fade is checked on each simulation tick.
 - **Character motion**. `node tests/browser/echo-motion.mjs` exports the input-driven pose sheet. The reader identified direction, leap, spin and firing stance. The stills alone cannot certify cadence. The Nursery playthrough caught a host-only sword pose when Erik used the Samurai slash. Only the transformed actor now receives that pose.
+
+## Water optics review against 19f2797
+
+Native source verdict — pass for reuse. No new image bytes. Shared Regulator caustics and refraction run on the native grid with a different basin and moving deck exclusion. The Kingdom's sky, arches and passenger deck remain in their existing layers. The air pocket and jet passes remain specific to the Regulator.
+
+Whole-scene verdict — pass after correction. Independent reviewer lockscene compared boarding captures at 1×, emulated touch 1.5× and 2×. The surface, deck, rider and submerged hull remained distinct, but the original rectangular outlet read as a solid block. The reviewer accepted the continuous arcing discharge on the second pass at all scales. Stills establish legibility only. Reproduce with the chapter 14 browser routes above and tests/unit/water-optics.test.js for source and destination containment across tides and deck positions.

@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>The Clockwork Orchard · The Fall &amp; The Chase</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body{margin:0;overflow:hidden;background:#130e20;color:#fff2ce;font:600 clamp(12px,1.4vw,18px) Georgia,serif}
+main{position:absolute;inset:0;margin:auto;aspect-ratio:1672/941;max-width:100%;max-height:100%;width:min(100vw,177.68dvh)}
+canvas{display:block;width:100%;height:100%}
+nav,aside,footer,section{position:absolute;display:flex;gap:5px}
+nav{bottom:8px;left:10px}aside{top:8px;right:10px}
+button,output{border:1px solid #ffc97282;box-shadow:inset 0 0 0 2px #28142885,0 2px 4px #16081877;background:#221726cc;color:inherit;border-radius:5px;padding:.5em .75em;font:inherit;text-shadow:0 2px #230b13}
+button{cursor:pointer;min-width:36px;min-height:36px}
+button[aria-pressed=true],button:active{background:#663929ec;border-color:#ffdc79;color:#fff8c2}
+button:disabled{opacity:.45}
+footer{bottom:8px;left:62%;transform:translateX(-50%);white-space:nowrap}
+output{pointer-events:none;text-align:center}
+section{bottom:5px;display:none}#move{left:8px}#actions{right:8px}
+#status{position:absolute;inset:0;margin:auto;width:fit-content;height:fit-content;padding:18px;background:#170f20ed;text-align:center}
+[hidden]{display:none!important}
+@media(pointer:coarse),(max-width:900px){section{display:flex}section button{min-width:clamp(37px,7vw,60px);min-height:clamp(41px,7vw,60px);font-size:16px}nav{bottom:auto;top:6px;left:auto;right:5px}aside{left:5px;right:auto}
+@media(orientation:landscape) and (min-aspect-ratio:2/1){aside{flex-direction:column;left:max(-9%,calc(50% - 50vw + 4px))}nav{top:5px;right:max(-10%,calc(50% - 50vw + 4px));flex-direction:column}nav button{padding:.3em;font-size:11px}}footer{left:50%;bottom:18%;max-width:80%;white-space:normal}#keys{display:none}}
+@media(orientation:portrait){main{top:0;bottom:16%}section{bottom:-32%}nav{top:-25%;left:5%;right:auto}aside{top:-50%}footer{bottom:-65%}}
+</style></head>
+<body><main>
+<canvas width="1672" height="941" id="game" aria-label="The Clockwork Orchard"></canvas>
+<nav id="picker"><button>1 · Dizzy</button><button>2 · Samurai</button><button>3 · Lemming</button></nav>
+<aside><button id="help" aria-label="Hint">?</button><button id="zoom">1×</button><button id="reset" aria-label="Restart">↻</button><button id="full" aria-label="Full screen">⛶</button></aside>
+<footer><output id="keys">← → Move　 ↑ ↓ Climb　 Space Action　 E Use　 Tab Switch</output><output hidden id="tip"></output></footer>
+<section id="move"><button data-k="left">◀</button><button data-k="right">▶</button><button data-k="up">▲</button><button data-k="down">▼</button></section>
+<section id="actions"><button data-k="use">Use</button><button data-k="act" id="action">Dig</button></section>
+<div id="status">Opening the orchard…</div>
+</main><script type=module src="./play.js"></script></body></html>

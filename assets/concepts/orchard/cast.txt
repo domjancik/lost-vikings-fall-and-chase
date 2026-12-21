@@ -1,0 +1,8 @@
+Create a transparent PNG GAME ANIMATION SPRITESHEET from the three original tiny characters of this artwork. Wide landscape 1536x1024 canvas exactly 8 columns x 6 rows, each cell 192x170. No background no shadows, NOTHING except individual separated small full body sprites. Each character occupies height 128 pixels (red armadillo 92) with sufficient gap between sprites and generous margin. Faithfully match reference pixel density, finely shaded 16bit crisp pixel art, deep aubergine outlines, gold rims, nuanced bounce light, highly consistent proportions. Every figure facing RIGHT in three quarter profile. Aligned strict grid.
+Row 1: EIGHT consecutive running poses of tiny red plated armadillo with ivory snout, black eyes and leather satchel, NO water bucket.
+Row 2: same red armadillo, 8 frames curling up into a fully round segmented red spiky shell ball.
+Row 3: EIGHT consecutive running poses of masked jade and gold sword dancer with white porcelain mask, long turquoise ribbon and curved silver saber.
+Row 4: same jade dancer, eight frames of dramatic sword attack from windup to forward slash to recovery.
+Row 5: EIGHT consecutive walking poses of very stout navy blue mole with brass goggles, apron and silver shovel.
+Row 6: same blue mole, swinging shovel to dig earth from overhead to ground, eight frames.
+Exactly 48 spaced individual unconnected sprites on TRANSPARENT background. No letters. No scenery.

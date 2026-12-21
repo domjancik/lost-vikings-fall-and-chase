@@ -1,0 +1,8 @@
+Draw a fresh animation atlas from these first three character sheets. Final reference orchard is for lighting and pixel density only. Fully transparent PNG, NO scenery, no labels or shadows. Widescreen 1536 x 1024. Strictly 8 equal columns x 6 equal rows, 48 separated figures. Every individual is side-on FACING RIGHT. Each 192x170 cell has sole line at 150. True native hand-pixelled sprites, deep purple occlusion outlines, strong warm golden edge light, rich shaded materials like a spectacular late 16bit action arcade game. Clean opaque clusters, expressive and dimensional. No Viking traits.
+ROW 1: Eight walk cycle frames of Dizzy as in first sheet, glossy white smiling egg with large black expressive eyes, red boxing gloves and red boots. Same size 88 pixels tall each. Feet visibly alternating.
+ROW 2: Eight different poses of same 88px white Dizzy egg leaping and tumbling forward in a somersault.
+ROW 3: Eight walk poses First Samurai as second sheet, height 132 pixels, muscular dark haired Japanese swordsman, short black topknot, bare chest, flowing violet trousers, bare feet and one silver katana pointed up.
+ROW 4: Same muscular First Samurai winding up a sword slash to his right, cutting, recovering. Eight action frames, stay within individual cell.
+ROW 5: Eight walk cycle frames of Lemming as third sheet reimagined in same detailed fantasy arcade style, 96 pixels tall, tiny pale little chap, fluffy vivid grass green hair, prominent nose, blue long robe, bare feet.
+ROW 6: same green haired blue robed Lemming swinging a pickaxe down to dig, 8 poses.
+Keep generous transparent gutters. Avoid contact between ANY sprites. Exactly 6 horizontal rows.

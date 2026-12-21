@@ -1,0 +1,8 @@
+A game art production sheet with 8 columns and 6 rows of separated full-body small sprites and props. Transparent background PNG landscape 1536x1024, each cell 192 wide by 170 high, center each sprite, keep margins. From the first sheet the only character needed is the small LEMMING with grassy bright green mop hair, flesh bare feet, blue robe from bottom two rows. The second reference is the game world this is for. Exact same arcade style detailed pixels and shading, rich bronze and wood and shadow. No lettering.
+ROW 1: 8 poses of that blue robed green-haired Lemming seen FROM BEHIND climbing an invisible ladder, alternating reaching from left to right and hand over hand, visible heels. No ladder. 118px tall.
+ROW 2: eight same sized poses of Lemming IDLE standing right holding pickaxe, then bracing, then pushing right.
+ROW 3: 8 copper bucket open tops exactly identical facing camera directly, width 146 height 68, on brass mount. from empty to filled with blue water.
+ROW 4: eight tiny identical golden brass handbells height 72 with circular handle tilting from side to side.
+ROW 5: eight piles of cracked dry clay rocks blocking a stream, width 150 height 92, tuft moss on top, varying degrees of crumbling into pebbles.
+ROW 6: eight wood and bronze mechanical decorative game items, a small pulley, a small pulley, red rope KNOT, red rope KNOT, ornamental gilded rope floor mounting, iron eye bolt, brass hook and a glowing glass orb with gold rim.
+Clear gutters, no contact.

@@ -5,12 +5,14 @@ import {drawTerrain,terrainReady} from '../../render/terrain-render.js';
 import {deck,orchardRows,orchardLayers} from '../orchard/campaign.js';
 import {transformed,field,cable} from '../orchard/render.js';
 import {crossContour} from '../nursery/field-optics.js';
-import {basketY,echoSurfaces} from './campaign.js';
+import {angle,beds,hub,handle,base,span,terraces,contour} from './gardens.js';
+import {echoSurfaces} from './campaign.js';
 
 const [far,mid,kit,travel,vault,gate]=['echo/distance','echo/arcades','echo/kit','echo/travel','orchard/vault','orchard/native-wheel'].map(x=>loadImage('assets/'+x+'.png'));
+const garden=loadImage('assets/orchard/garden.png');
 const skyline=loadImage('assets/orchard/valley.png');
 const actions=loadImage('assets/echo/actions.png');
-const ready=()=>skyline.naturalWidth&&actions.naturalWidth&&terrainReady()&&[far,mid,kit,travel,vault,gate].every(i=>i.naturalWidth);
+const ready=()=>garden.naturalWidth&&skyline.naturalWidth&&actions.naturalWidth&&terrainReady()&&[far,mid,kit,travel,vault,gate].every(i=>i.naturalWidth);
 function prop(c,n,x,y){
  const bottom=[41,45,44,42,45,46,45,41,44,41,42,44,43,43,43,43][n];
  c.drawImage(kit,n%4*48,(n>>2)*48,48,48,q(x)-48,q(y)-2*(bottom+1),96,96);
@@ -46,7 +48,7 @@ function variant(c,s,h,x,y){
 export function echoHero(c,s,h,normal){
  if(!ready())return normal(c);
  const x=q(h.x),y=q(h.y+44);
- crossContour(c,x,y-34,112,100,normal,g=>variant(g,s,h,x,y),s.level.echo===0?borders:orchardRows,'#ffbe52');
+ crossContour(c,x,y-34,112,100,normal,g=>variant(g,s,h,x,y),s.level.echo===0?borders:s.level.echo===1?contour:orchardRows,'#ffbe52');
 }
 export function echoPortrait(c,s,id){
  if(!ready())return false;
@@ -169,28 +171,79 @@ function tide(c,s,camera,view){
  field(c,t,borders);
  return {ready:true,echo:0,gate:m.gate,forms:s.heroes.map(h=>h.form)};
 }
-function gardens(c,s){
- const m=s.machine,t=s.time,y=basketY(m);
- const grip=q(412+56*(m.tension||0));
- shaft(c,678,190,grip-56);prop(c,1,678,grip);
- glow(c,678,grip-34,64,m.latch?'#70ffa8':'#ffc12f');
- const weight=684;
- shaft(c,512,0,weight);
- shaft(c,828,0,y-68);prop(c,4,828,y+22);
- cable(c,512,190,828,190);
- for(const x of [512,828])prop(c,5,x,236);
- for(let i=0;i<24;i++){
-  const a=(t*125+57*i)%426;
-  c.fillStyle=i%3?'#fff2b9':'#ff8798';
-  c.fillRect(q(802+a),q(420+Math.sin(t*3+i)*34+i*5),10,4);
+function gardens(c,s,camera,view){
+ const m=s.machine,t=s.time,mat={campaign:'story',round:0};
+ const drift=(p,w,v,size)=>q(p*(1-Math.max(0,size-v)/Math.max(1,w-v)));
+ const x=drift(camera.x,span,view.width,1672),y=drift(camera.y,1480,view.height,940);
+ c.fillStyle='#79447a';c.fillRect(0,0,span,1480);
+ c.drawImage(far,0,470,836,470,x,y,1672,940);
+ const mx=q(camera.x*.32),my=q(camera.y*.17);
+ for(let j=-1;j<=1;j++)c.drawImage(mid,0,149,836,159,mx+1672*j,854+my,1672,318);
+ c.fillStyle='#32163d44';c.fillRect(0,0,span,1480);
+ for(const edge of [0,span-224]){
+  const top=base-940+(edge?122:0);
+  c.drawImage(vault,edge?112:0,0,112,470,edge,top,224,940);
+  drawTerrain(c,mat,edge,0,224,top);
  }
- support(c,1240,564,deck);
- cable(c,1240,518,1414,518);
- prop(c,5,1414,562);
- prop(c,5,1240,564);
- glow(c,1240,520,86,m.flower?'#41ff92':'#ffab52');
- prop(c,2,1414,deck-128*m.gate);
- shaft(c,1414,518,deck-84-128*m.gate);
+ drawTerrain(c,mat,0,base,span,324);
+ function vines(x,y,w,h,offset=0){
+  c.drawImage(garden,offset,0,w/2,h/2,q(x),q(y),w,h);
+ }
+ for(const left of [0,1672])c.drawImage(mid,0,149,836,159,left,base+24,1672,318);
+ for(let x=0;x<span;x+=1200)vines(x,base,1200,84,106);
+ const drum=(u,v,r=0)=>{
+  c.save();c.translate(q(u),q(v));c.rotate(Math.round(r*16)/16);prop(c,5,0,44);c.restore();
+ };
+ for(const p of terraces){
+  for(const dx of [12,100])shaft(c,p.x+dx,0,p.y);
+  drawTerrain(c,mat,p.x,p.y,p.w,36);
+  vines(p.x,p.y,p.w,58,124+p.x%424);
+ }
+ const spin=angle(m)-angle({basket:0});
+ shaft(c,hub.x,0,hub.y);
+ c.save();c.translate(hub.x,hub.y);c.rotate(Math.round(spin*180)/180);
+ c.drawImage(gate,0,60,384,384,-384,-384,768,768);c.restore();
+ const grip=1000+q(52*(m.tension||0));
+ shaft(c,handle,hub.y,grip-56);
+ prop(c,1,handle,grip);glow(c,handle,grip-40,62,m.latch?'#80ffb3':'#ffb339');
+ // The spring winds around the axle, with a visible sliding brake shoe.
+ for(let j=1;j<=68;j++){
+  const point=k=>{
+   const r=16+k*.9,a=k*(.21+.04*m.basket);
+   return [q(hub.x+Math.cos(a)*r),q(hub.y+Math.sin(a)*r)];
+  };
+  cable(c,...point(j-1),...point(j));
+ }
+ drum(hub.x,hub.y,spin);
+ drum(handle,hub.y+92+42*(m.tension||0));
+ const moving=beds(m);
+ const doorY=q(base-532*m.gate);
+ const beam=262;
+ cable(c,1932,beam,2240,beam);
+ shaft(c,1932,0,moving[2].y-90);
+ shaft(c,2240,0,doorY-324);
+ for(const u of [1932,2240])drum(u,beam,-m.gate*12);
+ c.drawImage(gate,384,78,126,178,2114,doorY-350,252,356);
+ for(const [i,p] of moving.entries()){
+  const cx=q(p.x+92),cy=q(p.y);
+  const pin=cy-(i===2?90:128);
+  if(i!==2)cable(c,hub.x,hub.y,cx,pin);
+  for(const d of [-82,82])cable(c,cx,pin,cx+d,cy);
+  if(i!==2)drum(cx,pin,spin);
+  for(const dx of [-56,0,56])prop(c,4,cx+dx,cy+68);
+  vines(cx-92,cy,184,40,322);
+  for(const d of [-84,84])cable(c,cx+d,cy,cx+d,cy+34);
+  cable(c,cx-84,cy+34,cx+84,cy+34);
+  cable(c,cx-92,cy,cx+92,cy);
+ }
+ for(let j=0;j<66;j++){
+  const f=(t*.46+j*.163)%1;
+  const u=q(1332+512*f),v=q(438+j*47%204+Math.sin(f*7+j)*16-68*f);
+  c.fillStyle=j%3?'#ff88ac':'#fff0a3';c.fillRect(u,v,10,4);c.fillRect(u+4,v-2,6,4);
+ }
+ for(const item of s.items)prop(c,14,item.x,item.y+44);
+ field(c,t,contour);
+ return {ready:true,echo:1,gate:m.gate,forms:s.heroes.map(h=>h.form)};
 }
 let coldKit;
 function cold(c,n,x,y,heat){
@@ -228,6 +281,7 @@ function cathedral(c,s){
 export function drawEcho(c,s,camera,view,text){
  if(!ready())return {ready:false};
  if(s.level.echo===0)return tide(c,s,camera,view);
+ if(s.level.echo===1)return gardens(c,s,camera,view);
  const i=s.level.echo,m=s.machine,t=s.time,{far:f,middle:b}=orchardLayers(camera);
  c.drawImage(far,0,i*470,836,470,f.x,f.y,1672,940);
  const start=[0,149,310][i],height=[146,159,160][i];
@@ -243,7 +297,7 @@ export function drawEcho(c,s,camera,view,text){
  }
  // A buried course of the local arcade carries the deck facing.
  c.drawImage(mid,0,start+height-69,836,69,0,802,1672,138);
- [tide,gardens,cathedral][i](c,s);
+ cathedral(c,s);
  c.save();c.beginPath();c.rect(1440,444,232,350);c.clip();
  c.drawImage(gate,384,78,126,178,1428,q(446-m.gate*360),252,356);c.restore();
  for(let n=0;n<27;n++){

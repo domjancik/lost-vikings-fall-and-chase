@@ -4,6 +4,7 @@
     "index.html"
   ],
   "modules": [
+    { "source": "src/levels/echo/gardens.js", "output": "echo-gardens.js" },
     { "source": "src/levels/echo/kingdom.js", "output": "kingdom.js" },
     { "source": "src/levels/echo/campaign.js", "output": "echo-campaign.js" },
     { "source": "src/levels/echo/render.js", "output": "echo-render.js" },

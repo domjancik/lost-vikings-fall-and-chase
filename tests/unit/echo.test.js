@@ -1,3 +1,4 @@
+import {beds,base} from '../../src/levels/echo/gardens.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createState,step} from '../../src/core/engine.js';
@@ -30,16 +31,28 @@ for(const id of [14,15,16])test('Echo chapter '+id+' from arrival to exit',()=>{
   select(1);until(()=>b.x===760,{left:true});walk(0,758);
   select(1);until(()=>b.x>1660,{right:true});
  }else if(id===15){
-  walk(0,370);tick({jump:true,right:true});walk(0,504);tick({},52);
-  assert.equal(a.y,640);tick({jump:true,right:true});walk(0,666);tick({},52);
-  assert.equal(a.y,530);tick({jump:true});until(()=>m.latch);
-  walk(1,371);tick({sword:true,right:true});walk(1,502);until(()=>m.roll===1);
-  walk(2,826);until(()=>m.basket>.25);
+  // The worker cannot jump to the terraces or reach the far receiver alone.
+  walk(2,320);tick({jump:true});tick({},95);assert.equal(o.y,1112);
+  walk(2,1932);tick({jump:true});tick({},95);assert.ok(!m.flower);
+  walk(2,1248);assert.equal(o.support,'basket');
+  walk(0,1090);tick({jump:true});until(()=>m.latch);tick({},120);
+  assert.equal(m.basket,0);tick({action:true});until(()=>a.ground);
+  walk(1,230);
+  for(const x of [320,442,320,442,564,686,884]){
+   tick({sword:true});walk(1,x);until(()=>b.ground);
+  }
+  assert.equal(b.support,'ballast');assert.equal(m.basket,0);
+  walk(0,1090);tick({jump:true});until(()=>m.basket>.36);
   assert.equal(a.support,'ring');assert.equal(o.support,'basket');
-  select(0);tick({action:true});until(()=>!m.basket);assert.ok(!m.latch);
-  until(()=>a.ground);tick({jump:true});until(()=>m.latch);
-  select(2);until(()=>m.basket===1);tick({item:true});
-  walk(2,1236);until(()=>m.flower);
+  tick({action:true});until(()=>m.basket===0);assert.ok(!m.latch);
+  tick({jump:true});until(()=>m.basket===1);
+  // Miss with the umbrella, then rewind and catch the same ride.
+  select(2);tick({item:true});walk(2,1420);until(()=>o.ground,{},3000);
+  assert.equal(o.inventory[0],'jobFloat');assert.ok(!m.flower);
+  select(0);tick({action:true});until(()=>!m.basket);
+  walk(2,1248);select(0);tick({jump:true});until(()=>m.basket===1);
+  select(2);tick({item:true});walk(2,1900);until(()=>m.flower);
+  assert.equal(o.support,'landing');assert.equal(o.inventory[0],null);
  }else{
   walk(2,1194);tick({item:true});assert.equal(o.inventory[0],'jobBash');
   walk(1,858);tick({action:true});until(()=>m.lower===1);walk(0,510);tick({action:true});tick({},190);assert.equal(m.heat,0);
@@ -47,6 +60,23 @@ for(const id of [14,15,16])test('Echo chapter '+id+' from arrival to exit',()=>{
   walk(2,1194);tick({item:true});until(()=>m.cut===1);
  }
  until(()=>s.power);
- for(const i of [0,1,2])walk(i,id===14?2070:1570);
+ for(const i of [0,1,2])walk(i,id===14?2070:id===15?2420:1570);
  assert.ok(s.won);assert.deepEqual([a.form,b.form,o.form],[-1,-1,-1]);
+});
+test('Gardens • no wheel position crosses dead center or permits a jump to the far garden',()=>{
+ let previous=base+1;
+ for(let i=0;i<=1000;i++){
+  const [left,right,far]=beds({basket:i/1000,gate:0});
+  assert.ok(right.y<previous);
+  previous=right.y;
+  assert.ok(Math.abs(left.y+right.y-1600)<1e-6);
+  assert.ok(Math.abs(left.x+right.x+left.w-2160)<1e-6);
+  // Give the fastest jumper full speed from the final pixel of support.
+  // Cover collision margins and an extra simulation step in both directions.
+  const discriminant=570**2+2*1250*(far.y-right.y+6);
+  if(discriminant>=0){
+   const reach=230*(570+Math.sqrt(discriminant))/1250;
+   assert.ok(right.x+right.w+34+230*.085+reach<far.x,'jump bypass at '+i);
+  }
+ }
 });

@@ -12,7 +12,7 @@ let selectedSkin='current';
 export function setHeroSkin(skin){selectedSkin=normalizeSkin(skin);if(selectedSkin==='imagegen88')ensureImagegen88();if(selectedSkin==='imagegen90'){ensureImagegen90();ensureErikSwim();}}
 function ensureImagegen88(){if(imagegen88.length)return;for(const name of ['erik','baleog','olaf'])imagegen88.push(load(`assets/vikings88/${name}-native.png`));}
 function ensureErikSwim(){erikSwim??=load('assets/vikings168/erik-swim-native.png');}
-function ensureImagegen90(){if(imagegen90.length)return;rest=load('assets/vikings170/rest.png');walkingBow=load('assets/vikings169/bow-walk.png');for(const name of ['erik','baleog','olaf']){imagegen90.push(load(`assets/vikings168/${name}-native.png`));climbs.push(load(`assets/vikings${name==='olaf'?170:168}/${name}-climb.png`));}}
+function ensureImagegen90(){if(imagegen90.length)return;rest=load('assets/vikings170/rest.png');walkingBow=load('assets/vikings169/bow-walk.png');for(const name of ['erik','baleog','olaf']){imagegen90.push(load(`assets/vikings168/${name}-native.png`));climbs.push(load(`assets/vikings172/${name}-climb.png`));}}
 function ensureLoaded(){
  if(sheets.length)return;
  for(const name of ['erik','baleog','olaf'])sheets.push(load(`assets/vikings63/${name}.png`));
@@ -62,8 +62,8 @@ export function drawHeroArt(ctx,h,x,y,pose,frame,scale=1){
  if(resting)cell=2*(pose==='overhead'||h.shieldUp?3:h.id)+(frame>=2?1:0);
  const movingBow=sheet==='imagegen90'&&pose==='bow'&&h.id===1&&h.ground&&Math.abs(h.magnet?h.magV||0:h.vx||0)>7;
  if(movingBow)cell=frame*8+walkFrame(h);
- const grip=sheet==='imagegen90'&&pose==='climb'&&h.ladderContact;
- if(grip)cell=grip.cell;
+ const grip=sheet==='imagegen90'&&pose==='climb'&&(h.ladderContact??{cell:frame%4+(h.id===2&&h.shieldUp?5:0)});
+ if(grip){cell=grip.cell;cols=5;}
  ctx.save();ctx.translate(scale===1?snapPixel(x):x,scale===1?snapPixel(y):y);
  ctx.scale((grip?1:h.face||1)*scale,scale);ctx.imageSmoothingEnabled=false;
  if(sheet==='imagegen81'){

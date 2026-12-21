@@ -1,27 +1,27 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vikings · movement study 170</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vikings · movement study 172</title>
 <style>body{background:#17202a;color:#e7ddc5;font:16px system-ui;margin:24px}button,select,input{font:inherit;background:#283443;color:inherit;padding:8px;border:1px solid #69727b;border-radius:4px}nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}canvas{image-rendering:pixelated;max-width:none;height:auto}.art-wrap{overflow-x:auto}a{color:#dcc18a}#status{max-width:760px;line-height:1.6}</style>
 <h1>Vikings · movement study</h1><p>Compare the original motion guides and generated sources with the current game sprites.</p>
 <nav><label>Viking <select id="hero"><option value="erik">Erik</option><option value="baleog">Baleog</option><option value="olaf">Olaf</option></select></label><label>Action <select id="action"></select></label><button id="pause">Pause</button><button id="step">Next frame</button><label><input id="mirror" type="checkbox"> Face left</label><label>Scale <select id="scale"><option value="2">1× game</option><option value="4" selected>2× game</option></select></label></nav>
-<p id="status"></p><div class="art-wrap"><canvas id="art" width="1020" height="360"></canvas></div><p><a id="source" target="_blank">Full generated sheet</a> · <a href="/?skin=imagegen90&amp;release=170">Play</a> · <a href="viking-gallery88.html">Previous skin</a></p>
+<p id="status"></p><div class="art-wrap"><canvas id="art" width="1020" height="360"></canvas></div><p><a id="source" target="_blank">Full generated sheet</a> · <a href="/?skin=imagegen90&amp;release=172">Play</a> · <a href="viking-gallery88.html">Previous skin</a></p>
 <script type="module">
 const $=id=>document.getElementById(id),cache=new Map();let frames=[],phase=0,playing=true,last=0,token=0,group,hero;
 const dir='assets/vikings168/';
 const img=path=>{
  if(!cache.has(path))cache.set(path,new Promise((resolve,reject)=>{
-  const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error(path));i.src=path.startsWith('latest-')?'assets/vikings170/'+path.slice(7)+'.png':path.startsWith('moving-')?'assets/vikings169/'+path.slice(7)+'.png':(/^(armor|shield|olaf4)-/.test(path)?'assets/vikings165/':path.startsWith('retained-')?'assets/vikings166/':path.startsWith('prior-')?'assets/vikings167/':dir)+path.replace(/^(retained|prior)-/,'').replace(/^(erik|baleog)4-/, '$1-')+'.png';
+  const i=new Image();i.onload=()=>resolve(i);i.onerror=()=>reject(Error(path));i.src=path.startsWith('rear-')?'assets/vikings172/'+path.slice(5)+'.png':path.startsWith('latest-')?'assets/vikings170/'+path.slice(7)+'.png':path.startsWith('moving-')?'assets/vikings169/'+path.slice(7)+'.png':(/^(armor|shield|olaf4)-/.test(path)?'assets/vikings165/':path.startsWith('retained-')?'assets/vikings166/':path.startsWith('prior-')?'assets/vikings167/':dir)+path.replace(/^(retained|prior)-/,'').replace(/^(erik|baleog)4-/, '$1-')+'.png';
  }));
  return cache.get(path);
 };
 const actions={
- walk:[0,8],idle:[8,4],'look-up':[12,1],'look-down':[13,1],climb:[0,26],
+ walk:[0,8],idle:[8,4],'look-up':[12,1],'look-down':[13,1],climb:[0,4],
  rise:[18,2],fall:[20,2],land:[22,3],hurt:[25,1]
 };
 const extra={
  erik:{bash:[26,6],swim:[64,8]},
  baleog:{sword:[26,6],bow:[32,6],'bow-walk':[0,48]},
- olaf:{'overhead-walk':[26,8],'overhead-idle':[34,4],'shield-raise':[38,7],'shield-lower':[44,7,-1],'overhead-climb':[32,26],float:[56,4],'overhead-land':[60,3],'overhead-hurt':[63,1]}
+ olaf:{'overhead-walk':[26,8],'overhead-idle':[34,4],'shield-raise':[38,7],'shield-lower':[44,7,-1],'overhead-climb':[5,4],float:[56,4],'overhead-land':[60,3],'overhead-hurt':[63,1]}
 };
-const raisedRegistry=await fetch('assets/vikings170/registration.json').then(r=>r.json());
+const rearRegistry=await fetch('assets/vikings172/registration.json').then(r=>r.json());
 const walkingRegistry=await fetch('assets/vikings169/registration.json').then(r=>r.json());
 const registry=await fetch(dir+'registration.json').then(r=>r.json());
 function load(){
@@ -36,14 +36,18 @@ async function choose(){
  const source=ladder?(hero==='olaf'?'shield':'armor'):hero+'4';
  const board=ladder?(raised?'raised':hero)+'-ladder':source;
  const input=hero==='baleog'&&!ladder&&action!=='walk'?'retained-'+source:!ladder&&(hero==='baleog'||hero==='erik'&&action!=='walk')?'prior-'+source:source;
- const rest=action.endsWith('idle');
- const final=rest?'latest-rest':ladder&&hero==='olaf'?'latest-olaf-climb':hero+(ladder?'-climb':action==='swim'?'-swim-native':'-native');
- const [guide,raw,sheet]=await Promise.all(raised?['latest-guide','latest-raw',final].map(img):moving?['moving-guide','moving-raw','moving-bow-walk'].map(img):[img(input+'-guide'),img(action==='swim'?'prior-swim-raw':input+'-raw'),img(final)]);
+ const rest=action.endsWith('idle'),armor=ladder&&!raised&&hero!=='erik';
+ const rear=armor?'rear-armor-':'rear-';
+ const final=rest?'latest-rest':ladder?'rear-'+hero+'-climb':hero+(action==='swim'?'-swim-native':'-native');
+ const [guide,raw,sheet]=await Promise.all(ladder?[rear+'guide',rear+'raw',final].map(img):moving?['moving-guide','moving-raw','moving-bow-walk'].map(img):[img(input+'-guide'),img(action==='swim'?'prior-swim-raw':input+'-raw'),img(final)]);
  if(current!==token)return;
- const cols=moving||ladder?8:hero==='olaf'?7:6;
- const rows=raised?4:moving?6:cols,unit=raised?5:3,w=guide.width/cols/unit,h=guide.height/rows/unit;
+ const cols=armor?5:ladder?6:moving?8:hero==='olaf'?7:6;
+ const rows=armor?2:ladder?4:moving?6:cols,unit=armor?6:ladder?5:3,w=guide.width/cols/unit,h=guide.height/rows/unit;
  frames=Array.from({length:count},(_,i)=>{
-  if(raised)return {key:i,n:32+i,record:raisedRegistry[i]};
+  if(ladder){
+   const row=raised?3:['erik','baleog','olaf'].indexOf(hero);
+   return {key:(armor?row-1:row)*cols+1+i,n:first+i,record:rearRegistry[row*5+i]};
+  }
   if(rest){
    const row=first===34?3:['erik','baleog','olaf'].indexOf(hero),record=registry[board].find(r=>r.n===first);
    return {key:record.i,n:row*2+Number(i>=2),record};
@@ -80,6 +84,6 @@ function draw(){
  });
  $('status').textContent=hero+' · '+action+' · phase '+(phase+1)+'/'+frames.length+' · Game frame';
 }
-function tick(time){const speed=$('action').value.endsWith('idle')?1000/({erik:2.7,baleog:2.2,olaf:2.4}[hero]):$('action').value==='bow-walk'?50:$('action').value==='sword'?40:$('action').value.endsWith('climb')?70:$('action').value.includes('walk')?110:240;if(playing&&time-last>=speed){phase=(phase+1)%Math.max(1,frames.length);last=time-(time-last)%speed;draw();}requestAnimationFrame(tick);}
+function tick(time){const speed=$('action').value.endsWith('idle')?1000/({erik:2.7,baleog:2.2,olaf:2.4}[hero]):$('action').value==='bow-walk'?50:$('action').value==='sword'?40:$('action').value.endsWith('climb')?1000*13/150:$('action').value.includes('walk')?110:240;if(playing&&time-last>=speed){phase=(phase+1)%Math.max(1,frames.length);last=time-(time-last)%speed;draw();}requestAnimationFrame(tick);}
 $('hero').onchange=load;$('action').onchange=choose;$('pause').onclick=()=>{playing=!playing;$('pause').textContent=playing?'Pause':'Play';};$('step').onclick=()=>{playing=false;$('pause').textContent='Play';phase=(phase+1)%frames.length;draw();};$('mirror').onchange=draw;$('scale').onchange=draw;addEventListener('resize',draw);await load();requestAnimationFrame(tick);
 </script></html>

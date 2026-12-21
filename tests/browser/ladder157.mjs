@@ -63,11 +63,13 @@ try{
     window.climbName=['erik','baleog','olaf'][id];
    },{id,up});
    await page.waitForTimeout(450);
-   const {data,frames}=await page.evaluate(()=>{
+   const {data,playback,frames}=await page.evaluate(()=>{
     const {s,draw,tick}=ladderReview(),h=s.heroes[s.active],game=document.querySelector('#game');
     const board=document.createElement('canvas');const z=JSON.parse(game.dataset.camera).zoom;board.width=13*84*z;board.height=3*128*z;
     const ctx=board.getContext('2d'),frames=[];
     ctx.imageSmoothingEnabled=false;ctx.scale(z,z);
+    const reel=document.createElement('canvas');reel.width=13*84*z;reel.height=3*192*z;
+    const g=reel.getContext('2d');g.imageSmoothingEnabled=false;g.scale(z,z);
     function capture(stage,index){
      window.climbTrace=[];window.rungs=[];draw();
      const d=game.dataset,camera=JSON.parse(d.camera),pose=JSON.parse(d.animations)[h.id];
@@ -75,14 +77,16 @@ try{
      frames.push({stage,index,y,worldY:h.y,x:h.x,skin:h.skin,camera,pose,trace:window.climbTrace,rungs:window.rungs,contacts:JSON.parse(d.ladderContacts||'null')});
      window.climbTrace=null;
      const row=stage==='up'?0:stage==='hold'?1:2;
+     if(index%4===3)g.drawImage(game,h.x-camera.x-42,502-camera.y,84,192,84*Math.floor(index/4),192*row,84,192);
      if(index%4===3)ctx.drawImage(game,h.x-camera.x-42,y-camera.y-62,84,128,84*Math.floor(index/4),128*row,84,128);
     }
     for(let i=0;i<52;i++){tick({up:true});capture('up',i);}
     for(let i=0;i<52;i++){tick({});if(i%4===3)capture('hold',i);}
     for(let i=0;i<52;i++){tick({down:true});capture('down',i);}
-    return {data:board.toDataURL().split(',')[1],frames};
+    return {playback:reel.toDataURL().split(',')[1],data:board.toDataURL().split(',')[1],frames};
    });
    fs.writeFileSync(out+'/'+name+'-'+label+'.png',Buffer.from(data,'base64'));
+   fs.writeFileSync(out+'/'+name+'-'+label+'-reel.png',Buffer.from(playback,'base64'));
    await page.screenshot({path:out+'/'+name+'-'+label+'-scene.png'});
    for(const f of frames){assert.equal(f.camera.zoom,zoom);assert.equal(f.skin,'imagegen90');assert.equal(f.pose.pose,'climb');assert.equal(f.x,420);}
    assert.equal(frames.at(-1).worldY,630);
@@ -92,18 +96,23 @@ try{
    if(!baseline){
     assert.equal(changes,0,'a stopped grip changed');
     assert.equal(mismatch,0,'reversing changed the pose at the same height');
-    const sheet=source('assets/vikings'+(id===2?170:168)+'/'+label.split('-')[0]+'-climb.png');
-    const phases=new Set();
+    const sheet=source('assets/vikings172/'+label.split('-')[0]+'-climb.png');
+    const phases=new Set(),keys=new Set();
     for(const f of frames){
      const phase=((f.y+44-380-rungTop*2)/2%26+26)%26;
      phases.add(phase);
      const [file,sx,sy,w,h,tx,ty,scaleX,scaleY,dx,dy,dw,dh]=f.trace.find(a=>a[0].endsWith('-climb.png'))||[];
      assert.ok(file,'missing actual ladder sheet draw');
      assert.deepEqual([w,h,dw,dh,scaleX,scaleY],[80,80,160,160,.5,.5]);
-     assert.equal(sy/80*8+sx/80,phase+(up?32:0));
-     const left=phase<11||phase>=24,bootX=left?44:35,palmX=up?47:left?33:46,offset=phase%13>=11?13:0;
-     assert.deepEqual(f.contacts,{cell:phase+(up?32:0),handX:palmX,handY:46-phase%13+offset,bootX,sole:70-phase%13+offset});
-     for(const [part,x,y] of [['boot',bootX,70-phase%13+offset],['palm',palmX,46-phase%13+offset]]){
+     const k=Math.round(phase*2/13)%4;
+     keys.add(k);
+     assert.equal(sy/80*5+sx/80,k+(up?5:0));
+     const bootX=k>=2?35:44,palmX=up?48:[46,id===0?32:29,32,id===0?48:50][k];
+     const handY=(up?[46,40,46,40]:[33,40,33,40])[k],sole=k%2?64:70;
+     const depth=(f.y+44-380)/2,anchor=5+Math.floor(Math.round((depth-5)*2/13)*13/2);
+     assert.deepEqual(f.contacts,{cell:k+(up?5:0),y:380-44+anchor*2,handX:palmX,handY,bootX,sole});
+     assert.ok(Math.abs(f.contacts.y-f.y)<=6);
+     for(const [part,x,y] of [['boot',bootX,sole],['palm',palmX,handY]]){
       const actualX=tx+dx*scaleX+x,actualY=ty+dy*scaleY+y;
       const rung=f.rungs.find(([lx,ly])=>actualY-ly===rungTop+(part==='boot'?0:2)&&alpha(ladder,actualX-lx,actualY-ly)===255);
       assert.ok(rung,'missing rung at '+[part,label,phase,actualX,actualY]);
@@ -112,13 +121,32 @@ try{
      }
     }
     assert.equal(phases.size,26);
+    assert.equal(keys.size,4);
+    const upFrames=frames.filter(f=>f.stage==='up');
+    const changesInClimb=upFrames.slice(1).filter((f,i)=>f.contacts.cell!==upFrames[i].contacts.cell).length;
+    assert.ok(changesInClimb>=4&&changesInClimb<=6,'climb cadence '+changesInClimb);
    }
+   const edge=await page.evaluate(async()=>{
+    const {s,draw,tick}=ladderReview(),h=s.heroes[s.active],game=document.querySelector('#game');
+    Object.assign(h,{y:349,prevY:349});
+    for(let n=0;n<12;n++)tick({up:true});
+    await new Promise(resolve=>setTimeout(resolve,500));
+    draw();
+    const cam=JSON.parse(game.dataset.camera),grip=JSON.parse(game.dataset.ladderContacts);
+    const c=document.createElement('canvas');c.width=84*cam.zoom;c.height=128*cam.zoom;
+    const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+    g.drawImage(game,h.x-cam.x-42,h.y-cam.y-62,84,128,0,0,c.width,c.height);
+    return {grip,y:h.y,image:c.toDataURL().split(',')[1]};
+   });
+   assert.equal(edge.y,336);assert.equal(edge.grip.y+2*(edge.grip.sole-48),380);
+   assert.equal(edge.grip.handX,null);
+   fs.writeFileSync(out+'/'+name+'-'+label+'-deck.png',Buffer.from(edge.image,'base64'));
    console.log(name,label,{changes,mismatch});
    records.push({label,changes,mismatch,frames});
   }
   assert.deepEqual(errors,[]);
   if(!baseline)for(const hero of ['erik','baleog','olaf'])for(const kind of ['native','climb']){
-   const path='assets/vikings'+(hero==='olaf'&&kind==='climb'?170:168)+'/'+hero+'-'+kind+'.png';
+   const path='assets/vikings'+(kind==='climb'?172:168)+'/'+hero+'-'+kind+'.png';
    assert.equal(sheets['/'+path],createHash('sha256').update(fs.readFileSync(path)).digest('hex'));
   }
   fs.writeFileSync(out+'/'+name+'.json',JSON.stringify({sheets,records,errors},null,2));

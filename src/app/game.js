@@ -53,7 +53,7 @@ import {WORLD_PIXEL,rasterSize,snapPixel} from '../render/pixel-grid.js?v=arc46'
 import {drawProjectile,projectilePose,environmentPose} from '../render/environment-animation.js?v=arc46';
 import {viewportSize,storedZoom,nextZoom} from '../render/background-render.js?v=zoom127';
 import {createControls,keyAction,selectHudHero,bindControlSelectionGuards} from './controls.js?v=hero140';
-import {ladderContacts} from '../heroes/ladder-contacts.js';
+import {climbKey} from '../heroes/ladder-contacts.js';
 import {groundShadow} from '../render/ground-shadow.js?v=pub154';
 import {drawSprite,animationFor,heroesReady,whenHeroesReady} from '../heroes/sprite-render.js?v=orbit121';
 import {heroDrawOrder} from '../heroes/hero-render-order.js?v=platform56r3';
@@ -78,14 +78,6 @@ setHeroSkin(selectedSkin);
 function syncHeroArt(){for(const h of s.heroes){h.lookDirection=s.level.mechanic==='alehall'&&s.machine.phase==='inspect'&&Math.abs(h.vx)<5?1:h.id===s.active&&!(s.level.mechanic==="orbit"&&s.machine.operator===s.active)?cameraLookDirection(s,{up:controls.has("up"),down:controls.has("down")},paused):0;syncShieldArtPose(h,selectedSkin,animationFor(h));}}
 syncHeroArt();
 function hero(g,h,x,y,scale=1){
- if(h.climbing&&scale===1){
-  const ladder=s.level.ladders?.find(l=>Math.abs(l.x-h.x)<2&&h.y+44>=l.top-1&&h.y+44<=l.bottom+1);
-  if(ladder){
-   const grip=ladderContacts(y,ladder.top,h.id,h.shieldUp);
-   h={...h,ladderContact:grip};
-   if(h.id===s.active)canvas.dataset.ladderContacts=JSON.stringify(grip);
-  }
- }
  const sweep=s.level.mechanic==='sewer'?sweptHeroPose(h,s.machine.captured[h.id]?s.machine.escapeTravel[h.id]:null):null;if(scale===1&&sweep)drawMagneticHero(g,{...h,...sweep,skin:selectedSkin},sweep.scale??1);else if(scale===1&&h.magnetSole&&!h.dead)drawMagneticHero(g,{...h,skin:selectedSkin});else drawSprite(g,{...h,skin:selectedSkin},x,y,scale);}
 for(const card of document.querySelectorAll('.hero-card')){const info=card.querySelector('div');info.classList.add('hero-info');const bag=document.createElement('span');bag.className='hud-bag';bag.setAttribute('role','group');bag.setAttribute('aria-label','Carried items');for(let slot=0;slot<4;slot++){const icon=document.createElement('canvas');icon.width=16;icon.height=16;icon.dataset.slot=String(slot);icon.setAttribute('role','img');bag.append(icon);}info.append(bag);mountHeroResource(card);}
 function updateHudBag(h,card){let badge=card.querySelector('.magnet-status');if(!badge){badge=document.createElement('span');badge.className='magnet-status';card.append(badge);}badge.hidden=!h.inventory.includes('magneticShoes');badge.textContent=h.boots?'MAG ON':'MAG OFF';badge.classList.toggle('on',!!h.boots);badge.title=h.boots?'Magnetic shoes engaged. Use their inventory slot to release.':'Use magnetic shoes from their inventory slot to engage.';const icons=card.querySelectorAll('.hud-bag canvas');icons.forEach((icon,slot)=>{const type=h.inventory[slot],selected=slot===h.itemSlot,label=(type?itemTypes[type].name:'Empty')+(selected?' · selected':'')+(type==='magneticShoes'&&h.boots?' · equipped':'');icon.dataset.item=type||'';icon.classList.toggle('selected',selected);icon.setAttribute('aria-label','Slot '+(slot+1)+': '+label);icon.title=label;const key=campaign+':'+(type||'empty')+(type==='magneticShoes'?String(!!h.boots):'');if(icon.dataset.painted!==key){const g=icon.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,16,16);if(!type||(campaign==='story'?drawStoryItem(g,type,8,14,12,12):drawItemSprite(g,itemTypes[type].icon,8,14,12,12))){icon.dataset.painted=key;if(type==='magneticShoes'&&h.boots){g.fillStyle='#8edee5';g.fillRect(1,15,14,1);g.fillRect(1,14,1,1);g.fillRect(14,14,1,1);}}}});}
@@ -109,7 +101,18 @@ function draw(){
  const shadows=s.heroes.map(h=>arrival&&arrival.method.kind!=='fall'||h.sweptAway||(s.level.mechanic==='sewer'&&s.machine.captured[h.id])?null:groundShadow(s,{x:(h.prevX??h.x)+(h.x-(h.prevX??h.x))*renderAlpha,y:(h.prevY??h.y)+(h.y-(h.prevY??h.y))*renderAlpha},platforms));canvas.dataset.shadows=JSON.stringify(shadows);
  for(const shadow of shadows){if(!shadow)continue;ctx.fillStyle=`rgba(6,10,17,${shadow.opacity})`;ctx.beginPath();ctx.ellipse(snapPixel(shadow.x),snapPixel(shadow.y-1),snapPixel(shadow.radius),4,0,0,Math.PI*2);ctx.fill();}
  const attraction=drawMagneticAttraction(ctx,s);if(attraction)canvas.dataset.magneticAttraction=JSON.stringify(attraction);else delete canvas.dataset.magneticAttraction;
- const painted={heroes:s.heroes.map(h=>renderedHero(h,renderAlpha)),level:s.level,machine:s.machine,active:s.active};
+ const painted={heroes:s.heroes.map(h=>{
+  const p=renderedHero(h,renderAlpha);
+  if(p.climbing&&!p.dead&&!p.magnetSole&&['current','imagegen90'].includes(selectedSkin)){
+   const ladder=s.level.ladders?.find(l=>Math.abs(l.x-p.x)<2&&p.y+44>=l.top-1&&p.y+44<=l.bottom+1);
+   if(ladder){
+    const grip=climbKey(p.y,ladder.top,p.id,p.shieldUp);
+    p.y=grip.y;p.ladderContact=grip;
+    if(p.id===s.active)canvas.dataset.ladderContacts=JSON.stringify(grip);
+   }
+  }
+  return p;
+ }),level:s.level,machine:s.machine,active:s.active};
  for(const h of heroDrawOrder(painted.heroes)){if(h.sweptAway||arrival&&arrival.method.kind!=='fall'||s.won&&completion&&s.level.mechanic!=='alehall')continue;ctx.save();if(h.dead){ctx.translate(snapPixel(h.x),snapPixel(h.y+44));ctx.rotate(-Math.PI/2);hero(ctx,h,-22,-22);text('FALLEN',h.x,h.y-25,'#ff8d7f',12);}else{if(h.transferred)ctx.globalAlpha=.3;else if(h.hurt>0&&Math.floor(s.time*16)%2)ctx.globalAlpha=.4;hero(ctx,h,h.x,h.y);}ctx.restore();}
  drawAlehallOverlay(ctx,s,{x:camera,y:vertical},viewport,text);drawBashEffects(ctx,s,box,text);drawWaterOverlay(ctx,s);const wardenOptics=drawWardenOverlay(ctx,s);if(wardenOptics)canvas.dataset.wardenOptics=JSON.stringify(wardenOptics);else delete canvas.dataset.wardenOptics;
  const magneticOptics=scene.cycleArt?.magneticOptics;if(magneticOptics)canvas.dataset.magneticOptics=JSON.stringify(magneticOptics);else delete canvas.dataset.magneticOptics;

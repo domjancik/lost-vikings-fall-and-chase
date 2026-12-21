@@ -1,0 +1,24 @@
+{
+  "reviewVersion": 2,
+  "sourceGate": "accepted",
+  "runtimeGate": "accepted",
+  "aestheticGate": "accepted",
+  "artReview": "accepted",
+  "motionReview": "accepted",
+  "hashes": {
+    "erik-climb.png": "d376fb49682b9e2efb795b1f3c412cb13e1825d32bed5d7cc62b73734cb6e7bb",
+    "baleog-climb.png": "19a8340f55368e3a4a19a061c3e19f94ddf174572e5f4ce5d0260f2d1d30f172",
+    "olaf-climb.png": "716d41145480e6b383a85daa5077122e007cec8259d06de9b861d2e5e2d06824"
+  },
+  "evidence": [
+    "guide.png",
+    "raw.png",
+    "armor-guide.png",
+    "armor-raw.png",
+    "comparison.png",
+    "climb.gif",
+    "1x.json",
+    "2x.json",
+    "mobile.json"
+  ]
+}

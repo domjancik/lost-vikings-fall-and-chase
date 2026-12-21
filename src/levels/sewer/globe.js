@@ -25,11 +25,11 @@ export function stepSewerGlobe(s,dt){
   g.vy+=1250*dt;g.x+=g.vx*dt;g.y+=g.vy*dt;g.rotation=Math.sin(g.age*7)*.12;
   if(g.y+24>=760&&g.vy>0){g.y=736;g.bounces++;cue(s,'globeBounce',g.bounces===1?.45:.22);
    if(g.bounces>=2){g.phase='settle';g.phaseTime=0;g.vy=0;}
-   else{g.phase='bounce';g.vy*=-.35;g.vx*=.92;}
+   else{g.phase='bounce';g.vy*=-.49;g.vx*=.92;}
   }
  }else if(g.phase==='settle'){
   g.vx=approach(g.vx,0,650*dt);g.x+=g.vx*dt;g.rotation=approach(g.rotation,0,dt);
-  if(g.phaseTime>=.4){g.phase='hop';g.phaseTime=0;g.vy=-380;g.vx=90;cue(s,'globeWake',.6);}
+  if(g.phaseTime>=.23){g.phase='hop';g.phaseTime=0;g.vy=-440;g.vx=70;cue(s,'globeWake',.6);}
  }else if(g.phase==='hop'){
   g.legs=smooth((g.phaseTime-.05)/.32);g.vy+=1250*dt;g.x+=g.vx*dt;g.y+=g.vy*dt;g.rotation=approach(g.rotation,0,dt);
   const sole=g.y+24+20*g.legs;
@@ -57,10 +57,14 @@ export function stepSewerGlobe(s,dt){
   g.x=450+128*smooth(u);
   if(u===1){g.phase='detach';g.phaseTime=0;cue(s,'globeFeet',.32);}
  }else if(g.phase==='detach'){
-  const u=Math.min(1,g.phaseTime/.6);
+  const u=Math.min(1,g.phaseTime/.52);
   g.y=g.ceiling+44+(716-g.ceiling-44)*u*u;
   g.flip=1-smooth((u-.1)/.72);
-  if(u===1){g.phase='run';g.phaseTime=0;cue(s,'globeBounce',.45);}
+  if(u===1){g.phase='rebound';g.phaseTime=0;cue(s,'globeBounce',.45);}
+ }else if(g.phase==='rebound'){
+  const u=Math.min(1,g.phaseTime/.33);
+  g.x=578+34*u;g.y=716-132*u*(1-u);
+  if(u===1){g.phase='run';g.phaseTime=0;g.vx=105;cue(s,'globeFeet',.24);}
  }else if(g.phase==='make'){
   const pose=fabrication(g);
   for(const [at,name,gain] of [[.14,'globeWake',.3],[.58,'click',.42],[1.38,['globeBounce','lever','click'][g.made],.55]]){
@@ -76,6 +80,15 @@ export function stepSewerGlobe(s,dt){
  // Local +X points left while the chassis is inverted.
  g.distance+=(g.flip===1?-1:1)*(g.x-oldX);
 }
-export const sewerGlobeIntro=s=>s.level.mechanic==='sewer'&&s.machine.globe?.phase!=='gone';
-export function sewerGlobeCamera(s,fallback){if(!sewerGlobeIntro(s))return fallback;const g=s.machine.globe;return {x:Math.min(425,270+Math.max(0,g.x-320)*.4),y:598,vx:0,vy:0};}
+export const sewerGlobeIntro=s=>s.level.mechanic==='sewer'&&s.machine.globe?.phase!=='gone'&&s.machine.globe?.made==null;
+export const orbGlow=g=>g.phase==='gone'?0:g.made===3?1-smooth((g.x-578)/92):1;
+export function sewerGlobeCamera(s,fallback){
+ if(s.level.mechanic!=='sewer')return fallback;
+ const g=s.machine.globe;
+ if(sewerGlobeIntro(s))return {x:Math.min(322,270+Math.max(0,g.x-320)*.4),y:598,vx:0,vy:0};
+ if(g?.phase!=='make')return fallback;
+ // Frame both the work and the landing until the player leaves the bay.
+ const w=1-smooth((fallback.x-465)/145);
+ return {...fallback,x:fallback.x+Math.max(0,322-fallback.x)*w,y:fallback.y+(598-fallback.y)*w};
+}
 export function sewerGlobeViewport(s,view){if(!sewerGlobeIntro(s)||view.width>=500)return view;return {...view,width:500,height:Math.round(view.height*500/view.width)};}

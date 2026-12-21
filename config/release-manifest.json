@@ -4,10 +4,12 @@
     "index.html"
   ],
   "modules": [
+    { "source": "src/levels/echo/kingdom.js", "output": "kingdom.js" },
     { "source": "src/levels/echo/campaign.js", "output": "echo-campaign.js" },
     { "source": "src/levels/echo/render.js", "output": "echo-render.js" },
     { "source": "src/levels/orchard/campaign.js", "output": "orchard-campaign.js" },
     { "source": "src/levels/orchard/render.js", "output": "orchard-render.js" },
+    { "source": "src/levels/echo/travellers.js", "output": "travellers.js" },
     { "source": "src/levels/nursery/campaign.js", "output": "nursery-campaign.js" },
     { "source": "src/levels/nursery/field-optics.js", "output": "nursery-field-optics.js" },
     { "source": "src/levels/nursery/glass.js", "output": "nursery-glass.js" },

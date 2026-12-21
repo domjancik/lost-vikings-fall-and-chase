@@ -54,6 +54,13 @@ try{
   const state=await page.locator('#game').evaluate(c=>({pose:JSON.parse(c.dataset.cycleArt).contacts.find(a=>a.kind==='creation-globe').work,zoom:JSON.parse(c.dataset.camera).zoom}));
   assert.equal(state.zoom,zoom);assert.equal(state.pose.n,n);
   await page.screenshot({path:prefix+'-'+label+'.png'});
+  if(!baseline&&n===0){
+   const pos=()=>page.locator('#game').evaluate(c=>JSON.parse(c.dataset.heroes)[0].x);
+   const x=await pos();
+   await page.keyboard.down('ArrowRight');
+   await page.waitForFunction(x=>JSON.parse(document.querySelector('#game').dataset.heroes)[0].x>x+6,x,{timeout:1600});
+   await page.keyboard.up('ArrowRight');
+  }
   if(!baseline){
    await page.waitForFunction(n=>{
     const g=JSON.parse(document.querySelector('#game').dataset.puzzle).machine.globe;

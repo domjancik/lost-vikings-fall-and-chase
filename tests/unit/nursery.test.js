@@ -21,9 +21,9 @@ test('Nursery • three teammates complete the carriage by ordinary movement and
   assert.equal(h().y,496);
  }
  walk(0,318);assert.equal(h().form,1);
- tick({jump:true});tick({},150);assert.equal(m.steps,0);
+ tick({item:true});tick({},150);assert.equal(m.steps,0);
  tick({action:true});tick({},150);assert.equal(m.bricks,10);
- tick({jump:true});tick({},450);assert.equal(m.steps,10);
+ tick({item:true});tick({},450);assert.equal(m.steps,10);
  climb(1);walk(1,610);tick({sword:true});tick({left:true},70);
  assert.ok(h().x>490,'closed press stops the seed');
  climb(2);walk(2,916);tick({},90);

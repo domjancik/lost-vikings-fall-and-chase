@@ -1,16 +1,18 @@
-import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js';
+import {advanceHook,prepareTravellers,nursery,labels} from '../echo/travellers.js';
+import {giveItem,useItem,pickupItem} from '../../core/inventory.js';
+import {integrateMotion,finishClimb} from '../../core/movement.js';
 import {ladderAtHero} from '../../core/ladder-context.js';
 import {startBash} from '../../core/bash.js';
 
 export const nurseryLevel={
  name:'THE PATTERN NURSERY',mechanic:'nursery',subtitle:'The cup changes first. Then your hands.',
  story:['The makers turn out perfect copies. One cup still has a crooked handle.'],
- hint:'Block the carriers beside the brick feeder, then build. Climb and leave a friend on the brass pedal. Roll under the lifted press and bring the spindle to the cart. Hook to the high perch, then haul. Kick from the red post and cut the rope in flight. Gather at the orb.',
+ hint:'Block the carriers beside the brick feeder, then use the Builder item. Climb and leave a friend on the brass pedal. Roll under the lifted press and bring the spindle to the cart. Hook to the high perch, then haul. Kick from the red post and cut the rope in flight. Gather at the orb.',
  worldWidth:2000,worldTop:0,worldBottom:1260,deathY:1320,
  floors:[{x:0,y:1080,w:2000}],platforms:[{x:80,y:540,w:1840},{x:680,y:880,w:160},{x:1650,y:390,w:190}],
  ladders:[{x:764,top:540,bottom:880}],exit:{x:1000,y:1080,w:180}
 };
-export const forms=[['ROLL','BRAKE'],['BUILD','BLOCK'],['HOOK','HAUL'],['KICK','CUT']];
+export const forms=labels(nursery);
 export const fields=[[480,454,'#ffbf56'],[480,970,'#ff7952'],[1520,454,'#63ffda'],[1520,970,'#ff94b5']];
 // One contour for physics, world masks, moving objects and character wipes.
 export function span(i,y){
@@ -26,6 +28,12 @@ export function patternAt(x,y){
 export function setupNursery(s){
  s.level=nurseryLevel;s.turret=false;s.enemies=[];
  for(const h of s.heroes)Object.assign(h,{x:930+h.id*70,y:1036,ground:true,form:-1});
+ giveItem(s.heroes[0],'jobBuild');
+ s.itemAction=(type,h,slot)=>{
+  const m=s.machine;
+  if(type!=='jobBuild'||h.form!==1||!near(h,344,1080,100)||!m.bricks)return false;
+  h.block=false;m.building=true;h.inventory[slot]=null;return true;
+ };
  s.machine={steps:0,building:false,bricks:0,feed:0,press:0,owner:null,loaded:false,
   cartX:1100,cartY:540,haul:null,drop:0,cut:false,weightY:878,open:0};
 }
@@ -72,46 +80,25 @@ export function nurseryStep(s,input,dt){
  const pedal=s.heroes.some(h=>near(h,916,540,45)||near(h,494,540,72)&&h.roll);
  m.press=move(m.press,pedal?1:0,dt*2);
  for(const h of s.heroes){
-  h.swing=Math.max(0,(h.swing||0)-dt);h.poseTime=Math.max(0,(h.poseTime||0)-dt);
+  h.swing=Math.max(0,(h.swing||0)-dt);h.tool=Math.max(0,(h.tool||0)-dt);
   if(h.form>=0){h.shieldUp=false;h.bash=0;h.bashBuffer=0;h.jumpBuffer=0;}
  }
- prepareMotion(s,a.form<0?input:{...input,jump:false,action:false},dt);
+ prepareTravellers(s,input,dt,nursery,{kickPost:1376});
+ if(input.item)useItem(s);
+ if(input.interact)pickupItem(s);
  if(a.form<0){
   startBash(s,dt);
   if(a.id===1&&primary)a.swing=.24;
   if(a.id===1&&alt&&!s.cooldown){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x,y:a.y,v:a.face*580});}
- }else if(a.form===0){
-  if(primary)a.roll=true;
-  if(alt)a.roll=false;
-  if(a.roll){a.moveX=(input.left?-1:input.right?1:0)*310*dt;a.spin=(a.spin||0)+a.moveX/19;}
- }else if(a.form===1){
-  if(alt){
-   a.block=!a.block;
-   if(a.block&&!near(a,344,1080,76))tell(s,'Stop the makers at the foot of the stairs.');
-  }
-  if(a.block)a.moveX=0;
-  if(primary&&m.steps<10){
-   a.block=false;
-   if(!m.bricks&&!m.steps)tell(s,'Block the carriers at the foot of the stairs for bricks.');
-   else if(near(a,344,1080,100)||m.steps)m.building=true;
-   else tell(s,'Build beside the brick feeder.');
-  }
  }else if(a.form===2){
-  if(primary&&!a.hook){a.hook={x:a.x,y:a.y,t:0};a.face=1;}
   if(alt){
    if(!m.loaded)tell(s,'Seat the porcelain core in the carriage first.');
    else if(!near(a,1740,390,116))tell(s,'Hook onto the upper ring for leverage.');
    else if(!m.drop){m.haul=a.id;a.face=-1;}
   }
  }else{
-  if(primary&&a.ground){
-   const kick=Math.abs(a.x-1376)<66;
-   a.vy=kick?-820:-460;a.ground=false;a.kick=kick;
-   if(kick){a.face=1;a.vx=350;}
-  }
-  if(a.kick&&!a.ground)a.moveX=dt*260;
-  if(alt){a.poseTime=.35;if(m.drop<1)tell(s,'There is no carriage beneath the casting.');}
-  if(a.poseTime&&a.kick&&m.drop===1&&Math.abs(a.x-1540)<86&&a.y+44<883)m.cut=true;
+  if(a.slash===.56&&m.drop<1)tell(s,'There is no carriage beneath the casting.');
+  if(a.slash>.12&&a.slash<.4&&a.kick&&m.drop===1&&Math.abs(a.x-1540)<86&&a.y+44<883)m.cut=true;
  }
  for(const p of s.shots)p.x+=p.v*dt;
  s.shots=s.shots.filter(p=>p.x>0&&p.x<2000);
@@ -158,17 +145,12 @@ export function nurseryStep(s,input,dt){
  integrateMotion(s,nurserySurfaces(s),[],dt);
  for(const args of climbs)finishClimb(s,...args,input);
  for(const h of s.heroes){
-  if(h.hook){
-   const k=h.hook;k.t=Math.min(1,k.t+dt*1.42);
-   const u=k.t*k.t*(3-2*k.t);
-   h.x=k.x+(1740-k.x)*u;h.y=k.y+(346-k.y)*u-80*Math.sin(Math.PI*u);
-   h.vy=h.vx=0;h.ground=k.t===1;if(h.ground)h.hook=null;
-  }
+  if(h.hook)advanceHook(h,1740,346,dt);
   h.hauling=m.haul===h.id;
   h.laying=h.form===1&&m.building&&m.steps<10&&near(h,344,1080,100);
   if(h.ground)h.kick=false;
   const f=patternAt(h.x,h.y+22);
-  if(f!==h.form){h.form=f;h.roll=h.block=false;h.changed=s.time;}
+  if(f!==h.form){h.form=f;h.roll=h.block=h.kick=false;h.rollSpeed=undefined;h.changed=s.time;}
  }
  drive(s,dt);
 }

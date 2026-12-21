@@ -395,3 +395,7 @@ Apply this blocking check to every changed room, including story-only additions,
 ### Calibration from the fourth-chair rollback
 
 Reject a bucket drawing water inside a flooded chamber, a stamp that reads as a stray ball, a detached bell with no visible striker, or a tool moving without a machine. Adding a thin bracket fixes contact alone. It cannot supply missing purpose. The sewer Orb is a useful contrast. Its arms make three visibly distinct supplies, each falls into reach, and the player uses the actual objects.
+
+## Puzzle review
+
+[Gameplay design veto](GAMEPLAY-GAUNTLET.md) is a prerequisite. An attractive image or a scripted clear cannot overturn a failed puzzle critique.

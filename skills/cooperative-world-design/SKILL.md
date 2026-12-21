@@ -86,3 +86,7 @@ Include a pass diagram in the puzzle brief. Mark inert distance, middle scenery,
 Apply the [whole-scene review](../../docs/standards/VISUAL-REVIEW-GATE.md#whole-scene-review) before sign-off. Start with the unchanged room and identify the player observation worth adding. Sketch how a local actor or existing machine can produce it. State why it happens here, why now, and why the player should notice. Preserve the established focal point and any quiet reveal.
 
 Prototype one room first. Show an independent reviewer ordinary play without explaining the lore. Record their interpretation of cause, interaction and consequence. Reject an unexplained symbol, an apparent objective with no interaction, or a visual metaphor that only works after reading the pitch. A repeated motif must earn its place in each room. Leave the room alone if it already tells the story better.
+
+## Puzzle review
+
+Apply the [gameplay design veto](../../docs/standards/GAMEPLAY-GAUNTLET.md) before art. Map simultaneous roles and draw the load path. Remove each participant in turn. Replace a list of solo triggers with a shared moving system. Require a vertical route that reveals new space, a reason to revisit a height, and a safe retry. Keep the same form, controls and physics across every appearance. Only Lemming job items change available work.

@@ -30,7 +30,7 @@ try{
  await p.locator('#start-picker .level-card[data-round="13"]').click();
  await p.waitForFunction(()=>document.querySelector('#game').dataset.transition==='idle'&&JSON.parse(document.querySelector('#game').dataset.cycleArt||'{}').ready);
  const tap=async b=>phone?b.tap():b.click();
- const key=async k=>phone?tap(p.locator('[data-key='+k+']')):p.keyboard.press(k==='primary'?'Space':k==='interact'?'e':'d');
+ const key=async k=>phone?tap(p.locator('[data-key='+k+']')):p.keyboard.press(k==='primary'?'Space':k==='interact'?'e':k==='item'?'q':'d');
  const select=async id=>{await tap(p.locator('[data-hero="'+id+'"]'));await until(s=>s.id===id)};
  const touch=await p.context().newCDPSession(p);
  const hold=async(k,fn)=>{
@@ -42,7 +42,7 @@ try{
   await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
  };
  async function walk(id,x){
-  await select(id);
+  if((await state()).id!==id)await select(id);
   const right=(await state()).h[id].x<x;
   await hold(right?'right':'left',s=>s.won||(s.h[id].x-x)*(right?1:-1)>=-8);
   await wait(230);
@@ -76,7 +76,7 @@ try{
  const high=await layers();
  assert.ok(start.far.y-high.far.y>start.middle.y-high.middle.y&&start.middle.y>high.middle.y);
  for(let i=1;i<=3;i++){
-  await key('primary');await until(s=>s.m.dig===i);await shot('dig'+i);await wait(250);
+  await key('item');await until(s=>s.m.dig===i);await shot('dig'+i);await wait(250);
  }
  await walk(0,908);await shot('wheel');
  for(let i=0;i<8;i++){
@@ -89,7 +89,7 @@ try{
  await until(s=>s.h[0].y+44<340);await key('primary');await until(s=>s.m.bell==='held');await shot('bell');
  await until(s=>s.h[0].ground);
  await walk(0,1062);await key('interact');await until(s=>s.m.bell==='shrine');await shot('shrine');
- await walk(1,1356);await shot('knot');await key('primary');await until(s=>s.m.cut);await shot('slash');
+ await walk(1,1356);await shot('knot');await key('secondary');await until(s=>s.m.cut);await shot('slash');
  if((await state()).m.gate<=.1){
   await select(0);await key('interact');await until(s=>s.m.wind>0);
  }

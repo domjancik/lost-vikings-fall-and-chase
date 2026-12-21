@@ -1,4 +1,6 @@
-import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js';
+import {prepareTravellers,orchard,labels} from '../echo/travellers.js';
+import {giveItem,useItem,pickupItem} from '../../core/inventory.js';
+import {integrateMotion,finishClimb} from '../../core/movement.js';
 import {ladderAtHero} from '../../core/ladder-context.js';
 import {startBash} from '../../core/bash.js';
 import {snapPixel} from '../../render/pixel-grid.js';
@@ -9,13 +11,13 @@ export function orchardLayers({x,y}){
  return {far:offset(.8,.62),middle:offset(.34,.16)};
 }
 
-export const orchardForms=[['TUMBLE','DROP'],['SLASH','SLASH'],['DIG','DIG']];
+export const orchardForms=labels(orchard);
 export const deck=794, axle={x:628,y:550}, ladder={x:254,top:152,bottom:deck};
 export const orchardLevel={
  name:'THE CLOCKWORK ORCHARD',mechanic:'orchard',
  subtitle:'The fruit ripens in a single turn.',
  story:['Three reflections move in the glass. None of them are ours.'],
- hint:'Cross the golden edge. Climb as the Lemming and dig out the clay. Jump onto a rising scoop as Dizzy, then leap for the bell. Use it at the shrine and cut the red knot as the Samurai.',
+ hint:'Cross the golden edge. Climb as the Lemming and use the Digger item on the clay. Jump onto a rising scoop as Dizzy, then leap for the bell. Use it at the shrine and cut the red knot as the Samurai.',
  worldWidth:1672,worldTop:0,worldBottom:940,deathY:1060,
  floors:[{x:0,y:deck,w:1672}],platforms:[{x:28,y:152,w:322}],
  ladders:[ladder],exit:{x:1554,y:deck,w:164}
@@ -34,6 +36,13 @@ function updateForm(s,h){
 }
 export function setupOrchard(s){
  s.level=orchardLevel;s.enemies=[];s.turret=false;s.active=2;
+ giveItem(s.heroes[2],'jobDig');
+ s.itemAction=(type,h,slot)=>{
+  if(type!=='jobDig'||h.form!==2||h.y!==108||h.x<304||h.tool)return false;
+  h.tool=.56;h.face=1;
+  if(s.machine.dig===2)h.inventory[slot]=null;
+  return true;
+ };
  s.machine={angle:Math.PI/2,speed:0,filled:Array(8).fill(false),dig:0,bell:'tree',wind:0,gate:0,cut:false};
  for(const h of s.heroes)Object.assign(h,{x:32+h.id*47,y:deck-44,ground:true,form:-1,tool:0});
 }
@@ -74,11 +83,6 @@ function drive(s,dt){
 }
 function tools(s,h,input,dt){
  const m=s.machine;
- if((input.jump||input.sword||input.action)&&!h.tool&&!h.climbing&&h.form>0){
-  h.tool=.56;
-  if(h.form===1){h.face=h.x>1402?-1:1;h.swing=.42}
-  if(h.form===2&&h.y<140)h.face=1;
- }
  if(h.tool){
   if(h.id===2&&h.y===108)h.face=1;
   if(h.id===1)h.face=h.x>1402?-1:1;
@@ -102,7 +106,9 @@ export function orchardStep(s,input,dt){
   h.swing=Math.max(0,(h.swing||0)-dt);
   if(h.form>=0){h.shield=h.shieldUp=false;h.bashBuffer=0}
  }
- prepareMotion(s,a.form<0?input:{...input,action:false},dt);
+ prepareTravellers(s,input,dt,orchard);
+ if(input.item)useItem(s);
+ if(input.interact)pickupItem(s);
  if(a.form<0)startBash(s,dt);
  const climbing=[];
  for(const h of s.heroes){
@@ -128,7 +134,7 @@ export function orchardStep(s,input,dt){
    if(Math.abs(egg.x+egg.moveX-p.x)>65)egg.scoop=null;
   }
  }
- egg.airTime=egg.ground?0:(egg.airTime||0)+dt;
+
  integrateMotion(s,orchardSurfaces(s),[{x:1450,w:209,top:476,on:!s.power}],dt);
  for(const [h,x,y] of climbing){
   finishClimb(s,h,x,y,input);

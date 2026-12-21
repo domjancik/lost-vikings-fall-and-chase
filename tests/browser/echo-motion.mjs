@@ -29,14 +29,17 @@ try{
   for(const [row,id] of [14,15,16,12].entries()){
    for(let phase=0;phase<3;phase++){
     const s=createState(id,'cycle'),h=s.heroes[0];
-    const start=id===12?{x:phase===1?796:592,y:496,form:0}:{x:id===16&&phase===2?466:640,y:id===14?570:750,form:0};
+    const start=id===12?{x:phase===1?796:592,y:496,form:0}:{x:id===16&&phase===2?466:640,y:id===14?1096:750,form:0};
     Object.assign(h,start,{ground:true});s.active=0;
-    if(id===14&&phase===2)s.machine.stairs=9;
+    if(id===14)h.x=phase===1?560:310;
     for(let i=0;i<16;i++){
      for(let n=0;n<8;n++){
       const moving=i>=1&&i<(id===12?11:13);
       const keys=phase===2?{jump:i===1&&!n,action:id===12&&i===13&&!n,right:id===12&&moving&&i<7,left:id===12&&moving&&i>=7}:{right:phase===0&&moving,left:phase===1&&moving};
-      if(id===16&&phase===2&&i===10&&!n){if(!s.machine.charged)throw Error('missed pulse');keys.action=true;}
+      if(id===16&&phase===2){
+       keys.jump=false;keys.altHeld=i>0&&i<12;
+       if(i===12&&!n&&!s.machine.charged)throw Error('missed charge');
+      }
       step(s,keys,1/120);
      }
      frame(s,h,i,row*3+phase);

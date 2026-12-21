@@ -31,9 +31,9 @@ The creator is trying to recreate the games he loved. Each world should be beaut
 | --- | --- | --- | --- | --- |
 | 11. The Clockwork Orchard | Dizzy | Samurai | Lemming | Dig out the clay, ride the mill, ring the bell and cut the knot. The orchard resembles somewhere the four once knew. |
 | 12. The Pattern Nursery | Field-dependent | Field-dependent | Field-dependent | Keep the existing shared fields and Build/Block lesson. The perfect copies include one cup with the crooked handle. The trio now suspect who is inside. |
-| 13. The Drowned Kingdom | Link | Submarine pilot | Lemming | Hook a submerged sluice, tow it open and uncover a drain. Introduce counted jobs with a safe choice between digging and building. |
-| 14. The Hanging Gardens | Prince of Persia | Dizzy | Lemming | Run along crumbling ledges, roll through the counterweight chute and float down to build the return staircase. |
-| 15. The Iron Cathedral | Mega Man | Samurai | Lemming | Absorb a shot, redirect it into the furnace and bash horizontally through the softened seam. |
+| 13. The Drowned Kingdom | Link | Submarine pilot | Lemming | Hook up to the winch and hold it. Sail the Digger to the spillway, then return on the high tide for the winch operator. |
+| 14. The Hanging Gardens | Prince of Persia | Dizzy | Lemming | Leap to the catch, keep Dizzy on the counterweight and float from the rising basket. |
+| 15. The Iron Cathedral | Mega Man | Samurai | Lemming | Cut the suspension rope, charge and fire at the lowered furnace, then bash through the softened seam. |
 | 16. The Unfinished Kingdom | Returning forms | Returning forms | Lemming and returning forms | Overlapping fields interrupt familiar routes. Carry a creation between worlds and practise routing a spark back to a body before risking a friend. |
 | 17. One More Thing | Physical controls | Physical controls | Lemming, then energy | Their friend speaks directly, endlessly revising the room to delay them. The last job opens the way into the source of the fields. |
 | 18. The Fourth Chair | Erik | Baleog | Olaf | Enter together in their own bodies. Recognise the false tavern, reach their friend and bring him out despite his resistance. |
@@ -59,7 +59,7 @@ The creator is trying to recreate the games he loved. Each world should be beaut
 | Basher | One horizontal tunnel through a continuous soft seam | A cracked side face sheds chips |
 | Bomber | One five-count blast and transfer into live circuitry | A pulsing fuse and a conductor leading away from the wall |
 
-**First choice in the Drowned Kingdom.** Give Olaf one Builder and one Digger. A low tide exposes a clay plug under a broken stair. In the current build the drain stays protected until towing is complete. In a future reversible version, digging first drains the pool and grounds Baleog's submarine. Building first lets Erik reach the sluice, so Baleog can tow it open and keep a navigable channel when Olaf digs. Let the player see the hull settle and refill the basin at the press. The question is when to spend a useful job.
+**The Drowned Kingdom** gives the Lemming one Digger tile. The left gate needs continuous tension. A missed crossing is recoverable by bringing the ferry back. The right spillway takes over when the plug breaks, so the winch operator can finally leave. Block is an innate stance on Alt, with no consumable cost.
 
 ## From one Lemming to three Vikings
 

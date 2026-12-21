@@ -1,0 +1,18 @@
+# Gameplay design veto
+
+Run at the paper design, playable slice and release stages. Record a verdict on each question. Any no or unknown blocks expansion. Keep the current baseline until a replacement passes. Give the independent reviewer the actual playfield first with hints disabled and without the solution script. Record their first explanation and unsuccessful attempts before giving the intended solution.
+
+1. Does the puzzle work in a plain diagram? Explain the moving system in one sentence, including what resists motion and what the players change.
+2. Can the player predict consequences without reading instructions? Point to the material, load, trajectory or observed demonstration. No invisible target zones or special button combinations for one room.
+3. Does removing each hero break a physical dependency? Test the obvious bypasses. A character check in code or a group exit is insufficient.
+4. Is there real cooperation? Show an interval when one hero sustains a condition, a second changes it and a third exploits it. Test releasing the support early, switching both ways, missing a ride and retrying.
+5. Does exploration reveal new spatial relationships? Map distinct traversable elevations, a sightline across an obstacle, the trip back and the way each character reaches the reunion. Compare to Inside the Clockwork. Compare the environmental reveal to Ember Freight.
+6. What will someone remember a week later? Describe the discovery or physical stunt without names, dialogue, art direction or lore. Reject three errands connected by a door.
+
+## Continuity
+
+One traveller definition owns input, jump impulse, locomotion and labels across rooms and hosts. Room code supplies visible surfaces, loads, inventory, and responses to contact. Run the same input trace in every appearance. Lemming jobs use the learned inventory button and slot cycling. Test wrong use without consuming an item, leaving a field, returning and switching actors during an action.
+
+## Evidence
+
+Record baseline and build, reviewer, real input route, failed attempts, recovery, the six answers, residual risks and decision. Use normal controls on keyboard and touch. Capture 1×, 2× and phone gameplay including entry, staging, moving handoff, return and exit. Keep the separate visual and motion gates.

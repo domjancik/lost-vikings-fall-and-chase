@@ -47,7 +47,7 @@ function game(){
   assert.ok(check(),String(check)+' at '+JSON.stringify(s.heroes[s.active]));
  };
  const walk=(id,x)=>{
-  select(id);
+  if(s.active!==id)select(id);
   const h=s.heroes[id],right=h.x<x;
   until(()=>(h.x-x)*(right?1:-1)>=-6||s.won,{left:!right,right});
   tick({},32);
@@ -55,7 +55,7 @@ function game(){
  const startWheel=()=>{
   walk(2,254);until(()=>s.heroes[2].y===108,{up:true});
   walk(2,320);
-  for(let i=1;i<=3;i++){tick({jump:true});tick({},70);assert.equal(m.dig,i)}
+  for(let i=1;i<=3;i++){tick({item:true});tick({},70);assert.equal(m.dig,i)}
  };
  const board=()=>{
   walk(0,900);
@@ -90,7 +90,7 @@ for(const id of [0,1,2])test('Orchard • ladder round trip and midair handoff f
  select(id);tick({down:true},36);tick({up:true},36);
  assert.ok(Math.abs(h.y-y)<1e-7);
  until(()=>h.y===108,{up:true});assert.ok(!h.climbing);
- walk(id,320);tick({jump:true});tick({},140);
+ walk(id,320);tick({item:true});tick({},140);
  assert.equal(m.dig,id===2?1:0);assert.equal(m.bell,'tree');
  walk(id,254);until(()=>h.y===750,{down:true});
  assert.ok(!h.climbing);assert.equal(h.x,254);
@@ -98,7 +98,7 @@ for(const id of [0,1,2])test('Orchard • ladder round trip and midair handoff f
 });
 test('Orchard • early slash and an idle ride cannot skip cooperation',()=>{
  const {s,m,walk,tick,startWheel,board,until}=game();
- walk(1,1358);tick({sword:true});tick({},75);
+ walk(1,1358);tick({action:true});tick({},75);
  assert.equal(m.cut,true);assert.equal(s.power,false);
  startWheel();board();const egg=s.heroes[0];
  until(()=>egg.y<208);assert.equal(egg.y+44,scoop(m,egg.scoop).y);
@@ -113,7 +113,7 @@ test('Orchard • ordinary actions, expired ring, second pull and group completi
  until(()=>s.heroes[0].ground);walk(0,1060);tick({interact:true});
  assert.equal(m.bell,'shrine');assert.equal(m.wind,0);
  tick({},1200);assert.equal(m.gate,0);
- walk(1,1356);tick({sword:true});tick({},80);assert.equal(m.cut,true);
+ walk(1,1356);tick({action:true});tick({},80);assert.equal(m.cut,true);
  select(0);tick({interact:true});until(()=>s.power);
  walk(1,1550);walk(0,1518);assert.equal(s.won,false);
  walk(2,254);until(()=>s.heroes[2].y===750,{down:true});walk(2,1550);

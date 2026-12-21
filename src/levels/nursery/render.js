@@ -193,6 +193,6 @@ export function nurseryHero(c,h,normal){
   if(i===0)return traveller(g,h,3,x,y,h.roll);
   if(i===1)return transformed(g,{...h,id:2,tool:h.laying?.56-(h.animTime% .56):0},x,y);
   if(i===2)return traveller(g,h,0,x,y,h.hook||h.hauling);
-  return transformed(g,{...h,id:1,tool:h.poseTime?Math.min(.55,h.poseTime*1.55):0},x,y);
+  return transformed(g,{...h,id:1,tool:h.slash||0},x,y);
  });
 }

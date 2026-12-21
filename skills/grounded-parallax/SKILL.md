@@ -75,3 +75,7 @@ Review each plane alone and together at the camera extremes, during a climb and 
 ## Verify physical context in motion
 
 Use the [whole-scene review](../../docs/standards/VISUAL-REVIEW-GATE.md#whole-scene-review). Trace a mechanism from its visible housing or operator through every joint to the load, including at the limits of travel. Confirm consistent depth and contact while the camera moves on both axes. Inspect the same operation at high and low water, before and after changes of gravity, and through moving occluders where relevant. Verify that the activity makes sense in that medium. A hand reaching through a window needs a credible room on the other side. Reject a token support attached to empty space or added solely to pass a bottom-coordinate check.
+
+## Puzzle review
+
+Use the [gameplay design veto](../../docs/standards/GAMEPLAY-GAUNTLET.md). Record a vertical section with distinct playable heights, the lower view, the reveal from above and the return path. Empty headroom, painted towers and one isolated upper switch do not establish vertical exploration.

@@ -1,0 +1,25 @@
+# The Drowned Kingdom review
+
+Baseline `28f6ee7`. This pass replaces the tow-and-drain corridor in chapter 13. It also aligns controls in chapters 11–15. The Gardens and Cathedral retain their existing footprints.
+
+## Paper review
+
+[Three studies](../../assets/concepts/echo/drowned-studies.png) and [prompt](../../assets/concepts/echo/drowned-studies.txt). The inverted bell would isolate the passenger from the pilot. The ship would require convincing changes of contact along a tipping deck. The canal lock makes water height visible to every player. The paper reviewer held the first drawing because it implied a captive lift, omitted the blocked outlet and gave no clear way home. The playable version uses a free ferry, clay at the outlet and a high return crossing.
+
+## Gameplay questions
+
+1. The ferry follows the water. Hauling against the gate raises it to the spillway. Digging there lets the second supply take over.
+2. The two rings lead to the overhead pulley. The camera follows the cable down to the gate. The cracked clay sits in the east outlet. The rising skyline reveals the return landing.
+3. Low water leaves 360 world units to the outlet. A Lemming jump gains about 62. The current sends an unassisted traveller back. The high landing is another 390 units above the spillway. A missed dig keeps the tile.
+4. Hold tension while switching to the pilot and moving the loaded ferry. Release tension early to lower both boat and passenger, then reopen. On high water, return for the operator. The first approach stops at the quay until the directional control is released.
+5. The 2180 × 1480 room includes the quay, handholds, upper winch, spillway and return across a once inaccessible gap. The deck rises from 1140 through 780 to 390. The reveal borrows the skyline idea from Ember Freight. The boat carries the player across connected elevations as the wheel does in Inside the Clockwork.
+6. The memorable reversal is sailing back over the same ruins to collect the person who made the crossing possible.
+
+## Evidence and limits
+
+- Run `node --test tests/unit/echo.test.js tests/unit/traveller-continuity.test.js` for input traces, a missed boarding, low tide, reboarding, releasing a load, retrying and weak shots.
+- After `npm run build`, run `node tests/browser/echo.mjs 14`, then repeat with `--phone` and `--close`. Review entry, boarding, hook, sluice, crank, spillway, drain, return, open and won in `output/echo/14-{1,1.5,2}`. The phone run uses Chromium touch emulation. These are scripted clears. The independent review used stills.
+- **Asset verdict**. Existing native images reused at the existing pixel density. The brainstorm is unshipped. No new atlas. **Scene verdict**. The blind reviewer identified the two lifts and return but initially rejected the detached spillway, offscreen winch result and overlapping landing. Revised frames passed after the outlet, camera, landing and skyline changes. The phone picker still covers some exit decoration.
+- **Other rooms**. The independent reader held Gardens and Cathedral until the Prince held the ring visibly, the wheel connected to the door, and the cold furnace and seam visibly heated. Revised frames passed. The miner overlaps the furnace during the swing. Neither room has had a complete spatial redesign. Keep both on the redesign list.
+- **Lamplighter**. Run `node tests/browser/sewer-fabrication.mjs 1`, repeat at `2` and `1.5 --phone`. The camera frames the workshop during fabrication while movement is available. The departure fade is checked on each simulation tick.
+- **Character motion**. `node tests/browser/echo-motion.mjs` exports the input-driven pose sheet. The reader identified direction, leap, spin and firing stance. The stills alone cannot certify cadence. The Nursery playthrough caught a host-only sword pose when Erik used the Samurai slash. Only the transformed actor now receives that pose.

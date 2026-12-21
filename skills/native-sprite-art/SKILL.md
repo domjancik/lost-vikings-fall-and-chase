@@ -152,3 +152,7 @@ Use Ember Freight and Inside the Clockwork as campaign comparators for material 
 ## Validate the scene at play size
 
 Apply the [whole-scene review](../../docs/standards/VISUAL-REVIEW-GATE.md#whole-scene-review) even to previously accepted art. Compare matched gameplay before and after the change. Have an independent reviewer identify the silhouette in context before showing them its name or enlarged crop. If a reject stamp looks like a loose ball, the art fails in that location. Check competing highlights, apparent pickups and hazards, local perspective, material and lighting. Preserve established detail and visual hierarchy. Record the scene verdict separately from the source and pixel checks.
+
+## Puzzle review
+
+Before making level assets check the [gameplay design veto](../../docs/standards/GAMEPLAY-GAUNTLET.md). Show the same actor and action next to its previous appearance. A new target must advertise its physical response through recognizable material, moving contacts and a readable silhouette. Reject arbitrary colour keys.

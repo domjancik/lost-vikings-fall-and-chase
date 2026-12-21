@@ -46,3 +46,7 @@ Every playable slice uses the shared engine and the same native pixel art and de
 ## Whole-scene approval
 
 For changes to existing rooms, follow the [whole-scene review](docs/standards/VISUAL-REVIEW-GATE.md#whole-scene-review). Before rollout, require matched gameplay evidence and an independent, unprompted reading of each affected room. Record a separate scene verdict. Keep the unchanged room when a proposed detail is confusing or weakens the scene. Technical and asset approvals alone cannot clear this gate.
+
+## Puzzle review
+
+Run the [gameplay design veto](docs/standards/GAMEPLAY-GAUNTLET.md) before production art, again on the playable slice, and before rollout. Reject a room that fails any question even if it can be cleared.

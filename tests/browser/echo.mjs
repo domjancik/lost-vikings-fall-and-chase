@@ -35,7 +35,7 @@ try{
  const select=async id=>{await tap(p.locator('[data-hero="'+id+'"]'));await until(s=>s.id===id)};
  const touch=await p.context().newCDPSession(p);
  const hold=async(k,fn)=>{
-  const code='Arrow'+k[0].toUpperCase()+k.slice(1);
+  const code=k==='secondary'?'d':'Arrow'+k[0].toUpperCase()+k.slice(1);
   if(!phone){await p.keyboard.down(code);await until(fn,14500);await p.keyboard.up(code);return}
   const b=await p.locator('[data-key='+k+']').boundingBox();
   await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:b.x+b.width/2,y:b.y+b.height/2}]});
@@ -57,28 +57,27 @@ try{
  const item=()=>key('item'),act=()=>key('primary'),alt=()=>key('secondary');
  assert.deepEqual((await state()).h.map(h=>h.form),[-1,-1,-1]);
  if(round===14){
-  await walk(2,310);await item();await until(s=>s.m.stairs===9);await shot('build');
-  await walk(0,650);await act();await shot('hook');await until(s=>s.m.hook===1);
-  await walk(1,954);await act();await shot('tow');await walk(1,590);
-  await walk(2,902);await select(2);await item();await until(s=>s.m.drain>.45);await shot('drain');
+  await walk(1,766);await walk(2,754);await shot('boarding');
+  await walk(0,308);await act();await wait(960);await shot('hook');
+  await act();await wait(960);await alt();await until(s=>s.m.hook===1);await shot('sluice');await until(s=>s.m.surface===780);await shot('crank');
+  await select(1);await hold('right',s=>s.h[1].x>=1650);await shot('spillway');
+  await walk(2,1792);await item();await until(s=>s.m.drain>.48);await shot('drain');
+  await until(s=>s.m.gate===1);await select(1);await hold('left',s=>s.h[1].x<=760);
+  await walk(0,762);await shot('return');await select(1);await hold('right',s=>s.h[1].x>1660);
  }else if(round===15){
   await walk(0,371);await act();await walk(0,506);await until(s=>s.h[0].y===640);
   await act();await walk(0,668);await until(s=>s.h[0].y===530);
-  await act();await until(s=>s.m.latch);await shot('leap');
-  await walk(1,330);await act();await walk(1,545);await alt();await until(s=>s.m.roll===1);await shot('roll');
+  await act();await until(s=>s.m.latch);await wait(540);await shot('leap');
+  await walk(1,371);await act();await walk(1,500);await until(s=>s.m.roll===1);await shot('roll');
   await walk(2,828);await until(s=>s.m.basket===1);await shot('lift');
   await item();await hold('right',s=>s.h[2].x>1010);await shot('float');
   await hold('right',s=>s.h[2].x>1224);await until(s=>s.m.flower);
  }else{
-  await walk(1,904);await walk(0,504);
-  for(let i=0;i<8&&!(await state()).m.charged;i++){await act();await wait(500)}
-  await until(s=>s.m.charged);await shot('charge');
-  await alt();await select(1);await until(s=>s.m.shot>794);await act();
-  await until(s=>s.m.reflected);await shot('strike');await until(s=>s.m.heat===1);
+  await walk(1,858);await shot('rope');await alt();await wait(188);await shot('cutting');await until(s=>s.m.lower===1);await shot('strike');await walk(0,504);await hold('secondary',s=>s.m.charged);await shot('charge');await until(s=>s.m.heat===1);
   await walk(2,1188);await item();await until(s=>s.m.cut>.25);await shot('bash');
  }
  await until(s=>s.m.gate===1);await shot('open');
- for(let i=0;i<3;i++)await walk(i,1564);
+ for(let i=0;i<3;i++)await walk(i,round===14?2070:1564);
  await until(s=>s.won);await shot('won');
  fs.writeFileSync(dir+'draws.json',JSON.stringify(await p.evaluate(()=>window.readArtDraws()),null,2));
  assert.deepEqual(errors,[]);

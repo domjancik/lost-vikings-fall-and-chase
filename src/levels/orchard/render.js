@@ -61,14 +61,14 @@ export function orchardHero(c,s,h,normal){
  crossContour(c,x,y-34,112,92,normal,g=>transformed(g,h,x,y),orchardRows,'#ffbe52');
 }
 let sample;
-export function field(c,t){
+export function field(c,t,rows=orchardRows){
  const m=c.getTransform(),{width,height}=c.canvas;
  if(!sample)sample=document.createElement('canvas');
  if(sample.width!==width||sample.height!==height){sample.width=width;sample.height=height}
  const g=sample.getContext('2d');
  g.drawImage(c.canvas,0,0);
  const left=-m.e/m.a,top=-m.f/m.d;
- for(const [y,l,r] of orchardRows){
+ for(const [y,l,r] of rows){
   if(y<top||y>=top+height*2)continue;
   for(const x of [l,r]){
    if(x<left-28||x>left+width*2+28)continue;

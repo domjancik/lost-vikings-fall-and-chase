@@ -1,4 +1,4 @@
-import {fabrication} from './globe.js';
+import {fabrication,orbGlow} from './globe.js';
 import {lightWallHit} from './optics.js?v=sewer132';
 import {snapPixel} from '../../render/pixel-grid.js';
 import {segmentHit} from '../../core/projectile-collision.js';
@@ -45,9 +45,9 @@ export function sewerLights(s){
  const g=s.machine,walls=sewerOccluders(s),out=g.lamps.filter(a=>a.lit).map(a=>fireLight(s,{...a,radius:215,focused:false,face:1},a.id,walls));
  if(g.introTime<2.8)out.push(fireLight(s,{x:230,y:390,radius:300,focused:false,face:1,tavern:true},'tavern',walls,Math.min(1,(2.8-g.introTime)/1.2)));
  const work=fabrication(g.globe);
- if(work||['run','vault','escape','detach'].includes(g.globe?.phase)){
+ if(work||['run','vault','escape','detach','rebound'].includes(g.globe?.phase)){
   const orb=g.globe;
-  out.push(fireLight(s,{x:orb.x,y:orb.y,radius:112+50*(orb.flip||0),focused:false,face:-1,id:'creation'},'creation',walls,work?1:.84));
+  out.push(fireLight(s,{x:orb.x,y:orb.y,radius:112+50*(orb.flip||0),focused:false,face:-1,id:'creation'},'creation',walls,orbGlow(orb)*(work?1:.84)));
   if(work?.n===0&&work.flight>0){
    out.push(fireLight(s,{x:work.x,y:work.bottom-12,radius:205,focused:false,face:1},'inspection-lamp',walls,Math.min(1,work.flight*3)));
   }

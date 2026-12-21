@@ -134,7 +134,7 @@ try{
  await page.keyboard.down('ArrowLeft');
  await page.waitForFunction(()=>JSON.parse(document.querySelector('#game').dataset.heroes)[0].x<350);
  await page.keyboard.up('ArrowLeft');await shot('left');if(phone)await page.locator('[data-key=secondary]').tap();else await page.keyboard.press('d',{delay:80});
- await page.waitForFunction(()=>JSON.parse(document.querySelector('#game').dataset.cycleArt).bricks===10);if(phone)await page.locator('[data-key=primary]').tap();else await page.keyboard.press('Space',{delay:80});
+ await page.waitForFunction(()=>JSON.parse(document.querySelector('#game').dataset.cycleArt).bricks===10);if(phone)await page.locator('[data-key=item]').tap();else await page.keyboard.press('q',{delay:80});
  await page.waitForFunction(()=>JSON.parse(document.querySelector('#game').dataset.cycleArt).steps===10);
  if(phone)await shot('stairs');else
  for(let i=0;i<3;i++){await shot('stairs');await page.locator('#zoom').click();}

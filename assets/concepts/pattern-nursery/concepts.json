@@ -65,6 +65,15 @@
       "height": 941,
       "sha256": "4ddbef5e88dae023cdf0d9afc971f30d2bff654ddf4d2bc51d3b0e3824c0947f",
       "promptSha256": "d881b89735cc35451f69188213aee977b7f0cd2c0266f971e498a0173994bfb5"
+    },
+    {
+      "image": "assets/concepts/pattern-nursery/08-fields.png",
+      "prompt": "assets/concepts/pattern-nursery/08-fields.prompt.txt",
+      "originalGeneratedFilename": "exec-71a16f37-44f6-4ff1-9039-33866df3d916.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "ff5af8e8b817368bc8ecb5d0ee0a0c6cabb5324f1855c56e7e6d69742657d05e",
+      "promptSha256": "f2ab9b6e04ecb3e6ff1b2a13fa65ea70a3a65395acbfac64c32a1fb653ed765d"
     }
   ]
 }

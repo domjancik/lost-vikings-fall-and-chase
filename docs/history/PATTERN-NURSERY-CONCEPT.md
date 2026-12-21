@@ -223,3 +223,28 @@ controls the process.
 
 There, every orb produces the same perfect cup except the one with the
 chipped band. Its crooked cup is the one we saw crossing the first seam.
+
+## Revised direction · fields projected by the parent orb
+
+![Four local fields](../../assets/concepts/pattern-nursery/08-fields.png)
+
+This supersedes the vertical seam and character choices in studies 04–07.
+Keep their materials and cooperative actions. The new study shows the
+environment only. Character references for the four transformations are
+Dizzy rolling through porcelain (upper left), a green-haired Lemming building
+stairs (lower left), Link using the hookshot (upper right), and the First
+Samurai wall-kicking and cutting the rope (lower right). These are references,
+with playable designs pending source art.
+
+A single workshop runs behind and between four irregular fields. Each grows
+outward along a colored filament from a moving arm inside the central orb.
+Show a pulse flowing out to the perimeter before the belt delivers the first
+cup. Filaments show the source and never trigger a change on their own.
+
+Use one world-space contour per field for scenery, characters and objects.
+Clip both poses against the actual contour, including when entering from
+above or below. Apply the reversible pixel glitch along its local normal.
+Keep the gameplay boundary fixed even as stray pixels flutter. The same
+platform continues across it. Place the brace point just outside the field
+so one Viking can help a transformed teammate on the same ledge. Keep
+the entire grapple swing and wall-kick trajectory within their own fields.

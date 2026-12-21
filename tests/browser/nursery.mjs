@@ -24,7 +24,56 @@ try{
   await page.screenshot({path});
   fs.writeFileSync(path+'.camera.json',JSON.stringify(cam));
  };
- if(process.argv.includes('--glass')){
+ if(process.argv.includes('--fields')){
+  const checks=await page.evaluate(async built=>{
+   const {crossing,refractBorders,contours}=await import(built?'/nursery-field-optics.js':'/src/levels/nursery/field-optics.js');
+   const canvas=document.createElement('canvas');
+   canvas.width=480;canvas.height=300;
+   const c=canvas.getContext('2d',{willReadFrequently:true});
+   c.setTransform(.5,0,0,.5,0,-80);
+   c.imageSmoothingEnabled=false;
+   for(let x=0;x<960;x+=2){
+    c.fillStyle='rgb('+(x/2%256)+',30,90)';
+    c.fillRect(x,160,2,600);
+   }
+   const read=()=>c.getImageData(0,0,480,300).data;
+   const before=read();
+   refractBorders(c,[0],1);
+   const after=read();
+   let changed=0,leaks=0;
+   for(let j=0;j<after.length;j+=4)if(before[j]!==after[j]){
+    changed++;
+    const d=Math.hypot(((j/4)%480*2-480)/352,(Math.floor(j/1920)*2+160-454)/218);
+    if(d<.83||d>1.18)leaks++;
+   }
+   function sprite(x){
+    c.clearRect(0,160,960,600);
+    crossing(c,x,454,50,60,g=>{g.fillStyle='#fff';g.fillRect(x-20,428,40,52);});
+    const pixels=read();
+    const result=[];
+    for(let n=3;n<pixels.length;n+=4)if(pixels[n])result.push(n,pixels[n],pixels[n-3]);
+    return result.join(',');
+   }
+   const edge=contours[0][109][2];
+   const first=sprite(edge);
+   const steady=first===sprite(edge);
+   sprite(edge+24);sprite(edge+60);
+   return {changed,leaks,steady,reversed:first===sprite(edge),fragments:first.split(',').length/3};
+  },phone);
+  console.log(checks);
+  assert.ok(checks.changed>1000&&checks.leaks===0&&checks.steady&&checks.reversed&&checks.fragments>520);
+  await page.keyboard.down('ArrowLeft');
+  await page.waitForFunction(()=>JSON.parse(document.querySelector('#game').dataset.heroes)[0].x<=820);
+  await page.keyboard.up('ArrowLeft');
+  for(let i=0;i<(phone?1:3);i++){
+   await shot('crossing');
+   if(!phone)await page.locator('#zoom').click();
+  }
+  await page.keyboard.down('ArrowRight');
+  await page.waitForFunction(()=>JSON.parse(document.querySelector('#game').dataset.heroes)[0].x>=900);
+  await page.keyboard.up('ArrowRight');
+  assert.deepEqual(errors,[]);
+ }else if(process.argv.includes('--glass')){
   // A moving stripe behind the shell must be magnified, remain crisp, and
   // leave the pixels just outside the glass unchanged.
   const samples=await page.evaluate(async built=>{

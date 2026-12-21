@@ -1,0 +1,114 @@
+import {fields,span} from './campaign.js';
+import {snapPixel as q} from '../../render/pixel-grid.js';
+
+// Static world-space contours. The field, its lens and each sprite wipe use
+// the same scanlines, including the shallow curves at the top and bottom.
+export const contours=fields.map(([,cy],i)=>{
+ const rows=[];
+ for(let y=cy-218;y<cy+218;y+=2)rows.push([y,...span(i,y+1).map(q)]);
+ return rows;
+});
+function outline(i,pad){
+ const [x,y]=fields[i],path=new Path2D();
+ for(const [v,l,r] of contours[i]){
+  const f=1+pad/300;
+  const top=q(y+(v-y)*f),bottom=q(y+(v+2-y)*f);
+  if(bottom>top)path.rect(q(x+(l-x)*f),top,q(x+(r-x)*f)-q(x+(l-x)*f),bottom-top);
+ }
+ return path;
+}
+const bands=[];
+let scene;
+function buffer(w,h){
+ const canvas=document.createElement('canvas');
+ canvas.width=w;canvas.height=h;
+ const c=canvas.getContext('2d');c.imageSmoothingEnabled=false;
+ return c;
+}
+
+// Sample the live scene once, before luminous edges, solids and actors.
+// Both sides of the lip compress toward the contour. Always sample from
+// the original pixels, so adjacent bands cannot feed back into one another.
+export function refractBorders(c,visible,t){
+ if(!visible.length)return;
+ const {width,height}=c.canvas,m=c.getTransform();
+ if(!scene||scene.canvas.width!==width||scene.canvas.height!==height)scene=buffer(width,height);
+ scene.globalCompositeOperation='copy';scene.drawImage(c.canvas,0,0);
+ const left=-m.e/m.a,top=-m.f/m.d;
+ for(const i of visible){
+  const [x,y]=fields[i];
+  if(!bands[i]){
+   const paths=[-26,-16,-8,0,8,16,26].map(d=>outline(i,d));
+   bands[i]=paths.slice(1).map((path,j)=>{
+    const ring=new Path2D(paths[j]);ring.addPath(path);return ring;
+   });
+  }
+  const pulse=Math.round(Math.sin(t*3+i*1.7));
+  for(let j=0;j<6;j++){
+   const displacement=[2,6,10,-10,-6,-2][j]+(j===2?2*pulse:j===3?-2*pulse:0);
+   const k=1+displacement/300;
+   c.save();c.clip(bands[i][j],'evenodd');
+   c.drawImage(scene.canvas,q(x+(left-x)*k),q(y+(top-y)*k),q(width/m.a*k),q(height/m.d*k));
+   c.restore();
+  }
+ }
+}
+
+// Isolate a sprite in a native raster. The distortion follows the sprite's
+// own alpha, so a crossing never tears a neighbouring character or ladder.
+let layer,fringe;
+const size=96;
+export function crossing(c,x,y,w,h,draw,alternate){
+ x=q(x);y=q(y);
+ const i=(x<1000?0:2)+(y<710?0:1),[cx,cy,color]=fields[i];
+ const left=x-size,top=y-size;
+ const radius=Math.max(w,h)/2;
+ if(Math.abs(x-cx)>390+radius||Math.abs(y-cy)>218+radius)return draw(c);
+ const rows=contours[i];
+ let distance=Infinity;
+ const index=(y-cy+218)/2;
+ for(let k=Math.max(0,Math.floor(index-radius/2));k<=Math.min(rows.length-1,index+radius/2);k++){
+  const [v,l,r]=rows[k];
+  const dx=Math.min(Math.abs(x-l),Math.abs(x-r));
+  distance=Math.min(distance,Math.max(dx/(w/2),Math.abs(y-v)/(h/2)));
+ }
+ const center=rows[index];
+ const inside=center&&x>=center[1]&&x<center[2];
+ if(distance>=1)return (inside&&alternate?alternate:draw)(c);
+ layer??=buffer(size,size);fringe??=buffer(size,size);
+ layer.clearRect(0,0,size,size);
+ layer.save();layer.setTransform(.5,0,0,.5,-left/2,-top/2);
+ const strength=1-distance,phase=Math.floor(x/6)+Math.floor(y/6);
+ if(alternate){
+  const mask=new Path2D();
+  for(let k=Math.max(0,index-size/2);k<Math.min(rows.length,index+size/2);k++){
+   const [v,l,r]=rows[k];
+   const shift=q((2+8*strength)*Math.sin(phase+Math.floor(v/4)*13));
+   mask.rect(l+shift,v,r-l,2);
+  }
+  const outside=new Path2D(mask);outside.rect(left,top,size*2,size*2);
+  layer.save();layer.clip(outside,'evenodd');draw(layer);layer.restore();
+  layer.save();layer.clip(mask);alternate(layer);layer.restore();
+ }else draw(layer);
+ layer.restore();
+ fringe.globalCompositeOperation='copy';fringe.drawImage(layer.canvas,0,0);
+ fringe.globalCompositeOperation='source-atop';
+ fringe.fillStyle=color;fringe.fillRect(0,0,size,size/2);
+ fringe.fillStyle='#70efff';fringe.fillRect(0,size/2,size,size/2);
+ c.save();
+ const opacity=c.globalAlpha;
+ for(let row=0;row<size;){
+  const noise=Math.sin(phase*1.73+row*34.13);
+  const count=Math.min(size-row,1+Math.floor((1+Math.cos(row*19)) * 1.6));
+  const dx=q(strength*Math.min(20,w*.38)*noise**5);
+  const dest=top+row*2;
+  if(dx){
+   c.globalAlpha=opacity*strength*.85;
+   c.drawImage(fringe.canvas,0,row,size,count,left-dx,dest,size*2,count*2);
+   c.globalAlpha=opacity;
+  }
+  c.drawImage(layer.canvas,0,row,size,count,left+dx,dest,size*2,count*2);
+  row+=count;
+ }
+ c.restore();
+}

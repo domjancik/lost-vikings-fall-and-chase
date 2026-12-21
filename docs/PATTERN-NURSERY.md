@@ -27,6 +27,13 @@ the active form. The field shapes use the same row spans in simulation,
 background clipping and sprite masks. The cups on the conveyor show the
 change before the party crosses. The carriage stays on its rails.
 
+Each field bends the scenery in a narrow band on both sides of the rim.
+The renderer samples one native scene before drawing solid surfaces and the
+HUD. Heroes and moving objects have their own isolated pixel strips. Their
+offsets and colored fringes depend on position so a stopped crossing holds
+and a reversal retraces the effect. Collision and actions use the original
+field boundary.
+
 ## Reproduction and checks
 
 - Built-in ImageGen originals and prompts live under `assets/nursery/source/`.
@@ -39,4 +46,6 @@ change before the party crosses. The carriage stays on its rails.
   `node tests/browser/nursery.mjs --phone` for the touch control and stair
   check on the production build. Set PLAYWRIGHT_PACKAGE and CHROME_PATH
   to the local Playwright package.json and Chrome executable if needed.
+  Run with `--fields` to test a crossing and check that distortion stays
+  near the contour. Combine with `--phone` for the mobile build.
   Captures and camera metadata are written to output/nursery.

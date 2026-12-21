@@ -1,7 +1,8 @@
 import {loadImage} from '../../render/image-loader.js';
 import {snapPixel as q,snapAngle} from '../../render/pixel-grid.js';
 import {drawCreationGlass} from './glass.js';
-import {fields,span,patternAt} from './campaign.js';
+import {crossing,refractBorders,contours} from './field-optics.js';
+import {fields} from './campaign.js';
 
 const [hall,world,kit,actors,parent,carriers]=['source/hall','source/world','kit','forms','parent','carriers'].map(n=>loadImage('assets/nursery/'+n+'.png'));
 const ready=i=>i.complete&&i.naturalWidth>0;
@@ -17,15 +18,10 @@ function line(c,x,y,u,v,color,width=4){
  c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(q(x),q(y));c.lineTo(q(u),q(v));c.stroke();
 }
 function box(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(q(x),q(y),q(w),q(h));}
-const edges=fields.map(([,cy],i)=>{
- const rows=[];
- for(let y=cy-216;y<=cy+216;y+=4)rows.push([y,...span(i,y).map(q)]);
- return rows;
-});
 function region(c,i,t,camera){
- const [x,y,color]=fields[i],rows=edges[i];
+ const [x,y,color]=fields[i],rows=contours[i];
  c.save();c.beginPath();
- for(const [v,l,r] of rows)c.rect(l,v,r-l,4);
+ for(const [v,l,r] of rows)c.rect(l,v,r-l,2);
  c.clip();
  const dx=q((camera.x+camera.width*.5-x)*.035),dy=q((camera.y+camera.height*.5-y)*.06);
  if(ready(world))c.drawImage(world,(i>>1)*768+4,(i%2)*512+4,760,504,x-420+dx,y-278+dy,840,556);
@@ -35,11 +31,14 @@ function region(c,i,t,camera){
   box(c,x-310+(j*83)%620+Math.sin(f*.04+j)*14,y+(i===1?205-f:f-205),6,4,color);
  }
  c.restore();
- for(const [v,l,r] of rows){
+}
+function rim(c,i,t){
+ const color=fields[i][2];
+ for(const [v,l,r] of contours[i]){
   const k=Math.sin(v*47+Math.floor(t*9)),w=k>.84?18:4;
   for(const u of [l,r]){
-   box(c,u-w,v,w*2,4,color);
-   box(c,u-2,v,4,4,'#fffae0');
+   box(c,u-w,v,w*2,2,color);
+   box(c,u-2,v,4,2,'#fffae0');
    if(k<-.86)box(c,u+8,v,14,2,color);
   }
  }
@@ -76,20 +75,8 @@ function beam(c,x,y,end){
  for(let v=y;v<end;v+=64)part(c,13,x,v+64,68);
 }
 function cup(c,x,y){
- const f=patternAt(x,y-10),tile=[3,8,7,11][f]??2;
- const i=(x<1000?0:2)+(y<710?0:1),r=span(i,y-10);
- if(!r||Math.min(Math.abs(r[0]-x),Math.abs(r[1]-x))>30){
-  part(c,tile,x,y,28,26);return;
- }
- for(let v=y-26;v<y;v+=2){
-  const row=span(i,v);
-  if(!row)continue;
-  const d=q(4*Math.sin(v*25+x*.1));
-  for(const [l,u,n] of [[0,row[0],2],[row[0],row[1],[3,8,7,11][i]],[row[1],2000,2]]){
-   c.save();c.beginPath();c.rect(q(l)+d,v,q(u)-q(l),2);c.clip();
-   part(c,n,x,y,28,26);c.restore();
-  }
- }
+ const tile=[3,8,7,11][(x<1000?0:2)+(y<710?0:1)];
+ crossing(c,x,y-12,32,30,g=>part(g,2,x,y,28,26),g=>part(g,tile,x,y,28,26));
 }
 export function drawNursery(c,s,cam,view){
  const t=s.time,m=s.machine,camera={...cam,...view},ok=[hall,world,kit,actors,parent,carriers].every(ready);
@@ -101,7 +88,12 @@ export function drawNursery(c,s,cam,view){
  c.save();c.globalAlpha=.85;
  for(let i=0;i<4;i++)thread(c,i,t);
  c.restore();
- for(let i=0;i<4;i++)if(Math.abs(fields[i][0]-cam.x-w/2)<w/2+400&&Math.abs(fields[i][1]-cam.y-h/2)<h/2+230)region(c,i,t,camera);
+ const visible=[];
+ for(let i=0;i<4;i++)if(Math.abs(fields[i][0]-cam.x-w/2)<w/2+420&&Math.abs(fields[i][1]-cam.y-h/2)<h/2+240){
+  visible.push(i);region(c,i,t,camera);
+ }
+ refractBorders(c,visible,t);
+ for(const i of visible)rim(c,i,t);
  for(const x of [110,764,1890])beam(c,x,540,1080);
  beam(c,1000,868,1080);
  for(const x of [90,480,840,1160,1520,1900])beam(c,x,1080,1260);
@@ -142,7 +134,7 @@ export function drawNursery(c,s,cam,view){
  }
  const blocking=s.heroes.some(h=>h.block&&Math.abs(h.x-344)<76&&h.y===1036);
  const carrier=blocking?158+132*m.feed:158+132*(1-Math.abs(2*m.feed-1));
- part(c,1,carrier,1080,54);
+ crossing(c,carrier,1054,54,52,g=>part(g,1,carrier,1080,54));
  if(m.bricks+m.steps===0)part(c,8,carrier,1028,36,26);
  for(let j=0;j<m.bricks;j++){
   const f=Math.min(1,Math.max(0,(t-m.unloadAt-j*.032)*4));
@@ -155,15 +147,17 @@ export function drawNursery(c,s,cam,view){
  part(c,10,494,540-44*m.press,102,126);
  box(c,874,530+6*m.press,84,10,'#ad652d');box(c,874,528+6*m.press,84,4,'#ffe797');
  if(!m.loaded&&m.owner===null)part(c,3,232,540,32,48);
- if(m.owner!==null){const a=s.heroes[m.owner];part(c,3,a.x,a.y-26,20,28);}
+ if(m.owner!==null){const a=s.heroes[m.owner];crossing(c,a.x,a.y-40,24,32,g=>part(g,3,a.x,a.y-26,20,28));}
  for(const x of [1196,1304]){
   line(c,x,540,x,1080,'#392936',12);line(c,x,540,x,1080,'#a47545',4);
   gear(c,x,572,m.drop*12,38);
  }
  track(c,1194,1080,412);
  if(m.drop>0&&m.drop<.67)track(c,1194,m.cartY,112);
- part(c,4,m.cartX,m.cartY,114,68);
- if(m.loaded)part(c,3,m.cartX,m.cartY-42,26,42);
+ crossing(c,m.cartX,m.cartY-42,114,84,g=>{
+  part(g,4,m.cartX,m.cartY,114,68);
+  if(m.loaded)part(g,3,m.cartX,m.cartY-42,26,42);
+ });
  part(c,7,1740,280,54);line(c,1740,220,1740,0,'#b8864e',8);
  if(m.haul!==null){
   const h=s.heroes[m.haul];line(c,h.x,h.y+18,m.cartX,m.cartY-48,'#45212a',8);
@@ -174,7 +168,7 @@ export function drawNursery(c,s,cam,view){
  line(c,1540,580,1540,m.cut?734:800,'#49242a',12);
  line(c,1540,580,1540,m.cut?734:800,'#ffcf7c',6);
  part(c,11,1540,m.weightY,80,86);
- for(const p of s.shots)line(c,p.x,p.y,p.x-Math.sign(p.v)*32,p.y,'#ffdf97');
+ for(const p of s.shots)crossing(c,p.x-Math.sign(p.v)*16,p.y,36,12,g=>line(g,p.x,p.y,p.x-Math.sign(p.v)*32,p.y,'#ffdf97'));
  if(m.open){
   part(c,5,1000,1080,q(130*m.open),140);
   // The imperfect cup follows the returning maker out of the glowing arch.
@@ -187,27 +181,14 @@ export function drawNursery(c,s,cam,view){
  return {ready:ok,bricks:m.bricks,steps:n,loaded:m.loaded,drop:m.drop,cut:m.cut,form:s.heroes[s.active].form};
 }
 export function nurseryHero(c,h,normal){
- if(!ready(actors))return normal();
- const x=q(h.x),y=q(h.y+44),i=(x<1000?0:2)+(y<710?0:1);
- const clip=new Path2D();let overlap=false,inside=true;
- for(let v=y-72;v<y+8;v+=2){
-  const r=span(i,v);
-  if(!r||r[0]>x+46||r[1]<x-46){inside=false;continue;}
-  overlap=true;
-  if(r[0]>x-46||r[1]<x+46)inside=false;
-  const d=q(5*Math.sin(v*25+x*.1+y*.4));
-  clip.rect(q(r[0])+d,v,q(r[1])-q(r[0]),2);
- }
- if(!overlap)return normal();
- if(!inside){
-  const outside=new Path2D(clip);outside.rect(x-84,y-100,168,122);
-  c.save();c.clip(outside,'evenodd');normal();c.restore();
- }
- c.save();if(!inside)c.clip(clip);
- const action=h.roll||h.block||h.hook||h.poseTime>0||h.hauling||h.laying;
- const frame=action?3:Math.abs(h.vx)>5?[0,1,0,2][Math.floor(h.walk*.7)%4]:0;
- c.translate(x,y);c.scale(h.face,1);
- if(h.roll){c.translate(0,-19);c.rotate(snapAngle(h.spin||0));c.translate(0,19);}
- c.drawImage(actors,frame*32,i*32,32,32,-32,-64,64,64);
- c.restore();
+ if(!ready(actors))return normal(c);
+ const x=q(h.x),y=q(h.y+44),i=(x<1000?0:2)+(y-34<710?0:1);
+ crossing(c,x,y-34,80,84,normal,g=>{
+  const action=h.roll||h.block||h.hook||h.poseTime>0||h.hauling||h.laying;
+  const frame=action?3:Math.abs(h.vx)>5?[0,1,0,2][Math.floor(h.walk*.7)%4]:0;
+  g.save();g.translate(x,y);g.scale(h.face,1);
+  if(h.roll){g.translate(0,-19);g.rotate(snapAngle(h.spin||0));g.translate(0,19);}
+  g.drawImage(actors,frame*32,i*32,32,32,-32,-64,64,64);
+  g.restore();
+ });
 }

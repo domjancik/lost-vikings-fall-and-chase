@@ -5,6 +5,7 @@
   ],
   "modules": [
     { "source": "src/levels/nursery/campaign.js", "output": "nursery-campaign.js" },
+    { "source": "src/levels/nursery/field-optics.js", "output": "nursery-field-optics.js" },
     { "source": "src/levels/nursery/glass.js", "output": "nursery-glass.js" },
     { "source": "src/levels/nursery/render.js", "output": "nursery-render.js" },
     { "source": "src/heroes/ladder-contacts.js", "output": "ladder-contacts.js" },

@@ -3,7 +3,8 @@ import {read,write,plans} from './poses165.mjs';
 import {PNG} from 'pngjs';
 // Guides only. 3× nearest neighbour. Root (40,48), boots through row 69.
 const amber=[0x341518ff,0x702017ff,0xae3216ff,0xe8541bff,0xff932fff];
-const knot=process.argv[2]==='knot';
+const clear=process.argv[2]==='clear';
+const knot=clear||process.argv[2]==='knot';
 for(const hero of knot?['erik']:['erik','baleog']){
  const [cols,w,h,keys]=plans[hero],guide=new PNG({width:w*cols*3,height:h*cols*3});
  const raw=read('assets/vikings165/'+hero+'4-raw.png');
@@ -44,7 +45,7 @@ for(const hero of knot?['erik']:['erik','baleog']){
   }
   // A moving tip lags behind the chin and flares out beyond the boots.
   const moving=n<8||n>=18&&n<=21||n>=26;
-  const angle=knot&&n<8?[.99,1,1.04,1.08,1.1,1.08,1.04,1][n]:n<8?[.74,.87,.97,1.06,1.12,1.03,.9,.78][n]:n>=64?1.46:n>=26?1.25:n===12?.57:n===13?.07:moving?.94:.13+.06*(n%4);
+  const angle=clear&&n<8?[1.19,1.24,1.26,1.25,1.19,1.16,1.15,1.17][n]:knot&&n<8?[.99,1,1.04,1.08,1.1,1.08,1.04,1][n]:n<8?[.74,.87,.97,1.06,1.12,1.03,.9,.78][n]:n>=64?1.46:n>=26?1.25:n===12?.57:n===13?.07:moving?.94:.13+.06*(n%4);
   const cx=knot&&n<8?44:n>=64?44:n<8?46:44,cy=n>=64?56:48;
   for(let t=0;t<1;t+=.018){
    const d=t*(knot&&n<8?21:n>=64?20:17);
@@ -60,15 +61,15 @@ for(const hero of knot?['erik']:['erik','baleog']){
   }
   if(knot&&n<8){
    // Arc of the near hand above the trailing beard. Guide only.
-   const [fx,fy]=[[30,54],[33,56],[38,56],[44,54],[47,51],[45,52],[39,55],[33,55]][n];
+   const [fx,fy]=clear?[[30,57],[33,58],[38,58],[44,56],[47,54],[45,55],[39,57],[33,58]][n]:[[30,54],[33,56],[38,56],[44,54],[47,51],[45,52],[39,55],[33,55]][n];
    const ex=[30,31,32,35,37,36,33,31][n],ey=fy-1;
    const shade=[0x220f12ff,0x62291aff,0xc76531ff,0xffbb70ff,0xffdea1ff];
    for(let i=0;i<=16;i++){
     const x=Math.round(ex+(fx-ex)*i/16),y=Math.round(ey+(fy-ey)*i/16);
-    for(let j=-2;j<=2;j++)stamp(x,y+j,shade[[0,3,2,1,0][j+2]]);
+    for(let j=-2;j<=2;j++)stamp(x,y+j,clear?[0x231317ff,0xa64c28ff,0x74311aff,0x45211aff,0x201117ff][j+2]:shade[[0,3,2,1,0][j+2]]);
    }
    [' 0000 ','012330','023440','023330','012210',' 0000 '].forEach((row,j)=>[...row].forEach((k,i)=>{if(k!==' ')stamp(fx+i-3,fy+j-3,shade[k]);}));
   }
  });
- write((knot?'assets/vikings167/':'assets/vikings166/')+hero+'-guide.png',guide);
+ write((clear?'assets/vikings168/':knot?'assets/vikings167/':'assets/vikings166/')+hero+'-guide.png',guide);
 }

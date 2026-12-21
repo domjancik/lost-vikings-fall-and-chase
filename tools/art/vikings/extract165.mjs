@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import {dir,plans,read,write} from './poses165.mjs';
 import {PNG} from 'pngjs';
 import {ladderContacts} from '../../../src/heroes/ladder-contacts.js';
-const tied=process.argv[2]==='167';
+const clear=process.argv[2]==='168';
+const tied=clear||process.argv[2]==='167';
 const current=tied||process.argv[2]==='166';
 const dest=current?'assets/vikings'+process.argv[2]:dir;
 const registry={};
@@ -29,8 +30,10 @@ function build(name,climbing=false){
  const hero=name==='raised'?'olaf':name;
  const [cols,w,h,keys]=climbing?[8,44,52,Array.from({length:31},(_,i)=>i)]:plans[name];
  const modern=current&&hero!=='olaf';
- const raw=name+(climbing?'-ladder':'4'),file=climbing?(hero==='olaf'?'shield':'armor'):raw,a=read(modern&&!climbing?dest+'/'+name+'-raw.png':dir+'/'+file+'-raw.png');
- const pool=tied&&name==='erik'&&!climbing?read(dest+'/swim-raw.png'):null;
+ const base=clear?'assets/vikings167':dest;
+ const walk=clear&&name==='erik'&&!climbing?read(dest+'/erik-raw.png'):null;
+ const raw=name+(climbing?'-ladder':'4'),file=climbing?(hero==='olaf'?'shield':'armor'):raw,a=read(modern&&!climbing?base+'/'+name+'-raw.png':dir+'/'+file+'-raw.png');
+ const pool=tied&&name==='erik'&&!climbing?read(base+'/swim-raw.png'):null;
  const original=tied&&name==='baleog'&&!climbing?read('assets/vikings166/baleog-raw.png'):null;
  const prev=read('assets/vikings'+(climbing?(hero==='baleog'?161:159):163)+'/'+hero+(climbing?'-climb':'-native')+'.png');
  const out=sheet(),swim=new PNG({width:320,height:160}),oldSwim=read('assets/water115/erik-swim-native.png');
@@ -50,7 +53,7 @@ function build(name,climbing=false){
    const anchor=tied&&n>=64?[5251,5250,5250,5251,5351,5351,5250,5251][j]:n>=64?[5251,5351,5350,5351,5351,5351,5349,5251][j]:anchors[n];
   let best;const phases=modern&&!climbing?8:hero==='olaf'&&!climbing?8:4;
   for(let ax=0;ax<phases;ax++)for(let ay=0;ay<phases;ay++){
-   const pts=sample(pool&&n>=64?pool:original&&n>=8?original:a,cols,climbing?8:cols,w,h,i+(climbing&&(name==='baleog'||name==='raised')?32:0),(ax+.5)/phases,(ay+.5)/phases,modern);
+   const pts=sample(walk&&n<8?walk:pool&&n>=64?pool:original&&n>=8?original:a,cols,climbing?8:cols,w,h,i+(climbing&&(name==='baleog'||name==='raised')?32:0),(ax+.5)/phases,(ay+.5)/phases,modern);
    const feet=Math.max(...pts.map(p=>p[1]))+1;
    const deck=hero==='olaf'&&!climbing&&(n>=26&&n<=37||n===44||n>=56);
    if(deck&&Math.min(...pts.map(p=>p[1]))+sole-feet!==26)continue;
@@ -58,6 +61,14 @@ function build(name,climbing=false){
    const rim=deck?pts.filter(p=>p[1]+sole-feet<=30):front?pts.filter(p=>p[0]+originX>=54):[];
    if(front&&(Math.min(...rim.map(p=>p[1]))+sole-feet!==41||Math.max(...rim.map(p=>p[1]))+sole-feet!==63))continue;
    const map=new Set(pts.map(([x,y])=>x+y*100));
+   if(walk&&n<8){
+    // Skip sampling phases that leave more holes than the pixel repair budget.
+    let holes=0;
+    for(const p of map){
+     if(!map.has(p+1)&&map.has(p+2)&&map.has(p-99)&&map.has(p+101))holes++;
+    }
+    if(holes>3)continue;
+   }
    for(let dx=originX-6;dx<=originX+6;dx++){
     if(front&&Math.max(...rim.map(p=>p[0]))+dx!==62)continue;
     if(deck&&(Math.min(...rim.map(p=>p[0]))+dx!==28||Math.max(...rim.map(p=>p[0]))+dx!==52))continue;

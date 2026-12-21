@@ -5,7 +5,7 @@ import {plans,read,dir as previous} from '../../tools/art/vikings/poses165.mjs';
 import {REVIEW_SHEETS} from '../browser/review-skin.mjs';
 import {animationFor} from '../../src/heroes/sprite-render.js';
 import {isBacking} from '../../tools/art/vikings/key166.mjs';
-const dir='assets/vikings167';
+const dir='assets/vikings168';
 const log=JSON.parse(fs.readFileSync(dir+'/registration.json'));
 const pixel=(a,n,x,y)=>a.data.readUInt32BE(4*((Math.floor(n/(a.width/80))*80+y)*a.width+n%(a.width/80)*80+x));
 const [erik,baleog,olaf]=REVIEW_SHEETS.map(read);
@@ -16,13 +16,13 @@ test('every distinct pose comes directly from its full ImageGen cell plus logged
   const climb=key.endsWith('-ladder'),raised=key==='raised-ladder';
   const hero=raised?'olaf':key.split('-')[0].replace('4','');
   const source=climb?(hero==='olaf'?'shield':'armor'):key;
-  const sourceSheet=sources[source]??=read((climb||hero==='olaf'?previous+'/'+source:dir+'/'+hero)+'-raw.png');
+  const sourceSheet=sources[source]??=read((climb||hero==='olaf'?previous+'/'+source:'assets/vikings167/'+hero)+'-raw.png');
   const [cols,w,h]=climb?[8,44,52]:plans[hero];
   const sheet=read(dir+'/'+hero+(climb?'-climb':'-native')+'.png');
   const swim=hero==='erik'?read(dir+'/erik-swim-native.png'):null;
   assert.equal(records.length,climb?31:{erik:36,baleog:34,olaf:49}[hero]);
   for(const {i,n,dx,dy,ax,ay,phases,fixes} of records){
-   const raw=n>=64?(sources.pool??=read(dir+'/swim-raw.png')):key==='baleog4'&&n>=8?(sources.retained??=read('assets/vikings166/baleog-raw.png')):sourceSheet;
+   const raw=key==='erik4'&&n<8?(sources.walk??=read(dir+'/erik-raw.png')):n>=64?(sources.pool??=read('assets/vikings167/swim-raw.png')):key==='baleog4'&&n>=8?(sources.retained??=read('assets/vikings166/baleog-raw.png')):sourceSheet;
    const cell=i+(climb&&(hero==='baleog'||raised)?32:0);
    const patches=new Map(fixes.map(([x,y,why,c])=>[x+80*y,c??0]));
    const strings=fixes.filter(f=>f[2]==='bowstring');
@@ -151,5 +151,25 @@ test('Erik keeps a visible fist through his run and a low gold tie at rest',()=>
    if(running?r>185&&g>105&&b>68:r>190&&g>145&&b<120)pixels++;
   }
   assert.ok(pixels>=4,'missing hand or knot on key '+n);
+ }
+});
+
+test('Erik keeps the near knuckles below the braid with a separate outline',()=>{
+ // Native hand centres and the last row of the intervening shadow.
+ const path=[[29,57,55],[33,57,55],[38,57,55],[44,56,53],
+             [47,53,[51,51,50]],[46,55,52],[39,56,54],[32,57,55]];
+ for(const [n,[x,y,seam]] of path.entries()){
+  for(const dx of [-1,0,1]){
+   const skin=pixel(erik,n,x+dx,y),edge=pixel(erik,n,x+dx,Array.isArray(seam)?seam[dx+1]:seam);
+   assert.ok((skin>>>24)>180&&(skin>>16&255)>105&&(skin>>8&255)>72,'fist '+n);
+   assert.ok(edge&&(edge>>>24)<180,'hand crosses beard '+n);
+  }
+ }
+});
+test('the hand correction changes only the eight Erik walk cells',()=>{
+ const old=read('assets/vikings167/erik-native.png');
+ assert.deepEqual(erik.data.subarray(80*640*4),old.data.subarray(80*640*4));
+ for(const file of ['erik-swim-native','erik-climb','baleog-native','baleog-climb','olaf-native','olaf-climb']){
+  assert.deepEqual(fs.readFileSync(dir+'/'+file+'.png'),fs.readFileSync('assets/vikings167/'+file+'.png'));
  }
 });

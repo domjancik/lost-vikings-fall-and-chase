@@ -25,6 +25,29 @@ for(const [name,width,height,zoom] of [['1x',1440,900,1],['2x',1440,900,2],['mob
  await page.waitForFunction(z=>{const d=document.querySelector('#game').dataset;return window.gait&&d.round==='3'&&d.transition==='idle'&&JSON.parse(d.heroArt||'{}').ready&&JSON.parse(d.cycleArt||'{}').ready&&JSON.parse(d.camera).zoom===z;},zoom,{timeout:25000}).catch(async e=>{console.log(errors,await page.evaluate(()=>{const d=document.querySelector('#game').dataset;return [d.round,d.transition,d.heroArt,d.cycleArt?.slice(0,180),d.camera]}));throw e});
  await page.evaluate(()=>{window.lockGait=true;const {s}=gait();s.active=1;for(const h of s.heroes)Object.assign(h,{x:160+h.id*94,prevX:160+h.id*94,y:756,prevY:756,ground:true,vy:0,land:0,turn:false});});
  await page.waitForTimeout(500);
+ if(process.argv.includes('--erik-turn')){
+  const turn=await page.evaluate(async()=>{
+   const {cycleStep}=await import('/src/campaigns/machines/cycle-campaign.js');
+   const {s,draw}=gait(),h=s.heroes[0],game=document.querySelector('#game');
+   const board=document.createElement('canvas'),frames=[];
+   board.width=12*108;board.height=10*112;
+   const g=board.getContext('2d');
+   s.active=0;
+   for(const crew of s.heroes.slice(1))crew.prevX=crew.x=65+crew.id*12;
+   for(let i=0;i<120;i++){
+    cycleStep(s,{right:i>=6&&i<44,left:i>=44&&i<82},1/60);draw();
+    const cam=JSON.parse(game.dataset.camera),pose=JSON.parse(game.dataset.animations)[0];
+    frames.push({i,face:h.face,x:h.x,vx:h.vx,...pose});
+    g.drawImage(game,Math.round(h.x-cam.x)-54,h.y-cam.y-56,108,112,i%12*108,Math.floor(i/12)*112,108,112);
+   }
+   return {data:board.toDataURL().split(',')[1],frames};
+  });
+  fs.writeFileSync(out+'/'+name+'-turn.png',Buffer.from(turn.data,'base64'));
+  fs.writeFileSync(out+'/'+name+'-turn.json',JSON.stringify(turn.frames));
+  assert.ok([1,-1].every(face=>turn.frames.some(f=>f.face===face&&f.pose==='run')));
+  assert.equal(turn.frames.at(-1).pose,'idle');
+  await page.close();continue;
+ }
  const records=[];
  for(const face of [1,-1])for(const up of [false,true]){
  const key=name+'-'+(face===1?'right':'left')+'-'+(up?'up':'front');

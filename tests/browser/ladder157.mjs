@@ -91,7 +91,7 @@ try{
    if(!baseline){
     assert.equal(changes,0,'a stopped grip changed');
     assert.equal(mismatch,0,'reversing changed the pose at the same height');
-    const sheet=source('assets/vikings167/'+label.split('-')[0]+'-climb.png');
+    const sheet=source('assets/vikings168/'+label.split('-')[0]+'-climb.png');
     const phases=new Set();
     for(const f of frames){
      const phase=((f.y+44-380-rungTop*2)/2%26+26)%26;
@@ -117,7 +117,7 @@ try{
   }
   assert.deepEqual(errors,[]);
   if(!baseline)for(const hero of ['erik','baleog','olaf'])for(const kind of ['native','climb']){
-   const path='assets/vikings167/'+hero+'-'+kind+'.png';
+   const path='assets/vikings168/'+hero+'-'+kind+'.png';
    assert.equal(sheets['/'+path],createHash('sha256').update(fs.readFileSync(path)).digest('hex'));
   }
   fs.writeFileSync(out+'/'+name+'.json',JSON.stringify({sheets,records,errors},null,2));

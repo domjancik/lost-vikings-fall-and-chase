@@ -1,0 +1,931 @@
+{
+  "reviewVersion": 3,
+  "kind": "animation",
+  "captureSkin": "imagegen90",
+  "sha256": "c60264eb0733b91ba400a906d754686526c623f4501e899ee79b5c3afa920786",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/orchard/native-parts.png",
+    "sha256": "f9446dde1925dd3e36918eee837f5f1e4a26093b6f28f9b9a3e25867b6722342"
+  },
+  "prompt": {
+    "path": "assets/concepts/orchard/native-parts.txt",
+    "sha256": "ec03c169e5181615fb8d1a4e70c97bdf5b4228414c44d8d659e5d33acfb38919"
+  },
+  "comparison": "Compared to Clockwork Orchard original study and Clockwork machinery. Bright scoop lips, dark tooling, clay, brass and the bell remain distinct against foliage.",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Bright scoop lips, dark tooling, clay, brass and the bell remain distinct against foliage."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Bright scoop lips, dark tooling, clay, brass and the bell remain distinct against foliage."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "The stream meets buckets and the bell starts ringing after seating. Ladder sequence matches the walking height."
+  },
+  "artReviewer": "campaign_art",
+  "motionReviewer": "campaign_motion",
+  "motionGate": {
+    "verdict": "accepted",
+    "findings": "The stream meets buckets and the bell starts ringing after seating. Ladder sequence matches the walking height. Reviewed frame samples and the completed input route.",
+    "evidence": {
+      "path": "config/art-reviews/assets/orchard/motion.png",
+      "sha256": "53728c56701674e0d6abc8082e25cc78b4f307e6cbbd40dbae598d7cd1a9e65b"
+    }
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 268,
+        "y": 150,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/ride-1.png",
+        "sha256": "f3cc92fabc96c733373ec05313ea7bbe33b34a2722e416c8395d002ed63c748b"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            23,
+            165,
+            149,
+            10
+          ],
+          "dest": [
+            149,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            11,
+            60,
+            64,
+            42
+          ],
+          "dest": [
+            64,
+            42
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            68,
+            111,
+            43,
+            39
+          ],
+          "dest": [
+            43,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            5,
+            110,
+            29,
+            42
+          ],
+          "dest": [
+            29,
+            42
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            24,
+            165,
+            126,
+            10
+          ],
+          "dest": [
+            126,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            24,
+            165,
+            116,
+            10
+          ],
+          "dest": [
+            116,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            23,
+            165,
+            202,
+            10
+          ],
+          "dest": [
+            202,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            246,
+            109,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            201,
+            120,
+            44,
+            24
+          ],
+          "dest": [
+            44,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            0,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            31,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            62,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            93,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            124,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            155,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            186,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            217,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            112,
+            111,
+            44,
+            39
+          ],
+          "dest": [
+            44,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            157,
+            111,
+            44,
+            39
+          ],
+          "dest": [
+            44,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            244,
+            60,
+            64,
+            42
+          ],
+          "dest": [
+            64,
+            42
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 970,
+        "y": 544,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/slash-2.png",
+        "sha256": "bbad29a9c3406a7645dd43127c20c4d1e357cd3d76bb0b556d5c084aecad66a1"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            23,
+            165,
+            149,
+            10
+          ],
+          "dest": [
+            149,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            11,
+            60,
+            64,
+            42
+          ],
+          "dest": [
+            64,
+            42
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            68,
+            111,
+            43,
+            39
+          ],
+          "dest": [
+            43,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            5,
+            110,
+            29,
+            42
+          ],
+          "dest": [
+            29,
+            42
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            24,
+            165,
+            126,
+            10
+          ],
+          "dest": [
+            126,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            24,
+            165,
+            116,
+            10
+          ],
+          "dest": [
+            116,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            23,
+            165,
+            202,
+            10
+          ],
+          "dest": [
+            202,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            246,
+            109,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            201,
+            120,
+            44,
+            24
+          ],
+          "dest": [
+            44,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            0,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            31,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            62,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            93,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            124,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            155,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            186,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            217,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            112,
+            111,
+            44,
+            39
+          ],
+          "dest": [
+            44,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            157,
+            111,
+            44,
+            39
+          ],
+          "dest": [
+            44,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            244,
+            60,
+            64,
+            42
+          ],
+          "dest": [
+            64,
+            42
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/dig1-1.5.png",
+        "sha256": "9f1db70d5b8bda867fabdbfd5e7182de200dc59ea6c99bc7c0d341938627f656"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            23,
+            165,
+            149,
+            10
+          ],
+          "dest": [
+            149,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            11,
+            60,
+            64,
+            42
+          ],
+          "dest": [
+            64,
+            42
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            68,
+            111,
+            43,
+            39
+          ],
+          "dest": [
+            43,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            5,
+            110,
+            29,
+            42
+          ],
+          "dest": [
+            29,
+            42
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            24,
+            165,
+            126,
+            10
+          ],
+          "dest": [
+            126,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            24,
+            165,
+            116,
+            10
+          ],
+          "dest": [
+            116,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            23,
+            165,
+            202,
+            10
+          ],
+          "dest": [
+            202,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            246,
+            109,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            201,
+            120,
+            44,
+            24
+          ],
+          "dest": [
+            44,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            0,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            31,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            62,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            93,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            124,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            155,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            186,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            217,
+            0,
+            31,
+            41
+          ],
+          "dest": [
+            31,
+            41
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            112,
+            111,
+            44,
+            39
+          ],
+          "dest": [
+            44,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            157,
+            111,
+            44,
+            39
+          ],
+          "dest": [
+            44,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-parts.png",
+          "crop": [
+            244,
+            60,
+            64,
+            42
+          ],
+          "dest": [
+            64,
+            42
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

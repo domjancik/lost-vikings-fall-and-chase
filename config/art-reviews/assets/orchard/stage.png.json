@@ -1,0 +1,125 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "captureSkin": "imagegen90",
+  "sha256": "e481349b34c05342505b0fe389ec77cae8395dbb0c2998a34c0ab122c2b5e06e",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/orchard/stage.png",
+    "sha256": "894c8da188233c4ca0dfef167ea8ce09802439d4078fa69973a4119945839fcf"
+  },
+  "prompt": {
+    "path": "assets/concepts/orchard/stage.txt",
+    "sha256": "1548cae14923adc6c5865458404aa8a430e098e0d47143f6dbe38c2379575eaf"
+  },
+  "comparison": "Compared to Clockwork Orchard original study and Clockwork machinery. Contrast-aware scenery preparation preserves the bright reservoir edge, distant haze and open arch.",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Contrast-aware scenery preparation preserves the bright reservoir edge, distant haze and open arch."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Contrast-aware scenery preparation preserves the bright reservoir edge, distant haze and open arch."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "The deck matches feet and gate across native cameras. The right picker clears the restored hero."
+  },
+  "artReviewer": "campaign_art",
+  "preparation": "prepareScenePixels",
+  "views": [
+    {
+      "camera": {
+        "x": 268,
+        "y": 150,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/ride-1.png",
+        "sha256": "f3cc92fabc96c733373ec05313ea7bbe33b34a2722e416c8395d002ed63c748b"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/stage.png",
+          "crop": [
+            0,
+            0,
+            836,
+            470
+          ],
+          "dest": [
+            836,
+            470
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 970,
+        "y": 544,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/slash-2.png",
+        "sha256": "bbad29a9c3406a7645dd43127c20c4d1e357cd3d76bb0b556d5c084aecad66a1"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/stage.png",
+          "crop": [
+            0,
+            0,
+            836,
+            470
+          ],
+          "dest": [
+            836,
+            470
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/dig1-1.5.png",
+        "sha256": "9f1db70d5b8bda867fabdbfd5e7182de200dc59ea6c99bc7c0d341938627f656"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/stage.png",
+          "crop": [
+            0,
+            0,
+            836,
+            470
+          ],
+          "dest": [
+            836,
+            470
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

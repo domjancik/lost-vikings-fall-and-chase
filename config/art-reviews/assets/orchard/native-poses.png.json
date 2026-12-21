@@ -1,0 +1,2233 @@
+{
+  "reviewVersion": 3,
+  "kind": "animation",
+  "captureSkin": "imagegen90",
+  "sha256": "084bfeb58dc868e1f383e9ccb969af7027f0ac62308dcd2618e3f7b53a9c7028",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/orchard/native-poses.png",
+    "sha256": "336680fee73dbbbf72959f841f40628cca562c04daae4c7e48556a3e83c6f00f"
+  },
+  "prompt": {
+    "path": "assets/concepts/orchard/native-poses.txt",
+    "sha256": "a9110abe98c78d6ea31d843a544b616d36dc32e9cc085b499376cdf1ced94982"
+  },
+  "comparison": "Compared to Clockwork Orchard original study and Clockwork machinery. The new sprite scale keeps the white egg, red gloves, violet trousers and green hair distinct.",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "The new sprite scale keeps the white egg, red gloves, violet trousers and green hair distinct."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "The new sprite scale keeps the white egg, red gloves, violet trousers and green hair distinct."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Both boots stay planted. Extended sword clears neighbouring boot pixels."
+  },
+  "artReviewer": "campaign_art",
+  "motionReviewer": "campaign_motion",
+  "motionGate": {
+    "verdict": "accepted",
+    "findings": "Both boots stay planted. Extended sword clears neighbouring boot pixels. Reviewed frame samples and the completed input route.",
+    "evidence": {
+      "path": "config/art-reviews/assets/orchard/motion.png",
+      "sha256": "53728c56701674e0d6abc8082e25cc78b4f307e6cbbd40dbae598d7cd1a9e65b"
+    }
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 268,
+        "y": 150,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/ride-1.png",
+        "sha256": "f3cc92fabc96c733373ec05313ea7bbe33b34a2722e416c8395d002ed63c748b"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            166,
+            40,
+            32
+          ],
+          "dest": [
+            40,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            166,
+            41,
+            32
+          ],
+          "dest": [
+            41,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            81,
+            166,
+            40,
+            32
+          ],
+          "dest": [
+            40,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            121,
+            166,
+            41,
+            32
+          ],
+          "dest": [
+            41,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            162,
+            166,
+            40,
+            32
+          ],
+          "dest": [
+            40,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            202,
+            166,
+            41,
+            32
+          ],
+          "dest": [
+            41,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            243,
+            166,
+            41,
+            32
+          ],
+          "dest": [
+            41,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            284,
+            166,
+            40,
+            32
+          ],
+          "dest": [
+            40,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            202,
+            40,
+            36
+          ],
+          "dest": [
+            40,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            202,
+            41,
+            36
+          ],
+          "dest": [
+            41,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            81,
+            202,
+            40,
+            36
+          ],
+          "dest": [
+            40,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            121,
+            202,
+            41,
+            36
+          ],
+          "dest": [
+            41,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            162,
+            202,
+            40,
+            36
+          ],
+          "dest": [
+            40,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            202,
+            202,
+            41,
+            36
+          ],
+          "dest": [
+            41,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            243,
+            202,
+            41,
+            36
+          ],
+          "dest": [
+            41,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            284,
+            202,
+            40,
+            36
+          ],
+          "dest": [
+            40,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            162,
+            4,
+            40,
+            31
+          ],
+          "dest": [
+            40,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            202,
+            4,
+            41,
+            31
+          ],
+          "dest": [
+            41,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            243,
+            4,
+            41,
+            31
+          ],
+          "dest": [
+            41,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            284,
+            4,
+            40,
+            31
+          ],
+          "dest": [
+            40,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            4,
+            40,
+            31
+          ],
+          "dest": [
+            40,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            4,
+            41,
+            31
+          ],
+          "dest": [
+            41,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            81,
+            4,
+            40,
+            31
+          ],
+          "dest": [
+            40,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            121,
+            4,
+            41,
+            31
+          ],
+          "dest": [
+            41,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            42,
+            40,
+            33
+          ],
+          "dest": [
+            40,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            42,
+            41,
+            33
+          ],
+          "dest": [
+            41,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            81,
+            42,
+            40,
+            33
+          ],
+          "dest": [
+            40,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            121,
+            42,
+            41,
+            33
+          ],
+          "dest": [
+            41,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            162,
+            42,
+            40,
+            33
+          ],
+          "dest": [
+            40,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            202,
+            42,
+            41,
+            33
+          ],
+          "dest": [
+            41,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            243,
+            42,
+            41,
+            33
+          ],
+          "dest": [
+            41,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            284,
+            42,
+            40,
+            33
+          ],
+          "dest": [
+            40,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            80,
+            40,
+            39
+          ],
+          "dest": [
+            40,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            80,
+            41,
+            39
+          ],
+          "dest": [
+            41,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            81,
+            80,
+            40,
+            39
+          ],
+          "dest": [
+            40,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            121,
+            80,
+            41,
+            39
+          ],
+          "dest": [
+            41,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            162,
+            80,
+            40,
+            39
+          ],
+          "dest": [
+            40,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            202,
+            80,
+            41,
+            39
+          ],
+          "dest": [
+            41,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            243,
+            80,
+            41,
+            39
+          ],
+          "dest": [
+            41,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            284,
+            80,
+            40,
+            39
+          ],
+          "dest": [
+            40,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            122,
+            40,
+            39
+          ],
+          "dest": [
+            40,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            122,
+            39,
+            39
+          ],
+          "dest": [
+            39,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            79,
+            122,
+            41,
+            39
+          ],
+          "dest": [
+            41,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            120,
+            122,
+            44,
+            22
+          ],
+          "dest": [
+            44,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            120,
+            144,
+            41,
+            17
+          ],
+          "dest": [
+            41,
+            17
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            164,
+            122,
+            42,
+            22
+          ],
+          "dest": [
+            42,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            161,
+            144,
+            42,
+            17
+          ],
+          "dest": [
+            42,
+            17
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            206,
+            122,
+            40,
+            22
+          ],
+          "dest": [
+            40,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            203,
+            144,
+            43,
+            17
+          ],
+          "dest": [
+            43,
+            17
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            246,
+            122,
+            39,
+            39
+          ],
+          "dest": [
+            39,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            285,
+            122,
+            39,
+            39
+          ],
+          "dest": [
+            39,
+            39
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 970,
+        "y": 544,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/slash-2.png",
+        "sha256": "bbad29a9c3406a7645dd43127c20c4d1e357cd3d76bb0b556d5c084aecad66a1"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            166,
+            40,
+            32
+          ],
+          "dest": [
+            40,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            166,
+            41,
+            32
+          ],
+          "dest": [
+            41,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            81,
+            166,
+            40,
+            32
+          ],
+          "dest": [
+            40,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            121,
+            166,
+            41,
+            32
+          ],
+          "dest": [
+            41,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            162,
+            166,
+            40,
+            32
+          ],
+          "dest": [
+            40,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            202,
+            166,
+            41,
+            32
+          ],
+          "dest": [
+            41,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            243,
+            166,
+            41,
+            32
+          ],
+          "dest": [
+            41,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            284,
+            166,
+            40,
+            32
+          ],
+          "dest": [
+            40,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            202,
+            40,
+            36
+          ],
+          "dest": [
+            40,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            202,
+            41,
+            36
+          ],
+          "dest": [
+            41,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            81,
+            202,
+            40,
+            36
+          ],
+          "dest": [
+            40,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            121,
+            202,
+            41,
+            36
+          ],
+          "dest": [
+            41,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            162,
+            202,
+            40,
+            36
+          ],
+          "dest": [
+            40,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            202,
+            202,
+            41,
+            36
+          ],
+          "dest": [
+            41,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            243,
+            202,
+            41,
+            36
+          ],
+          "dest": [
+            41,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            284,
+            202,
+            40,
+            36
+          ],
+          "dest": [
+            40,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            162,
+            4,
+            40,
+            31
+          ],
+          "dest": [
+            40,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            202,
+            4,
+            41,
+            31
+          ],
+          "dest": [
+            41,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            243,
+            4,
+            41,
+            31
+          ],
+          "dest": [
+            41,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            284,
+            4,
+            40,
+            31
+          ],
+          "dest": [
+            40,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            4,
+            40,
+            31
+          ],
+          "dest": [
+            40,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            4,
+            41,
+            31
+          ],
+          "dest": [
+            41,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            81,
+            4,
+            40,
+            31
+          ],
+          "dest": [
+            40,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            121,
+            4,
+            41,
+            31
+          ],
+          "dest": [
+            41,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            42,
+            40,
+            33
+          ],
+          "dest": [
+            40,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            42,
+            41,
+            33
+          ],
+          "dest": [
+            41,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            81,
+            42,
+            40,
+            33
+          ],
+          "dest": [
+            40,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            121,
+            42,
+            41,
+            33
+          ],
+          "dest": [
+            41,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            162,
+            42,
+            40,
+            33
+          ],
+          "dest": [
+            40,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            202,
+            42,
+            41,
+            33
+          ],
+          "dest": [
+            41,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            243,
+            42,
+            41,
+            33
+          ],
+          "dest": [
+            41,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            284,
+            42,
+            40,
+            33
+          ],
+          "dest": [
+            40,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            80,
+            40,
+            39
+          ],
+          "dest": [
+            40,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            80,
+            41,
+            39
+          ],
+          "dest": [
+            41,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            81,
+            80,
+            40,
+            39
+          ],
+          "dest": [
+            40,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            121,
+            80,
+            41,
+            39
+          ],
+          "dest": [
+            41,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            162,
+            80,
+            40,
+            39
+          ],
+          "dest": [
+            40,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            202,
+            80,
+            41,
+            39
+          ],
+          "dest": [
+            41,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            243,
+            80,
+            41,
+            39
+          ],
+          "dest": [
+            41,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            284,
+            80,
+            40,
+            39
+          ],
+          "dest": [
+            40,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            122,
+            40,
+            39
+          ],
+          "dest": [
+            40,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            122,
+            39,
+            39
+          ],
+          "dest": [
+            39,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            79,
+            122,
+            41,
+            39
+          ],
+          "dest": [
+            41,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            120,
+            122,
+            44,
+            22
+          ],
+          "dest": [
+            44,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            120,
+            144,
+            41,
+            17
+          ],
+          "dest": [
+            41,
+            17
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            164,
+            122,
+            42,
+            22
+          ],
+          "dest": [
+            42,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            161,
+            144,
+            42,
+            17
+          ],
+          "dest": [
+            42,
+            17
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            206,
+            122,
+            40,
+            22
+          ],
+          "dest": [
+            40,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            203,
+            144,
+            43,
+            17
+          ],
+          "dest": [
+            43,
+            17
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            246,
+            122,
+            39,
+            39
+          ],
+          "dest": [
+            39,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            285,
+            122,
+            39,
+            39
+          ],
+          "dest": [
+            39,
+            39
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/dig1-1.5.png",
+        "sha256": "9f1db70d5b8bda867fabdbfd5e7182de200dc59ea6c99bc7c0d341938627f656"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            166,
+            40,
+            32
+          ],
+          "dest": [
+            40,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            166,
+            41,
+            32
+          ],
+          "dest": [
+            41,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            81,
+            166,
+            40,
+            32
+          ],
+          "dest": [
+            40,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            121,
+            166,
+            41,
+            32
+          ],
+          "dest": [
+            41,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            162,
+            166,
+            40,
+            32
+          ],
+          "dest": [
+            40,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            202,
+            166,
+            41,
+            32
+          ],
+          "dest": [
+            41,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            243,
+            166,
+            41,
+            32
+          ],
+          "dest": [
+            41,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            284,
+            166,
+            40,
+            32
+          ],
+          "dest": [
+            40,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            202,
+            40,
+            36
+          ],
+          "dest": [
+            40,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            202,
+            41,
+            36
+          ],
+          "dest": [
+            41,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            81,
+            202,
+            40,
+            36
+          ],
+          "dest": [
+            40,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            121,
+            202,
+            41,
+            36
+          ],
+          "dest": [
+            41,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            162,
+            202,
+            40,
+            36
+          ],
+          "dest": [
+            40,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            202,
+            202,
+            41,
+            36
+          ],
+          "dest": [
+            41,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            243,
+            202,
+            41,
+            36
+          ],
+          "dest": [
+            41,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            284,
+            202,
+            40,
+            36
+          ],
+          "dest": [
+            40,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            162,
+            4,
+            40,
+            31
+          ],
+          "dest": [
+            40,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            202,
+            4,
+            41,
+            31
+          ],
+          "dest": [
+            41,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            243,
+            4,
+            41,
+            31
+          ],
+          "dest": [
+            41,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            284,
+            4,
+            40,
+            31
+          ],
+          "dest": [
+            40,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            4,
+            40,
+            31
+          ],
+          "dest": [
+            40,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            4,
+            41,
+            31
+          ],
+          "dest": [
+            41,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            81,
+            4,
+            40,
+            31
+          ],
+          "dest": [
+            40,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            121,
+            4,
+            41,
+            31
+          ],
+          "dest": [
+            41,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            42,
+            40,
+            33
+          ],
+          "dest": [
+            40,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            42,
+            41,
+            33
+          ],
+          "dest": [
+            41,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            81,
+            42,
+            40,
+            33
+          ],
+          "dest": [
+            40,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            121,
+            42,
+            41,
+            33
+          ],
+          "dest": [
+            41,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            162,
+            42,
+            40,
+            33
+          ],
+          "dest": [
+            40,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            202,
+            42,
+            41,
+            33
+          ],
+          "dest": [
+            41,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            243,
+            42,
+            41,
+            33
+          ],
+          "dest": [
+            41,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            284,
+            42,
+            40,
+            33
+          ],
+          "dest": [
+            40,
+            33
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            80,
+            40,
+            39
+          ],
+          "dest": [
+            40,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            80,
+            41,
+            39
+          ],
+          "dest": [
+            41,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            81,
+            80,
+            40,
+            39
+          ],
+          "dest": [
+            40,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            121,
+            80,
+            41,
+            39
+          ],
+          "dest": [
+            41,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            162,
+            80,
+            40,
+            39
+          ],
+          "dest": [
+            40,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            202,
+            80,
+            41,
+            39
+          ],
+          "dest": [
+            41,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            243,
+            80,
+            41,
+            39
+          ],
+          "dest": [
+            41,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            284,
+            80,
+            40,
+            39
+          ],
+          "dest": [
+            40,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            0,
+            122,
+            40,
+            39
+          ],
+          "dest": [
+            40,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            40,
+            122,
+            39,
+            39
+          ],
+          "dest": [
+            39,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            79,
+            122,
+            41,
+            39
+          ],
+          "dest": [
+            41,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            120,
+            122,
+            44,
+            22
+          ],
+          "dest": [
+            44,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            120,
+            144,
+            41,
+            17
+          ],
+          "dest": [
+            41,
+            17
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            164,
+            122,
+            42,
+            22
+          ],
+          "dest": [
+            42,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            161,
+            144,
+            42,
+            17
+          ],
+          "dest": [
+            42,
+            17
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            206,
+            122,
+            40,
+            22
+          ],
+          "dest": [
+            40,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            203,
+            144,
+            43,
+            17
+          ],
+          "dest": [
+            43,
+            17
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            246,
+            122,
+            39,
+            39
+          ],
+          "dest": [
+            39,
+            39
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-poses.png",
+          "crop": [
+            285,
+            122,
+            39,
+            39
+          ],
+          "dest": [
+            39,
+            39
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

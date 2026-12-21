@@ -6,6 +6,13 @@ export function createSoundEvents(){let previous=null,state=null,lastStep=[0,0,0
  const current={mechanisms:mechanismSnapshot(s),time:s.time,heroes,g,shots:s.shots.map(p=>({ref:p,kind:p.kind})),bombs:s.bombs.length,blast:s.blast?.time,impact:s.impact?.time,fuse:s.fuse,power:s.power,turret:s.turret,crate:s.crate,failed:s.failed,won:s.won,feedback:s.feedback?.sequence};
  if(state!==s){state=s;previous=current;lastStep=[s.time,s.time,s.time];lastFuse=lastMachine=lastAmbient=s.time;return [];}
  const events=[],add=(name,x=s.heroes[s.active].x,id=s.active)=>events.push({name,x,id}),p=previous;
+ if(s.level.mechanic==='orchard'){
+  if(g.dig!==p.g.dig)add(g.dig===3?'pump':'bash',350);
+  if(g.bell==='held'&&p.g.bell!=='held')add('pickup',896);
+  if(g.wind>p.g.wind)add('portal',1062);
+  if(g.cut&&!p.g.cut)add('chain',1400);
+  if(s.power&&!p.power)add('lift',1550);
+ }
  if(s.level.mechanic==='nursery'){
   if(g.steps>p.g.steps)add('land',360+32*g.steps);
   if(g.loaded&&!p.g.loaded)add('pickup',1100);

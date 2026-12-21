@@ -61,12 +61,15 @@ const size=96;
 export function crossing(c,x,y,w,h,draw,alternate){
  x=q(x);y=q(y);
  const i=(x<1000?0:2)+(y<710?0:1),[cx,cy,color]=fields[i];
- const left=x-size,top=y-size;
  const radius=Math.max(w,h)/2;
  if(Math.abs(x-cx)>390+radius||Math.abs(y-cy)>218+radius)return draw(c);
- const rows=contours[i];
+ return crossContour(c,x,y,w,h,draw,alternate,contours[i],color);
+}
+export function crossContour(c,x,y,w,h,draw,alternate,rows,color){
+ x=q(x);y=q(y);
+ const left=x-size,top=y-size,radius=Math.max(w,h)/2;
  let distance=Infinity;
- const index=(y-cy+218)/2;
+ const index=(y-rows[0][0])/2;
  for(let k=Math.max(0,Math.floor(index-radius/2));k<=Math.min(rows.length-1,index+radius/2);k++){
   const [v,l,r]=rows[k];
   const dx=Math.min(Math.abs(x-l),Math.abs(x-r));

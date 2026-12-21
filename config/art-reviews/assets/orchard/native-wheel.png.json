@@ -1,0 +1,259 @@
+{
+  "reviewVersion": 3,
+  "kind": "animation",
+  "captureSkin": "imagegen90",
+  "sha256": "1055b11cd026a4c98b57ff9ebce43ff14d03ed471d0f4177db7dcdd6c9c087dc",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/orchard/native-wheel.png",
+    "sha256": "2b7cf6075cf42fefab14a9a2796e849f34c5a13e740a6a842a728b0ba998a7c6"
+  },
+  "prompt": {
+    "path": "assets/concepts/orchard/native-wheel.txt",
+    "sha256": "f9b9ef8ec2f0ff48ae28aeaf9465f53da4383b2064b5c53299322aa0fededef5"
+  },
+  "comparison": "Compared to Clockwork Orchard original study and Clockwork machinery. Copper bolts, raised apple hub and radial wood retain depth next to the original study.",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Copper bolts, raised apple hub and radial wood retain depth next to the original study."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Copper bolts, raised apple hub and radial wood retain depth next to the original study."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "The axle sits on two braces. Cable and weight stay mounted throughout the gate lift."
+  },
+  "artReviewer": "campaign_art",
+  "motionReviewer": "campaign_motion",
+  "motionGate": {
+    "verdict": "accepted",
+    "findings": "The axle sits on two braces. Cable and weight stay mounted throughout the gate lift. Reviewed frame samples and the completed input route.",
+    "evidence": {
+      "path": "config/art-reviews/assets/orchard/open.png",
+      "sha256": "f8f1e769e5dcf3b62005502a2b81ef9085c19ddc9d1e751cb87afb842e415c59"
+    }
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 268,
+        "y": 150,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/ride-1.png",
+        "sha256": "f3cc92fabc96c733373ec05313ea7bbe33b34a2722e416c8395d002ed63c748b"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/native-wheel.png",
+          "crop": [
+            6,
+            60,
+            376,
+            384
+          ],
+          "dest": [
+            376,
+            384
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-wheel.png",
+          "crop": [
+            399,
+            161,
+            51,
+            6
+          ],
+          "dest": [
+            51,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-wheel.png",
+          "crop": [
+            397,
+            260,
+            96,
+            162
+          ],
+          "dest": [
+            96,
+            162
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-wheel.png",
+          "crop": [
+            384,
+            78,
+            126,
+            178
+          ],
+          "dest": [
+            126,
+            178
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 970,
+        "y": 544,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/slash-2.png",
+        "sha256": "bbad29a9c3406a7645dd43127c20c4d1e357cd3d76bb0b556d5c084aecad66a1"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/native-wheel.png",
+          "crop": [
+            6,
+            60,
+            376,
+            384
+          ],
+          "dest": [
+            376,
+            384
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-wheel.png",
+          "crop": [
+            399,
+            161,
+            51,
+            6
+          ],
+          "dest": [
+            51,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-wheel.png",
+          "crop": [
+            397,
+            260,
+            96,
+            162
+          ],
+          "dest": [
+            96,
+            162
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-wheel.png",
+          "crop": [
+            384,
+            78,
+            126,
+            178
+          ],
+          "dest": [
+            126,
+            178
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/dig1-1.5.png",
+        "sha256": "9f1db70d5b8bda867fabdbfd5e7182de200dc59ea6c99bc7c0d341938627f656"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/native-wheel.png",
+          "crop": [
+            6,
+            60,
+            376,
+            384
+          ],
+          "dest": [
+            376,
+            384
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-wheel.png",
+          "crop": [
+            399,
+            161,
+            51,
+            6
+          ],
+          "dest": [
+            51,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-wheel.png",
+          "crop": [
+            397,
+            260,
+            96,
+            162
+          ],
+          "dest": [
+            96,
+            162
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/native-wheel.png",
+          "crop": [
+            384,
+            78,
+            126,
+            178
+          ],
+          "dest": [
+            126,
+            178
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

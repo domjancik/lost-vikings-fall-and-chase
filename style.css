@@ -142,3 +142,4 @@ button,button *,.mobile-controls,.mobile-controls *,.crew,.crew *,.game-top,.gam
 /* Cinematic dialogue remains in-scene; gameplay chrome leaves the picture. */
 body.cinematic .below,body.cinematic .mobile-controls,body.cinematic .game-bottom{visibility:hidden;pointer-events:none}
 body.cinematic .game-top{visibility:visible;opacity:1;pointer-events:auto;z-index:40}
+@media(max-width:960px),(pointer:coarse){body.orchard-exit .below{top:calc(40px + var(--safe-top));bottom:auto}}

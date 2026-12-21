@@ -1,0 +1,153 @@
+import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js';
+import {ladderAtHero} from '../../core/ladder-context.js';
+import {startBash} from '../../core/bash.js';
+import {snapPixel} from '../../render/pixel-grid.js';
+
+export const orchardForms=[['TUMBLE','DROP'],['SLASH','SLASH'],['DIG','DIG']];
+export const deck=794, axle={x:628,y:550}, ladder={x:254,top:152,bottom:deck};
+export const orchardLevel={
+ name:'THE CLOCKWORK ORCHARD',mechanic:'orchard',
+ subtitle:'The fruit ripens in a single turn.',
+ story:['Three reflections move in the glass. None of them are ours.'],
+ hint:'Cross the golden edge. Climb as the Lemming and dig out the clay. Jump onto a rising scoop as Dizzy, then leap for the bell. Use it at the shrine and cut the red knot as the Samurai.',
+ worldWidth:1672,worldTop:0,worldBottom:940,deathY:1060,
+ floors:[{x:0,y:deck,w:1672}],platforms:[{x:28,y:152,w:322}],
+ ladders:[ladder],exit:{x:1554,y:deck,w:164}
+};
+export const orchardRows=Array.from({length:471},(_,i)=>{
+ const y=i*2,k=((y-480)/480)**2;
+ return [y,snapPixel(134+60*k+8*Math.sin(y*.033)),snapPixel(1512-61*k+7*Math.cos(y*.04))];
+});
+function updateForm(s,h){
+ const row=orchardRows[Math.round((h.y+22)/2)];
+ const form=row&&h.x>=row[1]&&h.x<row[2]?h.id:-1;
+ if(h.form!==form){
+  h.form=form;h.changed=s.time;h.swing=h.bash=h.bashBuffer=h.tool=0;
+  h.shieldUp=false;h.shield=h.id===2&&form<0;
+ }
+}
+export function setupOrchard(s){
+ s.level=orchardLevel;s.enemies=[];s.turret=false;s.active=2;
+ s.machine={angle:Math.PI/2,speed:0,filled:Array(8).fill(false),dig:0,bell:'tree',wind:0,gate:0,cut:false};
+ for(const h of s.heroes)Object.assign(h,{x:32+h.id*47,y:deck-44,ground:true,form:-1,tool:0});
+}
+export function scoop(m,i){
+ const a=m.angle+i*Math.PI/4;
+ return {x:axle.x+338*Math.cos(a),y:axle.y+338*Math.sin(a)};
+}
+export function streamX(y){return 450+Math.min(75,Math.sqrt(Math.max(0,y-181))*6)}
+export function orchardSurfaces(s){
+ return [...orchardLevel.floors,...orchardLevel.platforms];
+}
+export function orchardObjects(s){
+ const m=s.machine,h=s.heroes[s.active];
+ if(m.bell==='tree')return [];
+ return [{id:'orchard-bell',x:1062,y:deck-44,radius:88,title:m.bell==='held'?'HANG BELL':'RING BELL',
+  ready:m.bell==='shrine'||h.form===0,reason:'Dizzy has the bell.',
+  run(){
+   if(m.bell==='held'){m.from=h.x-32;m.hung=s.time;m.bell='shrine'}
+   m.pendingRing=true;
+   return m.cut?'The gate is rising.':'The red rope strains against the stone.';
+  }}];
+}
+function drive(s,dt){
+ const m=s.machine;
+ if(m.pendingRing&&s.time-m.hung>=.34){m.wind=8;m.pendingRing=false}
+ m.wind=Math.max(0,m.wind-dt);
+ m.speed+=((m.water?-.66:0)-m.speed)*Math.min(1,dt*2);
+ m.angle+=dt*m.speed;
+ for(let i=0;i<8;i++){
+  const p=scoop(m,i);
+  if(p.y>deck)m.filled[i]=false;
+  else if(m.water&&Math.abs(p.x-streamX(p.y))<52&&p.y<180+(s.time-m.water)*1050)m.filled[i]=true;
+ }
+ if(!s.power){
+  m.gate=(m.wind||m.gate>.1)?Math.min(m.cut?1:.1,m.gate+dt*.62):Math.max(0,m.gate-dt*.35);
+  s.power=m.gate===1;
+ }
+}
+function tools(s,h,input,dt){
+ const m=s.machine;
+ if((input.jump||input.sword||input.action)&&!h.tool&&!h.climbing&&h.form>0){
+  h.tool=.56;
+  if(h.form===1){h.face=h.x>1402?-1:1;h.swing=.42}
+  if(h.form===2&&h.y<140)h.face=1;
+ }
+ if(h.tool){
+  if(h.id===2&&h.y===108)h.face=1;
+  if(h.id===1)h.face=h.x>1402?-1:1;
+  const contact=h.id===2?.18:.225;
+  if(h.tool>contact&&h.tool-dt<=contact){
+   if(h.form===2&&h.y===108&&h.x>=304&&m.dig<3){
+    m.chip=s.time;if(++m.dig===3)m.water=s.time;
+   }
+   if(h.form===1&&Math.abs(h.x-1402)<75&&!m.cut){m.cut=true;m.sever=s.time}
+  }
+  h.tool=Math.max(0,h.tool-dt);h.vx=h.moveX=0;
+ }
+}
+export function orchardStep(s,input,dt){
+ const m=s.machine,a=s.heroes[s.active],egg=s.heroes[0],ride=egg.scoop;
+ s.time+=dt;s.cooldown=Math.max(0,s.cooldown-dt);
+ const riding=Number.isInteger(ride);
+ const old=riding?scoop(m,ride):null;
+ drive(s,dt);
+ for(const h of s.heroes){
+  h.swing=Math.max(0,(h.swing||0)-dt);
+  if(h.form>=0){h.shield=h.shieldUp=false;h.bashBuffer=0}
+ }
+ prepareMotion(s,a.form<0?input:{...input,action:false},dt);
+ if(a.form<0)startBash(s,dt);
+ const climbing=[];
+ for(const h of s.heroes){
+  const k=h===a?input:{},rail=ladderAtHero(s.level,h);
+  if(rail&&h.form===2&&(k.up||k.down)&&!h.tool)h.climbing=true;
+  if(h.climbing&&(k.left||k.right||!rail))h.climbing=false;
+  if(h.climbing){
+   const dir=Number(!!k.down)-Number(!!k.up);
+   const y=Math.max(108,Math.min(deck-44,h.y+dir*164*dt));
+   h.vx=h.moveX=0;
+   climbing.push([h,rail.x,y]);
+  }
+  tools(s,h,k,dt);
+ }
+ if(riding){
+  const p=scoop(m,ride);
+  if(egg.vy<0){
+   egg.vy+=Math.min(0,m.speed*(old.x-axle.x));egg.scoop=null;
+  }else if((a===egg&&input.action)||p.y>=deck){
+   egg.scoop=null;egg.dropUntil=s.time+.55;
+  }else{
+   egg.x+=p.x-old.x;egg.y=p.y-44;egg.vy=0;
+   if(Math.abs(egg.x+egg.moveX-p.x)>65)egg.scoop=null;
+  }
+ }
+ egg.airTime=egg.ground?0:(egg.airTime||0)+dt;
+ integrateMotion(s,orchardSurfaces(s),[{x:1450,w:209,top:476,on:!s.power}],dt);
+ for(const [h,x,y] of climbing){
+  finishClimb(s,h,x,y,input);
+  if(y===108||y===deck-44){h.climbing=false;h.support=null}
+ }
+ if(Number.isInteger(egg.scoop)){
+  egg.y=scoop(m,egg.scoop).y-44;egg.ground=true;egg.vy=0;egg.support='scoop';
+  egg.walk=0;
+ }else if(egg.form===0&&egg.vy>0&&m.water&&m.bell==='tree'&&s.time>(egg.dropUntil||0)){
+  for(let i=0;i<8;i++){
+   const p=scoop(m,i);
+   if(p.x>axle.x&&p.y<deck&&Math.abs(egg.x-p.x)<66&&egg.prevY+44<=p.y+4&&egg.y+44>=p.y){
+    egg.scoop=i;egg.y=p.y-44;egg.ground=true;egg.vy=egg.vx=0;egg.support='scoop';break;
+   }
+  }
+ }
+ if(egg.y<54){egg.y=54;egg.vy=Math.max(0,egg.vy)}
+ if(m.bell==='tree'&&egg.form===0&&!egg.ground&&egg.vy<0&&Math.abs(egg.x-894)<90&&egg.y+44<199){
+  m.bell='held';m.taken=s.time;egg.vy=Math.max(egg.vy,-160);
+ }
+ for(const h of s.heroes)updateForm(s,h);
+ if(input.interact){
+  const o=orchardObjects(s)[0];
+  if(o&&Math.abs(a.x-o.x)<=o.radius&&a.ground&&Math.abs(a.y-o.y)<20)
+   s.feedback={message:o.ready?o.run():o.reason,sequence:(s.feedback?.sequence||0)+1,id:o.id};
+ }
+ s.won=s.power&&s.heroes.every(h=>h.ground&&h.form===-1&&h.x>=1504);
+}

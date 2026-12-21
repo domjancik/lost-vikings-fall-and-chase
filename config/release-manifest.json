@@ -4,6 +4,8 @@
     "index.html"
   ],
   "modules": [
+    { "source": "src/levels/orchard/campaign.js", "output": "orchard-campaign.js" },
+    { "source": "src/levels/orchard/render.js", "output": "orchard-render.js" },
     { "source": "src/levels/nursery/campaign.js", "output": "nursery-campaign.js" },
     { "source": "src/levels/nursery/field-optics.js", "output": "nursery-field-optics.js" },
     { "source": "src/levels/nursery/glass.js", "output": "nursery-glass.js" },
@@ -745,6 +747,10 @@
     }
   ],
   "assets": [
+    "assets/orchard/stage.png",
+    "assets/orchard/native-wheel.png",
+    "assets/orchard/native-poses.png",
+    "assets/orchard/native-parts.png",
     "assets/nursery/source/hall.png",
     "assets/nursery/source/world.png",
     "assets/nursery/forms.png",

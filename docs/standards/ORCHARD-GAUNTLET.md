@@ -1,19 +1,33 @@
 # The Clockwork Orchard • playtest gauntlet
 
-This is a self-contained one-room study. Open output/orchard/Clockwork-Orchard.html
-after running node tools/dev/orchard-preview.mjs or use npm run dev:orchard.
-The private preview server allows only the four modules/documents and five images.
-No release manifest, saved progress or live campaign changes are needed.
+Choose The Fall & The Chase → 11. The Clockwork Orchard in the main game.
+The campaign uses stable ID 13. The Nursery keeps ID 12 and now follows it.
+The standalone HTML and tools/dev/orchard*.mjs are historical prototype material.
 
 ## Repeat on every candidate
 
 Run npm run review:orchard from the repository root with Chrome and Playwright
-available. Use CHROME_PATH and PLAYWRIGHT_PACKAGE to override the local defaults.
-The latter points at Playwright's package.json. The command tests the model, builds
-the offline file, then uses normal inputs on desktop 1× offline, 2× and emulated
-phone 1.5×. Inspect output/orchard, close and mobile. Each capture pauses the
-simulation and records the camera and state before resuming. Run npm test and
-the regular build and release check separately.
+available. Set CHROME_PATH and PLAYWRIGHT_PACKAGE (the latter points to package.json)
+as needed. The suite uses the shared engine, builds dist, generates an engine
+motion strip and plays the actual picker, arrival, exit and next chapter on
+desktop 1× and 2× plus emulated mobile 1.5×. Inspect output/orchard/campaign-*
+and the camera receipts. Verify all three heroes enter untransformed, walk
+back through the left edge, and leave in original form. Review missed scoops,
+late cuts, bell recovery and early cuts with the engine unit tests. Run npm
+test and npm run release:check separately.
+
+## Campaign art and control checks
+
+Rebuild with node tools/art/orchard.mjs. Only the four files in assets/orchard
+ship. The 836×470 plate uses prepareScenePixels. The 512² mill, 324×243 hero
+and 320×213 prop atlases have registered native crops drawn at two world
+units per sample. The climbing sequence has its own source pitch. Compare the
+wrist and boots on both sides of the Samurai's blade in the slash atlas.
+Check the wheel support, scoop trajectory, bell seating before ringing, weight
+clearance and the phone picker at the exit. Review the saved v3 evidence in
+config/art-reviews/assets/orchard. Refresh approvals after any changed art.
+
+## Critique sequence
 
 1. **Source and fit.** An independent art reviewer compares idea.png, the actual
    unscaled atlas and character crops in motion. Check material ramps, masks,
@@ -43,7 +57,7 @@ failed rounds, keep the prototype private and list blockers. A local playtest
 verdict does not grant shipping approval. Apply VISUAL-REVIEW-GATE.md including
 the v3 receipts before campaign integration.
 
-## Initial results
+## Historical prototype results
 
 - Round 1 failed. The upper scoop auto-collected the bell. A mid-stride pose
   persisted after walking on the ledge. Water missed the cups, the crossbar
@@ -58,7 +72,7 @@ the v3 receipts before campaign integration.
   at speed and per-asset release receipts remain outstanding. The automated
   route measures execution only. It cannot certify first-play enjoyment.
 
-## Art provenance and registration
+## Prototype art provenance and registration
 
 assets/concepts/orchard contains the generated images and their prompts.
 idea is the composition study. stage is the empty 1672×941 background.

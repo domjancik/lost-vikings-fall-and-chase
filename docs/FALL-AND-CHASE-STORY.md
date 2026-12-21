@@ -40,13 +40,15 @@ The creator is trying to recreate the games he loved. Each world should be beaut
 
 ## How Olaf changes jobs
 
-**Collect the assignments as objects. Choose the job from a small strip of counted skill icons.** This is the nod to Lemmings. The player assigns a job to a single controllable traveller. Normal movement and ladder use stay available to everyone.
+**Each job is an ordinary bag item.** Keep the four existing slots, HUD, shortcuts and touch targets. The tribute to Lemmings is in the little worker silhouettes, limited assignments and choice of when to use them. No separate skill bar or equip step.
 
-* **Find.** A little press stamps brass tiles with a moving silhouette of the job. Show the press performing the action once in miniature. Any hero can carry a stamped tile to Olaf using the existing bag and transfer controls. A packet of stairs means one staircase, not one brick.
-* **Load.** With Olaf selected, use the item button or Q to load a tile into his chapter's job strip. Free the bag slot immediately. The strip survives leaving and re-entering a field. Only a Lemming can spend an assignment. Direct chapter entry supplies the same starting equipment as campaign play.
-* **Choose.** With the Lemming active, show two or three relevant icons and remaining counts beside the portrait. Highlight the current job and show its name on Action. Tap an icon or press Alt Action to cycle available jobs. Selecting costs nothing. Leave the regular bag shortcuts alone. In the Orchard, start with Dig selected and keep the existing three strikes. In the Nursery, preserve direct Build and Block controls. Teach selection in chapter 13.
-* **Commit.** Preview the first step, cut or landing at Olaf's position. Action starts the selected job. Debit it only when the first brick lands, material breaks, a block engages or a chute opens. Invalid attempts keep the count. Hold Action through a deliberate arming animation for Bomber. Releasing early cancels for free.
-* **Recover.** A job finishes at its natural limit. Let the player release a blocker. If the last assignment strands someone, reset the local puzzle, including terrain, travellers and counts, at the press. Offer the same reset from the pause menu if the press is out of reach. Never require a chapter restart. Show spent tiles returning to the press.
+* **Find.** A press stamps brass tiles and demonstrates each job in miniature. Any Viking can carry a tile and give it to Olaf through the usual bag transfer when nearby. Tiles survive a change of form. Only the Lemming can use one.
+* **Choose.** With Olaf active, press 3 again or tap his portrait to cycle slots. The bracket keys also cycle. Open the bag with I or BAG to inspect, select or transfer a tile. Keep Action, Alt Action, Use and ladder controls unchanged.
+* **Use.** Press Q or tap the existing item button to perform the selected job directly. The bag's Use button takes the same path. Consume the tile only when the first brick lands, material breaks, a block engages or a chute opens. Invalid attempts cost nothing. For Bomber, the first use previews the blast and the second confirms it. Switching slots, heroes or forms cancels the preview. The five-count starts on confirmation.
+* **Budget.** Introduce one Builder and one Digger in chapter 13, leaving two slots for other objects. Start with one assignment per tile. If later puzzles need repeated uses, stack identical jobs in one slot with a small count and preserve it on transfer, drop and recovery. Never require six job types at once.
+* **Continuity.** Keep the Orchard's three Dig strikes and the Nursery's direct Build and Block controls. Direct chapter entry supplies the same starting items as campaign play.
+
+* **Recover.** A job finishes at its natural limit. Let the player release a blocker. If the last assignment strands someone, reset the local puzzle, including terrain, travellers and item locations, at the press. Offer the same reset from the pause menu if the press is out of reach. Never require a chapter restart. Show spent tiles returning to the press.
 
 | Job | What one assignment buys | Readable cue |
 | --- | --- | --- |

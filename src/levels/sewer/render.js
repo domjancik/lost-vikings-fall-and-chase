@@ -41,7 +41,7 @@ export function drawSewerWorld(c,s,camera,view){const g=s.machine,contacts=[],li
  for(let x=80;x<3300;x+=620){pipe(c,x,440,760);c.save();c.filter='brightness(.6)';cell(c,environment,10,x+80,640);c.restore();contacts.push({kind:'rear-fixture',pipeX:x,top:440,base:760,grilleX:x+80,grilleY:640,attachment:'rear-masonry',collision:false});}
  for(const roof of s.level.layout.solids){wall(c,roof.x,300,roof.w,roof.y+roof.h-300);c.save();c.beginPath();c.rect(roof.x,roof.y+roof.h-30,roof.w,30);c.clip();for(let xx=roof.x;xx<roof.x+roof.w;xx+=120)crop(c,environment,194,2,60,15,xx,roof.y+roof.h-30);c.restore();contacts.push({kind:'ceiling',...roof,bottom:roof.y+roof.h});}
  // Broken tavern edges retain the actual opening100..380; warm source above.
- cell(c,environment,8,-28,438);cell(c,environment,9,380,438);item(c,0,230,390);const openingLight=lights.find(l=>l.tavern);if(openingLight)flame(c,openingLight.x,openingLight.y-12,s.time);contacts.push({kind:'entry',opening:[100,380],top:390,land:760,fall:s.heroes.map(h=>({id:h.id,y:h.y,ground:h.ground}))});
+ cell(c,environment,8,-28,438);cell(c,environment,9,380,322);item(c,0,230,390);const openingLight=lights.find(l=>l.tavern);if(openingLight)flame(c,openingLight.x,openingLight.y-12,s.time);contacts.push({kind:'entry',opening:[100,380],top:390,land:760,fall:s.heroes.map(h=>({id:h.id,y:h.y,ground:h.ground}))});
  floor(c,0,760,2700,120);floor(c,2700,800,160,80);
  for(const p of s.level.platforms){floor(c,p.x,p.y,p.w,24);for(const x of [p.x+20,p.x+p.w-20])pipe(c,x,p.y+24,760);contacts.push({kind:'service-platform',...p,base:760});}
  const landingY=760-SEWER_LANDING_TRAVEL*g.rope.pose;
@@ -66,7 +66,18 @@ export function drawSewerWorld(c,s,camera,view){const g=s.machine,contacts=[],li
  crop(c,grounded,96,0,96,72,424,628);contacts.push({kind:'oil-supply',x:520,sole:760,sourceSole:66});
  for(const a of g.lamps){crop(c,props,148,129,22,8,a.x-22,a.y+42);item(c,0,a.x,a.y+12);item(c,1,a.x,a.y+60);pipe(c,a.x,a.y+12,a.y+30);const light=lights.find(l=>l.id===a.id);flame(c,light?.x??a.x,light?.y??a.y,s.time,a.lit);if(a.oil&&a.fill<1)for(let n=0;n<4;n++){c.fillStyle='#d5ab64';c.fillRect(q(a.x+14),q(a.y+24+(s.time*40+n*5)%28),2,4);}contacts.push({kind:'wick',...a,reservoirBottom:a.y+60,mount:'rear-masonry-bracket'});}
  for(const h of g.hooks){crop(c,environment,146,68,12,8,h.x-12,h.y-44);c.fillStyle='#8b7960';c.fillRect(q(h.x)-2,q(h.y-30),4,22);contacts.push({kind:'lamp-hook',...h,occupied:g.lamp.hookId===h.id});}
- for(const a of s.items){const n={inspectionLamp:0,lampOil:1,bullseyeLens:2}[a.type];if(n!==undefined&&(n!==0||!g.lamp.lit))item(c,n,a.x,a.y+44);}
+ for(const a of s.items){
+  const n={inspectionLamp:0,lampOil:1,bullseyeLens:2}[a.type];
+  if(n!==undefined&&(n!==0||!g.lamp.lit))item(c,n,a.x,a.y+44);
+  if(n===2&&a.id==='sewer-lens'){
+   const pulse=(s.time-g.globe.lensAt)%2.6;
+   if(pulse<.42){
+    const x=q(a.x-6+pulse*24),y=q(a.y+28-pulse*10);
+    const r=q(Math.sin(pulse*Math.PI/.42)*5);
+    c.fillStyle='#dcfffb';c.fillRect(x-r,y,2*r+2,2);c.fillRect(x,y-r,2,2*r+2);
+   }
+  }
+ }
  for(const l of lights.filter(a=>a.portable&&!a.spill)){item(c,0,l.housingX,l.housingY+12);flame(c,l.x,l.y,s.time);if(g.lamp.lens){c.fillStyle='#a4c9cd';c.fillRect(q(l.housingX+l.face*10),q(l.housingY-6),4,6);}}
  for(const e of g.lurkers){if(!e.hp){contacts.push(deadLurker(c,e,s.time));continue;}const gait=drawLurkerWalk(c,props,e);contacts.push({kind:'lurker',id:e.id,x:e.x,sole:e.y,phase:e.phase,warning:e.warning,gait});}
  // Moisture has no self-light: it only becomes visible inside real lamp pools.
@@ -90,6 +101,21 @@ export function drawSewerDarkness(c,s,camera,view){if(s.level.mechanic!=='sewer'
  const lights=sewerLights(s),walls=sewerOccluders(s);let visible=0;
  for(const l of lights){if(l.x+l.radius<camera.x||l.x-l.radius>camera.x+view.width||l.y+l.radius<camera.y||l.y-l.radius>camera.y+view.height)continue;visible++;const points=visibilityPolygon(l,walls);g.save();g.beginPath();points.forEach((p,n)=>n?g.lineTo(q(p.x),q(p.y)):g.moveTo(q(p.x),q(p.y)));g.closePath();g.clip();if(l.focused){g.beginPath();sewerLightCone(l).forEach((p,n)=>n?g.lineTo(q(p.x),q(p.y)):g.moveTo(q(p.x),q(p.y)));g.closePath();g.clip();}const gradient=g.createRadialGradient(l.x,l.y,0,l.x,l.y,l.radius);gradient.addColorStop(0,'rgba(0,0,0,'+(l.intensity??1)+')');gradient.addColorStop(.44,'rgba(0,0,0,'+(l.intensity??1)+')');gradient.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gradient;g.fillRect(l.x-l.radius,l.y-l.radius,l.radius*2,l.radius*2);g.restore();}
  g.globalCompositeOperation='source-over';c.imageSmoothingEnabled=false;c.drawImage(mask,q(camera.x),q(camera.y),width*2,height*2);
+ // Catch the Orb's light on the underside without bleeding into the roof.
+ const source=lights.find(l=>l.id==='creation');
+ if(source){
+  const roof=s.level.layout.solids.find(a=>a.roost),bottom=roof.y+roof.h;
+  if(source.y-bottom<source.radius){
+   c.save();
+   for(let dx=0;dx<roof.w;dx+=8){
+    const d=Math.hypot(roof.x+dx+4-source.x,bottom-source.y);
+    if(d>=source.radius)continue;
+    c.globalAlpha=Math.min(.94,1.7*(1-d/source.radius))*source.intensity;
+    crop(c,environment,194+dx%120/2,2,4,15,roof.x+dx,bottom-30);
+   }
+   c.restore();
+  }
+ }
  // Front surfaces receive lamp light while their physical volumes still cast shadows.
  // Redraw the retained native iron art, bounded to the actual moving leaf.
  for(const leaf of sewerOccluders(s).filter(a=>a.kind==='shutter')){

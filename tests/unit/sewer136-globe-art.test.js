@@ -11,3 +11,45 @@ test('full stride preserves rigid segment lengths instead of stretching to wide 
 test('airborne deployed feet remain attached below the hopping globe with rigid links',()=>{for(const y of [678,700,716,736])for(const extension of [.01,.2,.6,1]){const g={...globe(0),phase:'hop',y,legs:extension};for(const leg of sewerGlobeRig(g)){assert.ok(leg.foot.y<=y+44);assert.ok(Math.abs(Math.hypot(leg.knee.x-leg.hip.x,leg.knee.y-leg.hip.y)-16)<.01);assert.ok(Math.abs(Math.hypot(leg.ankle.x-leg.knee.x,leg.ankle.y-leg.knee.y)-18)<.01);}}});
 
 test('fore and aft knees hinge out from the chassis rather than crossing under its center',()=>{for(let distance=0;distance<24;distance+=.5){const legs=sewerGlobeRig(globe(distance));for(const id of [0,3])assert.ok(legs[id].knee.x<legs[id].hip.x);for(const id of [2,5])assert.ok(legs[id].knee.x>legs[id].hip.x);}});
+
+test('the roof grip and inverted steps stay planted through fabrication',async()=>{
+ const {createState,step}=await import('../../src/core/engine.js');
+ const {fabrication}=await import('../../src/levels/sewer/globe.js');
+ for(const hz of [60,120]){
+  const s=createState(10,'cycle'),g=s.machine.globe;
+  const roof=s.level.layout.solids.find(a=>a.roost),surface=roof.y+roof.h;
+  let last,holds=0,strides=0,lowerRim;
+  const seen=new Set();
+  for(let i=0;i<10*hz;i++){
+   step(s,{},1/hz);
+   seen.add(g.phase);
+   if(!['make','escape'].includes(g.phase))continue;
+   const legs=sewerGlobeRig(g);
+   for(const leg of legs){
+    assert.ok(leg.foot.x>=roof.x&&leg.foot.x<=roof.x+roof.w);
+    assert.ok(leg.foot.y>=surface-1e-5);
+    if(g.phase==='make'||leg.stance){
+     assert.ok(Math.abs(leg.foot.y-surface)<1e-5);
+     if(last?.[leg.id].stance&&leg.stance){
+      assert.ok(Math.abs(last[leg.id].foot.x-leg.foot.x)<.01);
+      if(g.phase==='escape')strides++;
+     }
+    }
+   }
+   last=legs;
+   const p=fabrication(g);
+   if(p&&!p.flight){
+    lowerRim=g.y+24;holds++;assert.equal(p.x,g.x);assert.equal(p.bottom,g.y+16);
+   }
+  }
+  assert.ok(holds>hz*2&&strides>hz);
+  const erik=s.heroes[0];erik.x=450;
+  let head=Infinity;
+  for(let i=0;i<hz;i++){
+   step(s,{jump:i===0},1/hz);
+   head=Math.min(head,erik.y-28);
+  }
+  assert.ok(head<600&&head>lowerRim,'Erik jumps but cannot touch the Orb');
+  for(const phase of ['vault','make','escape','detach','gone'])assert.ok(seen.has(phase),phase);
+ }
+});

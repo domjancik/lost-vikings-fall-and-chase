@@ -19,6 +19,8 @@ The decorative story layer failed in context. Staged views established visibilit
 
 ## Sewer fabrication revision
 
-Source gate accepted. The existing 20×22 glass shell, 16×16 brass joint cells and 32×32 inventory cells stay on their original grid. No new lamp art is used. Each item is revealed with a moving clip and a small refractive band.
+Source gate accepted. The existing 20×22 glass shell and 16×16 leg parts stay on the native grid. The internal lamp, oil can and lens use dedicated 7×11, 10×7 and 8×8 pixel designs. The original 32×32 inventory cells emerge through the lower aperture. The ceiling underside at y=430 is shared by the art, collision, shadow and six feet.
 
-Runtime gate accepted after moving the work away from the oil reservoir. Run `node tests/browser/sewer-fabrication.mjs 1`, repeat with `2` and `1.5 --phone`. Check the unfolding arms against masonry, three separate assembly events and the settled items. The full simulation route waits for control to return before collecting all three items and using the lens. It clears at 60 and 120 Hz.
+Compare baseline 53757b3 and the ceiling revision with `node tests/browser/sewer-fabrication.mjs 1`, repeated at 2 and 1.5 --phone. Add --baseline for the old sequence. Evidence goes to output/fabrication/A* and B*. Compare the leap, moving assembly edge, filled glass, drops, inverted walk, detachment and settled pickups.
+
+Independent scene review by scene_read. The first read identified an overhead courier dropping three supplies. The original ground-level shot obscured the jug. The first ceiling pass left it ambiguous whether the creature carried or made them. After brightening the moving work edge, the reviewer identified the glow, distinct objects forming inside and the glass emptying. The four stages read best at desktop scale. The lamp and oil can are clearest after release on mobile. Runtime and scene accepted. The sewer route, actual jump clearance and planted feet are checked at 60 and 120 Hz.

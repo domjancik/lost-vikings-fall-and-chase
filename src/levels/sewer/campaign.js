@@ -9,7 +9,7 @@ import {SEWER_OUTLET,sewerOutletJourney,sewerOutletTouches} from './outlet.js?v=
 import {stepSewerLurkers,lurkerBounds} from './lurkers.js?v=sewer149';
 const approach=(a,b,d)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),d);
 const floor=(x,y,w)=>({x,y,w});
-const layout={floorY:760,entry:{x:110,y:390,w:270},solids:[{x:0,y:530,w:100,h:50},{x:380,y:530,w:440,h:50},{x:820,y:400,w:360,h:40},{x:1180,y:530,w:570,h:50},{x:1750,y:400,w:450,h:40},{x:2200,y:530,w:1100,h:50}],platforms:[floor(900,640,240),floor(1800,640,190)],ceilingY:580};
+const layout={floorY:760,entry:{x:110,y:390,w:270},solids:[{x:0,y:530,w:100,h:50},{x:380,y:380,w:240,h:50,roost:true},{x:620,y:530,w:200,h:50},{x:820,y:400,w:360,h:40},{x:1180,y:530,w:570,h:50},{x:1750,y:400,w:450,h:40},{x:2200,y:530,w:1100,h:50}],platforms:[floor(900,640,240),floor(1800,640,190)],ceilingY:580};
 export const sewerLevel={name:'THE LAST LAMPLIGHTER',subtitle:'Something has learned the paths between the lamps.',mechanic:'sewer',worldWidth:3300,worldTop:300,worldBottom:1100,deathY:1180,floors:[floor(0,760,3300)],platforms:layout.platforms,ladders:[],exit:{x:3200,y:960,w:120},layout,story:['The tavern floor gives way. Below its cellars, the service lamps have gone out.','The old outlet still feeds a regulator deeper in the dark.'],hint:'Carry the inspection lamp, oil the refuge wick, fit the lens to reach across the inspection chamber. Olaf can shield the pipe spray and the dark rear approach. Erik reaches the upper valve and hatch; an exposed rope supports the outlet shutter.'};
 // Environment cell13: left-facing opening center(11,26), inner y17..36.
 // Register the actual mouth to the jet, not the transparent cell boundary.

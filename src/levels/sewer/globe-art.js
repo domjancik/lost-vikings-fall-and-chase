@@ -1,4 +1,4 @@
-import {fabrication,orbGlow} from './globe.js';
+import {fabrication} from './globe.js';
 import {loadImage} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {orbitRaster} from '../orbit/raster.js';
@@ -111,7 +111,7 @@ function maker(c,g,p,item){
 }
 export function drawSewerGlobe(c,s,item){
  const g=s.machine.globe;if(!g||g.phase==='gone')return null;
- c.save();c.imageSmoothingEnabled=false;c.globalAlpha*=orbGlow(g);
+ c.save();c.imageSmoothingEnabled=false;
  c.save();
  if(g.flip){c.translate(q(g.x),q(g.y));c.rotate(Math.PI*g.flip);c.translate(-q(g.x),-q(g.y));}
  const legs=localRig(g);if(g.legs>.01)for(const leg of legs.filter(a=>!a.near))drawLeg(c,leg);

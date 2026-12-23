@@ -1,0 +1,125 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "17600353690024fa75b2dadb87726a37657887e9e320f0de2dadbb4799cfa06a",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/nightshift/horizon.png",
+    "sha256": "155737c9c1a37f9afe20e5f1bea0f57b131e323847bf4c945dc0ed793c1e959f"
+  },
+  "prompt": {
+    "path": "assets/concepts/nightshift/horizon.txt",
+    "sha256": "81abc2425227f4489cfd9f8f2718a93e545601312479d8d9c114226cbbf89204"
+  },
+  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. The open roof reveals lake, longboat and aurora in separate bands above the pressure gallery.",
+  "artReviewer": "blind",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Raw and native sheets checked separately. The open roof reveals lake, longboat and aurora in separate bands above the pressure gallery."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. The open roof reveals lake, longboat and aurora in separate bands above the pressure gallery."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "The open roof reveals lake, longboat and aurora in separate bands above the pressure gallery."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 1066,
+        "y": 0,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/1-roof.png",
+        "sha256": "9179fc1b9cfc1fdc580d7ae1d6a74f417132a1f0fe440375392ac3f02bd567cf"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/sky.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1198,
+        "y": 42,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/1.5-roof.png",
+        "sha256": "45810a2056fe0a993a769715a76716eeb63dc63d5aad3dce200b885e035a202d"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/sky.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1416,
+        "y": 116,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/2-roof.png",
+        "sha256": "2d475d18eb1b70aa6da1f73f1bc76b7cff3e3cbb9a80eb54a1ee76323707ae54"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/sky.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

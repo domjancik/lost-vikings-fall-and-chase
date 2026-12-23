@@ -6,9 +6,9 @@ export function createSoundEvents(){let previous=null,state=null,lastStep=[0,0,0
  const current={mechanisms:mechanismSnapshot(s),time:s.time,heroes,g,shots:s.shots.map(p=>({ref:p,kind:p.kind})),bombs:s.bombs.length,blast:s.blast?.time,impact:s.impact?.time,fuse:s.fuse,power:s.power,turret:s.turret,crate:s.crate,failed:s.failed,won:s.won,feedback:s.feedback?.sequence};
  if(state!==s){state=s;previous=current;lastStep=[s.time,s.time,s.time];lastFuse=lastMachine=lastAmbient=s.time;return [];}
  const events=[],add=(name,x=s.heroes[s.active].x,id=s.active)=>events.push({name,x,id}),p=previous;
- if(s.level.mechanic==='suncrane'){
+ if(['suncrane','nightshift'].includes(s.level.mechanic)){
   if(g.sound&&g.sound!==p.g.sound)add(({lever:'lift',clang:'bash',cut:'chain',gate:'chain',power:'portal'})[g.sound.name]||g.sound.name,g.sound.x);
-  if(Math.floor(g.x/116)!==Math.floor(p.g.x/116))add('chain',g.x);
+  if(Number.isFinite(g.x)&&Math.floor(g.x/116)!==Math.floor(p.g.x/116))add('chain',g.x);
   for(const h of heroes)if(h.form!==p.heroes[h.id].form)add('reflect',h.x,h.id);
  }
  if(s.level.mechanic==='observatory'){

@@ -1,3 +1,5 @@
+import {nightHero,sparkPortrait} from '../levels/nightshift/render.js';
+import {forms as nightForms} from '../levels/nightshift/campaign.js';
 import {sunHero,sunPortrait} from '../levels/suncrane/render.js';
 import {forms as sunForms} from '../levels/suncrane/campaign.js';
 import {vectorHero,vectorPortrait} from '../levels/observatory/render.js';
@@ -96,6 +98,7 @@ setHeroSkin(selectedSkin);
 function syncHeroArt(){for(const h of s.heroes){h.lookDirection=s.level.mechanic==='alehall'&&s.machine.phase==='inspect'&&Math.abs(h.vx)<5?1:h.id===s.active&&!(s.level.mechanic==="orbit"&&s.machine.operator===s.active)?cameraLookDirection(s,{up:controls.has("up"),down:controls.has("down")},paused):0;syncShieldArtPose(h,selectedSkin,animationFor(h));}}
 syncHeroArt();
 function hero(g,h,x,y,scale=1){
+ if(scale===1&&s.level.mechanic==='nightshift')return nightHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,1));
  if(scale===1&&s.level.mechanic==='suncrane')return sunHero(g,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,1));
  if(scale===1&&s.level.mechanic==='observatory')return vectorHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,1));
  if(scale===1&&s.level.mechanic==='echo')return echoHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,scale));
@@ -108,12 +111,14 @@ function paintPortraits(){for(let i=0;i<3;i++){const portrait=document.querySele
  const w=wire?portrait.clientWidth||24:64,h=wire?portrait.clientHeight||26:64;
  if(portrait.width!==w||portrait.height!==h){portrait.width=w;portrait.height=h}
  const g=portrait.getContext('2d');g.clearRect(0,0,w,h);g.imageSmoothingEnabled=false;
- const alternate=['orchard','echo','observatory','suncrane'].includes(s.level.mechanic)&&s.heroes[i].form===i;
+ const alternate=['orchard','echo','observatory','suncrane','nightshift'].includes(s.level.mechanic)&&s.heroes[i].form===i;
  const card=document.querySelector('[data-hero="'+i+'"]');
- const name=alternate?(s.level.mechanic==='observatory'?starNames:s.level.mechanic==='suncrane'?['SONIC','SAMURAI','LEMMING']:echoNames[s.level.echo]||['DIZZY','SAMURAI','LEMMING'])[i]:['ERIK','BALEOG','OLAF'][i];
+ const energy=s.level.mechanic==='nightshift'&&i===2&&s.machine.spark;
+ const name=energy?'SPARK':alternate?(s.level.mechanic==='observatory'?starNames:s.level.mechanic==='suncrane'?['SONIC','SAMURAI','LEMMING']:echoNames[s.level.echo]||['DIZZY','SAMURAI','LEMMING'])[i]:['ERIK','BALEOG','OLAF'][i];
  card.querySelector('.hero-name').lastChild.nodeValue=name;
  card.setAttribute('aria-label','Select '+name);
  if(alternate&&s.level.mechanic==='suncrane'&&i===0){sunPortrait(g);continue}
+ if(energy){sparkPortrait(g);continue}
  if(wire){vectorPortrait(g,i);continue}
  if(alternate&&s.level.mechanic==='echo'&&echoPortrait(g,s,i))continue;
  if(alternate&&orchardPortrait(g,i))continue;
@@ -168,13 +173,15 @@ function draw(){
   actor.x=x;actor.y=y;
  }
  canvas.dataset.camera=JSON.stringify({x:camera,y:vertical,width:viewWidth,height:sceneHeight,zoom,look});ctx.clearRect(0,0,canvas.width,sceneHeight);ctx.save();ctx.translate(-camera,-vertical);canvas.dataset.heroArt=JSON.stringify({ready:!!heroesReady(),release:63});canvas.dataset.campaign=campaign;canvas.dataset.paused=String(paused);canvas.dataset.simTime=String(s.time);canvas.dataset.enemies=JSON.stringify(s.enemies||[]);canvas.dataset.activeHero=String(s.active);canvas.dataset.won=String(s.won);canvas.dataset.failed=String(s.failed);canvas.dataset.items=JSON.stringify(s.items);canvas.dataset.bombs=JSON.stringify(s.bombs);canvas.dataset.round=String(s.round);canvas.dataset.speed=String(Math.round(s.heroes[s.active].vx));canvas.dataset.pose=animationFor(s.heroes[s.active]).pose;canvas.dataset.frame=String(animationFor(s.heroes[s.active]).frame);canvas.dataset.heroes=JSON.stringify(s.heroes.map(h=>({id:h.id,form:h.form,skin:h.skin,shieldArtPose:h.shieldArtPose,rotation:h.rotation,magnet:h.magnet,magnetSole:h.magnetSole,magV:h.magV,boots:h.boots,x:h.x,y:h.y,vx:h.vx,vy:h.vy,ground:h.ground,hp:h.hp,dead:!!h.dead,inventory:h.inventory,itemSlot:h.itemSlot,shieldUp:h.shieldUp,shield:h.shield,face:h.face,support:h.support,climbing:!!h.climbing,air:h.air,underwater:h.underwater,inAirPocket:h.inAirPocket,swimming:h.swimming,swimDistance:h.swimDistance,waterFloat:h.waterFloat,sweptAway:!!h.sweptAway})));canvas.dataset.puzzle=JSON.stringify({crate:s.crate,fuse:s.fuse,key:s.key,power:s.power,latch:s.latch,bridge:s.bridge,relay:s.relay,runeA:s.runeA,runeB:s.runeB,altar:s.altar,turret:s.turret,machine:s.machine});
- const faces=['orchard','echo','observatory','suncrane'].includes(s.level.mechanic)?s.round+':'+s.heroes.map(h=>h.form).join(','):'';
+ const faces=['orchard','echo','observatory','suncrane','nightshift'].includes(s.level.mechanic)?s.round+':'+s.heroes.map(h=>h.form).join(','):'';
+ if(s.level.mechanic==='nightshift'&&s.machine.spark)document.querySelector('#portrait2').style.opacity=String(.55+.4*Math.sin(s.time*8));
+ else if(faces!==orchardFaces)document.querySelector('#portrait2').style.opacity='';
  if(faces!==orchardFaces){orchardFaces=faces;paintPortraits()}
  document.body.classList.toggle('orchard-exit',!!faces&&focus.x>1270);
  const scene=drawScene(ctx,s,{x:camera,y:vertical},viewport,campaignFamily(campaign)==='cycle'?text:worldText);for(const key of ['cycleArt','storyBackground','parallax','backgroundEffects','background']){if(scene[key])canvas.dataset[key]=JSON.stringify(scene[key]);else delete canvas.dataset[key];}
  canvas.dataset.plunger=campaign==='arcade'&&s.round===2?JSON.stringify(plungerPose(s)):'';canvas.dataset.forgeMaterial=campaign==='arcade'&&s.round===5?JSON.stringify(forgeMaterialPose(s)):'';canvas.dataset.environment=JSON.stringify(environmentPose(s));canvas.dataset.animations=JSON.stringify(s.heroes.map(h=>({id:h.id,...animationFor(h)})));canvas.dataset.impact=JSON.stringify(s.impact||null);canvas.dataset.shots=JSON.stringify(s.shots.map(p=>({...projectilePose(p,renderAlpha),kind:p.kind,enemy:!!p.enemy})));for(const p of s.shots)if(p.kind!=='hall-cup'&&(s.level.mechanic!=='momentum'||p.kind!=='fire'))drawProjectile(ctx,p,renderAlpha,s.time);
 
- const shadows=s.heroes.map(h=>arrival&&arrival.method.kind!=='fall'||h.sweptAway||(s.level.mechanic==='sewer'&&s.machine.captured[h.id])?null:groundShadow(s,{x:(h.prevX??h.x)+(h.x-(h.prevX??h.x))*renderAlpha,y:(h.prevY??h.y)+(h.y-(h.prevY??h.y))*renderAlpha},platforms));canvas.dataset.shadows=JSON.stringify(shadows);
+ const shadows=s.heroes.map(h=>h.form===3&&s.level.mechanic==='nightshift'||arrival&&arrival.method.kind!=='fall'||h.sweptAway||(s.level.mechanic==='sewer'&&s.machine.captured[h.id])?null:groundShadow(s,{x:(h.prevX??h.x)+(h.x-(h.prevX??h.x))*renderAlpha,y:(h.prevY??h.y)+(h.y-(h.prevY??h.y))*renderAlpha},platforms));canvas.dataset.shadows=JSON.stringify(shadows);
  for(const shadow of shadows){if(!shadow)continue;ctx.fillStyle=`rgba(6,10,17,${shadow.opacity})`;ctx.beginPath();ctx.ellipse(snapPixel(shadow.x),snapPixel(shadow.y-1),snapPixel(shadow.radius),4,0,0,Math.PI*2);ctx.fill();}
  const attraction=drawMagneticAttraction(ctx,s);if(attraction)canvas.dataset.magneticAttraction=JSON.stringify(attraction);else delete canvas.dataset.magneticAttraction;
  for(const h of heroDrawOrder(painted.heroes)){if(h.sweptAway||arrival&&arrival.method.kind!=='fall'||s.won&&completion&&s.level.mechanic!=='alehall')continue;ctx.save();if(h.dead){ctx.translate(snapPixel(h.x),snapPixel(h.y+44));ctx.rotate(-Math.PI/2);hero(ctx,h,-22,-22);text('FALLEN',h.x,h.y-25,'#ff8d7f',12);}else{if(h.transferred)ctx.globalAlpha=.3;else if(h.hurt>0&&Math.floor(s.time*16)%2)ctx.globalAlpha=.4;hero(ctx,h,h.x,h.y);}ctx.restore();}
@@ -182,11 +189,11 @@ function draw(){
  const magneticOptics=scene.cycleArt?.magneticOptics;if(magneticOptics)canvas.dataset.magneticOptics=JSON.stringify(magneticOptics);else delete canvas.dataset.magneticOptics;
  const sewerDarkness=drawSewerDarkness(ctx,s,{x:camera,y:vertical},viewport);if(sewerDarkness)canvas.dataset.sewerDarkness=JSON.stringify(sewerDarkness);else delete canvas.dataset.sewerDarkness;
  const travel=arrival||completion?.phase==='exit'&&completion;if(travel){const anchor={x:(travel.anchor.x-camera)/2,y:(travel.anchor.y-vertical)/2};canvas.dataset.transitionOptics=JSON.stringify(drawTransitionWarp(ctx,surface,travel.method,travel.phase,travel.elapsed,anchor));}else delete canvas.dataset.transitionOptics;
+ if(!cinematic)drawHeroFeedback(painted,box,text);
  const reveal=!cinematic&&!travel&&s.campaign==='cycle'&&s.machine?.reveal&&
   drawMechanismInset(ctx,s,{x:camera,y:vertical},viewport,drawRemoteRoom,followMechanism,clockworkView(s,viewport).split);
  if(reveal)canvas.dataset.mechanismInset=reveal;
  else delete canvas.dataset.mechanismInset;
- if(!cinematic)drawHeroFeedback(painted,box,text);
 
  canvas.dataset.worldResources=JSON.stringify(cinematic?[]:drawWorldResources(ctx,painted,text,viewport.uiScale));
  if(travel)labelQueue=[];
@@ -272,7 +279,7 @@ function advanceLevelTransitions(dt){
  if(arrival){if(!paused){arrival.elapsed+=dt;if(arrival.elapsed>=ENTRY_DURATION){arrival=null;transit.hidden=true;document.body.classList.remove('level-arrival');controls.clear();accumulator=0;canvas.dataset.transition='idle';delete canvas.dataset.transitionDetail;}}}
  else if(completion?.phase==='exit'){completion.elapsed+=dt;if(s.level.mechanic==='alehall')alehallStep(s,{},dt);}
 }
-let actionLabelMode=null;function updateActionLabels(){const actor=s.heroes[s.active];let form=(s.level.mechanic==='observatory'?starForms:s.level.mechanic==='suncrane'?sunForms:s.level.mechanic==='echo'?echoForms[s.level.echo]:s.level.mechanic==='orchard'?orchardForms:forms)[actor.form];if(form&&actor.hanging)form=[actor.hanging.ring?'HOLD':'↑ CLIMB','DROP'];else if(form&&actor.crouch)form=['SPIN','BRAKE'];const mode=form?form.join("/"):s.level.mechanic==="orbit"&&s.machine.operator===s.active?"hook":String(s.active);if(mode===actionLabelMode)return;actionLabelMode=mode;if(form){
+let actionLabelMode=null;function updateActionLabels(){const actor=s.heroes[s.active];let form=(s.level.mechanic==='observatory'?starForms:s.level.mechanic==='suncrane'?sunForms:s.level.mechanic==='nightshift'?nightForms:s.level.mechanic==='echo'?echoForms[s.level.echo]:s.level.mechanic==='orchard'?orchardForms:forms)[actor.form];if(form&&actor.hanging)form=[actor.hanging.ring?'HOLD':'↑ CLIMB','DROP'];else if(form&&actor.crouch)form=['SPIN','BRAKE'];const mode=form?form.join("/"):s.level.mechanic==="orbit"&&s.machine.operator===s.active?"hook":String(s.active);if(mode===actionLabelMode)return;actionLabelMode=mode;if(form){
  document.querySelector('[data-key=primary]').innerHTML='ACTION<small>'+form[0]+' · SPACE/F</small>';
  document.querySelector('[data-key=secondary]').innerHTML='ALT<small>'+form[1]+' · D</small>';
 }else if(s.level.mechanic==="orbit"&&s.machine.operator===s.active){document.querySelector("[data-key=primary]").innerHTML="ACTION<small>CLAMP · SPACE/F</small>";document.querySelector("[data-key=secondary]").innerHTML="ALT<small>RELEASE · D</small>";}else{document.querySelector("[data-key=primary]").innerHTML="ACTION<small>"+["JUMP","SWORD","SHIELD ↑"][s.active]+" · SPACE/F</small>";document.querySelector("[data-key=secondary]").innerHTML="ALT<small>"+["BASH","BOW","SHIELD →"][s.active]+" · D</small>";}}

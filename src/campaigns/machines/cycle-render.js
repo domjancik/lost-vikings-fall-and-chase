@@ -1,3 +1,4 @@
+import {drawNight} from '../../levels/nightshift/render.js';
 import {drawSun} from '../../levels/suncrane/render.js';
 import {drawObservatory} from '../../levels/observatory/render.js';
 import {drawEcho} from '../../levels/echo/render.js';
@@ -31,6 +32,7 @@ const scene=load('scene'),ladder=loadImage('assets/platform56/ladder.png'),carri
 
 const fixed=createNativeSceneCache({width:2800,height:1200,limit:4});
 export function drawCycleWorld(ctx,s,camera,viewport,text=()=>{}){
+ if(s.level.mechanic==='nightshift')return drawNight(ctx,s,camera,viewport,text);
  if(s.level.mechanic==='suncrane')return drawSun(ctx,s,camera,viewport,text);
  if(s.level.mechanic==='observatory')return drawObservatory(ctx,s,camera,viewport);
  if(s.level.mechanic==='echo')return drawEcho(ctx,s,camera,viewport,text);

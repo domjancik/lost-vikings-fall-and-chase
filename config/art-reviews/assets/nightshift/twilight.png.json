@@ -1,0 +1,125 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "38bd37d9fcd5deb2f312a139631cb13bc51b4c09a64cba4e802821b619db22e3",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/nightshift/horizon.png",
+    "sha256": "155737c9c1a37f9afe20e5f1bea0f57b131e323847bf4c945dc0ed793c1e959f"
+  },
+  "prompt": {
+    "path": "assets/concepts/nightshift/horizon.txt",
+    "sha256": "81abc2425227f4489cfd9f8f2718a93e545601312479d8d9c114226cbbf89204"
+  },
+  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. The transformation field darkens the scene behind the discarded model houses while preserving the horizon perspective.",
+  "artReviewer": "blind",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Raw and native sheets checked separately. The transformation field darkens the scene behind the discarded model houses while preserving the horizon perspective."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. The transformation field darkens the scene behind the discarded model houses while preserving the horizon perspective."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "The transformation field darkens the scene behind the discarded model houses while preserving the horizon perspective."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 134,
+        "y": 660,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/1-preview.png",
+        "sha256": "d4c3cbd864c3b191fc856c9c94f51baab7a8782ed4d860c15bfd5c201ed0f4ee"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/twilight.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 266,
+        "y": 922,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/1.5-preview.png",
+        "sha256": "918b01c2fcbc485611db445addae63f203cfe786256bd6fce30d05bde7b2c496"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/twilight.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 484,
+        "y": 1052,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/2-preview.png",
+        "sha256": "f253ad66e0cd1aba87e21207f689e6707cbcf4c22f29399bf56a10f30bcd24cd"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/twilight.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

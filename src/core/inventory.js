@@ -1,4 +1,5 @@
 export const itemTypes={
+ jobBomber:{name:'Bomber',description:'At the cracked conductor, preview with Item and confirm with Item again.',icon:10},
  jobBuild:{name:'Builder',description:'Start a staircase at the broken tread.',icon:21},
  jobDig:{name:'Digger',description:'Stand on cracked clay to dig.',icon:22},
  jobFloat:{name:'Floater',description:'Open above the garden. Steer in the air.',icon:23},

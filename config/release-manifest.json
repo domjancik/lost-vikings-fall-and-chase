@@ -4,6 +4,8 @@
     "index.html"
   ],
   "modules": [
+    { "source": "src/levels/nightshift/campaign.js", "output": "nightshift-campaign.js" },
+    { "source": "src/levels/nightshift/render.js", "output": "nightshift-render.js" },
     { "source": "src/levels/suncrane/campaign.js", "output": "suncrane-campaign.js" },
     { "source": "src/levels/suncrane/render.js", "output": "suncrane-render.js" },
     { "source": "src/levels/observatory/campaign.js", "output": "observatory-campaign.js" },
@@ -776,6 +778,12 @@
     "assets/echo/distance.png",
     "assets/echo/arcades.png",
     "assets/suncrane/stone.png",
+    "assets/nightshift/fittings.png",
+    "assets/nightshift/sky.png",
+    "assets/nightshift/twilight.png",
+    "assets/nightshift/middle.png",
+    "assets/nightshift/hardware.png",
+    "assets/nightshift/workshop.png",
     "assets/suncrane/sky.png",
     "assets/suncrane/middle.png",
     "assets/suncrane/twilight.png",

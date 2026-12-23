@@ -1,0 +1,503 @@
+{
+  "reviewVersion": 3,
+  "kind": "sprite",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "558160792e1aee2934f18b5541780e766d3892ee1231b6dd286d3040cdf993a4",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/nightshift/fittings.png",
+    "sha256": "66ad55062b5dcf33c00ed9cff5fe7251a0c88ac782e76b81837789a47f8299a3"
+  },
+  "prompt": {
+    "path": "assets/concepts/nightshift/fittings.txt",
+    "sha256": "22603b91c794191166c8bf6713b0fdc891a7675a057c3df9130f0e522357fac9"
+  },
+  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. Round terminals, contrasting gold spark, compact target and pressure tread are distinct at native density.",
+  "artReviewer": "blind",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Raw and native sheets checked separately. Round terminals, contrasting gold spark, compact target and pressure tread are distinct at native density."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. Round terminals, contrasting gold spark, compact target and pressure tread are distinct at native density."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Round terminals, contrasting gold spark, compact target and pressure tread are distinct at native density."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 1262,
+        "y": 212,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/1-wait.png",
+        "sha256": "d5d1f211b280cbf0a77bfe1beef1abfa64212488cd669b04bf4adfd3cf5b992f"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            110,
+            96,
+            20,
+            45
+          ],
+          "dest": [
+            20,
+            45
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            54,
+            7,
+            35,
+            35
+          ],
+          "dest": [
+            35,
+            35
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            152,
+            104,
+            32,
+            32
+          ],
+          "dest": [
+            32,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            151,
+            52,
+            34,
+            36
+          ],
+          "dest": [
+            34,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            5,
+            69,
+            38,
+            11
+          ],
+          "dest": [
+            38,
+            11
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            60,
+            65,
+            25,
+            11
+          ],
+          "dest": [
+            25,
+            11
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            6,
+            6,
+            36,
+            37
+          ],
+          "dest": [
+            36,
+            37
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            150,
+            7,
+            36,
+            35
+          ],
+          "dest": [
+            36,
+            35
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            102,
+            7,
+            35,
+            35
+          ],
+          "dest": [
+            35,
+            35
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            60,
+            65,
+            25,
+            4
+          ],
+          "dest": [
+            25,
+            4
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1394,
+        "y": 362,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/1.5-wait.png",
+        "sha256": "f65843e85578890a0537382cc0b0d947b0d8b273e8ac691d6af4d4f46bc2dba7"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            110,
+            96,
+            20,
+            45
+          ],
+          "dest": [
+            20,
+            45
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            54,
+            7,
+            35,
+            35
+          ],
+          "dest": [
+            35,
+            35
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            152,
+            104,
+            32,
+            32
+          ],
+          "dest": [
+            32,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            151,
+            52,
+            34,
+            36
+          ],
+          "dest": [
+            34,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            5,
+            69,
+            38,
+            11
+          ],
+          "dest": [
+            38,
+            11
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            60,
+            65,
+            25,
+            11
+          ],
+          "dest": [
+            25,
+            11
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            6,
+            6,
+            36,
+            37
+          ],
+          "dest": [
+            36,
+            37
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            150,
+            7,
+            36,
+            35
+          ],
+          "dest": [
+            36,
+            35
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            102,
+            7,
+            35,
+            35
+          ],
+          "dest": [
+            35,
+            35
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            60,
+            65,
+            25,
+            4
+          ],
+          "dest": [
+            25,
+            4
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1612,
+        "y": 436,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/2-wait.png",
+        "sha256": "61325aeb78ce58fda505c7eda44c33a1d02fcb6780834105cdc9021835bd1627"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            110,
+            96,
+            20,
+            45
+          ],
+          "dest": [
+            20,
+            45
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            54,
+            7,
+            35,
+            35
+          ],
+          "dest": [
+            35,
+            35
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            152,
+            104,
+            32,
+            32
+          ],
+          "dest": [
+            32,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            151,
+            52,
+            34,
+            36
+          ],
+          "dest": [
+            34,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            5,
+            69,
+            38,
+            11
+          ],
+          "dest": [
+            38,
+            11
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            60,
+            65,
+            25,
+            11
+          ],
+          "dest": [
+            25,
+            11
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            6,
+            6,
+            36,
+            37
+          ],
+          "dest": [
+            36,
+            37
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            150,
+            7,
+            36,
+            35
+          ],
+          "dest": [
+            36,
+            35
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            102,
+            7,
+            35,
+            35
+          ],
+          "dest": [
+            35,
+            35
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            60,
+            65,
+            25,
+            4
+          ],
+          "dest": [
+            25,
+            4
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

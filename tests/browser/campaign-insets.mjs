@@ -27,7 +27,7 @@ try{
   9:['bridgeWanted','plates.1.angle',.7],0:['damperReleased','damper',.44],
   13:['wind','gate',.2],12:['open','open',.6],
   14:['draining','drain',.6],15:['flower','gate',.21],16:['gate','gate',.32],
-  17:['released','hatch',.55],18:['gate','gate',.7]
+  17:['released','hatch',.55],18:['gate','gate',.7],19:['live','gate',.7]
  };
  await p.route('**/game.js*',r=>r.fulfill({contentType:'text/javascript',body:
   fs.readFileSync('dist/game.js','utf8').replace('step(s,consumeGameControls(),SIM_STEP);','if(!window.frozen)step(s,consumeGameControls(),SIM_STEP);')+
@@ -39,6 +39,7 @@ try{
     parts.reduce((m,p)=>m[p],s.machine)[last]=v;
    }
    stepWithReveals(s,{},0,()=>{set(trigger,true);set(path,value)});
+   if(s.round===19)revealMechanism(s,'shutter',2,{x:1072,y:1062,width:256,height:236});
    if(s.round===18)revealMechanism(s,'passage',2,{x:2510,y:1040,width:360,height:280});
    if(s.round===17)revealMechanism(s,'gate',2,{x:2470,y:1312,width:286,height:244});
    s.time+=.4;

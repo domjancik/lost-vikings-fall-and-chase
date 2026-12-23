@@ -1,0 +1,2687 @@
+{
+  "reviewVersion": 3,
+  "kind": "sprite",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "cf083f1cbbd29f38b6aee861049ff0814c8cf38d846c372f0517b81ef6b09922",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/nightshift/hardware.png",
+    "sha256": "fd218779bc295246489a13ccfd6de2bae0c11d5b9ad095684d8496f1717ab26e"
+  },
+  "prompt": {
+    "path": "assets/concepts/nightshift/hardware.txt",
+    "sha256": "4cdf8419f0653ef82721fa22b3f2a0c890ffbe83e5e48e8f54e7a1646d81cb5d"
+  },
+  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. Reconstruction coils and glass read separately from Olaf. The chamber meets the platform and the restored feet stay planted.",
+  "artReviewer": "blind",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Raw and native sheets checked separately. Reconstruction coils and glass read separately from Olaf. The chamber meets the platform and the restored feet stay planted."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. Reconstruction coils and glass read separately from Olaf. The chamber meets the platform and the restored feet stay planted."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Reconstruction coils and glass read separately from Olaf. The chamber meets the platform and the restored feet stay planted."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 1916,
+        "y": 660,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/1-body.png",
+        "sha256": "e6833b04dc68138b20655cdbd64de5371d5c4c3b8fc213845d0418b51024dd0f"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            181,
+            296,
+            30,
+            54
+          ],
+          "dest": [
+            30,
+            54
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            164,
+            257,
+            54,
+            123
+          ],
+          "dest": [
+            54,
+            123
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            390,
+            222,
+            116,
+            10
+          ],
+          "dest": [
+            116,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            271,
+            137,
+            97,
+            96
+          ],
+          "dest": [
+            97,
+            96
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            12,
+            2,
+            104,
+            123
+          ],
+          "dest": [
+            104,
+            123
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            72,
+            57,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            280,
+            24,
+            80,
+            79
+          ],
+          "dest": [
+            80,
+            79
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            138,
+            2,
+            109,
+            121
+          ],
+          "dest": [
+            109,
+            121
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            19,
+            110,
+            97
+          ],
+          "dest": [
+            110,
+            97
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            9,
+            258,
+            111,
+            120
+          ],
+          "dest": [
+            111,
+            120
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            12,
+            136,
+            104,
+            106
+          ],
+          "dest": [
+            104,
+            106
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            139,
+            130,
+            106,
+            120
+          ],
+          "dest": [
+            106,
+            120
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            70,
+            50,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            49,
+            65,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            55,
+            54,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            72,
+            58,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            408,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            423,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            438,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            453,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            468,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            483,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            408,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            423,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            438,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            453,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            468,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            483,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            408,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            423,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            438,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            453,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            468,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            483,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            408,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            423,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            438,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            453,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            468,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            483,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            408,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            423,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            438,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            453,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            468,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            483,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            53,
+            51,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            60,
+            59,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            68,
+            49,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            53,
+            52,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            47,
+            50,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            72,
+            55,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            49,
+            49,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            46,
+            64,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            62,
+            52,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            63,
+            51,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            71,
+            52,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 2180,
+        "y": 916,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/1.5-body.png",
+        "sha256": "5bc588162395262030fdc98551a1e06d8d7e0b3512239058de5da6dde7572ef7"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            181,
+            296,
+            30,
+            54
+          ],
+          "dest": [
+            30,
+            54
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            164,
+            257,
+            54,
+            123
+          ],
+          "dest": [
+            54,
+            123
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            390,
+            222,
+            116,
+            10
+          ],
+          "dest": [
+            116,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            271,
+            137,
+            97,
+            96
+          ],
+          "dest": [
+            97,
+            96
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            12,
+            2,
+            104,
+            123
+          ],
+          "dest": [
+            104,
+            123
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            72,
+            57,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            280,
+            24,
+            80,
+            79
+          ],
+          "dest": [
+            80,
+            79
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            138,
+            2,
+            109,
+            121
+          ],
+          "dest": [
+            109,
+            121
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            19,
+            110,
+            97
+          ],
+          "dest": [
+            110,
+            97
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            9,
+            258,
+            111,
+            120
+          ],
+          "dest": [
+            111,
+            120
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            12,
+            136,
+            104,
+            106
+          ],
+          "dest": [
+            104,
+            106
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            139,
+            130,
+            106,
+            120
+          ],
+          "dest": [
+            106,
+            120
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            70,
+            50,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            49,
+            65,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            55,
+            54,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            72,
+            58,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            408,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            423,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            438,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            453,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            468,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            483,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            408,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            423,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            438,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            453,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            468,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            483,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            408,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            423,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            438,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            453,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            468,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            483,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            408,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            423,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            438,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            453,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            468,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            483,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            408,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            423,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            438,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            453,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            468,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            483,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            53,
+            51,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            60,
+            59,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            68,
+            49,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            53,
+            52,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            47,
+            50,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            72,
+            55,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            49,
+            49,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            46,
+            64,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            62,
+            52,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            63,
+            51,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            71,
+            52,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 2428,
+        "y": 990,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/2-body.png",
+        "sha256": "6a9ce00b2b1673052976cdcf5aede5f00fe77922cf9465efc0d4855f5037bb6a"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            181,
+            296,
+            30,
+            54
+          ],
+          "dest": [
+            30,
+            54
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            164,
+            257,
+            54,
+            123
+          ],
+          "dest": [
+            54,
+            123
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            390,
+            222,
+            116,
+            10
+          ],
+          "dest": [
+            116,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            271,
+            137,
+            97,
+            96
+          ],
+          "dest": [
+            97,
+            96
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            12,
+            2,
+            104,
+            123
+          ],
+          "dest": [
+            104,
+            123
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            72,
+            57,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            280,
+            24,
+            80,
+            79
+          ],
+          "dest": [
+            80,
+            79
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            138,
+            2,
+            109,
+            121
+          ],
+          "dest": [
+            109,
+            121
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            19,
+            110,
+            97
+          ],
+          "dest": [
+            110,
+            97
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            9,
+            258,
+            111,
+            120
+          ],
+          "dest": [
+            111,
+            120
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            12,
+            136,
+            104,
+            106
+          ],
+          "dest": [
+            104,
+            106
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            139,
+            130,
+            106,
+            120
+          ],
+          "dest": [
+            106,
+            120
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            70,
+            50,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            49,
+            65,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            55,
+            54,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            72,
+            58,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            408,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            423,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            438,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            453,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            468,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            483,
+            19,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            408,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            423,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            438,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            453,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            468,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            483,
+            38,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            408,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            423,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            438,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            453,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            468,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            483,
+            57,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            408,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            423,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            438,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            453,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            468,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            483,
+            76,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            393,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            408,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            423,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            438,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            453,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            468,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            483,
+            95,
+            16,
+            19
+          ],
+          "dest": [
+            16,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            53,
+            51,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            60,
+            59,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            68,
+            49,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            53,
+            52,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            47,
+            50,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            72,
+            55,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            49,
+            49,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            46,
+            64,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            62,
+            52,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            63,
+            51,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            71,
+            52,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

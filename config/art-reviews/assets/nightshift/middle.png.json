@@ -1,0 +1,125 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "891192480adcc8dd855fefdcf9c6d5923488878002a986780392ad3a21baef5f",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/nightshift/village.png",
+    "sha256": "94e198f5f99c68aa84e7b1cca7ee087b25f10945642c50a1e533c877aa1d7968"
+  },
+  "prompt": {
+    "path": "assets/concepts/nightshift/village.txt",
+    "sha256": "700cb43008dd48810fbcf9360cb5e744a3f92df2c9c754421b4128be2af47d42"
+  },
+  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. Freestanding roofs and church spire separate the wet dock from the distant town. The roof line remains seated below the pavement.",
+  "artReviewer": "blind",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Raw and native sheets checked separately. Freestanding roofs and church spire separate the wet dock from the distant town. The roof line remains seated below the pavement."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. Freestanding roofs and church spire separate the wet dock from the distant town. The roof line remains seated below the pavement."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Freestanding roofs and church spire separate the wet dock from the distant town. The roof line remains seated below the pavement."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 1916,
+        "y": 660,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/1-finish.png",
+        "sha256": "5b9e6d62ac363791f906f2095508abfb5885fc307b2926a8c7f9295e3bcb3e3a"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/middle.png",
+          "crop": [
+            0,
+            0,
+            960,
+            270
+          ],
+          "dest": [
+            960,
+            270
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 2180,
+        "y": 922,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/1.5-finish.png",
+        "sha256": "ac59a6f078e08766dd0d0aceae9887698947d7df81843a08a8db7832f2589a04"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/middle.png",
+          "crop": [
+            0,
+            0,
+            960,
+            270
+          ],
+          "dest": [
+            960,
+            270
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 2618,
+        "y": 1052,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/2-finish.png",
+        "sha256": "36ea8621636cb13d88231e511e328226405b00af9c87e651d337f385218cb5fa"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/middle.png",
+          "crop": [
+            0,
+            0,
+            960,
+            270
+          ],
+          "dest": [
+            960,
+            270
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

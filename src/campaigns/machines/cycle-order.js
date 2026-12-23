@@ -1,6 +1,6 @@
 // Stable IDs are save/debug/API identities. This list alone controls presentation
 // and progression, so inserting a chapter never changes an existing level ID.
-const fallOrder=[11,10,4,2,3,7,5,8,9,0,13,12,14,15,16,17,18];
+const fallOrder=[11,10,4,2,3,7,5,8,9,0,13,12,14,15,16,17,18,19];
 export function campaignOrder(campaign,count){
  const natural=Array.from({length:count},(_,i)=>i);
  return campaign==='fall'?fallOrder.filter(id=>id<count):campaign==='cycle'?natural.filter(id=>!fallOrder.includes(id)):natural;

@@ -1,0 +1,377 @@
+{
+  "reviewVersion": 3,
+  "kind": "sprite",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "030e32cdbbb33c3d16dc15fc7b4dc31ab4dd30cdab61c71480fe7677c27e8db8",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/nightshift/village.png",
+    "sha256": "94e198f5f99c68aa84e7b1cca7ee087b25f10945642c50a1e533c877aa1d7968"
+  },
+  "prompt": {
+    "path": "assets/concepts/nightshift/village.txt",
+    "sha256": "700cb43008dd48810fbcf9360cb5e744a3f92df2c9c754421b4128be2af47d42"
+  },
+  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. Copper-edged stone carries the actors, house fragments and anvil. Suspended lamp and rails mount to the workshop.",
+  "artReviewer": "blind",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Raw and native sheets checked separately. Copper-edged stone carries the actors, house fragments and anvil. Suspended lamp and rails mount to the workshop."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. Copper-edged stone carries the actors, house fragments and anvil. Suspended lamp and rails mount to the workshop."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Copper-edged stone carries the actors, house fragments and anvil. Suspended lamp and rails mount to the workshop."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 660,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/1-press.png",
+        "sha256": "8c3e38840c1f9c3c9e9164589c9f9177006821ba22d88a9a855f0cd19907a4c7"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            137,
+            16,
+            111,
+            47
+          ],
+          "dest": [
+            111,
+            47
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            4,
+            27,
+            121,
+            31
+          ],
+          "dest": [
+            121,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            384,
+            90,
+            124,
+            57
+          ],
+          "dest": [
+            124,
+            57
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            140,
+            90,
+            106,
+            71
+          ],
+          "dest": [
+            106,
+            71
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            4,
+            95,
+            119,
+            62
+          ],
+          "dest": [
+            119,
+            62
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            257,
+            96,
+            120,
+            57
+          ],
+          "dest": [
+            120,
+            57
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            261,
+            31,
+            115,
+            18
+          ],
+          "dest": [
+            115,
+            18
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 922,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/1.5-press.png",
+        "sha256": "5187bd6169ec3db8765456f91500a213025adaa02924b7d4198bf3ee6773b096"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            137,
+            16,
+            111,
+            47
+          ],
+          "dest": [
+            111,
+            47
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            4,
+            27,
+            121,
+            31
+          ],
+          "dest": [
+            121,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            384,
+            90,
+            124,
+            57
+          ],
+          "dest": [
+            124,
+            57
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            140,
+            90,
+            106,
+            71
+          ],
+          "dest": [
+            106,
+            71
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            4,
+            95,
+            119,
+            62
+          ],
+          "dest": [
+            119,
+            62
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            257,
+            96,
+            120,
+            57
+          ],
+          "dest": [
+            120,
+            57
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            261,
+            31,
+            115,
+            18
+          ],
+          "dest": [
+            115,
+            18
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 92,
+        "y": 1052,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/nightshift/2-press.png",
+        "sha256": "211a23a54462bcfa2cca94dac6bd4cbf510e270ed5f9ffa509843206b7c21079"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            137,
+            16,
+            111,
+            47
+          ],
+          "dest": [
+            111,
+            47
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            4,
+            27,
+            121,
+            31
+          ],
+          "dest": [
+            121,
+            31
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            384,
+            90,
+            124,
+            57
+          ],
+          "dest": [
+            124,
+            57
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            140,
+            90,
+            106,
+            71
+          ],
+          "dest": [
+            106,
+            71
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            4,
+            95,
+            119,
+            62
+          ],
+          "dest": [
+            119,
+            62
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            257,
+            96,
+            120,
+            57
+          ],
+          "dest": [
+            120,
+            57
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/workshop.png",
+          "crop": [
+            261,
+            31,
+            115,
+            18
+          ],
+          "dest": [
+            115,
+            18
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

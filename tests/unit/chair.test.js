@@ -78,6 +78,16 @@ test('The maker waits for the slowest companion',()=>{
  assert.ok(s.machine.friend>=x&&s.machine.friend<=s.heroes[0].x-42);
 });
 
+test('The six walking keys share a planted sole and a steady eye highlight and pupil',()=>{
+ const image=PNG.sync.read(fs.readFileSync('assets/chair/crew.png'));
+ for(const cell of [4,5,6,7,10,11]){
+  const at=(x,y)=>4*((32*Math.floor(cell/4)+y)*image.width+32*(cell%4)+x);
+  const eye=at(19,10);
+  assert.ok(image.data[eye]>240&&image.data[eye+1]>240&&image.data[eye+4]<50);
+  assert.equal(image.data[eye+3],255);assert.equal(image.data[eye+7],255);
+  for(const y of [5,29])assert.ok(Array.from({length:32},(_,x)=>image.data[at(x,y)+3]).some(Boolean));
+ }
+});
 test('The maker keeps a connected silhouette from crown to boots after keying',()=>{
  const image=PNG.sync.read(fs.readFileSync('assets/chair/crew.png'));
  for(let i=0;i<14;i++){

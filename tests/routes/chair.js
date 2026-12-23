@@ -73,7 +73,13 @@ export function chairRun(hz=120){
  until(2,{},()=>!m.spark);mark('back');
  until(2,{left:true},()=>olaf.x<=1512);hold(2,{},.25);mark('question');hold(2,{},1.4);mark('rest');
  tick(2,{interact:true});hold(2,{},.6);mark('help');
- right(2,2640);right(1,2760);right(0,2180);mark('walk');
+ right(2,2640);right(1,2760);right(0,2020);
+ for(let i=0;i<6;i++){
+  const start=m.walk;
+  until(0,{right:true},()=>m.walk>=start+8.8);
+  mark('stride'+i);
+ }
+ right(0,2180);mark('walk');
  until(0,{right:true},()=>erik.x>=2700||m.phase==='dawn');
  until(0,{},()=>m.phase==='dawn');hold(0,{},2.5);mark('ascent');
  hold(0,{},1.5);mark('passing');hold(0,{},3);mark('world');hold(0,{},3);mark('answer');hold(0,{},4);mark('sleep');hold(0,{},4);mark('after');

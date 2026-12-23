@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/chair/1-sleep.png",
-        "sha256": "ac112b93568c8e6760117d89144df300d89a61b1fbab4e80638c5dec4c6b5585"
+        "sha256": "0e5a5020f76b38b3d3956a3010656125bdd426a4fd14a07a0e5339e79823a5ab"
       },
       "draws": [
         {
@@ -1639,7 +1639,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/chair/1.5-sleep.png",
-        "sha256": "938994bee15cd54b0a60b71151f3a4f1a6c07ac9ff2b421a21a21bcef8305673"
+        "sha256": "7a21453ec85581a22e4ec011be5a5a2d577079bf0ebf0c994f9b85704b90c702"
       },
       "draws": [
         {
@@ -3238,7 +3238,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/chair/2-sleep.png",
-        "sha256": "405407280280fdc894c9777a80ffe149810fba2a90ca7c3ed99f3b8baffa700c"
+        "sha256": "59c90eb73ce3af93ce2b46ee3bbb35865f3fb179f0533fe66ca6b5a17deb667a"
       },
       "draws": [
         {

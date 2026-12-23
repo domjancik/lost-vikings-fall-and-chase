@@ -10,7 +10,8 @@ import {homeAt,takeAt,toastAt,contour,pressX,inlet,junction,blade,atSwitch,atInl
 
 const [sky,kit,actor,orb]=['dawn','machine','crew','orbs'].map(n=>loadImage('assets/chair/'+n+'.png'));
 const parts=[[19,5,90,117],[138,5,110,118],[271,0,99,121],[394,12,109,106],[23,133,82,116],[130,148,124,94],[266,136,108,108],[385,169,125,53],[26,261,77,117],[130,262,124,114],[260,292,120,51],[390,256,116,119]];
-const people=[[2,6,27,25],[37,7,23,24],[65,5,28,26],[102,2,19,29],[5,35,22,28],[39,35,19,28],[69,35,21,28],[103,35,19,28],[5,69,22,24],[33,76,29,17],[69,69,21,23],[98,69,28,18],[5,99,19,28],[32,105,32,21]];
+const people=[[4,8,24,22],[38,9,20,21],[67,8,26,22],[104,6,16,24],[6,37,20,25],[39,37,18,25],[72,37,16,25],[103,37,18,25],[6,72,20,22],[34,79,27,15],[71,69,18,25],[104,69,16,25],[5,99,19,28],[32,105,32,21]];
+const stride=[4,5,6,7,10,11];
 function put(c,image,[u,v,w,h],x,y){c.drawImage(image,u,v,w,h,q(x-w),q(y-2*h),2*w,2*h)}
 const part=(c,i,x,y)=>put(c,kit,parts[i],x,y);
 const small=(c,i,x,y)=>put(c,actor,people[i+8],x,y);
@@ -185,10 +186,10 @@ function apparatus(c,s){
  glaze(c,seat,glass-112,41,t);
  if(!free||m.phase==='free'&&settle<1){
   const working=m.repair<1&&!free||m.divert&&!free;
-  person(c,m.phase==='welcome'?((t%7)>5?1:0):m.phase==='free'||!working&&m.hits?1:2,seat,foot-10);
+  person(c,m.phase==='welcome'?((t%7)>5?1:2):m.phase==='free'||!working&&m.hits?1:2,seat,foot-10);
  }else{
   const ending=m.phase==='dawn';
-  const frame=ending?(m.age>=19?3:m.age>18.6?8:m.age>13?9:8):m.phase==='rest'?1:m.stride||m.phase==='free'?4+Math.floor(m.walk/10)%4:3;
+  const frame=ending?(m.age>=19?3:m.age>18.6?8:m.age>13?9:8):m.phase==='rest'?1:m.stride||m.phase==='free'?stride[Math.floor(m.walk/9)%stride.length]:3;
   person(c,frame,m.friend,m.deck);
  }
  c.save();

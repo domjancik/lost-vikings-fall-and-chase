@@ -1,0 +1,125 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "fecfc3c8f72be835a2c4d689016ac264fa86bd156c0cc0c8921b359ea4d00f9c",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/observatory/back.png",
+    "sha256": "568a5c260311571cb8f13731f404561b85535b73c3c6b994428cd78c929f5383"
+  },
+  "prompt": {
+    "path": "assets/concepts/observatory/back.txt",
+    "sha256": "36c99b939812d1c3cb56c5d447108e76018e7b475fd65790311044049f1e28db"
+  },
+  "comparison": "Ember Freight sky reveal and Inside the Clockwork mechanical contacts at matched zoom. Ringed planets, bands of cloud and warm horizon remain distinct up the shaft.",
+  "artReviewer": "blind",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Native art and retained source reviewed separately. Ringed planets, bands of cloud and warm horizon remain distinct up the shaft."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "1x and 2x desktop and 1.5x landscape phone gameplay. Ringed planets, bands of cloud and warm horizon remain distinct up the shaft."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Ringed planets, bands of cloud and warm horizon remain distinct up the shaft."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 638,
+        "y": 0,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/observatory/1-launch.png",
+        "sha256": "389aaf23aa67b931beea09d472b1f6c3039df345eb3f7c5949563d2d5e5604ae"
+      },
+      "draws": [
+        {
+          "asset": "assets/observatory/sky.png",
+          "crop": [
+            0,
+            0,
+            836,
+            470
+          ],
+          "dest": [
+            836,
+            470
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 990,
+        "y": 0,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/observatory/2-launch.png",
+        "sha256": "a28e6014849a24fb59a42d3d3221deaa2ae0a1284a1abbdf4b8cfdc7aac9f67b"
+      },
+      "draws": [
+        {
+          "asset": "assets/observatory/sky.png",
+          "crop": [
+            0,
+            0,
+            836,
+            470
+          ],
+          "dest": [
+            836,
+            470
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 770,
+        "y": 0,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/observatory/1.5-launch.png",
+        "sha256": "768b53a5c6f0b1a347c5a161275c43346f72a7ea28116a41c9ab79f271b9d476"
+      },
+      "draws": [
+        {
+          "asset": "assets/observatory/sky.png",
+          "crop": [
+            0,
+            0,
+            836,
+            470
+          ],
+          "dest": [
+            836,
+            470
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

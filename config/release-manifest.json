@@ -4,6 +4,9 @@
     "index.html"
   ],
   "modules": [
+    { "source": "src/levels/observatory/campaign.js", "output": "observatory-campaign.js" },
+    { "source": "src/levels/observatory/render.js", "output": "observatory-render.js" },
+    { "source": "src/levels/observatory/scenery.js", "output": "observatory-scenery.js" },
     { "source": "src/levels/echo/gardens.js", "output": "echo-gardens.js" },
     { "source": "src/levels/echo/kingdom.js", "output": "kingdom.js" },
     { "source": "src/levels/echo/campaign.js", "output": "echo-campaign.js" },
@@ -755,6 +758,10 @@
   "assets": [
     "assets/echo/distance.png",
     "assets/echo/arcades.png",
+    "assets/observatory/sky.png",
+    "assets/observatory/station.png",
+    "assets/observatory/arcade.png",
+    "assets/observatory/hardware.png",
     "assets/echo/kit.png",
     "assets/echo/bower.png",
     "assets/echo/lock.png",

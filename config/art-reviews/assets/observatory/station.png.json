@@ -1,0 +1,293 @@
+{
+  "reviewVersion": 3,
+  "kind": "sprite",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "1b8843ada63e7a29c7b922e875fa39fce08b88762a003fe54154ee43bf2ea289",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/observatory/station.png",
+    "sha256": "4447fbfeacd80857eab5ec1f423d2baad56ffbb57f84d43741da9eb722eece24"
+  },
+  "prompt": {
+    "path": "assets/concepts/observatory/station.txt",
+    "sha256": "750f1d03fafa675d03d6ba312a63aed198642a73fd412304dcb995687bf87623"
+  },
+  "comparison": "Ember Freight sky reveal and Inside the Clockwork mechanical contacts at matched zoom. The winch occupies the hung frame. The triangle reaches into the crawlway. One barred door precedes a separate spiral portal.",
+  "artReviewer": "blind",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Native art and retained source reviewed separately. The winch occupies the hung frame. The triangle reaches into the crawlway. One barred door precedes a separate spiral portal."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "1x and 2x desktop and 1.5x landscape phone gameplay. The winch occupies the hung frame. The triangle reaches into the crawlway. One barred door precedes a separate spiral portal."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "The winch occupies the hung frame. The triangle reaches into the crawlway. One barred door precedes a separate spiral portal."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 948,
+        "y": 476,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/observatory/1-rock.png",
+        "sha256": "2f09699894c2ea4136d4b0198ad06ef754cfc018979cda9f85917172197b7e28"
+      },
+      "draws": [
+        {
+          "asset": "assets/observatory/station.png",
+          "crop": [
+            1,
+            12,
+            195,
+            82
+          ],
+          "dest": [
+            195,
+            82
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/observatory/station.png",
+          "crop": [
+            207,
+            0,
+            120,
+            98
+          ],
+          "dest": [
+            120,
+            98
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/observatory/station.png",
+          "crop": [
+            222,
+            104,
+            89,
+            108
+          ],
+          "dest": [
+            89,
+            108
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/observatory/station.png",
+          "crop": [
+            78,
+            190,
+            40,
+            27
+          ],
+          "dest": [
+            40,
+            27
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/observatory/station.png",
+          "crop": [
+            19,
+            105,
+            158,
+            85
+          ],
+          "dest": [
+            158,
+            85
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1298,
+        "y": 702,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/observatory/2-rock.png",
+        "sha256": "7033984d9639e5e4007182b640f8473d592240328150f93f6e7e94774f2045d7"
+      },
+      "draws": [
+        {
+          "asset": "assets/observatory/station.png",
+          "crop": [
+            1,
+            12,
+            195,
+            82
+          ],
+          "dest": [
+            195,
+            82
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/observatory/station.png",
+          "crop": [
+            207,
+            0,
+            120,
+            98
+          ],
+          "dest": [
+            120,
+            98
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/observatory/station.png",
+          "crop": [
+            222,
+            104,
+            89,
+            108
+          ],
+          "dest": [
+            89,
+            108
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/observatory/station.png",
+          "crop": [
+            78,
+            190,
+            40,
+            27
+          ],
+          "dest": [
+            40,
+            27
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/observatory/station.png",
+          "crop": [
+            19,
+            105,
+            158,
+            85
+          ],
+          "dest": [
+            158,
+            85
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1080,
+        "y": 626,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/observatory/1.5-rock.png",
+        "sha256": "054f0dadd65b6e8d10d4e795c2d3a597fb898d3ef81b6668931ee2a2cc5c223c"
+      },
+      "draws": [
+        {
+          "asset": "assets/observatory/station.png",
+          "crop": [
+            1,
+            12,
+            195,
+            82
+          ],
+          "dest": [
+            195,
+            82
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/observatory/station.png",
+          "crop": [
+            207,
+            0,
+            120,
+            98
+          ],
+          "dest": [
+            120,
+            98
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/observatory/station.png",
+          "crop": [
+            222,
+            104,
+            89,
+            108
+          ],
+          "dest": [
+            89,
+            108
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/observatory/station.png",
+          "crop": [
+            78,
+            190,
+            40,
+            27
+          ],
+          "dest": [
+            40,
+            27
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/observatory/station.png",
+          "crop": [
+            19,
+            105,
+            158,
+            85
+          ],
+          "dest": [
+            158,
+            85
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

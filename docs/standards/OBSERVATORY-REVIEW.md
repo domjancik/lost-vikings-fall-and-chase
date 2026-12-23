@@ -1,0 +1,31 @@
+# The Weight of Nothing
+
+Fall & Chase 16, stable room 17. Original monochrome vector forms in local transformation fields. Outside, use Ember Freight for the view above the roofline and Inside the Clockwork for readable mechanical links. Design studies and prompts live in assets/concepts/observatory.
+
+## Gameplay review
+
+The paper review held the first layout pending a physical reason to carry the lens and prevent flying around the duct. The playable slice failed question 2 on the first blind read. The reviewer identified the trajectory, rock and shutter but saw disconnected supports, an empty sight, a floating lever and an ambiguous stacked exit. A second pass caught occlusion at high zoom, partial transformations and a switch whose shoulders counted. After rebuilding those pieces, the independent reviewer (blind) accepted all six questions.
+
+1. Gravity bends the shot except inside the window carried by the saucer. Moving that window changes where the shot crosses the rock.
+2. The sight and two local projections plot the integrated shot. The handle hangs into the duct, the drum winds it up and a line joins the plunger base to the gate.
+3. Without the saucer the default trajectory misses. An empty pocket leaves the winch closed. A full body hits the 32-unit duct from either side. The closed roof stops the ship. The plunger responds to foot contact on its head.
+4. The saucer has to support the window while the ship fires and the rock receives the shot. Releasing early returns the lens and spoils the shot. The keyboard replay deliberately misses and recovers.
+5. Leave the floor at 1540, see the suspended duct at 948, climb through disconnected pockets to the barrel at 360, return to the moving lens and launch through the roof to the plunger at 156. All return via the service floor.
+6. The same missing gravity that saves a falling shot lets a ship throw its pilot upward as an ordinary Viking.
+
+## Art and scene verdicts
+
+Raw and processed assets accepted. Runtime and whole scene accepted after the final portal footing correction. Independent review by blind, scenery by architecture, mechanics and art integration by the main agent, route and keyboard test by route. Keep both rejected station guides (detail and coarse). Run node tools/art/observatory.mjs from the repository root to reproduce the four PNGs. The native game raster is two world units per pixel.
+
+| Pass | Native size and contact |
+| --- | --- |
+| Far and middle | 836×470 sky and 836×240 skyline pan independently along both axes |
+| Fixed architecture and walking surface | 1440×880 cached arches and service floor. Deck 88×33 over continuous rim, masonry 67×52, ladder 24×13 |
+| Hardware | 300×201 sheet. Projector 88×42, barrel 83×37, sheaves 58×57, shutter 90×18, plunger 82×35 with independently travelling head |
+| Station | 340×220 sheet. Sight 195×82, winch 158×85, ring 40×27, gate 89×108 and portal 120×98 with one transparent bottom row |
+| Field and actors | Local distorted edges and shared contour glitch. White outlines on black. Ship 18×22 plus thrust, rock 38×38 and fragment at 42%, saucer 60×16. Original Viking skin resumes on exit |
+| Front detail | Rims and pressure hardware above structure, foreground projectile, impact debris and shared HUD |
+
+## Reproduction
+
+Build with npm run build. Run node --test tests/unit/observatory.test.js and node tests/browser/observatory-input.mjs for the engine and keyboard routes. Run node tests/browser/observatory.mjs separately with 1, 1.5 and 2 as arguments. This last test replays commands in the built game with a controlled clock. The phone case is emulated landscape with touch layout, not hardware input. Captures and draw receipts are in config/art-reviews/assets/observatory. Run npm run release:check after building.

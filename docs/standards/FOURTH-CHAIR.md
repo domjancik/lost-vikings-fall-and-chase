@@ -16,6 +16,10 @@ A cut de-energizes the 150-unit span immediately. The detached bar falls onto th
 
 The existing native copper strip and contacts are unchanged. Runtime and whole-scene review passed at all three zooms. The independent reader identified the falling piece, unpowered terminal, repair direction and shooting window. Compare fork, falling, divert, bypass, joining and reset captures. Tests cover separation, gravity, bounce, re-cut and the complete rescue.
 
+## Energy route
+
+See [the energy gauntlet](CHAIR-ENERGY.md). The first broken pin starts the press. Only the transformed worker with the Bomber stamp can blast into the intake. The glass is an output. Connect its socket and ride the live line down to rebuild.
+
 The earlier shield catch failed the causal reading in play and is retired. The following notes document previous passes.
 
 ## Historical design and art handoff

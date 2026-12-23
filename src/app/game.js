@@ -105,7 +105,12 @@ setHeroSkin(selectedSkin);
 function syncHeroArt(){for(const h of s.heroes){h.lookDirection=s.level.mechanic==='alehall'&&s.machine.phase==='inspect'&&Math.abs(h.vx)<5?1:h.id===s.active&&!(s.level.mechanic==="orbit"&&s.machine.operator===s.active)?cameraLookDirection(s,{up:controls.has("up"),down:controls.has("down")},paused):0;syncShieldArtPose(h,selectedSkin,animationFor(h));}}
 syncHeroArt();
 function hero(g,h,x,y,scale=1){
- if(scale===1&&(s.level.mechanic==='nightshift'||s.machine?.spark&&h.id===2))return nightHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,1),s.level.chamber);
+ if(scale===1&&(s.level.mechanic==='nightshift'||s.level.mechanic==='chair')){
+  const m=s.machine;
+  const boundary=s.level.mechanic==='chair'?(m.hits&&!m.broken?s.level.contour:null):undefined;
+  const pose=h.id===2&&m.spark&&m.build?{...h,ground:true,shield:true,shieldPose:.4,shieldUp:false,vx:0,vy:0}:h;
+  return nightHero(g,s,h,layer=>drawSprite(layer,{...pose,skin:selectedSkin},x,y,1),s.level.chamber,boundary);
+ }
  if(scale===1&&s.level.mechanic==='suncrane')return sunHero(g,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,1));
  if(scale===1&&s.level.mechanic==='observatory')return vectorHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,1));
  if(scale===1&&s.level.mechanic==='echo')return echoHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,scale));
@@ -118,7 +123,7 @@ function paintPortraits(){for(let i=0;i<3;i++){const portrait=document.querySele
  const w=wire?portrait.clientWidth||24:64,h=wire?portrait.clientHeight||26:64;
  if(portrait.width!==w||portrait.height!==h){portrait.width=w;portrait.height=h}
  const g=portrait.getContext('2d');g.clearRect(0,0,w,h);g.imageSmoothingEnabled=false;
- const alternate=['orchard','echo','observatory','suncrane','nightshift'].includes(s.level.mechanic)&&s.heroes[i].form===i;
+ const alternate=['orchard','echo','observatory','suncrane','nightshift','chair'].includes(s.level.mechanic)&&s.heroes[i].form===i;
  const card=document.querySelector('[data-hero="'+i+'"]');
  const energy=i===2&&s.machine?.spark;
  const name=energy?'SPARK':alternate?(s.level.mechanic==='observatory'?starNames:s.level.mechanic==='suncrane'?['SONIC','SAMURAI','LEMMING']:echoNames[s.level.echo]||['DIZZY','SAMURAI','LEMMING'])[i]:['ERIK','BALEOG','OLAF'][i];
@@ -286,7 +291,7 @@ function advanceLevelTransitions(dt){
  if(arrival){if(!paused){arrival.elapsed+=dt;if(arrival.elapsed>=ENTRY_DURATION){arrival=null;transit.hidden=true;document.body.classList.remove('level-arrival');controls.clear();accumulator=0;canvas.dataset.transition='idle';delete canvas.dataset.transitionDetail;}}}
  else if(completion?.phase==='exit'){completion.elapsed+=dt;if(s.level.mechanic==='alehall')alehallStep(s,{},dt);}
 }
-let actionLabelMode=null;function updateActionLabels(){const actor=s.heroes[s.active];let form=(s.level.mechanic==='observatory'?starForms:s.level.mechanic==='suncrane'?sunForms:s.level.mechanic==='nightshift'||s.machine?.spark?nightForms:s.level.mechanic==='echo'?echoForms[s.level.echo]:s.level.mechanic==='orchard'?orchardForms:forms)[actor.form];if(form&&actor.hanging)form=[actor.hanging.ring?'HOLD':'↑ CLIMB','DROP'];else if(form&&actor.crouch)form=['SPIN','BRAKE'];const mode=form?form.join("/"):s.level.mechanic==="orbit"&&s.machine.operator===s.active?"hook":String(s.active);if(mode===actionLabelMode)return;actionLabelMode=mode;if(form){
+let actionLabelMode=null;function updateActionLabels(){const actor=s.heroes[s.active];let form=(s.level.mechanic==='observatory'?starForms:s.level.mechanic==='suncrane'?sunForms:s.level.mechanic==='nightshift'||s.level.mechanic==='chair'?nightForms:s.level.mechanic==='echo'?echoForms[s.level.echo]:s.level.mechanic==='orchard'?orchardForms:forms)[actor.form];if(form&&actor.hanging)form=[actor.hanging.ring?'HOLD':'↑ CLIMB','DROP'];else if(form&&actor.crouch)form=['SPIN','BRAKE'];const mode=form?form.join("/"):s.level.mechanic==="orbit"&&s.machine.operator===s.active?"hook":String(s.active);if(mode===actionLabelMode)return;actionLabelMode=mode;if(form){
  document.querySelector('[data-key=primary]').innerHTML='ACTION<small>'+form[0]+' · SPACE/F</small>';
  document.querySelector('[data-key=secondary]').innerHTML='ALT<small>'+form[1]+' · D</small>';
 }else if(s.level.mechanic==="orbit"&&s.machine.operator===s.active){document.querySelector("[data-key=primary]").innerHTML="ACTION<small>CLAMP · SPACE/F</small>";document.querySelector("[data-key=secondary]").innerHTML="ALT<small>RELEASE · D</small>";}else{document.querySelector("[data-key=primary]").innerHTML="ACTION<small>"+["JUMP","SWORD","SHIELD ↑"][s.active]+" · SPACE/F</small>";document.querySelector("[data-key=secondary]").innerHTML="ALT<small>"+["BASH","BOW","SHIELD →"][s.active]+" · D</small>";}}

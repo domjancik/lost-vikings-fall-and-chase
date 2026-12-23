@@ -1,3 +1,4 @@
+import {launchArc} from '../../src/levels/nightshift/campaign.js';
 import {period} from '../../src/levels/chair/volley.js';
 import fs from 'node:fs';
 import {PNG} from 'pngjs';
@@ -5,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chairRun} from '../routes/chair.js';
 import {createState,step} from '../../src/core/engine.js';
-import {dockY,fallTime,fallenFeed,ground,line,replacementLength,span} from '../../src/levels/chair/campaign.js';
+import {junction,dockY,fallTime,fallenFeed,ground,line,replacementLength,span} from '../../src/levels/chair/campaign.js';
 const route=chairRun();
 function hold(s,id,input={},frames=1){
  s.active=id;
@@ -85,9 +86,11 @@ test('Missed arc returns to the correct rail and the chamber can restore Olaf ea
  const s=at('wire'),m=s.machine;
  hold(s,2,{left:true},72);hold(s,2,{left:true,jump:true});hold(s,2,{left:true},28);hold(s,2,{},100);
  assert.equal(m.spark.x,2080);assert.equal(m.spark.y,648);
- hold(s,2,{right:true},100);hold(s,2,{down:true},390);
+ hold(s,2,{right:true},100);hold(s,2,{down:true},180);
+ assert.equal(m.build,0);hold(s,2,{interact:true});hold(s,2,{down:true},450);
  assert.equal(m.spark,null);assert.equal(s.heroes[2].form,-1);
- hold(s,2,{interact:true});assert.equal(s.heroes[2].form,3);
+ hold(s,2,{interact:true});assert.equal(s.heroes[2].form,-1);assert.equal(m.spark,null);
+ hold(s,2,{},300);assert.equal(s.items.filter(i=>i.type==='jobBomber').length,1);
 });
 test('A bypass renews power and the brake has to remain held through impact',()=>{
  const s=at('bypass'),m=s.machine;
@@ -120,4 +123,72 @@ test('the cut bar falls clear before printing, settles and stays out of the live
  assert.equal(length,span);
  hold(s,2,{interact:true});
  assert.equal(m.previousScrap,true);assert.equal(replacementLength(m),0);
+});
+test('a Viking at the output cannot use the glass as an entry or spend the Bomber outside the field',()=>{
+ const s=at('charger'),o=s.heroes[2],m=s.machine;
+ hold(s,2,{interact:true});hold(s,2,{item:true});
+ assert.equal(o.inventory[0],'jobBomber');assert.ok(!m.preview&&!m.spark);
+ for(let i=0;i<320&&o.x<2210;i++)hold(s,2,{right:true});
+ hold(s,2,{},40);assert.equal(o.form,-1);assert.ok(Math.abs(o.x-2220)<70);
+ hold(s,2,{interact:true,item:true});assert.equal(o.inventory[0],'jobBomber');assert.ok(!m.spark);
+});
+test('changing operators cancels the preview but a committed fuse finishes unattended',()=>{
+ const s=at('intake'),o=s.heroes[2],m=s.machine;
+ assert.equal(o.form,2);assert.ok(m.preview);
+ hold(s,1,{});assert.ok(!m.preview);assert.equal(o.inventory[0],'jobBomber');
+ hold(s,2,{item:true});hold(s,2,{});hold(s,2,{item:true});
+ assert.equal(o.inventory[0],null);hold(s,0,{},598);assert.ok(!m.spark);
+ hold(s,0,{},3);assert.equal(o.form,3);assert.ok(m.broken&&m.spark);
+});
+test('the return socket requires a real turn and the platform delivers the body without input',()=>{
+ const s=at('return'),m=s.machine;
+ hold(s,2,{down:true},160);assert.equal(m.build,0);assert.equal(m.branch,0);
+ hold(s,2,{interact:true});hold(s,0,{},38);
+ assert.ok(m.branch>0&&m.branch<1);
+ hold(s,2,{down:true},200);assert.ok(m.build>0&&m.build<1);
+ hold(s,1,{},220);assert.equal(m.spark,null);
+ assert.ok(s.heroes[2].ground&&s.heroes[2].shield);
+ assert.equal(s.items.length,0);
+});
+test('an early rebuild cannot restart the press during the same power cut',()=>{
+ const s=at('recut'),m=s.machine;
+ const until=(input,end)=>{
+  for(let i=0;i<600&&!end();i++)hold(s,2,input);
+  assert.ok(end());
+ };
+ until({right:true},()=>m.spark.x===1900);
+ hold(s,2,{right:true,jump:true});
+ until({right:true},()=>m.spark.x===2220);
+ until({down:true},()=>m.spark.y===junction);
+ hold(s,2,{interact:true});
+ until({down:true},()=>!m.spark);
+ assert.ok(m.divert>0&&m.rearm&&m.broken);
+ assert.equal(s.items.length,0);
+ until({},()=>!m.divert);
+ assert.equal(s.items.length,0);
+ until({},()=>s.items.length===1);
+ assert.equal(s.items[0].type,'jobBomber');
+});
+test('both spark crossings share the same jump rules on either lip',()=>{
+ for(const [left,right] of [[1390,1550],[1900,2060]]){
+  for(const side of [-1,1]){
+   const x=side===1?left:right;
+   for(const dx of [-1,0,1]){
+    const p={x};launchArc(p,dx,left,right);
+    assert.equal(p.flight,dx===-side?undefined:side);
+   }
+   const far={x:x-side*81};launchArc(far,side,left,right);assert.ok(!far.flight);
+  }
+ }
+});
+test('the replacement stamp can actually free a second spark after early assembly',()=>{
+ const s=at('switch'),m=s.machine,o=s.heroes[2];
+ hold(s,2,{interact:true});hold(s,2,{down:true},450);hold(s,2,{},310);
+ assert.equal(m.spark,null);assert.equal(m.branch,0);
+ for(let i=0;i<450&&o.x>1780;i++)hold(s,2,{left:true});
+ hold(s,2,{},45);hold(s,2,{interact:true});assert.equal(o.inventory[0],'jobBomber');
+ for(let i=0;i<300&&o.x<1970;i++)hold(s,2,{right:true});
+ hold(s,2,{},45);hold(s,2,{item:true});hold(s,2,{});hold(s,2,{item:true});
+ hold(s,2,{},610);
+ assert.equal(o.form,3);assert.ok(m.spark);assert.equal(s.items.length,0);
 });

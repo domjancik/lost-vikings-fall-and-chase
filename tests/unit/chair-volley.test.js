@@ -20,7 +20,7 @@ test('release sweep across the gallery gives both a readable opening and a real 
  for(const x of [700,830,935,1005]){
   const outcomes=[];
   for(let f=0;f<Math.round(period*30);f++){
-   const s=structuredClone(ready),h=s.heroes[1];
+   const s=structuredClone({...ready,itemAction:undefined}),h=s.heroes[1];
    h.x=h.prevX=x;s.machine.patrol=period*12+f/30;
    advance(s,1,{action:true});advance(s,171);
    outcomes.push(s.machine.hits?'o':'x');

@@ -1,3 +1,4 @@
+import {junction} from '../../src/levels/chair/campaign.js';
 import {period} from '../../src/levels/chair/volley.js';
 import {createState,step} from '../../src/core/engine.js';
 
@@ -48,8 +49,12 @@ export function chairRun(hz=120){
  tick(1,{action:true});hold(1,{},.46);mark('arrow');
  until(1,{},()=>m.hits===1);hold(1,{},1.36);mark('printing');
  until(1,{},()=>m.repair===1);hold(1,{},.45);mark('rebuilt');
- right(2,2214);mark('charger');
- tick(2,{interact:true});hold(2,{},.3);mark('intake');hold(2,{},.38);mark('energy');
+ right(2,1764);mark('charger');tick(2,{interact:true});
+ until(2,{right:true},()=>olaf.x>=1860);mark('boundary');right(2,1970);tick(2,{item:true});mark('intake');
+ tick(2,{});tick(2,{item:true});hold(2,{},2.46);mark('fuse');
+ hold(2,{},2.68);mark('energy');
+ until(2,{up:true},()=>m.spark.y===junction);mark('inlet');
+ until(2,{right:true},()=>m.spark.x===2220);mark('switch');
  until(2,{up:true},()=>m.spark.y===648);mark('wire');
  until(2,{left:true},()=>m.spark.x===2060);
  tick(2,{left:true,jump:true});hold(2,{left:true},.43);mark('arc');
@@ -63,7 +68,8 @@ export function chairRun(hz=120){
  until(1,{},()=>m.phase==='free');hold(1,{},.28);mark('retract');hold(1,{},.32);mark('release');
  until(2,{right:true},()=>m.spark.x===1900);
  tick(2,{right:true,jump:true});until(2,{right:true},()=>m.spark.x===2220);
- until(2,{down:true},()=>m.build>.45);mark('body');
+ until(2,{down:true},()=>m.spark.y===junction);mark('return');tick(2,{interact:true});hold(2,{},.34);mark('turn');
+ until(2,{down:true},()=>m.build>.45);mark('body');until(2,{},()=>m.build>.84);mark('lowering');
  until(2,{},()=>!m.spark);mark('back');
  until(2,{left:true},()=>olaf.x<=1512);hold(2,{},.25);mark('question');hold(2,{},1.4);mark('rest');
  tick(2,{interact:true});hold(2,{},.6);mark('help');

@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/chair/1-knock.png",
-        "sha256": "5b3a1c8a38f61c5639b36385d23d0f674d5de047392594f823052a921b396b3d"
+        "sha256": "f8decf71d0d61a87f3334babb0339251e0e94ab130a680ba88d96a54a31055a8"
       },
       "draws": [
         {
@@ -231,25 +231,11 @@
             55,
             303,
             19,
-            29
+            28
           ],
           "dest": [
             19,
-            29
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/machine.png",
-          "crop": [
-            55,
-            303,
-            19,
-            25
-          ],
-          "dest": [
-            19,
-            25
+            28
           ],
           "smoothing": false
         },
@@ -273,11 +259,11 @@
             55,
             303,
             19,
-            18
+            22
           ],
           "dest": [
             19,
-            18
+            22
           ],
           "smoothing": false
         },
@@ -287,11 +273,11 @@
             55,
             303,
             19,
-            11
+            15
           ],
           "dest": [
             19,
-            11
+            15
           ],
           "smoothing": false
         },
@@ -301,11 +287,11 @@
             55,
             303,
             19,
-            3
+            7
           ],
           "dest": [
             19,
-            3
+            7
           ],
           "smoothing": false
         }
@@ -323,7 +309,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/chair/1.5-knock.png",
-        "sha256": "e74493520b24b80bb62d54bbe7e8ec8d9faee05913f662fc1400e62456ba0419"
+        "sha256": "12f79a9f4a0e24a537cdd3813b04cfed5ab68da629bd7029d1c46d9cb41bc5d8"
       },
       "draws": [
         {
@@ -514,25 +500,11 @@
             55,
             303,
             19,
-            29
+            28
           ],
           "dest": [
             19,
-            29
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/machine.png",
-          "crop": [
-            55,
-            303,
-            19,
-            25
-          ],
-          "dest": [
-            19,
-            25
+            28
           ],
           "smoothing": false
         },
@@ -556,11 +528,11 @@
             55,
             303,
             19,
-            18
+            22
           ],
           "dest": [
             19,
-            18
+            22
           ],
           "smoothing": false
         },
@@ -570,11 +542,11 @@
             55,
             303,
             19,
-            11
+            15
           ],
           "dest": [
             19,
-            11
+            15
           ],
           "smoothing": false
         },
@@ -584,11 +556,11 @@
             55,
             303,
             19,
-            3
+            7
           ],
           "dest": [
             19,
-            3
+            7
           ],
           "smoothing": false
         }
@@ -606,7 +578,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/chair/2-knock.png",
-        "sha256": "2afb24faba15a64dbbb85cf3dcab5c0bc75df162dfaa45e3503bf9ed5dc59499"
+        "sha256": "3d2f1ff468971a585a383712b34b413904637c38f20550a9f53a2fbef9ddfac6"
       },
       "draws": [
         {
@@ -797,25 +769,11 @@
             55,
             303,
             19,
-            29
+            28
           ],
           "dest": [
             19,
-            29
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/machine.png",
-          "crop": [
-            55,
-            303,
-            19,
-            25
-          ],
-          "dest": [
-            19,
-            25
+            28
           ],
           "smoothing": false
         },
@@ -839,11 +797,11 @@
             55,
             303,
             19,
-            18
+            22
           ],
           "dest": [
             19,
-            18
+            22
           ],
           "smoothing": false
         },
@@ -853,11 +811,11 @@
             55,
             303,
             19,
-            11
+            15
           ],
           "dest": [
             19,
-            11
+            15
           ],
           "smoothing": false
         },
@@ -867,11 +825,11 @@
             55,
             303,
             19,
-            3
+            7
           ],
           "dest": [
             19,
-            3
+            7
           ],
           "smoothing": false
         }

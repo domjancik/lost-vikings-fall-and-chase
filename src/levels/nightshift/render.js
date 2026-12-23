@@ -35,25 +35,49 @@ export function dot(c,x,y,r,color){
  c.fillStyle=color;c.fillRect(q(x-r),q(y-r),2*r,2*r);
 }
 export function sparkPortrait(c){c.fillStyle='#050919';c.fillRect(0,0,64,64);c.save();c.translate(32,32);c.scale(.5,.5);spark(c,0,0,0);c.restore()}
-export function nightHero(c,s,h,normal,chamber=well){
+function dropFraction(m){
+ const d=Math.max(0,Math.min(1,(m.build-.64)/.36));
+ return m.delivered&&!m.spark?1-(m.resetLift||0):d*d*(3-2*d);
+}
+export function glassWell(c,m,x){
+ // Separate the moving base at the native shelf seam, keeping the roof fixed.
+ const progress=dropFraction(m),drop=q(74*progress);
+ // The side glass telescopes into the roof while the platform descends.
+ const pane=78-Math.round(29*progress);
+ c.drawImage(kit,139,130,106,pane,x-106,1066,212,pane*2);
+ for(const u of [151,219]){
+  c.drawImage(kit,u,206,14,5,x-106+(u-139)*2,1066+pane*2-4,28,10);
+ }
+ clip(c,x-106,1222,212,78);
+ c.drawImage(kit,139,208,106,42,x-106,1222+drop,212,84);c.restore();
+}
+export function nightHero(c,s,h,normal,chamber=well,boundary=rows){
  const m=s.machine,x=q(h.x),y=q(h.y+44);
  if(h.id===2&&m.spark){
-  const fraction=m.intake||m.build;
+  const fraction=m.build;
   if(fraction){
-   const cx=m.intake?m.entryX:chamber;
-   const edge=q(1300-80*fraction);
-   clip(c,cx-80,edge,160,100);
-   c.translate(q(cx-h.x),q(1256-h.y));normal(c);c.restore();
-   glow(c,cx,edge,56,'#ffb33e');
-   for(let i=-9;i<=9;i++)dot(c,cx+4*i,edge+4*Math.sin(i*4+s.time*20),2,'#fff4ac');
-   const f=Math.min(1,fraction*5);
-   c.save();c.globalAlpha*=Math.min(1,(1-fraction)*4);
-   spark(c,q(chamber+(cx-chamber)*f),q(1204+(edge-34-1204)*f),s.time);
-   c.restore();return;
+   const cx=chamber,printed=Math.min(1,fraction/.64);
+   const sole=1226+q(74*dropFraction(m)),edge=q(sole-100*printed);
+   clip(c,cx-80,edge,160,110);
+   c.translate(q(cx-h.x),q(sole-44-h.y));normal(c);c.restore();
+   if(printed<1){
+    glow(c,cx,edge,64,'#ffb33ea0');
+    for(let i=-11;i<=11;i++)dot(c,cx+4*i,edge+2*Math.sin(i*4+s.time*20),2,'#fff4ac');
+    for(const side of [-1,1]){
+     for(let i=0;i<7;i++){
+      const u=(s.time*2+i/7)%1;
+      dot(c,cx+side*(48+4*Math.sin(i+s.time*5)),1114+(edge-1114)*u,2,'#9ffcff');
+     }
+    }
+    c.save();c.globalAlpha*=Math.max(0,1-printed*3);
+    spark(c,cx,q(1204-90*Math.min(1,printed*3)),s.time);c.restore();
+   }
+   return;
   }
   spark(c,x,h.y+10,s.time,m.spark);return;
  }
- crossContour(c,x,y-34,112,108,normal,g=>transformed(g,h,x,y),rows,'#81fffa');
+ if(!boundary)return normal(c);
+ crossContour(c,x,y-34,112,108,normal,g=>transformed(g,h,x,y),boundary,'#81fffa');
 }
 function background(c,cam,view,s){
  const cx=cam.x+view.width/2,cy=cam.y+view.height/2;
@@ -140,36 +164,60 @@ function workshop(c,s){
   c.globalAlpha=.54*m.feed;c.fillStyle='#071935';c.fillRect(600,850,208,208);
   c.restore();glow(c,726,974,25*m.feed,'#ffb435');
  }
- const stroke=m.press<.58?Math.pow(m.press/.58,3):Math.pow((1-m.press)/.42,2);
- stamp(c,2,442,1166+90*stroke);stamp(c,1,442,1300);
- if(m.press>.58&&m.press<1)glow(c,442,1250,78,'#ff9326');
- for(const i of s.items){
-  glow(c,i.x,i.y+18,52,'#ff9e34');fitting(c,3,i.x,i.y-28);
- }
- if(!m.broken)stamp(c,3,wall+110,1304);
- else if(m.age<1.4){
-  clip(c,500,880,1100,420);
-  for(let j=0;j<35;j++){
-   const t=m.age,dx=j%7-3,dy=Math.floor(j/7);
-   const y=1106+dy*40-(220+190*Math.sin(j*32.3))*t+610*t*t;
-   c.save();c.translate(q(wall+14+32*(j%7)+(dx*90+Math.sin(j*8.6)*127)*t),q(y+18));c.rotate(Math.round(t*(j%9-4)*24)/8);
-   c.beginPath();c.moveTo(-16,-8);c.lineTo(4,-18);c.lineTo(14,-8);c.lineTo(8,18);c.lineTo(-12,14);c.closePath();c.clip();
-   c.drawImage(kit,393+15*(j%7),19+19*dy,16,19,-16,-18,32,38);c.restore();
-  }
-  c.restore();
-  if(m.age<.4)glow(c,998,1196,320*(1-m.age/.4),'#bcffff');
- }
+ station(c,s,442,wall+110);
  stamp(c,8,1192,1300);stamp(c,4,1192,1300-220*m.gate);
  if(m.broken){
   contact(c,1190,1210,m.live,m.spark);
   if(!m.live)glow(c,1190,1210,68+16*Math.sin(t*6),'#ffaf48');
  }
+ fuseArt(c,s);
+}
+export function fuseText(s,text){
+ const m=s.machine;
+ if(m.preview||m.fuse)text(m.fuse?String(Math.ceil(m.fuse)):'ITEM AGAIN',s.heroes[2].x,m.fuse?1170:1120,'#fff5b3',m.fuse?24:14,0,99);
+}
+export function fuseArt(c,s){
+ const m=s.machine;
  if(m.preview||m.fuse){
   const h=s.heroes[2];
   glow(c,h.x,1220,136,m.preview?'#ffae3488':'#ff501499');
   if(m.preview)fitting(c,3,h.x,1170);
   else glow(c,h.x,1162,58,'#ff733c');
  }
+}
+export function station(c,s,x,center,base=1304){
+ const m=s.machine,wall=center-110,age=s.time-m.blastAt;
+ const stroke=m.press<.58?Math.pow(m.press/.58,3):Math.pow((1-m.press)/.42,2);
+ stamp(c,2,x,1166+90*stroke);stamp(c,1,x,1300);
+ if(m.press>.58&&m.press<1)glow(c,x,1250,78,'#ff9326');
+ for(const i of s.items){
+  glow(c,i.x,i.y+18,52,'#ff9e34');fitting(c,3,i.x,i.y-28);
+ }
+ if(!m.broken){
+  const lift=m.recasting?Math.min(1,m.press*1.4):1;
+  clip(c,center-110,base-196,220,196);
+  stamp(c,3,center,base+q(194*(1-lift)));
+  c.restore();
+ }
+ else if(age<1.4){
+  clip(c,wall-396,880,1100,420);
+  for(let j=0;j<35;j++){
+   const t=age,dx=j%7-3,dy=Math.floor(j/7);
+   const y=1106+dy*40-(220+190*Math.sin(j*32.3))*t+610*t*t;
+   c.save();c.translate(q(wall+14+32*(j%7)+(dx*90+Math.sin(j*8.6)*127)*t),q(y+18));c.rotate(Math.round(t*(j%9-4)*24)/8);
+   c.beginPath();c.moveTo(-16,-8);c.lineTo(4,-18);c.lineTo(14,-8);c.lineTo(8,18);c.lineTo(-12,14);c.closePath();c.clip();
+   c.drawImage(kit,393+15*(j%7),19+19*dy,16,19,-16,-18,32,38);c.restore();
+  }
+  c.restore();
+  if(age<.4)glow(c,center-8,1196,320*(1-age/.4),'#bcffff');
+ }
+}
+export function fieldBackdrop(c,s,rows,x){
+ c.save();c.beginPath();
+ for(const [v,l,r] of rows)c.rect(l,v,r-l,2);
+ c.clip();c.drawImage(cool,q(x-960),100,1920,cool.naturalHeight*2);
+ c.restore();
+ field(c,s.time,rows);
 }
 // Clip whole conductor segments at the terminals, preserving their native pitch.
 function bus(c,x,y,length,angle,on,t,p){
@@ -243,14 +291,14 @@ function circuit(c,s){
 }
 function home(c,s){
  const m=s.machine;
- stamp(c,5,well,1306);
+ glassWell(c,m,well);
  glow(c,well,1176,106,m.feed===1?'#00ceff':'#414fa4');
  stamp(c,8,3078,1300);
  if(m.door)glow(c,3078,1190,140*m.door,'#ff9d36');
  stamp(c,4,3078,1300-218*m.door);
 }
 export const workshopReady=()=>[kit,shop,fittings,ladder,mid].every(imageReady);
-export {ladder,mid,fittings,stamp,bus,contact};
+export {cool,ladder,mid,fittings,stamp,bus,contact};
 export function drawNight(c,s,cam,view,text=()=>{}){
  if(![far,cool,mid,kit,shop,ladder,fittings].every(imageReady)||!connectionsReady())return {ready:false};
  const m=s.machine;
@@ -263,7 +311,7 @@ export function drawNight(c,s,cam,view,text=()=>{}){
   const label=port==='shutter'?'USE · OPEN':port==='feed'?(m.cutoff?'USE · POWER ON':'USE · CUT POWER'):m.driving?'↑ ↓ LIFT':'USE · LIFT';
   text(label,m.spark.x,m.spark.y-82,'#fff3b8',13,0,96);
  }
- if(m.preview||m.fuse)text(m.fuse?String(Math.ceil(m.fuse)):'ITEM AGAIN',s.heroes[2].x,m.fuse?1170:1120,'#fff5b3',m.fuse?24:14,0,99);
+ fuseText(s,text);
  const speech=(line,x,y)=>text(line,x,y,'#ffe8b5',12,0,100,{kind:'speech',maxWidth:260,insetTop:88});
  const voice=(line,x,y)=>speech(line,Math.max(cam.x+164,Math.min(cam.x+view.width-150,x)),Math.max(cam.y+118,y));
  if(s.time>1&&s.time<5&&!m.fuse&&!m.preview)voice('“The upstairs window. Still too bright.”',636,view.width>=1300?832:1006);

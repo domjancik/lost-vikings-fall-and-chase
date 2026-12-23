@@ -63,11 +63,8 @@ function cue(s,name,x){s.machine.sound={name,x,at:s.time}}
 function show(s,kind,x,y,duration=2){
  revealMechanism(s,kind,duration,{x:x-128,y:y-118,width:256,height:236,track:true});
 }
-function nearSeam(h){return h.form===2&&h.ground&&h.x>=wall-142&&h.x<wall}
-export function setup(s){
- s.level=level;s.enemies=[];s.turret=s.crate=false;
- const m=s.machine={press:0,fuse:0,broken:false,age:0,gate:0,lift:0,feed:0,contact:0,turn:0,door:0,build:0};
- for(const h of s.heroes)Object.assign(h,{x:184-h.id*58,y:1256,ground:true,form:-1});
+export function installBomber(s,nearSeam){
+ const m=s.machine;
  s.itemAction=(type,h,slot)=>{
   if(type!=='jobBomber')return false;
   if(!nearSeam(h)){
@@ -75,25 +72,56 @@ export function setup(s){
    m.preview=null;return true;
   }
   if(m.preview?.slot!==slot){m.preview={slot};message(s,'Five seconds. Use the item again to light it.');return true}
-  h.inventory[slot]=null;m.fuse=5;m.preview=null;cue(s,'chain',h.x);return true;
+  h.inventory[slot]=null;h.vx=0;h.moveX=0;m.fuse=5;m.preview=null;cue(s,'chain',h.x);return true;
  };
+}
+export function stepBomber(s,input,dt,nearSeam,source){
+ const m=s.machine,h=s.heroes[2],active=s.heroes[s.active];
+ if(m.preview&&(active!==h||!nearSeam(h)||m.preview.slot!==h.itemSlot||h.inventory[h.itemSlot]!=='jobBomber'))m.preview=null;
+ if(input.interact&&!(active===h&&m.spark)&&pickupItem(s)&&m.reveal?.kind==='model')m.reveal=null;
+ if(input.item)useItem(s);
+ if(m.fuse>0){
+  m.fuse=Math.max(0,m.fuse-dt);
+  if(!m.fuse)blow(s,h,source);
+ }
+}
+export function applyForms(s,rows){
+ const m=s.machine,h=s.heroes[2];
+ for(const hero of s.heroes){
+  if(hero===h&&m.spark)continue;
+  const b=rows?.[Math.round((hero.y+10-rows[0][0])/2)];
+  changeForm(s,hero,b&&hero.x>=b[1]&&hero.x<b[2]?hero.id:-1);
+ }
+}
+export function rebuild(s,x){
+ const h=s.heroes[2];
+ s.machine.spark=null;s.machine.delivered=true;
+ Object.assign(h,{x,y:1256,prevX:x,prevY:1256,ground:true,support:null,vx:0,vy:0});
+ changeForm(s,h,-1);cue(s,'portal',x);
+}
+function nearSeam(h){return h.form===2&&h.ground&&h.x>=wall-142&&h.x<wall}
+export function setup(s){
+ s.level=level;s.enemies=[];s.turret=s.crate=false;
+ const m=s.machine={press:0,fuse:0,broken:false,age:0,gate:0,lift:0,feed:0,contact:0,turn:0,door:0,build:0};
+ for(const h of s.heroes)Object.assign(h,{x:184-h.id*58,y:1256,ground:true,form:-1});
+ installBomber(s,nearSeam);
 }
 export const floors=s=>[...level.floors,...level.platforms,{x:plate-112,y:deck(s.machine),w:224,support:'spring'}];
 
-function press(s,dt){
+export function press(s,dt,x){
  const m=s.machine;
- if(m.press>=1||!m.press&&s.heroes.every(h=>h.x<268))return;
+ if(m.press>=1)return;
  m.press=Math.min(1,m.press+dt*.65);
  if(m.press===1){
-  s.items.push({id:'stamp',type:'jobBomber',x:442,y:1250});
-  cue(s,'bash',442);show(s,'model',704,958,2.4);
+  s.items.push({id:'stamp',type:'jobBomber',x,y:1250});
+  cue(s,'bash',x);return true;
  }
 }
-function blow(s,h){
+function blow(s,h,source){
  const m=s.machine;
- m.broken=true;m.spark={x:h.x,y:1210};m.age=0;
+ m.broken=true;m.spark={x:h.x,y:1210};m.blastAt=s.time;
  changeForm(s,h,3);h.vx=h.vy=0;h.climbing=false;
- cue(s,'bash',wall);
+ cue(s,'bash',source);
 }
 function discharge(s){
  const p=s.machine.spark;
@@ -122,7 +150,9 @@ export function flyArc(s,dx,step,dt,y,left,start,end,right){
  }
  p.y=y;p.flight=0;p.vy=0;
 }
-export function launchArc(p,direction){
+export function launchArc(p,dx,left,right){
+ const direction=p.x<=left?1:-1;
+ if(dx===-direction||Math.abs(p.x-(direction===1?left:right))>80)return;
  p.flight=direction;p.vy=-450;
 }
 function current(s,keys,dt){
@@ -141,7 +171,7 @@ function current(s,keys,dt){
   else p.y=clamp(p.y+(dx>0&&p.y>=612&&!dy?1:dy)*step,roof,650);
  }else if(p.y===roof&&p.x>=1550){
   p.x=clamp(p.x+dx*step,1550,1768);
-  if(keys.jump&&p.x<=1630&&dx<0)launchArc(p,-1);
+  if(keys.jump)launchArc(p,dx,1390,1550);
  }else if(p.x===well){
   if(m.cutoff&&m.feed===1&&!m.build)p.y=clamp(p.y+dy*step,650,1204);
   if(p.y===650&&dx<0)p.x-=step;
@@ -149,7 +179,7 @@ function current(s,keys,dt){
  }else if(p.x<1550){
   if(p.x===1190&&dy>0)p.y+=step;
   else p.x=clamp(p.x+dx*step,1190,1390);
-  if(keys.jump&&p.x>=1260)launchArc(p,1);
+  if(keys.jump)launchArc(p,dx,1390,1550);
  }else{
   if((m.turn<1||!docked(m))&&p.x>1964&&p.x<2476)discharge(s);
   else{
@@ -162,9 +192,7 @@ function current(s,keys,dt){
  if(p.x>=2476)m.east=true;
 
  if(m.build===1){
-  m.spark=null;m.restored=true;m.returnedAt=s.time;s.power=true;cue(s,'portal',well);
-  Object.assign(s.heroes[2],{x:well,y:1256,prevY:1256,ground:true,vx:0,vy:0});
-  changeForm(s,s.heroes[2],-1);show(s,'home',3060,1190);
+  rebuild(s,well);m.restored=true;m.returnedAt=s.time;s.power=true;show(s,'home',3060,1190);
  }
 }
 function conductor(s,dt){
@@ -197,15 +225,9 @@ function conductor(s,dt){
 export function stepRoom(s,input,dt){
  s.time+=dt;
  const m=s.machine,h=s.heroes[2],active=s.heroes[s.active];
- press(s,dt);
+ if((m.press||s.heroes.some(a=>a.x>=268))&&press(s,dt,442))show(s,'model',704,958,2.4);
  for(const actor of s.heroes)actor.tool=Math.max(0,(actor.tool||0)-dt);
- if(m.preview&&(active!==h||!nearSeam(h)||m.preview.slot!==h.itemSlot||h.inventory[h.itemSlot]!=='jobBomber'))m.preview=null;
- if(input.interact&&!(active===h&&m.spark)&&pickupItem(s)&&m.reveal?.kind==='model')m.reveal=null;
- if(input.item)useItem(s);
- if(m.fuse>0){
-  m.fuse=Math.max(0,m.fuse-dt);
-  if(!m.fuse)blow(s,h);
- }
+ stepBomber(s,input,dt,nearSeam,wall);
  if(m.broken)m.age+=dt;
  m.gate=clamp(m.gate+(m.live?dt:0),0,1);
  m.feed=clamp(m.feed+(m.cutoff?1:-1)*dt*1.5,0,1);
@@ -218,11 +240,7 @@ export function stepRoom(s,input,dt){
   {on:true,x:3020,w:112,top:0,bottom:1300-218*m.door}];
  integrateMotion(s,floors(s),barriers,dt);
  for(const {h:x,x:u,y} of plans)finishClimb(s,x,u,y,x===active?keys:{});
- for(const hero of s.heroes){
-  if(hero===h&&m.spark)continue;
-  const b=rows[Math.round((hero.y+10-1100)/2)];
-  changeForm(s,hero,b&&hero.x>=b[1]&&hero.x<b[2]?hero.id:-1);
- }
+ applyForms(s,rows);
  if(m.spark){
   current(s,active===h?input:{},dt);
   if(m.spark)Object.assign(h,{x:m.spark.x,y:m.spark.y-10,ground:false,support:null,vx:0,vy:0});

@@ -1,6 +1,6 @@
 import {volley} from './volley.js';
-import {sparkInput,flyArc,launchArc} from '../nightshift/campaign.js';
-import {prepareCrew,changeForm} from '../../core/crew.js';
+import {orchard,prepareTravellers} from '../echo/travellers.js';
+import {sparkInput,flyArc,launchArc,installBomber,stepBomber,applyForms,press,rebuild} from '../nightshift/campaign.js';
 import {planClimbs} from '../../core/ladder-context.js';
 import {integrateMotion,finishClimb} from '../../core/movement.js';
 import {segmentHit} from '../../core/projectile-collision.js';
@@ -27,17 +27,25 @@ export function wireReach(m,t){
  const approach=m.divert?ease((bypassTime-m.divert)/.65):0;
  return {socket:back*(1-approach),tip:approach};
 }
-export const level={chamber,
+export const pressX=1770,inlet=2000,junction=900,blade=134;
+export const contour=Array.from({length:164},(_,i)=>{
+ const r=Math.round(73*Math.sqrt(1-((i-81.5)/82)**2))*2;
+ return [1038+i*2,inlet-r,inlet+r];
+});
+export const atInlet=h=>h.form===2&&h.ground&&Math.abs(h.x-inlet)<=84;
+export const atSwitch=p=>p&&p.x===chamber&&p.y===junction;
+export const level={chamber,contour,
  name:'THE FOURTH CHAIR',mechanic:'chair',worldWidth:2940,worldTop:0,worldBottom:1440,deathY:1600,
  subtitle:'“There you are. I’ve been getting this just right.”',
- hint:'Use the fourth chair. Jump onto the brake to lower the glass onto its stops. Fire from the ladder gallery as the two orbs part. Knock returned bolts away with the sword. When the claws replace it, take Olaf to the chamber on the right. Use it, climb and arc left. Divert power with Use and shoot before the claws reconnect. Arc back and descend to rebuild Olaf.',
+ hint:'Use the fourth chair. Jump onto the brake to lower the glass onto its stops. Fire from the ladder gallery as the two orbs part. Knock returned bolts away with the sword. When the claws replace it, take the stamped tile from the press. In the field use Item twice at the crack. Climb the inlet, follow the wire right, climb and arc left. Divert power with Use and shoot before the claws reconnect. Arc back, descend to the fork and use it to connect the glass. Descend to rebuild Olaf.',
  platforms:[],exit:{x:2650,y:1300,w:500},floors:[{x:0,y:ground,w:2400},{x:692,y:950,w:322}],
  ladders:[{x:838,top:950,bottom:ground}]
 };
 export function setup(s){
  s.level=level;s.turret=s.crate=false;s.enemies=[];
- s.machine={phase:'welcome',forges:[],age:0,bottom:ground,tension:0,cover:0,friend:seat,walk:0,deck:ground,repair:1,divert:0,feed:0,stand:0,build:0};
- for(const h of s.heroes)Object.assign(h,{x:212-h.id*64,y:ground-44,ground:true});
+ s.machine={phase:'welcome',press:0,fuse:0,branch:0,forges:[],age:0,bottom:ground,tension:0,cover:0,friend:seat,walk:0,deck:ground,repair:1,divert:0,feed:0,stand:0,build:0};
+ installBomber(s,atInlet);
+ for(const h of s.heroes)Object.assign(h,{form:-1,x:212-h.id*64,y:ground-44,ground:true});
 }
 export const floors=s=>[...level.floors,{x:brake-82,y:834+18*s.machine.tension,w:164,support:'brake'},
  {x:2400,y:s.machine.deck,w:540,support:'quay'}];
@@ -112,7 +120,7 @@ function counter(s,dt){
  if(m.repair<1&&m.feed<1&&s.time-m.breakAt>.45){
   m.repair=clamp(m.repair+dt/1.85);
   if(m.repair===1){
-   cue(s,'chain');show(s,'charger',chamber,1192,3);
+   cue(s,'chain');show(s,'charger',pressX,1192,3);
   }
  }
 }
@@ -122,20 +130,32 @@ export function socket(p){
 function circuit(s,keys,dt){
  const m=s.machine,o=s.heroes[2],p=m.spark;
  if(!p)return;
- if(m.intake){
-  m.intake=Math.max(0,m.intake-dt/.56);
-  if(m.intake)return;
- }
  const {dx,dy,step}=sparkInput(p,keys,dt);
  if(p.flight)flyArc(s,dx,step,dt,line,selector,...gap,chamber);
- else if(p.x===chamber&&(p.y>line||dy>0)){
-  if(!m.build)p.y=Math.max(line,Math.min(1204,p.y+dy*step));
-  if(p.y===1204&&(dy>0||m.build))m.build=clamp(m.build+dt/.98);
+ else if(p.y>line||p.x===chamber&&dy>0){
+  if(p.y>junction&&p.x!==chamber){
+   if(p.y===1210&&p.x!==inlet)p.x+=Math.sign(inlet-p.x)*Math.min(step,Math.abs(inlet-p.x));
+   else p.y=Math.max(junction,Math.min(1210,p.y+dy*step));
+  }else if(p.y===junction&&p.x!==chamber){
+   if(p.x===inlet&&dy>0)p.y+=step;
+   else p.x=Math.min(chamber,Math.max(inlet,p.x+dx*step));
+  }else if(atSwitch(p)&&keys.interact&&!m.routing&&!m.branch){
+   m.routing=true;cue(s,'lever',chamber);
+  }else if(!m.routing){
+   if(atSwitch(p)&&dx<0&&!m.branch)p.x-=step;
+   else if(p.y<junction)p.y=Math.max(line,Math.min(junction,p.y+dy*step));
+   else if(atSwitch(p)&&dy<0)p.y-=step;
+   else if(m.branch===1&&!m.build)p.y=Math.max(junction,Math.min(1204,p.y+dy*step));
+   if(p.y===1204&&(dy>0||m.build))m.build=clamp(m.build+dt/1.65);
+  }
+  if(m.routing){
+   m.branch=clamp(m.branch+dt*1.45);
+   if(m.branch===1){m.routing=false;cue(s,'chain',chamber)}
+  }
  }else{
   const west=p.x<=gap[0];
   p.x=west?Math.max(selector,Math.min(gap[0],p.x+dx*step)):Math.max(gap[1],Math.min(chamber,p.x+dx*step));
-  if(keys.jump&&west&&p.x>=gap[0]-80&&dx>0)launchArc(p,1);
-  if(keys.jump&&!west&&p.x<=gap[1]+80&&dx<0)launchArc(p,-1);
+  if(keys.jump)launchArc(p,dx,...gap);
   if(keys.interact&&socket(p)&&m.phase==='hoist'&&!m.divert&&m.feed===0){
    m.previousScrap=m.cutAt!=null;m.cutAt=s.time;m.divert=bypassTime;m.feed=1;
    cue(s,'bash',selector);show(s,'exposed',seat,pin(m),2.2);
@@ -143,9 +163,8 @@ function circuit(s,keys,dt){
  }
  Object.assign(o,{x:p.x,y:p.y-10,ground:false,support:null,vx:0,vy:0});
  if(m.build===1){
-  m.spark=null;m.build=0;
-  Object.assign(o,{x:chamber,y:1256,prevY:1256,ground:true});
-  changeForm(s,o,-1);cue(s,'portal',chamber);
+  rebuild(s,chamber);m.build=0;
+  if(m.phase==='hoist')m.rearm=true;
   show(s,'friend',seat,m.phase==='hoist'?pin(m):1210);
  }
 }
@@ -176,15 +195,26 @@ export function stepRoom(s,input,dt){
   return;
  }
  if(m.phase==='rest'&&near(h,m.friend)&&!m.greeting)m.greeting=s.time;
+ if(m.rearm&&m.phase==='hoist'&&!m.divert){
+  m.branch=clamp(m.branch-dt*1.45);
+  if(!m.branch){
+   m.rearm=false;m.resetLift=0;m.recasting=true;m.broken=false;m.press=0;m.blastAt=null;
+   cue(s,'chain',pressX);show(s,'charger',pressX,1192);
+  }
+ }
+ if(m.hits&&!m.broken)press(s,dt,pressX);
+ if(m.resetLift!=null){
+  m.resetLift=clamp((m.resetLift||0)+dt*1.5);
+  if(m.resetLift===1){m.delivered=false;m.resetLift=null}
+ }
+ stepBomber(s,input,dt,atInlet,inlet);
  const energy=h===s.heroes[2]&&m.spark;
- const keys=energy?{}:input;
- prepareCrew(s,keys,dt);
+ const keys=energy||h.id===2&&m.fuse?{}:input;
+ prepareTravellers(s,keys,dt,orchard);
  const climbs=planClimbs(s,keys,dt);
  integrateMotion(s,floors(s),[],dt);
  for(const {h:a,x,y} of climbs)finishClimb(s,a,x,y,a===h?input:{});
- if(!m.spark&&h===s.heroes[2]&&m.phase==='hoist'&&m.hits&&input.interact&&near(h,chamber)){
-  m.spark={x:chamber,y:1204};m.intake=1;m.entryX=h.x;changeForm(s,h,3);cue(s,'portal',chamber);
- }
+ applyForms(s,m.hits&&!m.broken?contour:null);
  if(!energy&&input.interact&&near(h,m.phase==='rest'?m.friend:seat)){
   if(m.phase==='welcome'){phase(m,'rise');cue(s,'lift');show(s,'rise',seat,ground-110,3)}
   else if(m.phase==='rest'&&near(h,m.friend)){phase(m,'walk');cue(s,'bell');show(s,'quay',2480,1270)}

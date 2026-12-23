@@ -2,8 +2,8 @@ import {sentries,forgeTime} from './volley.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
-import {bus,contact,stamp,fittings,workshopReady,ladder,mid,brick,floor,fitting,glow,dot} from '../nightshift/render.js';
-import {brake,seat,ease,near,chamber,selector,gap,line,socket,wireReach,fallTime,fallenFeed,replacementLength,feedStart,span,ground} from './campaign.js';
+import {cool,glassWell,station,fieldBackdrop,fuseArt,fuseText,bus,contact,stamp,fittings,workshopReady,ladder,mid,brick,floor,fitting,glow,dot} from '../nightshift/render.js';
+import {contour,pressX,inlet,junction,blade,atSwitch,atInlet,brake,seat,ease,near,chamber,selector,gap,line,socket,wireReach,fallTime,fallenFeed,replacementLength,feedStart,span,ground} from './campaign.js';
 
 const [sky,kit,actor,orb]=['dawn','machine','crew','orbs'].map(n=>loadImage('assets/chair/'+n+'.png'));
 const parts=[[19,5,90,117],[138,5,110,118],[271,0,99,121],[394,12,109,106],[23,133,82,116],[130,148,124,94],[266,136,108,108],[385,169,125,53],[26,261,77,117],[130,262,124,114],[260,292,120,51],[390,256,116,119]];
@@ -87,7 +87,7 @@ function room(c,s){
   const k=(i/12+t*.62)%1;
   dot(c,300+30*Math.sin(i*21+k*2),1270-82*k,2,'#ffc847');
  }
- for(const x of [478,1940]){
+ for(const x of [478,1770]){
   rail(c,x,298,738);part(c,11,x,970);glow(c,x,868,160,'#ff94233c');
  }
  for(const x of [500,622,1080])small(c,4,x,1300);
@@ -105,10 +105,25 @@ function room(c,s){
 }
 function powerCircuit(c,s){
  const m=s.machine,t=s.time,live=!!m.hits;
- // Same reversible body chamber and copper contacts as One More Thing.
- stamp(c,5,chamber,1306);
- if(live)glow(c,chamber,1176,104,m.spark?'#00ceff':'#ffa52895');
- bus(c,chamber,line,454,Math.PI/2,live,t,m.spark);
+
+ const vertical=Math.PI/2;
+ bus(c,chamber,line,junction-line,vertical,live,t,m.spark);
+ bus(c,inlet,junction,1210-junction,vertical,m.broken&&!m.branch,t,m.spark);
+ bus(c,inlet,junction,chamber-inlet-blade,0,m.broken&&!m.branch,t,m.spark);
+ bus(c,chamber,junction,blade,Math.PI-ease(m.branch)*vertical,m.broken&&!m.routing&&!m.rearm,t,m.spark);
+ contact(c,inlet,junction,m.broken&&!m.branch,m.spark);
+ contact(c,chamber-blade,junction,m.broken&&!m.branch,m.spark);
+ bus(c,chamber,junction+blade,1066-junction-blade,vertical,m.branch===1,t,m.spark);
+ contact(c,chamber,junction+blade,m.branch===1,m.spark);
+ contact(c,chamber,junction,live,m.spark);
+ glassWell(c,m,chamber);
+ if(m.branch===1&&m.spark)glow(c,chamber,1176,104,'#00ceff77');
+ // Recessed service aperture behind the walkable quay.
+ if(m.broken)bus(c,inlet-84,1210,168,0,!m.branch,t,m.spark);
+ station(c,s,pressX,inlet,1298);
+ stamp(c,8,inlet,1300);
+ if(m.broken)contact(c,inlet,1210,!m.branch,m.spark);
+ fuseArt(c,s);
  bus(c,gap[1],line,chamber-gap[1],0,live,t,m.spark);
  bus(c,selector,line,gap[0]-selector,0,live,t,m.spark);
  // The broken bar and the one being printed never share a span.
@@ -182,6 +197,8 @@ function apparatus(c,s){
  const hatch=q(m.cover*52);
  c.drawImage(kit,402,16,92,21,seat-92,hub-42-hatch,184,42);
  c.drawImage(kit,402,92,92,21,seat-92,hub+hatch,184,42);
+ // Cap the sheared face of each sliding shutter with the same brass channel as the brake.
+ for(const y of [hub-hatch-10,hub+hatch-2])c.drawImage(kit,385,198,96,6,seat-96,y,192,12);
  if(m.docked&&!free&&m.repair===1)glow(c,seat,hub,90+8*Math.sin(t*5),'#ff931455');
  const settle=free?m.phase==='free'?ease((m.settle||0)/.72):1:0;
  const foot=q(b-94*(1-settle));
@@ -280,18 +297,25 @@ function words(c,s,cam,v,text){
   else if(h.x>980)say('“Wait. The handle’s crooked.”',seat,1086);
  }
  if(m.phase==='rise')say('“Just let me finish this one.”',seat+108,1160);
+ fuseText(s,text);
  if(m.hits&&m.phase==='hoist'){
   if(s.time-m.breakAt<2.35){
    const remote=seat>cam.x+v.width-(v.mobile?330:110)||m.bottom-138>cam.y+v.height-110;
    say(m.hits===1?'“No. I need that. Make another!”':'“I can put it back.”',
     remote?cam.x+v.width*.59:seat,remote?cam.y+v.height*.34:m.bottom-138);
   }
-  else if(!m.spark&&near(h,chamber))text(h.id===2?'USE · ENTER CIRCUIT':'OLAF · SPARK',chamber,1140,'#ffeda2',14);
+  else if(!m.spark&&s.items.some(i=>Math.abs(h.x-i.x)<48&&Math.abs(h.y-i.y)<64))text('USE · BOMBER',h.x,1140,'#ffeda2',14);
+  else if(!m.spark&&atInlet(h)&&!m.preview&&!m.fuse&&h.inventory.includes('jobBomber'))text('ITEM · BOMBER',h.x,1140,'#ffeda2',14);
   else if(m.spark&&socket(m.spark)&&h.id===2)text(m.divert?'REWIRING · '+Math.ceil(m.divert):'USE · CUT POWER',selector,line-84,'#ffeda2',14);
   else if(m.divert&&h.id===1)text('REWIRING · '+Math.ceil(m.divert),h.x,h.y-94,'#ffeda2',14);
-  else if(!m.spark&&h.id===2&&near(h,seat))say('“The chamber. I can get into his wires.”',seat,1114);
+  else if(!m.spark&&h.id===2&&near(h,seat))say('“That stamp. I know how to get inside.”',seat,1114);
  }
- if(m.spark&&m.phase!=='hoist'&&h.id===2&&!m.build)text(m.spark.x===chamber?'↓ REBUILD':'RETURN TO CHAMBER →',m.spark.x,m.spark.y-74,'#ffeda2',13);
+ if(m.spark&&h.id===2&&!m.build&&!m.routing){
+  const p=m.spark;
+  const prompt=atSwitch(p)?(m.branch?'↑ CIRCUIT   ↓ REBUILD':m.phase==='hoist'?'↑ CIRCUIT   USE · CONNECT GLASS':'USE · CONNECT GLASS')
+   :m.phase!=='hoist'&&p.y===line?(p.x===chamber?'↓ TO GLASS':'RETURN TO GLASS →'):null;
+  if(prompt)text(prompt,p.x,p.y-76,'#ffeda2',13);
+ }
  if(m.phase==='rest'&&near(h,m.friend))say(s.time-m.greeting>2.35?'USE · OFFER A HAND':'“I never fixed your cup.”',m.friend,1160);
  if(m.phase==='walk'){
   if(a<4)say('“It fits my hand just fine.”',seat,1140);
@@ -303,8 +327,10 @@ function words(c,s,cam,v,text){
  }
 }
 export function drawChair(c,s,cam,v,text=()=>{}){
- if(![sky,kit,actor,orb].every(imageReady)||!workshopReady()||!connectionsReady())return {ready:false};
+ if(![sky,kit,actor,orb,cool].every(imageReady)||!workshopReady()||!connectionsReady())return {ready:false};
  c.save();c.imageSmoothingEnabled=false;
- planes(c,s,cam,v);room(c,s);powerCircuit(c,s);apparatus(c,s);patrol(c,s);words(c,s,cam,v,text);
+ planes(c,s,cam,v);
+ if(s.machine.hits&&!s.machine.broken)fieldBackdrop(c,s,contour,inlet);
+ room(c,s);powerCircuit(c,s);apparatus(c,s);patrol(c,s);words(c,s,cam,v,text);
  c.restore();return {ready:true};
 }

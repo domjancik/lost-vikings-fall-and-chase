@@ -1,5 +1,18 @@
 # The Fourth Chair
-## Design and art handoff
+## Current rescue
+
+1. Erik loads the suspended brake. The winch pays out until the feet seat on two floor jacks. The covers open as the jacks take the weight.
+2. The spring tread, striped stops and red bullseye explain the sequence. The gallery keeps the remote target visible beyond the initial reveal. The left inset preserves the firing lane.
+3. The first arrow provokes the maker. For a lasting release, Erik holds the brake, Olaf interrupts the repair feed and Baleog shoots. Dropping any operator blocks rescue.
+4. Stepping off early closes the covers. Retry by loading the brake again. The claws replace a broken pin indefinitely with power. The eight-second bypass and interruption during welding both work.
+5. The ladder, jumping gap, overhead circuit, chamber return and rising quay retain their routes. The jacks rise as the chair clears them and retract under the released seat.
+6. The discovery is that a perfect shot cannot beat the maker until someone enters the power line. Olaf can stay away from the base regardless of shield position.
+
+Independent review identified the brake, jacks and repair loop from the first capture sequence. The initial 2× inset obscured the arrow. Revised left placement passed the scene recheck. Native fittings retain their source density. Runtime checks passed at 1× and 2× desktop and 1.5× emulated touch. The route holds aim for four seconds before firing. No physical phone playtest.
+
+The earlier shield catch failed the causal reading in play and is retired. The following notes document previous passes.
+
+## Historical design and art handoff
 Choose the false tavern and the dawn of the third study. The bell factory repeats the workshop. A friend endlessly retouches the welcome. His seat is pulled into the glass when he tries to restart the machine. The shield carries the load, a runner jumps to a high brake, an arrow trips the exposed release. The player must catch him. Keep the moving force legible, permit retries and finish with four people together above a world that carries on working.
 Use the shared crew, collisions, ladders, shield, projectile and inset system. Compare the load path with Inside the Clockwork and the sky reveal with Ember Freight. No rotating assemblies.
 Two world units per native pixel. Far 960 × 640 Nordic dawn, layered storm to clear, independent XY parallax. Middle skyline 960 × 270. Fixed timber hall, galleries, ladders and rim from campaign kit. Hardware 512 × 384 in 128 square cells. Glass shell, crown, cup table, hoist, timber arch, press, chair, stone. Actors 32 × 40 cells, 31 to 36 high, soles on bottom, handoff to sleeping pose. Flying glass makers 48 cells. Focus on grounded furniture, elbow and cable contacts, adult scale. Implementation owns source and integration. Independent scene and motion reviewers own acceptance.

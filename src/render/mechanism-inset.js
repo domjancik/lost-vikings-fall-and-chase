@@ -70,7 +70,7 @@ export function insetPosition(event,cam,view,split=false){
  const actor=originX-cam.x;
  const preferRight=!view.mobile&&focus.x+width/2<originX;
  const needRight=actor<width+58&&right>actor+40;
- const onRight=split?view.mobile:needRight||preferRight&&actor<right-40;
+ const onRight=split?view.mobile:!event.keepRightClear&&(needRight||preferRight&&actor<right-40);
  const top=Math.max(48,Math.min(view.height-height-12,view.height*.78-height,Math.max(78,view.height*.23)));
  return {left:q(cam.x+(onRight?right:14)),top:q(cam.y+top)};
 }

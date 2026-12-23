@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chairRun} from '../routes/chair.js';
 import {createState,step} from '../../src/core/engine.js';
-import {catchY,seat} from '../../src/levels/chair/campaign.js';
+import {dockY} from '../../src/levels/chair/campaign.js';
 const route=chairRun();
 function hold(s,id,input={},frames=1){
  s.active=id;
@@ -16,7 +16,7 @@ function at(name,skip=-1){
   hold(s,id,id===skip&&s.machine.phase!=='welcome'?{}:input);
  return s;
 }
-test('Fourth Chair recovers a missed catch and brings all four to dawn',()=>{
+test('Fourth Chair seats the chamber and brings all four to dawn',()=>{
  for(const hz of [30,60,120]){
   const {state:s}=chairRun(hz);
   assert.ok(s.won);
@@ -29,22 +29,21 @@ for(const id of [0,1,2])test('Fourth Chair needs operator '+id+' before rescue',
  const s=at('rest',id);assert.equal(s.machine.phase,'hoist');
  assert.ok(!s.won);
 });
-test('The shot must arrive under load. Release either support and try again',()=>{
- for(const [id,key] of [[0,'jump'],[2,'action']]){
-  const s=at('catch'),m=s.machine;
-  assert.equal(m.bottom,catchY);assert.equal(m.cover,1);
-  hold(s,1,{action:true});hold(s,id,{[key]:true});hold(s,1,{},150);
-  assert.equal(m.phase,'hoist');
-  hold(s,2,{jump:true});hold(s,2,{},700);
-  assert.equal(m.cover,1);
-  hold(s,1,{action:true});hold(s,1,{},145);
-  assert.equal(m.hits,1);assert.ok(m.repair<1);
- }
+test('Only the brake holds the chamber down. A premature shot can be retried',()=>{
+ const s=at('dock'),m=s.machine;
+ assert.equal(m.bottom,dockY);assert.equal(m.cover,1);
+ hold(s,1,{action:true});hold(s,0,{jump:true});hold(s,1,{},150);
+ assert.equal(m.hits,undefined);assert.ok(m.bottom<dockY);
+ hold(s,1,{},700);assert.equal(m.cover,1);
+ hold(s,1,{action:true});hold(s,1,{},145);assert.equal(m.hits,1);
 });
-test('Shield supports either edge, and missing the base loads no pin',()=>{
- for(const dx of [-89,-87,0,87,89]){
-  const s=at('brace');s.heroes[2].x=seat+dx;hold(s,2,{},720);
-  assert.equal(s.machine.cover,Math.abs(dx)<88?1:0);
+test('The floor stops work with Olaf absent, shield down or shield raised',()=>{
+ for(const x of [500,1500,2150]){
+  const s=at('approach');s.heroes[2].x=x;
+  hold(s,2,{jump:x===1500});hold(s,1,{},900);
+  assert.equal(s.machine.bottom,dockY);assert.equal(s.machine.cover,1);
+  assert.equal(s.machine.reveal.kind,'aim');
+  hold(s,2,{});assert.equal(s.machine.reveal,null);
  }
 });
 test('The maker waits for the slowest companion',()=>{

@@ -35,13 +35,13 @@ export function chairRun(hz=120){
  climb(1);right(1,934);mark('archer');
  climb(0);until(0,{right:true},()=>erik.x>=995);
  tick(0,{right:true,jump:true});right(0,1160);hold(0,{},1.5);mark('lower');
- until(0,{},()=>m.miss>0);mark('miss');
- tick(2,{jump:true});hold(2,{},.8);mark('brace');
- until(2,{},()=>m.cover===1);mark('catch');
+ until(2,{},()=>m.bottom>=1100);mark('approach');
+ until(2,{},()=>m.cover===1);mark('dock');
+ hold(1,{},4);mark('aim');
  tick(1,{action:true});hold(1,{},.46);mark('arrow');
  until(1,{},()=>m.hits===1);hold(1,{},1.36);mark('printing');
  until(1,{},()=>m.repair===1);hold(1,{},.45);mark('rebuilt');
- tick(2,{action:true});right(2,2214);mark('charger');
+ right(2,2214);mark('charger');
  tick(2,{interact:true});hold(2,{},.3);mark('intake');hold(2,{},.38);mark('energy');
  until(2,{up:true},()=>m.spark.y===648);mark('wire');
  until(2,{left:true},()=>m.spark.x===2060);

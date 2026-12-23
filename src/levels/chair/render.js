@@ -165,17 +165,18 @@ function apparatus(c,s){
   }
  }
  if(m.stand&&b<1300){
-  const length=Math.min(1300-b,q(80*m.stand));
-  for(const dx of [-66,66]){
-   c.save();c.beginPath();c.rect(seat+dx-26,1300-length,52,length);c.clip();
-   fitting(c,7,seat+dx,1336-length);c.restore();
+  const top=1300-q(80*m.stand);
+  for(const dx of [-54,54]){
+   c.save();c.beginPath();c.rect(seat+dx-38,top,76,1300-top);c.clip();
+   fitting(c,7,seat+dx,top+48);
+   fitting(c,4,seat+dx,top+10);
+   c.restore();
   }
  }
  const hatch=q(m.cover*52);
  c.drawImage(kit,402,16,92,21,seat-92,hub-42-hatch,184,42);
  c.drawImage(kit,402,92,92,21,seat-92,hub+hatch,184,42);
- if(m.caught&&!free&&m.repair===1)glow(c,seat,hub,88,'#ffad46');
- if(m.miss)glow(c,seat,glass-28,95,'#ff2b16');
+ if(m.docked&&!free&&m.repair===1)glow(c,seat,hub,90+8*Math.sin(t*5),'#ff931455');
  const settle=free?m.phase==='free'?ease((m.settle||0)/.72):1:0;
  const foot=q(b-94*(1-settle));
  if(foot<b-34){
@@ -236,7 +237,6 @@ function words(c,s,cam,v,text){
   else if(h.x>980)say('“Wait. The handle’s crooked.”',seat,1086);
  }
  if(m.phase==='rise')say('“Just let me finish this one.”',seat+108,1160);
- if(m.phase==='hoist'&&m.miss&&h.x>1300)say('“It keeps pulling him back!”',seat-170,1140);
  if(m.hits&&m.phase==='hoist'){
   if(s.time-m.breakAt<2.35){
    const remote=seat>cam.x+v.width-(v.mobile?330:110)||m.bottom-138>cam.y+v.height-110;
@@ -249,7 +249,6 @@ function words(c,s,cam,v,text){
   else if(!m.spark&&h.id===2&&near(h,seat))say('“The chamber. I can get into his wires.”',seat,1114);
  }
  if(m.spark&&m.phase!=='hoist'&&h.id===2&&!m.build)text(m.spark.x===chamber?'↓ REBUILD':'RETURN TO CHAMBER →',m.spark.x,m.spark.y-74,'#ffeda2',13);
- if(m.phase==='free'&&!m.settle&&a>.85)text('LOWER SHIELD',seat-108,1120,'#ffe19c',13);
  if(m.phase==='rest'&&near(h,m.friend))say(s.time-m.greeting>2.35?'USE · OFFER A HAND':'“I never fixed your cup.”',m.friend,1160);
  if(m.phase==='walk'){
   if(a<4)say('“It fits my hand just fine.”',seat,1140);

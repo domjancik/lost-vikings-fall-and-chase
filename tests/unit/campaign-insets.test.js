@@ -95,3 +95,8 @@ test('The bulkhead view follows the retracting edge instead of showing empty wat
  const raised=remoteView(s,cam,view,followMechanism);
  assert.equal(initial.focus.y-raised.focus.y,300);
 });
+
+test('an aiming inset keeps the firing lane clear while the camera catches up',()=>{
+ const event={originX:940,focus:{x:1404,width:192,height:200},keepRightClear:true};
+ for(const x of [1200,620])assert.equal(insetPosition(event,{x,y:0},{width:640,height:360}).left,x+14);
+});

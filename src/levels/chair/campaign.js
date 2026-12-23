@@ -3,21 +3,20 @@ import {prepareCrew,changeForm} from '../../core/crew.js';
 import {planClimbs} from '../../core/ladder-context.js';
 import {integrateMotion,finishClimb} from '../../core/movement.js';
 import {segmentHit} from '../../core/projectile-collision.js';
-import {SHIELD} from '../../heroes/hero-geometry.js';
 import {revealMechanism} from '../../core/mechanism.js';
 
-export const seat=1500,brake=1180,ground=1300,catchY=ground-44+SHIELD.upTop;
+export const seat=1500,brake=1180,ground=1300,dockY=ground-80;
 export const chamber=2220,selector=1740,line=648,gap=[1900,2060],bypassTime=8;
 export const level={chamber,
  name:'THE FOURTH CHAIR',mechanic:'chair',worldWidth:2940,worldTop:0,worldBottom:1440,deathY:1600,
  subtitle:'“There you are. I’ve been getting this just right.”',
- hint:'Use the fourth chair. Catch its base on the raised shield. Jump from the gallery to hold the brake and shoot the exposed pin from the gallery. When the claws replace it, take Olaf to the chamber on the right. Use it, climb and arc left. Divert power with Use and shoot before the claws reconnect. Arc back and descend to rebuild Olaf.',
+ hint:'Use the fourth chair. Jump onto the brake to lower the glass onto its stops. Shoot the red bullseye above the glass from the ladder gallery. When the claws replace it, take Olaf to the chamber on the right. Use it, climb and arc left. Divert power with Use and shoot before the claws reconnect. Arc back and descend to rebuild Olaf.',
  platforms:[],exit:{x:2650,y:1300,w:500},floors:[{x:0,y:ground,w:2400},{x:692,y:950,w:322}],
  ladders:[{x:838,top:950,bottom:ground}]
 };
 export function setup(s){
  s.level=level;s.turret=s.crate=false;s.enemies=[];
- s.machine={phase:'welcome',age:0,bottom:ground,tension:0,cover:0,friend:seat,walk:0,deck:ground,miss:0,repair:1,divert:0,feed:0,stand:0,build:0};
+ s.machine={phase:'welcome',age:0,bottom:ground,tension:0,cover:0,friend:seat,walk:0,deck:ground,repair:1,divert:0,feed:0,stand:0,build:0};
  for(const h of s.heroes)Object.assign(h,{x:212-h.id*64,y:ground-44,ground:true});
 }
 export const floors=s=>[...level.floors,{x:brake-82,y:834+18*s.machine.tension,w:164,support:'brake'},
@@ -38,30 +37,26 @@ function lift(s,dt){
  m.tension=clamp(m.tension+(held?1:-1)*dt*2);
  for(const h of s.heroes)if(h.support==='brake')h.y=790+18*m.tension;
  if(m.tension===1&&last<1){cue(s,'chain',brake);show(s,'lower',seat,m.bottom-108,4)}
- const supports=o.ground&&o.shieldUp&&o.y===ground-44&&Math.abs(o.x-seat)<64+SHIELD.upWidth/2;
  if(m.phase==='rise'){
   m.bottom=ground-632*ease(m.age/2.7);
   if(m.reveal?.kind==='rise')m.reveal.focus.y=m.bottom-222;
   if(m.age>=2.7){phase(m,'hoist');cue(s,'chain');show(s,'brake',brake,852)}
  }else if(m.phase==='hoist'){
-  m.miss=Math.max(0,m.miss-dt);
-  const down=m.tension===1&&!m.miss;
-  const end=down?(supports||m.stand===1?catchY:1266):668;
+  const down=m.tension===1;
+  const end=down?dockY:668;
   const delta=end-m.bottom;
   m.bottom+=Math.sign(delta)*Math.min(Math.abs(delta),dt*Math.min(206,50+Math.abs(delta)*3));
   if(m.reveal?.kind==='lower')m.reveal.focus.y=m.bottom-220;
-  if(down&&m.bottom===1266){
-   m.miss=2.6;cue(s,'bash');show(s,'catch',seat,1194);
-  }
-  m.caught=down&&(supports||m.stand===1)&&m.bottom===catchY;
+  const seated=down&&m.bottom===dockY;
+  if(seated&&!m.docked)cue(s,'chain');
+  m.docked=seated;
   const old=m.cover;
-  m.cover=clamp(m.cover+(m.caught?1:-1)*dt*2.4);
+  m.cover=clamp(m.cover+(m.docked?1:-1)*dt*2.4);
   if(old<1&&m.cover===1){cue(s,'unlock');show(s,'pin',seat,pin(m),3)}
  }else if(m.phase==='free'){
-  // The shield bears the cradle until its owner lowers it.
-  if((!supports||m.settle)&&m.age>.45)m.settle=(m.settle||0)+dt;
+  if(m.age>.45)m.settle=(m.settle||0)+dt;
   const elapsed=m.settle||0;
-  m.bottom=catchY+(ground-catchY)*ease(elapsed/.72);
+  m.bottom=dockY+(ground-dockY)*ease(elapsed/.72);
   if(elapsed>.72){
    m.friend=seat+84*ease((elapsed-.72)/.82);
    m.walk=m.friend-seat;
@@ -74,10 +69,9 @@ function arrows(s){
  s.shots=s.shots.filter(p=>{
   if(p.kind!=='arrow'||m.phase!=='hoist')return true;
   if(!segmentHit(p.prevX,p.prevY,p.x,p.y,{x:seat-36,y:pin(m)-36,w:72,h:72}))return true;
-  if(m.caught&&m.cover===1&&m.repair===1){
+  if(m.docked&&m.cover===1&&m.repair===1){
    m.repair=0;m.breakAt=s.time;m.hits=(m.hits||0)+1;
    cue(s,'bash');show(s,'weld',seat,pin(m),2.6);
-   if(m.hits===1)m.counterAt=s.time;
   }else{cue(s,'bash');show(s,'guard',seat,pin(m))}
   return false;
  });
@@ -85,17 +79,13 @@ function arrows(s){
 function counter(s,dt){
  const m=s.machine;
  if(!m.hits||m.phase!=='hoist')return;
- const age=s.time-m.counterAt;
- const previous=m.stand;
- m.stand=clamp(age/1.1);
- if(previous<1&&m.stand===1)cue(s,'chain');
  if(m.reveal?.kind==='weld')m.reveal.focus.y=pin(m)-112;
  if(m.divert){
   m.divert=Math.max(0,m.divert-dt);
   if(!m.divert){cue(s,'chain',selector);show(s,'rewired',selector,line)}
  }
  m.feed=clamp(m.feed+(m.divert?1:-1)*dt*1.6);
- if(m.feed===1&&m.divert&&m.repair<1&&m.caught){
+ if(m.feed===1&&m.divert&&m.repair<1&&m.docked){
   m.releaseTime=s.time;phase(m,'free');cue(s,'unlock');show(s,'release',seat,1132,3);return;
  }
  if(m.repair<1&&m.feed<1&&s.time-m.breakAt>.45){
@@ -178,6 +168,17 @@ export function stepRoom(s,input,dt){
   else if(m.phase==='rest'&&near(h,m.friend)){phase(m,'walk');cue(s,'bell');show(s,'quay',2480,1270)}
  }
  circuit(s,energy?input:{},dt);
- lift(s,dt);arrows(s);counter(s,dt);
+ lift(s,dt);
+ // The two floor jacks rise into the cleared space and retract with the load.
+ m.stand=clamp((ground-m.bottom)/(ground-dockY));
+ arrows(s);counter(s,dt);
+ const aiming=m.phase==='hoist'&&m.cover===1&&m.repair===1&&h.id===1&&h.ground&&h.y===906;
+ if(aiming&&(!m.reveal||['pin','exposed'].includes(m.reveal.kind)||s.time>=m.reveal.start+m.reveal.duration||m.reveal.kind==='aim')){
+  if(m.reveal?.kind!=='aim'){
+   revealMechanism(s,'aim',1,{x:seat-96,y:pin(m)-100,width:192,height:200,track:true});
+   m.reveal.keepRightClear=true;
+  }
+  m.reveal.duration=s.time-m.reveal.start+1;
+ }else if(!aiming&&m.reveal?.kind==='aim')m.reveal=null;
  if(m.phase==='walk')walkHome(s,dt);
 }

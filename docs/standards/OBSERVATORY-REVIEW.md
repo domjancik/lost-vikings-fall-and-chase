@@ -55,3 +55,9 @@ Gantry spans and end shoes use the same dimensions for rendering and collision. 
 ## Split, recovery and mechanism feedback
 
 The shot splits the rock along a shared edge. The ladder holds the left half while the other travels with the impact. A return through the field can coast into the matching half. No food or automatic recovery on falling. The small form can climb back from below. A regression repeats the full split and join twice. The standard weapon inputs work in Viking form. Live views show the retracting roof and exit without taking control. The repeated browser route checks the return, the other keyboard route leaves by the lower path. The loaded plunger uses the first full-width tread row for contact.
+
+## Open shaft and seated projector
+
+The winch retracts a solid shutter. Erik carries launch momentum through the opening, steers onto the east plunger and returns through the opening. The plunger sits on a continuous span. The overhead spans stop ascent and support descent. Tests at 60 and 120 Hz cover both directions, shoulder misses, contact through compression and a saucer stepping off the top ladder as the projector returns. Only the saucer resting between the rail shoes can carry the projector.
+
+No new pixel assets. The independent review of 12 gameplay stills identified the route from the two directional insets and accepted tread contact. The 2× hatch inset obscured the winch, so desktop now places that view on the right. The refreshed 2× capture shows the winch and opening together. Touch keeps its picker clear. Complete replays passed at 1×, 1.5× touch and 2×. The keyboard route also cleared with full health.

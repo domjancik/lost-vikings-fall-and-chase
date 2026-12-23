@@ -81,14 +81,19 @@ try{
  const turnBack=(await read()).time;
  await hold('Right',s=>s.time-turnBack>=.90);
  await p.waitForTimeout(90);
- await hold('Thrust',s=>s.h.y<150);
+ await hold('Thrust',s=>s.h.y<370);
+ await hold('Right',s=>s.h.ground);
+ if(!(await read()).struck){
+  await p.keyboard.press('Space');
+  await hold('Right',s=>s.h.x>=1570);
+ }
  await until(s=>s.struck);
  console.log('bell');
  await select(2);
  await p.keyboard.press('Space');
  await until(s=>s.h.y===1496);
  await select(0);
- await hold('Left',s=>s.h.x<1190);
+ await hold('Left',s=>s.h.x<1440);
  await until(s=>s.h.y===1496);
  await walk(0,2730);
  await walk(1,2780);

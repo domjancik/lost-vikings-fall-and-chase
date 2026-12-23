@@ -1,6 +1,6 @@
 import {drawMechanismInset} from '../../render/mechanism-inset.js';
 import {scenery} from './scenery.js';
-import {fields,region,gantry,track} from './campaign.js';
+import {fields,region,gantry,track,plunger} from './campaign.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {crossContour,fieldShift} from '../nursery/field-optics.js';
@@ -206,12 +206,12 @@ function drawRoom(c,s,cam,view){
  for(const u of [1570,2012])drawConnection(c,[[u,304],[u,950]],'rail');
  for(const u of [1780,1868])drawConnection(c,[[u,290],[u,770]],'rail');
  drawConnection(c,[[1824,780],[1824,264],[1480,264]],'cable');
- drawConnection(c,[[1390,208],[2518,208],[2518,1310]],'pipe');
+ drawConnection(c,[[plunger.x+50,258],[2518,258],[2518,1310]],'pipe');
  for(const [start,end] of gantry.ends){
   beam(c,start,gantry.top,end-start);
   drawConnection(c,[[start,gantry.bottom-8],[end,gantry.bottom-8]],'pipe');
  }
- beam(c,1240,224,282);beam(c,1510,948,540);
+ beam(c,1510,948,540);
  stone(c,1760,690,128,226);
  for(const u of [790,958])drawConnection(c,[[u,212],[u,284]],'pipe');
  finder(c,m,728,124);
@@ -238,8 +238,8 @@ function drawRoom(c,s,cam,view){
  for(const x of [1260,1480]){
   c.save();c.translate(x,308);c.rotate(-m.hatch*3.8);part(c,4,0,0);c.restore();
  }
- c.drawImage(kit,209,89,82,17,1258,q(156+14*m.gate),164,34);
- c.drawImage(kit,209,106,82,18,1258,190,164,36);
+ c.drawImage(kit,209,89,82,17,plunger.x-plunger.width/2,q(plunger.top-4+plunger.travel*m.gate),164,34);
+ c.drawImage(kit,209,106,82,18,plunger.x-plunger.width/2,plunger.base,164,36);
  // The release ring hangs into the crawlway and winds into the housing.
  c.drawImage(station,78,190,40,27,1784,q(890-50*m.hatch),80,54);
  c.drawImage(station,19,105,158,85,1666,722,316,170);

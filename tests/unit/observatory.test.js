@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {observatoryRun,simulateObservatoryRoute} from '../routes/observatory.js';
-import {advance} from '../../src/levels/observatory/campaign.js';
+import {insetDirection} from '../../src/render/mechanism-inset.js';
+import {advance,plunger,gantry,track} from '../../src/levels/observatory/campaign.js';
 
 for(const hz of [60,120]){
  test('Observatory reaches the exit with all three heroes at '+hz+' Hz',()=>{
@@ -110,7 +111,7 @@ test('Flying over the duct and approaching from the right cannot operate the pan
 });
 
 test('Landing on the shoulders of the plunger does not open the gate',()=>{
- for(const [x,hit] of [[1296,false],[1298,true],[1340,true],[1382,true],[1384,false]]){
+ for(const [x,hit] of [[1560,false],[1562,true],[1590,true],[1618,true],[1620,false]]){
   const r=observatoryRun(),h=r.state.heroes[0];
   Object.assign(h,{x,y:80,ground:false});
   r.hold(0,{},.6);
@@ -313,3 +314,49 @@ test('Returning under inertia rejoins both halves and the same shot can split th
   assert.equal(b.vx,0);
  }
 });
+
+test('An inset points from the controlled hero toward the affected mechanism',()=>{
+ const h={x:1840,y:904};
+ assert.deepEqual(insetDirection(h,{x:1226,y:232,width:288,height:148}),[-1,-1]);
+ assert.deepEqual(insetDirection({x:plunger.x,y:166},{x:2470,y:1312,width:286,height:244}),[1,1]);
+});
+
+for(const hz of [60,120]){
+ test('Upper saucer cannot recapture or steer a returning projector at '+hz+' Hz',()=>{
+  const r=observatoryRun(hz),m=r.state.machine,o=r.state.heroes[2];
+  // Last rung inside the returning beam. Step off before the field passes.
+  Object.assign(o,{x:1340,y:1210,climbing:true,ground:true});
+  Object.assign(m,{lens:1350,seat:.9});
+  r.tick(2,{right:true});
+  assert.equal(o.form,2);
+  r.hold(2,{right:true},.15);
+  assert.ok(m.lens<1330&&m.seat<.2);
+  r.hold(2,{},4);
+  assert.equal(m.lens,824);
+  assert.equal(m.seat,0);
+  assert.equal(o.y,track.rideY);
+  r.until(2,{left:true},()=>o.x<=830);
+  r.right(2,1110);
+  assert.ok(m.lens>1100&&o.y===track.rideY);
+ });
+ test('Solid button deck stops travel both ways. Open shaft allows both at '+hz+' Hz',()=>{
+  for(const x of [1150,1340,plunger.x,1830]){
+   for(const up of [false,true]){
+    const r=observatoryRun(hz),m=r.state.machine,e=r.state.heroes[0];
+    Object.assign(m,{released:true,hatch:1});
+    Object.assign(e,{x,y:up?350:100,vy:up?-800:650,ground:false});
+    r.hold(0,{},.46);
+    if(x===1340){
+     assert.ok(up?e.y+44<plunger.top:e.y>gantry.bottom);
+     assert.equal(m.struck,false);
+    }else if(up){
+     assert.ok(e.y>=gantry.bottom);
+     assert.equal(m.struck,false);
+    }else if(x===plunger.x){
+     assert.equal(e.support,'bell');
+     assert.equal(e.y+44,plunger.top+plunger.travel*m.gate);
+    }else assert.equal(e.y+44,gantry.top);
+   }
+  }
+ });
+}

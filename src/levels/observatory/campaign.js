@@ -5,12 +5,14 @@ import {integrateMotion,finishClimb} from '../../core/movement.js';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const approach=(x,y,d)=>x+clamp(y-x,-d,d);
+// The plunger sits entirely on the east span. The shaft stays clear in both directions.
+export const plunger={x:1590,width:164,top:210,base:240,travel:14};
 export const level={
  name:'THE WEIGHT OF NOTHING',mechanic:'observatory',worldWidth:2880,worldTop:0,worldBottom:1760,deathY:1850,
  subtitle:'He has drawn a place where even weight can be erased.',
  story:['He has drawn a place where even weight can be erased.'],
- hint:'Climb to the hanging rock with Baleog. Lift the projector on Olaf’s saucer. Jump into the left well. Turn with Left and Right. Hold Alt to thrust, release to coast. Turn around and thrust to slow down. Face right and fire through the barrel. Shift the window to bend the path. Take the small passage, then launch through the open roof.',
- floors:[{x:0,w:2880,y:1540}],platforms:[{x:1760,w:128,y:690},{x:1510,w:540,y:948},{x:1240,w:282,y:224},{x:1258,w:164,y:190}],
+ hint:'Climb to the hanging rock with Baleog. Lift the projector on Olaf’s saucer. Jump into the left well. Turn with Left and Right. Hold Alt to thrust, release to coast. Turn around and thrust to slow down. Face right and fire through the barrel. Shift the window to bend the path. Take the small passage, then launch through the open roof. Steer right onto the switch and return through the hatch.',
+ floors:[{x:0,w:2880,y:1540}],platforms:[{x:1760,w:128,y:690},{x:1510,w:540,y:948}],
  ladders:[{x:824,top:1434,bottom:1540},{x:1650,top:948,bottom:1540},{x:1340,top:1240,bottom:1540}],
  exit:{x:2740,y:1540,w:180}
 };
@@ -18,10 +20,12 @@ export const forms=[['FIRE','THRUST'],['DRIFT','—'],['DROP','—']];
 export const names=['SHIP','ROCK','SAUCER'];
 // All stops are machine contacts, independent of the transformation fields.
 export const gantry={top:276,bottom:338,ends:[[0,540],[638,1260],[1480,2468]]};
-export const track={left:758,right:1444,halfHull:60};
+export const track={left:758,right:1444,halfHull:60,rideY:1390};
+function spansAt(m){
+ return m.hatch<1?[...gantry.ends,[1260+220*m.hatch,1480]]:gantry.ends;
+}
 export function underGantry(x,m){
- return gantry.ends.some(([a,b])=>x>=a&&x<b)||
-  (x>=1260+220*m.hatch&&x<1480);
+ return spansAt(m).some(([a,b])=>x>=a&&x<b);
 }
 export function setup(s){
  s.level=level;s.enemies=[];s.turret=s.crate=false;
@@ -30,7 +34,17 @@ export function setup(s){
  for(const h of s.heroes)Object.assign(h,{x:160-54*h.id,y:1496,ground:true,form:-1,angle:0});
 }
 // The tread reaches full width two native rows below its crop origin.
-export const floors=s=>[{x:1312,w:56,y:160+14*(s?.machine.gate||0),support:'bell'},...level.floors,...level.platforms];
+function upperBlocks(m){
+ const spans=spansAt(m);
+ const {x,width,top,base,travel}=plunger;
+ return [
+  // The engine adds 15 units of sole overlap per side. Keep the foot centre over the cap.
+  {x:x-14,w:28,y:top+travel*m.gate,bottom:base,support:'bell'},
+  {x:x-width/2,w:width,y:base,bottom:gantry.top},
+  ...spans.map(([a,b])=>({x:a,w:b-a,y:gantry.top,bottom:gantry.bottom}))
+ ];
+}
+export const floors=s=>[...upperBlocks(s?.machine||{gate:0,hatch:0}),...level.floors,...level.platforms];
 export function fields(m){
  return [
   [238,1180,290,324],[238,664,290,316],[238,338,290,174],
@@ -141,7 +155,9 @@ export function stepRoom(s,input,dt){
   }
  }
 
- integrateMotion(s,floors(s),[
+ const surfaces=floors(s);
+ integrateMotion(s,surfaces,[
+  ...surfaces.filter(p=>p.bottom).map(p=>({x:p.x,w:p.w,top:p.y,bottom:p.bottom,on:true})),
   {x:540,w:98,top:0,bottom:1300,on:true},
   {x:2470,w:110,top:0,bottom:1550-240*m.gate,on:true}
  ],dt);
@@ -155,14 +171,14 @@ export function stepRoom(s,input,dt){
   if(h.x>1744&&h.x<1904&&h.y+44>690.01&&h.y+(h.small?20:0)<916){
    h.x=v.x<1824?1744:1904;h.vx=0;
   }
-  if(h.y<gantry.bottom&&v.y>=gantry.bottom&&underGantry(h.x,m)){
+  if(h.y<gantry.bottom&&v.y>=gantry.bottom&&surfaces.some(p=>p.bottom===gantry.bottom&&h.x+16>p.x&&h.x-16<p.x+p.w)){
    h.y=gantry.bottom;h.vy=0;
   }
   if(h.y<level.worldTop){h.y=level.worldTop;h.vy=0}
   if(h.ground)h.coast=false;
   const zone=region(m,h.x,h.y+22);
   if(h===o&&zone===3&&!h.climbing){
-   if(h.form!==2){h.y=1390;h.vy=0}
+   if(h.form!==2){h.y=track.rideY;h.vy=0}
    const contact=clamp(h.x,track.left+track.halfHull,track.right-track.halfHull);
    if(contact!==h.x){h.x=contact;h.vx=0}
    if(a===h&&input.jump)h.lowering=true;
@@ -194,10 +210,11 @@ export function stepRoom(s,input,dt){
   m.struck=true;revealMechanism(s,'gate',2.2,{x:2470,y:1312,width:286,height:244});
  }
  m.hatch=approach(m.hatch,m.released?1:0,dt*1.1);
- const previousGate=m.gate;
  m.gate=approach(m.gate,m.struck?1:0,dt*.7);
- for(const h of s.heroes)if(h.support==='bell')h.y+=14*(m.gate-previousGate);
- const carrying=o.form===2&&Math.abs(o.x-m.lens)<=72;
+ for(const h of s.heroes)if(h.support==='bell')h.y=plunger.top+plunger.travel*m.gate-44;
+ // A saucer in the projected field cannot lift its own projector.
+ const carrying=o.form===2&&!o.lowering&&o.y===track.rideY&&region(m,o.x,o.y+22)===3&&
+  o.x>=track.left+track.halfHull&&o.x<=track.right-track.halfHull&&Math.abs(o.x-m.lens)<=72;
  m.seat=approach(m.seat,carrying?1:0,dt*5);
  m.lens=approach(m.lens,carrying?o.x:824,dt*(carrying?320:150));
  if(m.last!==m.lens){m.preview=aim(m);m.last=m.lens}

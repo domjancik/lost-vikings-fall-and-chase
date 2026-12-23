@@ -83,9 +83,14 @@ export function simulateObservatoryRoute(hz=120){
  until(0,{up:true},()=>erik.form===0&&erik.y<1220);
  run.hold(0,{right:true},.92);
  tick(0);
- until(0,{altHeld:true},()=>erik.y<150);
+ until(0,{altHeld:true},()=>erik.y<340);
  mark('launch');
- until(0,{},()=>m.struck);
+ until(0,{right:true},()=>erik.ground);
+ if(!m.struck){
+  tick(0,{jump:true,right:true});
+  until(0,{right:true},()=>erik.x>=1580);
+  until(0,{},()=>m.struck);
+ }
  mark('bell');
  run.hold(0,{},.78);
  mark('opening');
@@ -93,7 +98,7 @@ export function simulateObservatoryRoute(hz=120){
  mark('open');
  tick(2,{jump:true});
  until(2,{},()=>state.heroes[2].y===1496);
- until(0,{left:true},()=>erik.x<1190);
+ until(0,{left:true},()=>erik.x<1440);
  until(0,{},()=>erik.y===1496);
  right(0,2730);
  right(1,2780);

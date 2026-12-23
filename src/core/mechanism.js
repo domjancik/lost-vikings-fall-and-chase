@@ -1,6 +1,6 @@
 // A reveal follows simulation time. Replays and pauses keep the same pose.
 export function revealMechanism(s,kind,duration,focus){
- s.machine.reveal={kind,start:s.time,duration,focus};
+ s.machine.reveal={kind,start:s.time,duration,focus,originX:s.heroes?.[s.active]?.x};
 }
 export function activeReveal(s){
  const event=s.machine?.reveal;

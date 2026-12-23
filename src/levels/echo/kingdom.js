@@ -1,4 +1,3 @@
-import {panToMechanism,revealMechanism} from '../../core/mechanism.js';
 import {sweepToBank,waterDeck} from '../../core/water.js';
 import {integrateMotion} from '../../core/movement.js';
 import {advanceHook} from './travellers.js';
@@ -27,10 +26,6 @@ export const kingdom={basin:{...lockBasin,current:176,surfaceKey:"surface",deck:
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
 const approach=(x,y,d)=>x+clamp(y-x,-d,d);
 export const onClay=h=>h.x>=1750&&h.x<=1840&&h.ground&&h.y===mid-44;
-export function lockFocus(s,focus){
- if(s.level.echo!==0||s.active!==0||!s.heroes[0].hauling)return focus;
- return panToMechanism(s,focus);
-}
 export function locks(s,a,input,dt){
  const m=s.machine,[link,runner,digger]=s.heroes;
  const target=hookTarget(link),atCrank=target===rings[1]&&link.y===high-44;
@@ -39,7 +34,6 @@ export function locks(s,a,input,dt){
   if(target)link.face=Math.sign(target.x-link.x)||1;
   if(atCrank){
    link.hauling=!link.hauling;
-   if(link.hauling)revealMechanism(s,'sluice',2.45,{y:950});
   }
   if(atCrank||!target)link.hook=null;
   else link.hook.target=target;

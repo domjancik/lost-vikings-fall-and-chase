@@ -110,6 +110,7 @@ try{
  for(const {name,frame} of milestones){
   result=await p.evaluate(batch=>window.playFrames(batch),commands.slice(n,frame));n=frame;
   await p.waitForTimeout(690);
+  if(name==='opening'||name==='hatch')assert.equal(await p.locator('#game').getAttribute('data-mechanism-inset'),name==='hatch'?'hatch':'gate');
   await p.screenshot({path:dir+name+'.png'});console.log(name);
  }
  assert.ok(result[1]);assert.deepEqual(errors,[]);

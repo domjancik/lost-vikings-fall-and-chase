@@ -89,6 +89,9 @@
       "output": "controls.js"
     },
     {
+      "source": "src/campaigns/machines/cycle-reveals.js", "output": "cycle-reveals.js"
+    },
+    {
       "source": "src/campaigns/machines/cycle-campaign.js",
       "output": "cycle-campaign.js"
     },

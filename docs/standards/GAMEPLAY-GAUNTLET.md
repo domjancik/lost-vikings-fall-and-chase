@@ -31,3 +31,9 @@ Test signature locomotion before designing a room around it. Apply the same inpu
 2. On the slice, repeat the same input in the new room and a previous room. Compare onset, cooldown, contact, release, direction reversal, switching heroes and re-entry. Verify that a passenger stays planted, a shot crosses each target once, and a form releases its old action without losing momentum.
 3. For an exception record the visible force or equipment, where it starts and stops, and a test proving that the default returns. Puzzle convenience alone fails. Check water at the surface and inside dry gaps, including arrows, refraction and undistorted indicators. Trigger distant changes both on and off camera.
 4. Before release run node --test --test-concurrency=3 tests/*.test.js tests/unit/*.test.js tests/build/*.test.js and verify a completion route for each affected chapter. Build and run node tests/browser/crew-campaign.mjs separately with 1, 1.5 and 2 as zoom arguments. Check the separated actors and actual transitions. A loading capture cannot certify a solution. Record failed attempts and retest after fixes.
+
+## Off-screen mechanisms
+
+List the physical consequences of each activation, including reverse strokes, remote calls and delayed starts. Use the common reveal clock and directional frame. Attach the cue to actual motion. If a switch queues a later change, show the mechanism when it moves. Aim at the changed part and follow a travelling target. When several things move together, order targets by what the player needs next.
+
+Demonstrate the action with the target on screen and off screen. Existing visibility suppresses the frame. Bringing the target into view retires it. Walking away must not resurrect it. Test both world edges and the touch selector. Check a full action route separately from the controlled layout samples in tests/browser/campaign-insets.mjs. Include 1×, 1.5× touch and 2× captures.

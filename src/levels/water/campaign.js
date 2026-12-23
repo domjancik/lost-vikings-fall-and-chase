@@ -24,6 +24,7 @@ export function setupWater(s){
  s.machine={waterY:540,valveClosed:false,valvePose:0,chainCut:false,chainAt:-1,wound:0,drainPose:0,operator:null,shelter:0,
   float:{x:1020,y:528,w:180,vx:0,support:'water-pontoon'},pushContact:false,drainStarted:false};
 }
+export const waterGateBottom=g=>850-400*g.valvePose;
 export const waterJet=s=>({x:682,y:s.machine.waterY,w:56,h:1000-s.machine.waterY,strength:1-s.machine.valvePose,shelter:s.machine.shelter||0,shieldY:s.heroes[2].y-36});
 export function waterShelterTarget(s){
  const o=s.heroes[2],plane=o.y-36;
@@ -70,7 +71,7 @@ export function waterStep(s,input,dt){
  if(input.interact){const object=waterObjects(s).find(o=>Math.abs(a.x-o.x)<o.radius&&Math.abs(a.y-o.y)<65);if(object)object.run();}
  if(strike){if(!g.chainCut&&Math.abs(a.x-1660)<82&&Math.abs(a.y-956)<65&&(1660-a.x)*a.face>=-12){g.chainCut=true;g.chainAt=s.time;feedback(s,'Retaining chain cut. The drain wheel is free.');}}
 
- for(const p of s.shots){const px=p.prevX;if(g.valvePose<.999&&segmentHit(px,p.y,p.x,p.y,{x:752,y:0,w:44,h:850-400*g.valvePose}))p.dead=true;}s.shots=s.shots.filter(p=>!p.dead);
+ for(const p of s.shots){const px=p.prevX;if(g.valvePose<.999&&segmentHit(px,p.y,p.x,p.y,{x:752,y:0,w:44,h:waterGateBottom(g)}))p.dead=true;}s.shots=s.shots.filter(p=>!p.dead);
  const winding=g.operator===s.active&&Math.abs(a.x-1660)<62&&Math.abs(a.y-956)<65&&a.ground;
  if(g.operator!==null&&s.heroes[g.operator].x!==undefined&&(Math.abs(s.heroes[g.operator].x-1660)>70||Math.abs(s.heroes[g.operator].y-956)>75))g.operator=null;
  if(winding){const dir=Number(!!input.right)-Number(!!input.left);g.wound=Math.max(0,Math.min(1,g.wound+dir*dt/10));if(g.wound>1-1e-8)g.wound=1;a.moveX=0;a.vx=0;a.face=1;}
@@ -94,7 +95,7 @@ export function waterStep(s,input,dt){
   }
  }
  pushPontoon(s,input,dt);
- const walls=[...waterBanks(),{x:752,w:44,top:0,bottom:850-400*g.valvePose,on:g.valvePose<.999}];
+ const walls=[...waterBanks(),{x:752,w:44,top:0,bottom:waterGateBottom(g),on:g.valvePose<.999}];
  const surfaces=waterSurfaces(s).filter(p=>!(a.id===0&&input.down&&p.support==='water-pontoon'));
  integrateMotion(s,surfaces,walls,dt);
  const o=s.heroes[2];if(o.waterFloat&&!o.climbing&&!o.ground){o.support='water';o.walk=(o.walk||0)+Math.abs(o.x-o.prevX)/9;}

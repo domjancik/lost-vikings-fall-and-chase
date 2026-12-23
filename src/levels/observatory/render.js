@@ -1,4 +1,3 @@
-import {drawMechanismInset} from '../../render/mechanism-inset.js';
 import {scenery} from './scenery.js';
 import {fields,region,gantry,track,plunger} from './campaign.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
@@ -188,11 +187,6 @@ function projection(c,m,cx,y){
  line(c,[[u-9,v],[u,v-8],[u+9,v],[u,v+8],[u-9,v]]);
 }
 export function drawObservatory(c,s,cam,view){
- const result=drawRoom(c,s,cam,view);
- if(result.ready)drawMechanismInset(c,s,cam,view,drawRoom);
- return result;
-}
-function drawRoom(c,s,cam,view){
  const ready=scenery(c,s,cam,view)&&imageReady(station)&&imageReady(kit)&&imageReady(ladder);
  if(!ready)return {ready:false};
  const m=s.machine;

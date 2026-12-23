@@ -1,3 +1,4 @@
+import {stepWithReveals} from './cycle-reveals.js';
 import {prepareCrew} from '../../core/crew.js';
 import {level as observatory,setup as setupStars,stepRoom,floors as starFloors} from '../../levels/observatory/campaign.js';
 import {echoLevels,setupEcho,echoStep,echoSurfaces} from '../../levels/echo/campaign.js';
@@ -69,7 +70,10 @@ export function advanceCycleCarrier(s,dt){
   if(c.segment===2&&c.high===260)g.highArrival=true;if(c.segment===0)c.laps++;
  }
 }
-export function cycleStep(s,input,dt){if(s.level.mechanic==='observatory')return stepRoom(s,input,dt);if(s.level.mechanic==='echo')return echoStep(s,input,dt);if(s.level.mechanic==='orchard')return orchardStep(s,input,dt);if(s.level.mechanic==='nursery')return nurseryStep(s,input,dt);
+export function cycleStep(s,input,dt){
+ return stepWithReveals(s,input,dt,stepMachine);
+}
+function stepMachine(s,input,dt){if(s.level.mechanic==='observatory')return stepRoom(s,input,dt);if(s.level.mechanic==='echo')return echoStep(s,input,dt);if(s.level.mechanic==='orchard')return orchardStep(s,input,dt);if(s.level.mechanic==='nursery')return nurseryStep(s,input,dt);
  if(s.level.mechanic==='alehall'){alehallStep(s,input,dt);return;}
  if(s.level.mechanic==='sewer'){sewerStep(s,input,dt);return;}
  if(s.level.mechanic==='lode'){lodeStep(s,input,dt);return;}

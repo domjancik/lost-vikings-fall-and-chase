@@ -6,7 +6,7 @@ import {drawWaterTerrain,waterTerrainReady} from './terrain.js?v=water92';
 import {drawWaterEffects,drawWaterPlants,waterDecorReady} from './effects.js?v=water142';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js?v=connections53';
 import {snapPixel} from '../../render/pixel-grid.js?v=arc46';
-import {waterAirPockets,waterJet,waterSheltered,waterBanks} from './campaign.js?v=orbit116';
+import {waterGateBottom,waterAirPockets,waterJet,waterSheltered,waterBanks} from './campaign.js?v=orbit116';
 import {waterCompressorHose} from './connections.js?v=water92';
 import {WATER92,water92GroundPlacement,water92Port,drawWater92Pontoon,drawWater92Bell,drawWater92Crank,drawWater92Valve,drawWater92Sluice,drawWater92Gate,drawWater92Nozzle,drawWater92NozzleLip,water92NozzlePlacement,drawWater92Cradle,water92Ready} from './art.js?v=water92';
 const exitAtlas=createAtlas('assets/gate61/gate.png',1,1);
@@ -36,7 +36,7 @@ export function drawWaterWorld(c,s,camera,viewport){
  drawWaterPlants(c,s);
  for(const l of s.level.ladders)ladderDraw(c,l);
  // A retracting segmented service gate preserves the collision boundary throughout motion.
- const bottom=850-400*g.valvePose;
+ const bottom=waterGateBottom(g);
  drawWater92Gate(c,774,120,bottom);
  // Hose attaches to the compressor's outlet and the bell's crown as the surface descends.
  const pontoonPlacement={x:snapPixel(f.x-96),y:snapPixel(f.y-WATER92.pontoon.deckY*2)},outlet=water92Port(pontoonPlacement,WATER92.pontoon.outlet),bellCrown=water92Port({x:snapPixel(f.x-96),y:820},WATER92.mobileBell.crown);

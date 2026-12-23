@@ -55,7 +55,13 @@ import {forgeMaterialPose} from '../core/forge-material.js?v=arc46';
 import {itemTypes,useItem,transferItem,dropItem} from '../core/inventory.js?v=alehall135';
 import {drawItemSprite} from '../render/inventory-render.js?v=alehall135';
 import {drawBashEffects} from '../core/bash.js?v=arc46';
-import {lockFocus} from '../levels/echo/kingdom.js';
+import {drawMechanismInset} from '../render/mechanism-inset.js';
+import {followMechanism} from '../campaigns/machines/cycle-reveals.js';
+function drawRemoteRoom(c,state,focus,view){
+ const scene=drawScene(c,state,focus,view);
+ if(state.level.basin)drawWaterOverlay(c,state);
+ return scene;
+}
 import {cameraTarget,cameraLookDirection,cameraAxis,trackedActor} from '../render/view-camera.js?v=look58';
 import {drawLabels} from '../render/text-render.js?v=pub151';
 import {WORLD_PIXEL,rasterSize,snapPixel} from '../render/pixel-grid.js?v=arc46';
@@ -117,7 +123,7 @@ function draw(){
  const pauseButton=document.querySelector('#pause');pauseButton.setAttribute('aria-pressed',String(paused));pauseButton.textContent=paused?'▶':'Ⅱ';pauseButton.title=paused?'Resume':'Pause';
  syncHeroArt();
  labelQueue=[];
- const viewport=sewerGlobeViewport(s,alehallViewport(s,orbitViewport(s,viewportSize(canvas.clientWidth,canvas.clientHeight,zoom)))),sceneHeight=viewport.height,viewWidth=viewport.width;viewport.mobile=mobileControlsMedia.matches;viewport.uiScale=canvas.clientHeight/sceneHeight;if(viewport.mobile)viewport.insetTop=(document.querySelector('.game-top').getBoundingClientRect().bottom-canvas.getBoundingClientRect().top+12)/viewport.uiScale;if(canvas.width!==Math.round(viewWidth)||canvas.height!==sceneHeight){canvas.width=Math.round(viewWidth);canvas.height=sceneHeight;screen.imageSmoothingEnabled=false;}const native=rasterSize(canvas.width,sceneHeight);if(surface.width!==native.width||surface.height!==native.height){surface.width=native.width;surface.height=native.height;}ctx.imageSmoothingEnabled=false;ctx.setTransform(1/WORLD_PIXEL,0,0,1/WORLD_PIXEL,0,0);canvas.dataset.pixelGrid=String(WORLD_PIXEL);const look=started&&!s.won&&!s.failed&&!sewerGlobeIntro(s)&&!(s.level.mechanic==="orbit"&&s.machine.operator===s.active)?cameraLookDirection(s,{up:controls.has('up'),down:controls.has('down')},paused,JSON.parse(canvas.dataset.camera||'{}').look||0):0;const focus=focusShot(s,lockFocus(s,sewerGlobeCamera(s,alehallCamera(s,orbitCameraFocus(s,clockworkView(s,viewport).focus)))));
+ const viewport=sewerGlobeViewport(s,alehallViewport(s,orbitViewport(s,viewportSize(canvas.clientWidth,canvas.clientHeight,zoom)))),sceneHeight=viewport.height,viewWidth=viewport.width;viewport.mobile=mobileControlsMedia.matches;viewport.uiScale=canvas.clientHeight/sceneHeight;if(viewport.mobile)viewport.insetTop=(document.querySelector('.game-top').getBoundingClientRect().bottom-canvas.getBoundingClientRect().top+12)/viewport.uiScale;if(canvas.width!==Math.round(viewWidth)||canvas.height!==sceneHeight){canvas.width=Math.round(viewWidth);canvas.height=sceneHeight;screen.imageSmoothingEnabled=false;}const native=rasterSize(canvas.width,sceneHeight);if(surface.width!==native.width||surface.height!==native.height){surface.width=native.width;surface.height=native.height;}ctx.imageSmoothingEnabled=false;ctx.setTransform(1/WORLD_PIXEL,0,0,1/WORLD_PIXEL,0,0);canvas.dataset.pixelGrid=String(WORLD_PIXEL);const look=started&&!s.won&&!s.failed&&!sewerGlobeIntro(s)&&!(s.level.mechanic==="orbit"&&s.machine.operator===s.active)?cameraLookDirection(s,{up:controls.has('up'),down:controls.has('down')},paused,JSON.parse(canvas.dataset.camera||'{}').look||0):0;const focus=focusShot(s,sewerGlobeCamera(s,alehallCamera(s,orbitCameraFocus(s,clockworkView(s,viewport).focus))));
  delete canvas.dataset.ladderContacts;
  const painted={heroes:s.heroes.map(h=>{
   const p=renderedHero(h,renderAlpha);
@@ -172,6 +178,10 @@ function draw(){
  const magneticOptics=scene.cycleArt?.magneticOptics;if(magneticOptics)canvas.dataset.magneticOptics=JSON.stringify(magneticOptics);else delete canvas.dataset.magneticOptics;
  const sewerDarkness=drawSewerDarkness(ctx,s,{x:camera,y:vertical},viewport);if(sewerDarkness)canvas.dataset.sewerDarkness=JSON.stringify(sewerDarkness);else delete canvas.dataset.sewerDarkness;
  const travel=arrival||completion?.phase==='exit'&&completion;if(travel){const anchor={x:(travel.anchor.x-camera)/2,y:(travel.anchor.y-vertical)/2};canvas.dataset.transitionOptics=JSON.stringify(drawTransitionWarp(ctx,surface,travel.method,travel.phase,travel.elapsed,anchor));}else delete canvas.dataset.transitionOptics;
+ const reveal=!cinematic&&!travel&&s.campaign==='cycle'&&s.machine?.reveal&&
+  drawMechanismInset(ctx,s,{x:camera,y:vertical},viewport,drawRemoteRoom,followMechanism,clockworkView(s,viewport).split);
+ if(reveal)canvas.dataset.mechanismInset=reveal;
+ else delete canvas.dataset.mechanismInset;
  if(!cinematic)drawHeroFeedback(painted,box,text);
 
  canvas.dataset.worldResources=JSON.stringify(cinematic?[]:drawWorldResources(ctx,painted,text,viewport.uiScale));

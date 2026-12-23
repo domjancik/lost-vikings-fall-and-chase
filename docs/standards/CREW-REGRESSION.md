@@ -26,3 +26,11 @@ No new sprite sources or changed processing. Raw and processed art gates carry f
 The Observatory route passed at both zooms through the hatch and gate reveals. The independent still review found the rock, projectile and plunger readable. A frame on the field boundary shows a partial Viking. The motion quality of that instant remains ungraded by the still review. No new transition artwork was introduced.
 
 Recreate the views with tests/browser/crew-campaign.mjs and tests/browser/observatory.mjs after building. Captures and skin receipts stay in output/crew-review and output/observatory.
+
+## Directional feedback across 16 chapters
+
+No sprite changes. The shared renderer uses the live scene, including water optics and ladder grips. The sewer close-up deliberately shows the mechanism without the main lighting mask so an unlit shutter can be seen. The Kingdom sluice uses the inset in place of its automatic pan. Continuous crane and wheel control views remain.
+
+The simulation suite passed 935 tests. The real Cycle, Regulator, Clockwork, Momentum and Warden routes verify event delivery. The Observatory replay caught a cached zero-age fade and now checks both the hatch and gate at three zooms. Controlled layout samples in tests/browser/campaign-insets.mjs cover every chapter. Independent review found 42 visible frames and six local results across 48 captures. The compass remained legible. The initial Regulator crop and 2× control clearance needed adjustment. A second pass followed the moving shutter edge and lifted the frame clear of the buttons in the Regulator, Clockwork and Observatory. The Lode Engine's initial actor overlaps a movement control independently of the inset.
+
+For simultaneous consequences, show the first target outside the camera in authored order. Keep the camera on the active character. A view ends when the target becomes visible or the event expires. This is layout and motion evidence, not a claim that every possible activation has been manually played at every zoom.

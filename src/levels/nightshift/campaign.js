@@ -10,7 +10,7 @@ export const level={
  name:'ONE MORE THING',mechanic:'nightshift',worldWidth:3320,worldTop:0,worldBottom:1450,deathY:1550,
  subtitle:'“I know it’s late. I just need to get the light in the window right.”',
  story:['“I know it’s late. I just need to get the light in the window right.”'],
- hint:'Collect the stamped tile with Use. As the Lemming at the cracked wall use the item twice. Follow the copper, climb and jump the broken line. Keep the spring depressed while the archer swings the conductor into place.',
+ hint:'Collect the stamped tile with Use. As the Lemming at the cracked wall use the item twice. Use the shutter terminal and arc the gap. Jump onto the lowered lift. Use its motor and hold Up to dock the loaded spring. Shoot the target, cross, then divert the workshop feed.',
  exit:{x:3170,y:1300,w:180},
  floors:[{x:0,y:1300,w:3320}],
  platforms:[{x:1320,y:950,w:272}],
@@ -22,7 +22,42 @@ export const rows=Array.from({length:150},(_,i)=>{
 });
 export const pivot={x:2220,y:650,r:256};
 export const wall=896,plate=1768,well=2780;
-export const roof=330;
+export const roof=330,travel=164;
+export const deck=m=>936-travel*m.lift+14*m.contact;
+export const docked=m=>m.lift===1&&m.contact===1;
+export function terminal(m){
+ const p=m.spark;
+ if(!p||p.flight||m.build)return;
+ if(!m.live&&Math.hypot(p.x-1190,p.y-1210)<=38)return 'shutter';
+ if(Math.hypot(p.x-plate,p.y-650)<=38)return 'hoist';
+ if(p.y===650&&Math.abs(p.x-well)<=38)return 'feed';
+}
+function operate(s,keys,dt){
+ const m=s.machine,device=terminal(m);
+ if(keys.interact&&device){
+  if(device==='shutter'){
+   m.live=true;m.poweredAt=s.time;cue(s,'lift',1190);show(s,'shutter',1200,1180);
+  }else if(device==='feed'){
+   m.cutoff=!m.cutoff;cue(s,'lever',well);show(s,'model',704,958,2.4);
+  }else{
+   m.driving=!m.driving;m.moving=false;m.releaseReady=false;cue(s,'chain',plate);
+   if(m.driving)show(s,'hoist',plate,deck(m),2);
+  }
+ }
+ if(!m.driving)return false;
+ if(!keys.left&&!keys.right)m.releaseReady=true;
+ else if(m.releaseReady){m.driving=false;m.moving=false;return false}
+ const old=m.lift;
+ m.lift=clamp(old+((keys.up?1:0)-(keys.down?1:0))*dt*.68,0,1);
+ if(old!==m.lift){
+  if(!m.moving)cue(s,'lift',plate);
+  if(m.lift===0||m.lift===1)cue(s,'chain',plate);
+  if(m.reveal?.kind==='hoist'&&s.time-m.reveal.start<1.5)m.reveal.focus.y=deck(m)-118;
+  else show(s,'hoist',plate,deck(m),1.7);
+ }
+ m.moving=old!==m.lift;
+ return true;
+}
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function cue(s,name,x){s.machine.sound={name,x,at:s.time}}
 function show(s,kind,x,y,duration=2){
@@ -31,7 +66,7 @@ function show(s,kind,x,y,duration=2){
 function nearSeam(h){return h.form===2&&h.ground&&h.x>=wall-142&&h.x<wall}
 export function setup(s){
  s.level=level;s.enemies=[];s.turret=s.crate=false;
- const m=s.machine={press:0,fuse:0,broken:false,age:0,gate:0,contact:0,turn:0,door:0,build:0};
+ const m=s.machine={press:0,fuse:0,broken:false,age:0,gate:0,lift:0,feed:0,contact:0,turn:0,door:0,build:0};
  for(const h of s.heroes)Object.assign(h,{x:184-h.id*58,y:1256,ground:true,form:-1});
  s.itemAction=(type,h,slot)=>{
   if(type!=='jobBomber')return false;
@@ -43,7 +78,7 @@ export function setup(s){
   h.inventory[slot]=null;m.fuse=5;m.preview=null;cue(s,'chain',h.x);return true;
  };
 }
-export const floors=s=>[...level.floors,...level.platforms,{x:plate-112,y:842+14*s.machine.contact,w:224,support:'spring'}];
+export const floors=s=>[...level.floors,...level.platforms,{x:plate-112,y:deck(s.machine),w:224,support:'spring'}];
 
 function press(s,dt){
  const m=s.machine;
@@ -73,6 +108,7 @@ function current(s,keys,dt){
  }
  const dx=Number(!!keys.right)-Number(!!keys.left),dy=Number(!!keys.down)-Number(!!keys.up);
  const step=310*dt;
+ if(operate(s,keys,dt))return;
  if(p.flight){
   p.x+=dx*step;p.y+=p.vy*dt+600*dt*dt;p.vy+=1200*dt;
   if(p.y>=roof&&p.vy>0){
@@ -80,18 +116,18 @@ function current(s,keys,dt){
    else discharge(s);
   }
  }else if(p.y>650&&p.x<1190){
-  p.x=clamp(p.x+dx*step,754,1190);
+  p.x=clamp(p.x+(m.live&&dy<0&&p.x>=1152&&!dx?1:dx)*step,754,1190);
  }else if(p.x===1190&&p.y>roof){
-  p.y=clamp(p.y+dy*step,roof,1210);
+  if(m.live)p.y=clamp(p.y+dy*step,roof,1210);
   if(p.y===1210&&dx<0)p.x-=step;
  }else if(p.x===1768&&p.y<650){
   if(p.y===roof&&dx<0)p.x-=step;
-  else p.y=clamp(p.y+dy*step,roof,650);
+  else p.y=clamp(p.y+(dx>0&&p.y>=612&&!dy?1:dy)*step,roof,650);
  }else if(p.y===roof&&p.x>=1550){
   p.x=clamp(p.x+dx*step,1550,1768);
   if(keys.jump&&p.x<=1630&&dx<0){p.flight=-1;p.vy=-450}
  }else if(p.x===well){
-  if(!m.build)p.y=clamp(p.y+dy*step,650,1204);
+  if(m.cutoff&&m.feed===1&&!m.build)p.y=clamp(p.y+dy*step,650,1204);
   if(p.y===650&&dx<0)p.x-=step;
   if(p.y===1204)m.build=Math.min(1,m.build+dt/.98);
  }else if(p.x<1550){
@@ -99,17 +135,16 @@ function current(s,keys,dt){
   else p.x=clamp(p.x+dx*step,1190,1390);
   if(keys.jump&&p.x>=1260){p.flight=1;p.vy=-450}
  }else{
-  if(m.turn<1&&p.x>1964&&p.x<2476)discharge(s);
+  if((m.turn<1||!docked(m))&&p.x>1964&&p.x<2476)discharge(s);
   else{
+   if(!dx&&dy>0&&p.x>=well-38&&m.feed===1){p.x=Math.min(well,p.x+step);return}
    const west=p.x<2476;
    p.x=clamp(p.x+dx*step,m.turn===1||west?1768:2476,m.turn===1||!west?well:1964);
    if(p.x===1768&&dy<0)p.y-=step;
   }
  }
  if(p.x>=2476)m.east=true;
- if(!m.live&&p.x===1190){
-  m.live=true;m.poweredAt=s.time;cue(s,'lift',1190);show(s,'shutter',1200,1180);
- }
+
  if(m.build===1){
   m.spark=null;m.restored=true;m.returnedAt=s.time;s.power=true;cue(s,'portal',well);
   Object.assign(s.heroes[2],{x:well,y:1256,prevY:1256,ground:true,vx:0,vy:0});
@@ -119,17 +154,18 @@ function current(s,keys,dt){
 function conductor(s,dt){
  const m=s.machine;
  const pressed=s.heroes.some(h=>h.support==='spring'&&h.ground);
- const previous=m.contact;
+ const connected=m.wasDocked;
  m.contact=clamp(m.contact+(pressed?1:-1)*dt*5,0,1);
- if(previous!==m.contact)for(const h of s.heroes)if(h.support==='spring')h.y=798+14*m.contact;
- if(m.contact===1&&previous<1){cue(s,'chain',plate);show(s,'latch',2220,906)}
- if(m.contact<1&&!m.restored)m.latched=false;
+ for(const h of s.heroes)if(h.support==='spring')h.y=deck(m)-44;
+ m.wasDocked=docked(m);
+ if(m.wasDocked&&!connected){cue(s,'chain',plate);show(s,'latch',2220,906)}
+ if(!docked(m)&&!m.restored)m.latched=false;
  s.shots=s.shots.filter(p=>{
   if(p.kind!=='arrow')return true;
   if(!m.broken&&p.x>=wall||m.gate<.9&&p.x>=1100)return false;
   if(m.turn===0&&Math.abs(p.y-906)<36&&p.prevX<2184&&p.x>=2184){
-   if(m.contact===1){m.latched=true;cue(s,'lift',2220);show(s,'turn',2220,650)}
-   else{m.kick=.36;cue(s,'bash',2220);show(s,'spring',plate,870)}
+   if(docked(m)){m.latched=true;cue(s,'lift',2220);show(s,'turn',2220,650)}
+   else{m.kick=.36;cue(s,'bash',2220);show(s,'spring',plate,deck(m))}
    return false;
   }
   return p.x<3040;
@@ -148,7 +184,7 @@ export function stepRoom(s,input,dt){
  press(s,dt);
  for(const actor of s.heroes)actor.tool=Math.max(0,(actor.tool||0)-dt);
  if(m.preview&&(active!==h||!nearSeam(h)||m.preview.slot!==h.itemSlot||h.inventory[h.itemSlot]!=='jobBomber'))m.preview=null;
- if(input.interact&&pickupItem(s)&&m.reveal?.kind==='model')m.reveal=null;
+ if(input.interact&&!(active===h&&m.spark)&&pickupItem(s)&&m.reveal?.kind==='model')m.reveal=null;
  if(input.item)useItem(s);
  if(m.fuse>0){
   m.fuse=Math.max(0,m.fuse-dt);
@@ -156,6 +192,8 @@ export function stepRoom(s,input,dt){
  }
  if(m.broken)m.age+=dt;
  m.gate=clamp(m.gate+(m.live?dt:0),0,1);
+ m.feed=clamp(m.feed+(m.cutoff?1:-1)*dt*1.5,0,1);
+ m.inspection=(m.inspection||0)+dt*(1-m.feed);
  m.door=clamp(m.door+(m.restored?dt:0),0,1);
  const keys=(m.spark||m.fuse)&&active===h?{}:input;
  prepareTravellers(s,keys,dt,orchard);
@@ -169,10 +207,10 @@ export function stepRoom(s,input,dt){
   const b=rows[Math.round((hero.y+10-1100)/2)];
   changeForm(s,hero,b&&hero.x>=b[1]&&hero.x<b[2]?hero.id:-1);
  }
- conductor(s,dt);
  if(m.spark){
   current(s,active===h?input:{},dt);
   if(m.spark)Object.assign(h,{x:m.spark.x,y:m.spark.y-10,ground:false,support:null,vx:0,vy:0});
  }
+ conductor(s,dt);
  s.won=m.door===1&&s.heroes.every(a=>a.x>=3140&&a.ground);
 }

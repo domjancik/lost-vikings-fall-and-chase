@@ -24,3 +24,18 @@ Source and native art pass. Checked the horizon, village, workshop, twilight, ha
 Reproduce with tests/routes/nightshift.js at 30, 60 and 120 Hz and tests/browser/nightshift.mjs at zoom 1, 1.5 and 2 after build. All three browser runs reached the exit through 19 checkpoints with imagegen90. Campaign inset checks passed. 958 Node tests passed. Evidence uses deterministic keyboard and emulated touch input, sampled frames and simulation assertions. No physical phone or continuous video review.
 
 Runtime and whole-scene gates pass by blind after moving the wide-view dialogue above the house and drawing insets over status marks. At 2× the spring inset briefly occludes inactive Baleog. The active operator and target remain visible.
+
+## Energy controls recheck against 36a2723
+
+No new sprite sources. Retain the native sheets and compare the same room at three zooms. The load path now runs from the two motor coils to a travelling tread and a fixed upper socket. The final knife switch rotates its conductor only. Its terminals stay fixed.
+
+1. Pass. Energise the shutter, raise the occupied carrier to close the relay and divert the inspection feed into the chamber.
+2. Pass. Use operates all three terminals. The same arrows that steer the spark drive the lift while engaged. A cutaway shows the actual rider and the inspection light slowing to rest.
+3. Pass. Each missing operator prevents reconstruction. The idle lift cannot latch the vane. An empty raised lift is above jump reach and can be lowered again.
+4. Pass. Carry the jumper, stop and reverse, hold the spring, shoot, cross. Early release still permits local recovery. A second Use at the selector restores the workshop until descent.
+5. Pass. The gallery now connects to the overhead relay by a 164-unit ride. The high view and return path remain intact.
+6. Pass. Become the motor carrying your companion, then stop the machine that keeps revising the same window.
+
+Both independent first readings identified the rider, target and diversion. Motion reviewer crane_motion reproduced a trap on simultaneous Use and Down at the selector. Gating descent on the selected branch and completed contact fixed it. Recovery passed at 30, 60 and 120 Hz. The browser replay includes a stop and reversal, 26 checkpoints at each zoom, synthetic touch at 1.5× and keyboard at 1× and 2×. All 961 Node tests and three shutter inset checks passed.
+
+Runtime and scene pass by blind after suppressing look-around while steering the spark. Earlier captures lost the spark under the HUD. At 2× the inset can overlap the left coil slightly. Both the rider and controlled spark remain visible. The last lit window is intentional.

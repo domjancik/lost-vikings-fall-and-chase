@@ -63,6 +63,12 @@ import {drawMechanismInset} from '../render/mechanism-inset.js';
 import {followMechanism} from '../campaigns/machines/cycle-reveals.js';
 function drawRemoteRoom(c,state,focus,view){
  const scene=drawScene(c,state,focus,view);
+ if(state.level.mechanic==='nightshift'){
+  for(const h of heroDrawOrder(state.heroes)){
+   if(h.x<focus.x-60||h.x>focus.x+view.width+60||h.y<focus.y-60||h.y>focus.y+view.height+60)continue;
+   c.save();hero(c,h,h.x,h.y);c.restore();
+  }
+ }
  if(state.level.basin)drawWaterOverlay(c,state);
  return scene;
 }

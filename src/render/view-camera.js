@@ -3,6 +3,8 @@ import {ladderAtHero} from '../core/ladder-context.js?v=look58';
 export function cameraLookDirection(s,input,paused=false,previousLook=0){
  if(paused)return Math.sign(previousLook);
  const h=s.heroes[s.active];
+ // The spark steers vertically and operates the winch with these inputs.
+ if(s.level?.mechanic==='nightshift'&&h.form===3)return 0;
  if(h.swimming||h.climbing||h.dead||ladderAtHero(s.level,h))return 0;
  return Number(!!input.down)-Number(!!input.up);
 }

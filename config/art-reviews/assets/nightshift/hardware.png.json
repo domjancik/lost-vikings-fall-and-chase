@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/nightshift/1-body.png",
-        "sha256": "e6833b04dc68138b20655cdbd64de5371d5c4c3b8fc213845d0418b51024dd0f"
+        "sha256": "e6cc00579c7a97daf76972d2f5156bd9bb3784700a2373c5ac3791361a58992d"
       },
       "draws": [
         {
@@ -816,7 +816,7 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            47,
+            46,
             50,
             14,
             14
@@ -844,7 +844,21 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            49,
+            44,
+            60,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            66,
             49,
             14,
             14
@@ -858,8 +872,8 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            46,
-            64,
+            59,
+            58,
             14,
             14
           ],
@@ -872,7 +886,7 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            62,
+            45,
             52,
             14,
             14
@@ -886,8 +900,8 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            63,
-            51,
+            65,
+            50,
             14,
             14
           ],
@@ -900,8 +914,22 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            71,
-            52,
+            48,
+            49,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            47,
+            49,
             14,
             14
           ],
@@ -925,7 +953,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/nightshift/1.5-body.png",
-        "sha256": "5bc588162395262030fdc98551a1e06d8d7e0b3512239058de5da6dde7572ef7"
+        "sha256": "2ccd78031d950d6d6f2a063b995ad42703719a1f31ba7d12ead9fb2f9967d18a"
       },
       "draws": [
         {
@@ -1701,7 +1729,7 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            47,
+            46,
             50,
             14,
             14
@@ -1729,7 +1757,21 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            49,
+            44,
+            60,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            66,
             49,
             14,
             14
@@ -1743,8 +1785,8 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            46,
-            64,
+            59,
+            58,
             14,
             14
           ],
@@ -1757,7 +1799,7 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            62,
+            45,
             52,
             14,
             14
@@ -1771,8 +1813,8 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            63,
-            51,
+            65,
+            50,
             14,
             14
           ],
@@ -1785,8 +1827,22 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            71,
-            52,
+            48,
+            49,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            47,
+            49,
             14,
             14
           ],
@@ -1810,7 +1866,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/nightshift/2-body.png",
-        "sha256": "6a9ce00b2b1673052976cdcf5aede5f00fe77922cf9465efc0d4855f5037bb6a"
+        "sha256": "dd3049711f21256315429fdbd1c941a3cf19f5313bd063fce8a9412897e94a08"
       },
       "draws": [
         {
@@ -2586,7 +2642,7 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            47,
+            46,
             50,
             14,
             14
@@ -2614,7 +2670,21 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            49,
+            44,
+            60,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            66,
             49,
             14,
             14
@@ -2628,8 +2698,8 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            46,
-            64,
+            59,
+            58,
             14,
             14
           ],
@@ -2642,7 +2712,7 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            62,
+            45,
             52,
             14,
             14
@@ -2656,8 +2726,8 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            63,
-            51,
+            65,
+            50,
             14,
             14
           ],
@@ -2670,8 +2740,22 @@
         {
           "asset": "assets/nightshift/hardware.png",
           "crop": [
-            71,
-            52,
+            48,
+            49,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/hardware.png",
+          "crop": [
+            47,
+            49,
             14,
             14
           ],

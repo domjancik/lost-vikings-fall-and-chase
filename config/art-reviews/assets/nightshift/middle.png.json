@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/nightshift/1-finish.png",
-        "sha256": "5b9e6d62ac363791f906f2095508abfb5885fc307b2926a8c7f9295e3bcb3e3a"
+        "sha256": "ffb76f7faa51ccfa6e889733519e72aff258a55e78596234fa243f352ed642ce"
       },
       "draws": [
         {
@@ -71,7 +71,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/nightshift/1.5-finish.png",
-        "sha256": "ac59a6f078e08766dd0d0aceae9887698947d7df81843a08a8db7832f2589a04"
+        "sha256": "ab4c23d83abc4b6033f3e0a59dc6c592ef92dce03e5a841e6ebe9134ecc2f2ed"
       },
       "draws": [
         {
@@ -102,7 +102,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/nightshift/2-finish.png",
-        "sha256": "36ea8621636cb13d88231e511e328226405b00af9c87e651d337f385218cb5fa"
+        "sha256": "643010d578a45594bb69f1f07d5aac1cef17c569706036c8b50170ebac361f71"
       },
       "draws": [
         {

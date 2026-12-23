@@ -1,3 +1,4 @@
+import {cameraLookDirection} from '../../src/render/view-camera.js';
 import {createSoundEvents} from '../../src/audio/audio-events.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -76,7 +77,7 @@ test('An unpowered vane rebounds. Releasing a loaded spring resets the crossing 
  assert.ok(!s.machine.latched);assert.equal(s.machine.spark.x,1930);
  hold(s,0,{},130);hold(s,1,{action:true});hold(s,1,{},300);
  assert.equal(s.machine.turn,1);
- hold(s,2,{right:true},400);hold(s,2,{down:true},400);
+ hold(s,2,{right:true},400);hold(s,2,{interact:true});hold(s,2,{down:true},460);
  assert.ok(s.machine.restored);
 });
 test('The receiving branch stays live after the operator steps away, then locks the spark into its body',()=>{
@@ -85,7 +86,7 @@ test('The receiving branch stays live after the operator steps away, then locks 
  assert.equal(m.spark.x,2780);
  hold(s,0,{right:true},210);
  assert.equal(m.turn,0);assert.equal(m.east,true);
- hold(s,2,{down:true},240);
+ hold(s,2,{interact:true});hold(s,2,{},90);hold(s,2,{down:true},240);
  assert.ok(m.build>0&&m.build<1);
  hold(s,2,{up:true},20);
  assert.equal(m.spark.y,1204);
@@ -97,4 +98,43 @@ test('Night Shift has no idle crane chain sound',()=>{
  const s=createState(19,'cycle'),next=createSoundEvents();
  next(s);hold(s,0);
  assert.ok(!next(s).some(e=>e.name==='chain'));
+});
+
+test('A spark must energise the shutter from the socket, even on a second approach',()=>{
+ const s=at('motor'),m=s.machine;
+ hold(s,2,{up:true},120);assert.equal(m.gate,0);assert.equal(m.spark.y,1210);
+ hold(s,2,{left:true},18);hold(s,2,{interact:true});assert.equal(m.live,undefined);
+ hold(s,2,{right:true},8);hold(s,2,{interact:true});hold(s,2,{up:true},140);
+ assert.equal(m.gate,1);assert.ok(m.spark.y<1000);
+});
+test('The loaded lift can brake, reverse and dock without slipping or taking input from another hero',()=>{
+ const s=at('lifting'),m=s.machine,r=s.heroes[0];
+ const initial=m.lift;
+ assert.equal(cameraLookDirection(s,{up:true}),0);
+ hold(s,1,{down:true},32);assert.equal(m.lift,initial);
+ for(const dir of ['down','up']){
+  for(let i=0;i<60;i++){
+   hold(s,2,{[dir]:true});
+   assert.equal(r.support,'spring');
+   assert.equal(r.y+44,950-164*m.lift);
+  }
+  if(dir==='down')assert.ok(m.lift<initial);
+ }
+ assert.equal(m.contact,1);
+ hold(s,1,{action:true});hold(s,1,{},180);
+ assert.ok(!m.latched);
+ hold(s,2,{up:true},200);assert.equal(m.lift,1);
+ hold(s,2,{down:true},12);assert.ok(m.lift<1);
+ hold(s,2,{interact:true});assert.ok(!m.driving);
+});
+test('The workshop feed can be switched off and back on, and only one branch runs',()=>{
+ const s=at('supply'),m=s.machine;
+ hold(s,2,{down:true},180);assert.equal(m.spark.y,650);
+ hold(s,2,{interact:true});hold(s,2,{},90);assert.equal(m.feed,1);
+ const frozen=m.inspection;hold(s,2,{},60);assert.equal(m.inspection,frozen);
+ hold(s,2,{interact:true,down:true});hold(s,2,{},90);
+ assert.equal(m.spark.y,650);assert.equal(m.feed,0);assert.ok(m.inspection>frozen);
+ hold(s,2,{down:true},90);assert.equal(m.spark.y,650);
+ hold(s,2,{interact:true});hold(s,2,{down:true},100);
+ assert.ok(m.spark.y>650);hold(s,2,{interact:true});assert.equal(m.feed,1);
 });

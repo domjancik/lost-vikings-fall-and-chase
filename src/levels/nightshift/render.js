@@ -3,7 +3,7 @@ import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
 import {transformed,field} from '../orchard/render.js';
 import {crossContour} from '../nursery/field-optics.js';
-import {rows,roof,wall,plate,pivot,well} from './campaign.js';
+import {rows,roof,wall,plate,pivot,well,docked,terminal,travel} from './campaign.js';
 
 const [far,cool,mid,kit,shop]=['sky','twilight','middle','hardware','workshop'].map(n=>loadImage('assets/nightshift/'+n+'.png'));
 const fittings=loadImage('assets/nightshift/fittings.png');
@@ -123,21 +123,26 @@ function workshop(c,s){
  stamp(c,0,704,1076);
  // The inspection lens keeps picking out a new window. As the machine
  // shuts down, leave the upstairs light burning.
- const cycle=m.restored?0:t*1.65;
+ const cycle=(m.inspection??t)*1.65;
  const wx=704+q(Math.cos(cycle)*28),wy=956+q(Math.sin(cycle*2)*16);
  c.save();c.beginPath();c.arc(wx,wy,14,0,7);c.clip();
  c.drawImage(kit,12+Math.round((wx-600)/2)-6,2+Math.round((wy-830)/2)-8,14,14,wx-14,wy-14,28,28);
  c.restore();
- glow(c,wx,wy,40,'#ffd16a99');
- if(!m.restored)for(let i=0;i<6;i++){
+ glow(c,wx,wy,40-22*m.feed,'#ffd16a99');
+ if(m.feed<1)for(let i=0;i<6;i++){
   const f=(i/6+t*1.8)%1;
   dot(c,wx+Math.sin(i*5)*18*f,wy-32*f+15*f*f,2,'#ffefa3');
  }
  drawConnection(c,[[704,748],[704,842]],'cable');
  for(const [i,x] of [660,690,726].entries()){
-  const lit=(t+i*.78)%4.8;
-  glow(c,x,978,22+9*Math.sin(t*3+i),lit<2.8?'#ff9f38':'#099bff');
-  if(lit<.55)dot(c,x,974-42*lit,4,'#fff9a9');
+  const lit=((m.inspection??t)+i*.78)%4.8;
+  glow(c,x,978,22+9*Math.sin((m.inspection??t)*3+i),m.feed===1||lit<2.8?'#ff9f38':'#099bff');
+  if(m.feed<1&&lit<.55)dot(c,x,974-42*lit,4,'#fff9a9');
+ }
+ if(m.feed){
+  c.save();c.beginPath();c.arc(704,954,97,0,7);c.clip();
+  c.globalAlpha=.54*m.feed;c.fillStyle='#071935';c.fillRect(600,850,208,208);
+  c.restore();glow(c,726,974,25*m.feed,'#ffb435');
  }
  const stroke=m.press<.58?Math.pow(m.press/.58,3):Math.pow((1-m.press)/.42,2);
  stamp(c,2,442,1166+90*stroke);stamp(c,1,442,1300);
@@ -159,6 +164,10 @@ function workshop(c,s){
   if(m.age<.4)glow(c,998,1196,320*(1-m.age/.4),'#bcffff');
  }
  stamp(c,8,1192,1300);stamp(c,4,1192,1300-220*m.gate);
+ if(m.broken){
+  contact(c,1190,1210,m.live);
+  if(!m.live)glow(c,1190,1210,68+16*Math.sin(t*6),'#ffaf48');
+ }
  if(m.preview||m.fuse){
   const h=s.heroes[2];
   glow(c,h.x,1220,136,m.preview?'#ffae3488':'#ff501499');
@@ -188,13 +197,29 @@ function circuit(c,s){
  bus(c,1768,roof,650-roof,Math.PI/2,m.live,t);
  bus(c,1768,650,196,0,m.live,t);
  bus(c,2476,650,304,0,m.turn===1||m.east,t);
- bus(c,well,650,560,Math.PI/2,m.turn===1||m.east,t);
+ // The brass knife connects either the overhead workshop supply or the chamber.
+ const routed=m.turn===1||m.east;
+ bus(c,well,790,420,Math.PI/2,routed&&m.feed===1,t);
+ bus(c,2920,650,650,-Math.PI/2,m.feed===0,t);
+ const swing=m.feed*m.feed*(3-2*m.feed);
+ bus(c,well,650,140,swing*Math.PI/2,m.feed===0||m.feed===1,t);
+ contact(c,2920,650,m.feed===0);contact(c,well,790,routed&&m.feed===1);
  for(const [u,v] of [[1190,roof],[1390,roof],[1550,roof],[1768,roof],[1768,650],[1964,650],[2476,650],[well,650]])
   contact(c,u,v,u<2000?m.live:m.turn===1||m.east);
  // A pressure contact closes the latch circuit. The target hangs on the lower arm.
- drawConnection(c,[[1854,854],[1854,740],[2220,740],[2220,650]],'cable');
+ drawConnection(c,[[1854,778],[1854,740],[2220,740],[2220,650]],'cable');
  fitting(c,11,1854,740);fitting(c,7,2220,740);
- for(const dx of [-86,86])drawConnection(c,[[plate+dx,0],[plate+dx,876]],'rail');
+ const offset=q((1-m.lift)*travel);
+ for(const dx of [-86,86])drawConnection(c,[[plate+dx,0],[plate+dx,806+offset]],'rail');
+ for(const dx of [-86,86])fitting(c,7,plate+dx,650);
+ if(m.driving){
+  glow(c,plate,650,104,'#ffbf42');
+  for(const dx of [-86,86]){
+   glow(c,plate+dx,650,56,'#ff992f');
+   for(let v=690+q(offset%32);v<792+offset;v+=32)dot(c,plate+dx,v,4,'#ffdb75');
+  }
+ }
+ c.save();c.translate(0,offset-70);
  const shift=q(m.contact*14);
  // The suspended backplate leaves a clear line of fire beneath the contact.
  c.drawImage(kit,390,222,116,10,1652,882,232,20);
@@ -203,16 +228,17 @@ function circuit(c,s){
   const h=(22-shift)/2;
   c.drawImage(fittings,60,65,25,h,plate+dx-24,862+shift,50,h*2);
  }
- if(m.contact===1){
+ c.restore();
+ if(docked(m)){
   for(let u=1854;u<2200;u+=48)dot(c,u+q(t*140%48),740,4,'#8affef');
-  glow(c,plate,880,92,'#ffb433');
+  glow(c,plate,806,92,'#ffb433');
  }
  drawConnection(c,[[2220,0],[2220,650]],'rail');
  const f=m.turn*m.turn*(3-2*m.turn),angle=Math.PI/2*(1-f)-Math.sin(m.kick*Math.PI/.36)*.24;
  bus(c,x,y,r,angle,m.turn===1,t);
  bus(c,x,y,r,angle+Math.PI,m.turn===1,t);
  stamp(c,6,x,y+96);
- if(m.contact===1)glow(c,x,y,104,'#64ffff');
+ if(docked(m))glow(c,x,y,104,'#64ffff');
  const u=q(x+r*Math.cos(angle)),v=q(y+r*Math.sin(angle));
  fitting(c,0,u,v);
  if(m.turn===1){contact(c,u,v,true);contact(c,1964,650,true)}
@@ -220,7 +246,7 @@ function circuit(c,s){
 function home(c,s){
  const m=s.machine;
  stamp(c,5,well,1306);
- glow(c,well,1176,106,m.build?'#00ceff':'#414fa4');
+ glow(c,well,1176,106,m.feed===1?'#00ceff':'#414fa4');
  stamp(c,8,3078,1300);
  if(m.door)glow(c,3078,1190,140*m.door,'#ff9d36');
  stamp(c,4,3078,1300-218*m.door);
@@ -232,6 +258,11 @@ export function drawNight(c,s,cam,view,text=()=>{}){
  background(c,cam,view,s);stone(c,s);
  circuit(c,s);workshop(c,s);home(c,s);
  if(cam.x<980&&cam.y+view.height>=1100)field(c,s.time,rows);
+ const port=terminal(m);
+ if(s.active===2&&port){
+  const label=port==='shutter'?'USE · OPEN':port==='feed'?(m.cutoff?'USE · POWER ON':'USE · CUT POWER'):m.driving?'↑ ↓ LIFT':'USE · LIFT';
+  text(label,m.spark.x,m.spark.y-82,'#fff3b8',13,0,96);
+ }
  if(m.preview||m.fuse)text(m.fuse?String(Math.ceil(m.fuse)):'ITEM AGAIN',s.heroes[2].x,m.fuse?1170:1120,'#fff5b3',m.fuse?24:14,0,99);
  const speech=(line,x,y)=>text(line,x,y,'#ffe8b5',12,0,100,{kind:'speech',maxWidth:260,insetTop:88});
  const voice=(line,x,y)=>speech(line,Math.max(cam.x+164,Math.min(cam.x+view.width-150,x)),Math.max(cam.y+118,y));

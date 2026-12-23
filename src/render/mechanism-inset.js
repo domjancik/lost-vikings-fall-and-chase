@@ -31,13 +31,20 @@ const placements=new WeakMap();
 function visible(focus,cam,view){
  const x=focus.x+focus.width/2,y=focus.y+focus.height/2;
  // Test the contacted part, not the decorative space around it.
+ // A tracked subject needs room for its whole silhouette, clear of touch buttons.
+ if(focus.track){
+  const margin=view.mobile?Math.ceil(130/(view.uiScale||1)):0;
+  return x>=cam.x+90&&x<=cam.x+view.width-100-margin&&y>=cam.y+102&&y<=cam.y+view.height-102;
+ }
  return x>=cam.x+32&&x<=cam.x+view.width-32&&y>=cam.y+40&&y<=cam.y+view.height-32;
 }
 export function remoteView(s,cam,view,follow){
  const event=activeReveal(s);
  if(!event?.focus.width)return;
  const key=s.machine.reveal;
- if(!selections.has(key)){
+ // Moving loads can leave the view while the camera changes operator.
+ // One-shot switch reveals still retire permanently once seen.
+ if(!selections.has(key)||event.focus.track){
   const pick=(event.options||[key]).find(o=>!visible(o.focus,cam,view));
   selections.set(key,pick||null);
  }

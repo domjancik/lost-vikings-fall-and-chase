@@ -1,0 +1,125 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "213904de2f5c454288ba2c5e0a4ad0896d7beed22d65359a3be8a3805950c5ca",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/suncrane/sky.png",
+    "sha256": "6885c385185e8096d354c246b1bae6e45c746bdd32b44b1cdb755f897464e6d3"
+  },
+  "prompt": {
+    "path": "assets/concepts/suncrane/sky.txt",
+    "sha256": "db71076b8642f912314de1286be287422c5ddeae74c8b935a79e16c12c242ac9"
+  },
+  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. Open scaffolding and cropped spires stay together. The corrected matte removes the remnant sky between crowns.",
+  "artReviewer": "blind",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Raw and native sheets checked separately. Open scaffolding and cropped spires stay together. The corrected matte removes the remnant sky between crowns."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. Open scaffolding and cropped spires stay together. The corrected matte removes the remnant sky between crowns."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Open scaffolding and cropped spires stay together. The corrected matte removes the remnant sky between crowns."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 670,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/1-start.png",
+        "sha256": "6fbd466e32a4e4309b678087cbd7b8d1c51c2f83dcb09b13ff9dbdc7f4ba2c9c"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/middle.png",
+          "crop": [
+            0,
+            0,
+            960,
+            300
+          ],
+          "dest": [
+            960,
+            300
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 932,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/1.5-start.png",
+        "sha256": "a7453e0bddbec4699ed636849a04cbdd035ab3fcd2f8d9487f41640eee008148"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/middle.png",
+          "crop": [
+            0,
+            0,
+            960,
+            300
+          ],
+          "dest": [
+            960,
+            300
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 1052,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/2-start.png",
+        "sha256": "12dfb787e3ec5a524d0d0481978efbc13e1fe05e50c9d4ded3c754f7723dc59f"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/middle.png",
+          "crop": [
+            0,
+            0,
+            960,
+            300
+          ],
+          "dest": [
+            960,
+            300
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {cycleLevels} from '../../src/campaigns/machines/cycle-campaign.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {airPockets,submerged} from '../../src/core/water.js';
@@ -14,7 +15,7 @@ function spawn(id,hero){
  return {s,h};
 }
 
-for(const id of campaignOrder('fall',18)){
+for(const id of campaignOrder('fall',cycleLevels.length)){
  test('Shared Viking controls in '+createState(id,'cycle').level.name,()=>{
   const {s,h}=spawn(id,1);
   step(s,{sword:true},dt);

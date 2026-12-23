@@ -1,0 +1,797 @@
+{
+  "reviewVersion": 3,
+  "kind": "sprite",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "aadc4c856956164816002b939c63da80c75023282c7e4f8d65c6d3f720ba320f",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/suncrane/hardware.png",
+    "sha256": "24e4b4bbe7f0f0df69e3c39dc5095e8b29b4c85d6ac4dc758f70497345f74726"
+  },
+  "prompt": {
+    "path": "assets/concepts/suncrane/hardware.txt",
+    "sha256": "8b2cb59db4a9c3e06c4fd6a54dd8e7ee2bf3b4e3ab0537c1a39306ddcc20f22b"
+  },
+  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. Raised lid gives the creature room to fall between lift lines. The closed bars retain the cyan silhouette.",
+  "artReviewer": "blind",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Raw and native sheets checked separately. Raised lid gives the creature room to fall between lift lines. The closed bars retain the cyan silhouette."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. Raised lid gives the creature room to fall between lift lines. The closed bars retain the cyan silhouette."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Raised lid gives the creature room to fall between lift lines. The closed bars retain the cyan silhouette."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 368,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/1-spark.png",
+        "sha256": "1c55a905ff0c5df54335e8ee27b5b85e9999dbfbf52f57a4bc1fe3ee2921ab35"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            170,
+            133,
+            44,
+            117
+          ],
+          "dest": [
+            44,
+            117
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            159,
+            264,
+            66,
+            112
+          ],
+          "dest": [
+            66,
+            112
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            6,
+            176,
+            117,
+            32
+          ],
+          "dest": [
+            117,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            296,
+            325,
+            47,
+            46
+          ],
+          "dest": [
+            47,
+            46
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            394,
+            10,
+            107,
+            107
+          ],
+          "dest": [
+            107,
+            107
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            37,
+            288,
+            57,
+            56
+          ],
+          "dest": [
+            57,
+            56
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            6,
+            176,
+            40,
+            25
+          ],
+          "dest": [
+            40,
+            25
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            275,
+            263,
+            89,
+            44
+          ],
+          "dest": [
+            89,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            29,
+            6,
+            70,
+            46
+          ],
+          "dest": [
+            70,
+            46
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            150,
+            43,
+            85,
+            66
+          ],
+          "dest": [
+            85,
+            66
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            135,
+            61,
+            15,
+            12
+          ],
+          "dest": [
+            15,
+            12
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            235,
+            61,
+            15,
+            12
+          ],
+          "dest": [
+            15,
+            12
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            157,
+            80,
+            25,
+            26
+          ],
+          "dest": [
+            25,
+            26
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            202,
+            80,
+            25,
+            26
+          ],
+          "dest": [
+            25,
+            26
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            29,
+            52,
+            70,
+            70
+          ],
+          "dest": [
+            70,
+            70
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            267,
+            4,
+            110,
+            111
+          ],
+          "dest": [
+            110,
+            111
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            402,
+            134,
+            92,
+            110
+          ],
+          "dest": [
+            92,
+            110
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 518,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/1.5-spark.png",
+        "sha256": "f192f8daf1e330ee7eb4e150db85d824b09399d979bab1ad4363d103a7f44720"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            170,
+            133,
+            44,
+            117
+          ],
+          "dest": [
+            44,
+            117
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            159,
+            264,
+            66,
+            112
+          ],
+          "dest": [
+            66,
+            112
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            6,
+            176,
+            117,
+            32
+          ],
+          "dest": [
+            117,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            296,
+            325,
+            47,
+            46
+          ],
+          "dest": [
+            47,
+            46
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            394,
+            10,
+            107,
+            107
+          ],
+          "dest": [
+            107,
+            107
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            37,
+            288,
+            57,
+            56
+          ],
+          "dest": [
+            57,
+            56
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            6,
+            176,
+            40,
+            25
+          ],
+          "dest": [
+            40,
+            25
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            275,
+            263,
+            89,
+            44
+          ],
+          "dest": [
+            89,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            29,
+            6,
+            70,
+            46
+          ],
+          "dest": [
+            70,
+            46
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            150,
+            43,
+            85,
+            66
+          ],
+          "dest": [
+            85,
+            66
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            135,
+            61,
+            15,
+            12
+          ],
+          "dest": [
+            15,
+            12
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            235,
+            61,
+            15,
+            12
+          ],
+          "dest": [
+            15,
+            12
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            157,
+            80,
+            25,
+            26
+          ],
+          "dest": [
+            25,
+            26
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            202,
+            80,
+            25,
+            26
+          ],
+          "dest": [
+            25,
+            26
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            29,
+            52,
+            70,
+            70
+          ],
+          "dest": [
+            70,
+            70
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            267,
+            4,
+            110,
+            111
+          ],
+          "dest": [
+            110,
+            111
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            402,
+            134,
+            92,
+            110
+          ],
+          "dest": [
+            92,
+            110
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 22,
+        "y": 592,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/2-spark.png",
+        "sha256": "6a7dafff054aa25e7fb84c7e13aefb30df92ace39fc981f690e031de53195ccb"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            170,
+            133,
+            44,
+            117
+          ],
+          "dest": [
+            44,
+            117
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            159,
+            264,
+            66,
+            112
+          ],
+          "dest": [
+            66,
+            112
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            6,
+            176,
+            117,
+            32
+          ],
+          "dest": [
+            117,
+            32
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            296,
+            325,
+            47,
+            46
+          ],
+          "dest": [
+            47,
+            46
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            394,
+            10,
+            107,
+            107
+          ],
+          "dest": [
+            107,
+            107
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            37,
+            288,
+            57,
+            56
+          ],
+          "dest": [
+            57,
+            56
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            6,
+            176,
+            40,
+            25
+          ],
+          "dest": [
+            40,
+            25
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            275,
+            263,
+            89,
+            44
+          ],
+          "dest": [
+            89,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            29,
+            6,
+            70,
+            46
+          ],
+          "dest": [
+            70,
+            46
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            150,
+            43,
+            85,
+            66
+          ],
+          "dest": [
+            85,
+            66
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            135,
+            61,
+            15,
+            12
+          ],
+          "dest": [
+            15,
+            12
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            235,
+            61,
+            15,
+            12
+          ],
+          "dest": [
+            15,
+            12
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            157,
+            80,
+            25,
+            26
+          ],
+          "dest": [
+            25,
+            26
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            202,
+            80,
+            25,
+            26
+          ],
+          "dest": [
+            25,
+            26
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            29,
+            52,
+            70,
+            70
+          ],
+          "dest": [
+            70,
+            70
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            267,
+            4,
+            110,
+            111
+          ],
+          "dest": [
+            110,
+            111
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            402,
+            134,
+            92,
+            110
+          ],
+          "dest": [
+            92,
+            110
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

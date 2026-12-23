@@ -4,6 +4,8 @@
     "index.html"
   ],
   "modules": [
+    { "source": "src/levels/suncrane/campaign.js", "output": "suncrane-campaign.js" },
+    { "source": "src/levels/suncrane/render.js", "output": "suncrane-render.js" },
     { "source": "src/levels/observatory/campaign.js", "output": "observatory-campaign.js" },
     { "source": "src/levels/observatory/render.js", "output": "observatory-render.js" },
     { "source": "src/levels/observatory/scenery.js", "output": "observatory-scenery.js" },
@@ -773,6 +775,11 @@
   "assets": [
     "assets/echo/distance.png",
     "assets/echo/arcades.png",
+    "assets/suncrane/stone.png",
+    "assets/suncrane/sky.png",
+    "assets/suncrane/middle.png",
+    "assets/suncrane/twilight.png",
+    "assets/suncrane/hardware.png",
     "assets/observatory/sky.png",
     "assets/observatory/station.png",
     "assets/observatory/arcade.png",

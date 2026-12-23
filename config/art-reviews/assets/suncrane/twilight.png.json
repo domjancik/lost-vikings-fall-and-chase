@@ -1,0 +1,125 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "40e0df76cd316688f33fe39ee0dcc5ce4711d5b697063ba0869145361a51f499",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/suncrane/horizon.png",
+    "sha256": "7eaa47b62a40711b84d74d1e0eb91d1f3bafa874a282cffdf6f23c6cf350657b"
+  },
+  "prompt": {
+    "path": "assets/concepts/suncrane/horizon.txt",
+    "sha256": "48311d9ae21eeb45d51fe85c7a403003ffefc2b9447e6b708367650678aca880"
+  },
+  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. The pulley field preserves the castle at the same pitch while the darker sky delineates the running surface.",
+  "artReviewer": "blind",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Raw and native sheets checked separately. The pulley field preserves the castle at the same pitch while the darker sky delineates the running surface."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. The pulley field preserves the castle at the same pitch while the darker sky delineates the running surface."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "The pulley field preserves the castle at the same pitch while the darker sky delineates the running surface."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 92,
+        "y": 0,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/1-high.png",
+        "sha256": "1e8325cd4aea2f5cad8ac521330846b353a9a2258dbc99025a761c6184ca6ed5"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/twilight.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 224,
+        "y": 78,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/1.5-high.png",
+        "sha256": "171bd1f3893d6b0bbf18fd4bd92ec878b3a7fc7a6334923acc2a80b86f2212e6"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/twilight.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 442,
+        "y": 152,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/2-high.png",
+        "sha256": "da1a0c83509d4248ff9f15fbc19158fcc417325dd8f4f40b3b36310ec5d49b23"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/twilight.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

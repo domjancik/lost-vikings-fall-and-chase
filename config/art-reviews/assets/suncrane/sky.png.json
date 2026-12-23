@@ -1,0 +1,125 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "df236adae4115cb9a89df25004e510d0967a56c338d819123540d3bc4481a2fe",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/suncrane/horizon.png",
+    "sha256": "7eaa47b62a40711b84d74d1e0eb91d1f3bafa874a282cffdf6f23c6cf350657b"
+  },
+  "prompt": {
+    "path": "assets/concepts/suncrane/horizon.txt",
+    "sha256": "48311d9ae21eeb45d51fe85c7a403003ffefc2b9447e6b708367650678aca880"
+  },
+  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. Isolated castle and crane silhouettes above peach clouds. The separate horizon eliminates the rectangular patch behind the spires.",
+  "artReviewer": "blind",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Raw and native sheets checked separately. Isolated castle and crane silhouettes above peach clouds. The separate horizon eliminates the rectangular patch behind the spires."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. Isolated castle and crane silhouettes above peach clouds. The separate horizon eliminates the rectangular patch behind the spires."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Isolated castle and crane silhouettes above peach clouds. The separate horizon eliminates the rectangular patch behind the spires."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 670,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/1-start.png",
+        "sha256": "6fbd466e32a4e4309b678087cbd7b8d1c51c2f83dcb09b13ff9dbdc7f4ba2c9c"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/sky.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 932,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/1.5-start.png",
+        "sha256": "a7453e0bddbec4699ed636849a04cbdd035ab3fcd2f8d9487f41640eee008148"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/sky.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 1052,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/2-start.png",
+        "sha256": "12dfb787e3ec5a524d0d0481978efbc13e1fe05e50c9d4ded3c754f7723dc59f"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/sky.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

@@ -63,7 +63,7 @@ export function prepareTravellers(s,input,dt,row,{kickPost}={}){
 
 // A rolling body carries momentum. Only a coupled tread can turn on the spot.
 function spinMotion(h,input,primary,brake,v,dt){
- const dir=Number(!!input.right)-Number(!!input.left),tread=h.support==='ferry';
+ const dir=Number(!!input.right)-Number(!!input.left),tread=h.support==='ferry'||h.support==='winch';
  const approach=(target,rate)=>v+Math.max(-rate*dt,Math.min(rate*dt,target-v));
  h.crouch=false;
  if(brake&&h.ground){

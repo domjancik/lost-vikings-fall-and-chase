@@ -1,3 +1,4 @@
+import {cycleLevels} from '../../src/campaigns/machines/cycle-campaign.js';
 import {createRequire} from 'node:module';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -16,7 +17,7 @@ const errors=[];p.on('pageerror',e=>{errors.push(e.message);console.log(e.messag
 try{
  await p.addInitScript(z=>localStorage.setItem('last-call-zoom',String(z)),zoom);
  p.on('response',r=>{if(r.status()>=400&&!r.url().includes('favicon'))errors.push(r.url())});
- for(const id of campaignOrder('fall',18)){
+ for(const id of campaignOrder('fall',cycleLevels.length)){
   await reviewNavigate(p,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
   await p.locator('#start-picker .level-card[data-round="'+id+'"]').click({timeout:8000});
   await p.waitForFunction(round=>{

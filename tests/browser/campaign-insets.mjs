@@ -1,3 +1,4 @@
+import {cycleLevels} from '../../src/campaigns/machines/cycle-campaign.js';
 import {createRequire} from 'node:module';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -26,7 +27,7 @@ try{
   9:['bridgeWanted','plates.1.angle',.7],0:['damperReleased','damper',.44],
   13:['wind','gate',.2],12:['open','open',.6],
   14:['draining','drain',.6],15:['flower','gate',.21],16:['gate','gate',.32],
-  17:['released','hatch',.55]
+  17:['released','hatch',.55],18:['gate','gate',.7]
  };
  await p.route('**/game.js*',r=>r.fulfill({contentType:'text/javascript',body:
   fs.readFileSync('dist/game.js','utf8').replace('step(s,consumeGameControls(),SIM_STEP);','if(!window.frozen)step(s,consumeGameControls(),SIM_STEP);')+
@@ -38,11 +39,12 @@ try{
     parts.reduce((m,p)=>m[p],s.machine)[last]=v;
    }
    stepWithReveals(s,{},0,()=>{set(trigger,true);set(path,value)});
+   if(s.round===18)revealMechanism(s,'passage',2,{x:2510,y:1040,width:360,height:280});
    if(s.round===17)revealMechanism(s,'gate',2,{x:2470,y:1312,width:286,height:244});
    s.time+=.4;
    return s.machine.reveal;
   }.toString()}));
- for(const id of campaignOrder('fall',18)){
+ for(const id of campaignOrder('fall',cycleLevels.length)){
   if(process.argv.length>3&&!process.argv.slice(3).includes(String(id)))continue;
   await reviewNavigate(p,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
   await p.locator('#start-picker .level-card[data-round="'+id+'"]').click({timeout:8000});

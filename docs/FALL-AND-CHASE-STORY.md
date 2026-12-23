@@ -1,6 +1,6 @@
 # The Fall & The Chase — campaign progression
 
-**Ending spoilers.** Chapters 1–15 are playable. See [the earlier chapter proposals](FOURTH-CHAIR.md) for the story pass. Chapters 16–18 and the extended job system remain proposals. Chapter numbers follow the picker. Preserve stable level IDs when extending the campaign. The guest lineups are provisional.
+**Ending spoilers.** Chapters 1–17 are playable. See [the earlier chapter proposals](FOURTH-CHAIR.md) for the story pass. Chapters 18–19 and the extended job system remain proposals. Chapter numbers follow the picker. Preserve stable level IDs when extending the campaign. The guest lineups are provisional.
 
 ## The person inside
 
@@ -23,7 +23,7 @@ AI addiction is the underlying theme. Give his work real beauty and usefulness s
 | 9. The Lode Engine | Each discarded improvement powers the factory that replaces it. |
 | 10. The Cycle of Depths | Let the passengers see a machine dismantling and rebuilding its own finished work on every circuit. |
 
-## Chapters 11–18 • The worlds he made
+## Chapters 11–19 • The worlds he made
 
 The creator is trying to recreate the games he loved. Each world should be beautiful enough to make staying tempting. Keep the campaign's art, physics and controls across changing genres. For each field, show an object crossing first, let a hero retreat and make the border change the scenery as well as the traveller.
 
@@ -34,9 +34,10 @@ The creator is trying to recreate the games he loved. Each world should be beaut
 | 13. The Drowned Kingdom | Link | Sonic | Lemming | Hook up to the winch and hold it. Roll on the ferry drum to carry the Digger to the spillway, then return on the high tide for the winch operator. |
 | 14. The Hanging Gardens | Prince of Persia | Dizzy | Lemming | Hang on the brake while Dizzy weighs down one swinging garden. Ride the other into the wind and sail to the counterweight of the palace door. |
 | 15. The Iron Cathedral | Mega Man | Samurai | Lemming | Cut the suspension rope, charge and fire at the lowered furnace, then bash through the softened seam. |
-| 16. The Unfinished Kingdom | Returning forms | Returning forms | Lemming and returning forms | Overlapping fields interrupt familiar routes. Carry a creation between worlds and practise routing a spark back to a body before risking a friend. |
-| 17. One More Thing | Physical controls | Physical controls | Lemming, then energy | Their friend speaks directly, endlessly revising the room to delay them. The last job opens the way into the source of the fields. |
-| 18. The Fourth Chair | Erik | Baleog | Olaf | Enter together in their own bodies. Recognise the false tavern, reach their friend and bring him out despite his resistance. |
+| 16. The Weight of Nothing | Ship | Rock | Saucer | A moving window takes away weight. The trio learn that a broken body can rejoin its other half. |
+| 17. The Unfinished Kingdom | Sonic | Baleog | Olaf | A voice is caught in the scaffolding and its metal body stands silent. Capture the bird, carry it into a projection and let its spark return to the hollow breast. Its first wingbeat raises the gate. |
+| 18. One More Thing | Physical controls | Physical controls | Lemming, then energy | Their friend speaks directly, endlessly revising the room to delay them. The last job opens the way into the source of the fields. |
+| 19. The Fourth Chair | Erik | Baleog | Olaf | Enter together in their own bodies. Recognise the false tavern, reach their friend and bring him out despite his resistance. |
 
 ## How Olaf changes jobs
 
@@ -63,10 +64,10 @@ The creator is trying to recreate the games he loved. Each world should be beaut
 
 ## From one Lemming to three Vikings
 
-1. At the final barrier in chapter 17 the press stamps its first Bomber tile. After the player arms it, count down visibly from five. The wall breaks. Olaf's portrait goes dark, then pulses in time with a spark moving in an exposed cable.
+1. At the final barrier in chapter 18 the press stamps its first Bomber tile. After the player arms it, count down visibly from five. The wall breaks. Olaf's portrait goes dark, then pulses in time with a spark moving in an exposed cable.
 2. Keep control with Olaf. Follow the spark into the circuit, steering through junctions, powering machinery and crossing short gaps. A missed jump returns him to the last live node. Give the player a safe first loop to open the way for the other two.
 3. Erik and Baleog walk through the breach. One holds a contact closed while the other rotates a conductor. Show its movement from inside the circuit. Olaf crosses to the reconstruction apparatus and powers it from within.
-4. Rebuild Olaf in front of his friends. The apparatus now projects a doorway to the origin of every transformation. Let the player walk all three through it. Only then load chapter 18.
+4. Rebuild Olaf in front of his friends. The apparatus now projects a doorway to the origin of every transformation. Let the player walk all three through it. Only then load chapter 19.
 5. The same three emerge at the hearth. The fire is warm and their old friend sits in the fourth chair. A sunny welcome gives way to odd repetitions. Rain at the window repeats every seven seconds, the lute player knows four notes and the mugs refill themselves.
 
 > “There you are. I've been getting this just right.”

@@ -1,0 +1,671 @@
+{
+  "reviewVersion": 3,
+  "kind": "sprite",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "55a7dda61e1fcf2c09e8386592aa096c3a4fff70b9c3ea8172b514fa0422161d",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/suncrane/stone.png",
+    "sha256": "c23ab7dc9810780916b955a7c0fd9c50850b0043ff7eddee29ae40c7fd476a55"
+  },
+  "prompt": {
+    "path": "assets/concepts/suncrane/stone.txt",
+    "sha256": "cc66106f273f50ff5d87d38855d1f016b98e01538cb7571d8e2da826ad82c514"
+  },
+  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. Pavement, arch and window have distinct depth and a full bearing surface under the upper wall.",
+  "artReviewer": "blind",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Raw and native sheets checked separately. Pavement, arch and window have distinct depth and a full bearing surface under the upper wall."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. Pavement, arch and window have distinct depth and a full bearing surface under the upper wall."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Pavement, arch and window have distinct depth and a full bearing surface under the upper wall."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 1094,
+        "y": 670,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/1-stop.png",
+        "sha256": "f67b8997ab73e4c6c60094e8c9d4eb3ade84009b2b130b36a6c5f28bfa64a582"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            104,
+            24,
+            80,
+            55
+          ],
+          "dest": [
+            80,
+            55
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            5,
+            40,
+            85,
+            28
+          ],
+          "dest": [
+            85,
+            28
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            16,
+            41,
+            8,
+            5
+          ],
+          "dest": [
+            8,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            24,
+            116,
+            50,
+            52
+          ],
+          "dest": [
+            50,
+            52
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            208,
+            4,
+            63,
+            89
+          ],
+          "dest": [
+            63,
+            89
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            114,
+            193,
+            60,
+            91
+          ],
+          "dest": [
+            60,
+            91
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            291,
+            3,
+            90,
+            90
+          ],
+          "dest": [
+            90,
+            90
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            4,
+            218,
+            88,
+            43
+          ],
+          "dest": [
+            88,
+            43
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            16,
+            40,
+            10,
+            10
+          ],
+          "dest": [
+            10,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            127,
+            99,
+            33,
+            88
+          ],
+          "dest": [
+            33,
+            88
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            216,
+            199,
+            44,
+            77
+          ],
+          "dest": [
+            44,
+            77
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            291,
+            193,
+            90,
+            91
+          ],
+          "dest": [
+            90,
+            91
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            127,
+            99,
+            33,
+            38
+          ],
+          "dest": [
+            33,
+            38
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            301,
+            102,
+            72,
+            79
+          ],
+          "dest": [
+            72,
+            79
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1226,
+        "y": 932,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/1.5-stop.png",
+        "sha256": "0a33cc65c52bffd57c0b65c57802883039e0d9074233faadae581974d949de50"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            104,
+            24,
+            80,
+            55
+          ],
+          "dest": [
+            80,
+            55
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            5,
+            40,
+            85,
+            28
+          ],
+          "dest": [
+            85,
+            28
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            16,
+            41,
+            8,
+            5
+          ],
+          "dest": [
+            8,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            24,
+            116,
+            50,
+            52
+          ],
+          "dest": [
+            50,
+            52
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            208,
+            4,
+            63,
+            89
+          ],
+          "dest": [
+            63,
+            89
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            114,
+            193,
+            60,
+            91
+          ],
+          "dest": [
+            60,
+            91
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            291,
+            3,
+            90,
+            90
+          ],
+          "dest": [
+            90,
+            90
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            4,
+            218,
+            88,
+            43
+          ],
+          "dest": [
+            88,
+            43
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            16,
+            40,
+            10,
+            10
+          ],
+          "dest": [
+            10,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            127,
+            99,
+            33,
+            88
+          ],
+          "dest": [
+            33,
+            88
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            216,
+            199,
+            44,
+            77
+          ],
+          "dest": [
+            44,
+            77
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            291,
+            193,
+            90,
+            91
+          ],
+          "dest": [
+            90,
+            91
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            127,
+            99,
+            33,
+            38
+          ],
+          "dest": [
+            33,
+            38
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            301,
+            102,
+            72,
+            79
+          ],
+          "dest": [
+            72,
+            79
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1444,
+        "y": 1052,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/2-stop.png",
+        "sha256": "d8a7cd0689054fe14b8b0a47fefe241b96d55ee33e163abd1aa2add74414d60c"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            104,
+            24,
+            80,
+            55
+          ],
+          "dest": [
+            80,
+            55
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            5,
+            40,
+            85,
+            28
+          ],
+          "dest": [
+            85,
+            28
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            16,
+            41,
+            8,
+            5
+          ],
+          "dest": [
+            8,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            24,
+            116,
+            50,
+            52
+          ],
+          "dest": [
+            50,
+            52
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            208,
+            4,
+            63,
+            89
+          ],
+          "dest": [
+            63,
+            89
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            114,
+            193,
+            60,
+            91
+          ],
+          "dest": [
+            60,
+            91
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            291,
+            3,
+            90,
+            90
+          ],
+          "dest": [
+            90,
+            90
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            4,
+            218,
+            88,
+            43
+          ],
+          "dest": [
+            88,
+            43
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            16,
+            40,
+            10,
+            10
+          ],
+          "dest": [
+            10,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            127,
+            99,
+            33,
+            88
+          ],
+          "dest": [
+            33,
+            88
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            216,
+            199,
+            44,
+            77
+          ],
+          "dest": [
+            44,
+            77
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            291,
+            193,
+            90,
+            91
+          ],
+          "dest": [
+            90,
+            91
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            127,
+            99,
+            33,
+            38
+          ],
+          "dest": [
+            33,
+            38
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/stone.png",
+          "crop": [
+            301,
+            102,
+            72,
+            79
+          ],
+          "dest": [
+            72,
+            79
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

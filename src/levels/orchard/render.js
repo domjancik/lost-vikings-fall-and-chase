@@ -1,13 +1,29 @@
 import {loadImage} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
-import {crossContour,fieldShift} from '../nursery/field-optics.js';
+import {crossContour,tearContour} from '../nursery/field-optics.js';
 import {drawTerrain,terrainReady} from '../../render/terrain-render.js';
 import {orchardLayers,deck,axle,ladder,orchardRows,scoop,streamX} from './campaign.js';
 const [valley,aqueduct,masonry,garden,wheel,poses,parts]=['valley','aqueduct','masonry','garden','native-wheel','native-poses','native-parts'].map(n=>loadImage('assets/orchard/'+n+'.png'));
 const climb=loadImage('assets/orchard/climb.png');
+const exterior=loadImage('assets/nightshift/sky.png');
+// The same rainy workshop is visible through untransformed margins.
+export const exteriorReady=()=>!!exterior.naturalWidth;
+export function outsideField(c,rows,camera,view){
+ if(!exterior.naturalWidth)return;
+ c.save();c.beginPath();
+ for(const [y,l,r] of rows){
+  if(y<camera.y-2||y>camera.y+view.height)continue;
+  if(l>camera.x)c.rect(0,y,l,2);
+  if(r<camera.x+view.width)c.rect(r,y,4000-r,2);
+ }
+ c.clip();
+ const x=q(camera.x*.78),y=q(camera.y*.78-210);
+ for(let u=x;u<camera.x+view.width;u+=1920)c.drawImage(exterior,u,y,1920,1280);
+ c.restore();
+}
 const vault=loadImage('assets/orchard/vault.png');
 const rails=loadImage('assets/platform56/ladder.png');
-const ready=()=>terrainReady()&&[climb,valley,aqueduct,masonry,garden,vault,wheel,poses,parts,rails].every(i=>i.complete&&i.naturalWidth);
+const ready=()=>terrainReady()&&[exterior,climb,valley,aqueduct,masonry,garden,vault,wheel,poses,parts,rails].every(i=>i.complete&&i.naturalWidth);
 function crop(c,im,x,y,w,h,u,v){
  c.drawImage(im,x,y,w,h,q(u),q(v),2*w,2*h);
 }
@@ -60,27 +76,7 @@ export function orchardHero(c,s,h,normal){
  const x=q(h.x),y=q(h.y+44);
  crossContour(c,x,y-34,112,92,normal,g=>transformed(g,h,x,y),orchardRows,'#ffbe52');
 }
-let sample;
-export function field(c,t,rows=orchardRows){
- const m=c.getTransform(),{width,height}=c.canvas;
- if(!sample)sample=document.createElement('canvas');
- if(sample.width!==width||sample.height!==height){sample.width=width;sample.height=height}
- const g=sample.getContext('2d');
- g.drawImage(c.canvas,0,0);
- const left=-m.e/m.a,top=-m.f/m.d;
- for(const [y,l,r] of rows){
-  if(y<top||y>=top+height*2)continue;
-  for(const x of [l,r]){
-   if(x<left-28||x>left+width*2+28)continue;
-   const d=fieldShift(y,t);
-   const u=Math.round((x-left)/2),v=Math.round((y-top)/2);
-   c.drawImage(sample,u-7+d,v,14,1,x-14,y,28,2);
-   c.fillStyle='#ffc5648c';c.fillRect(x-6,y,12,2);
-   c.fillStyle='#ffffca';c.fillRect(x-2,y,4,2);
-   if(d===4){c.fillStyle='#a0fdfa';c.fillRect(x+8,y,8,2)}
-  }
- }
-}
+export function field(c,t,rows=orchardRows){tearContour(c,t,rows)}
 export function cable(c,x,y,u,v,red=false){
  c.beginPath();c.moveTo(x,y);c.lineTo(u,v);
  for(const [w,col] of [[10,'#391528'],[6,red?'#d52e23':'#bc773d'],[2,red?'#ff9282':'#ffe28f']]){
@@ -153,6 +149,7 @@ export function drawOrchard(c,s,camera,view,text){
  const layers=orchardLayers(camera);
  c.drawImage(valley,layers.far.x,layers.far.y,1672,940);
  c.drawImage(aqueduct,layers.middle.x,layers.middle.y,1672,940);
+ outsideField(c,orchardRows,camera,view);
  // Last solid foundation row is 394, with a one-pixel buried foot.
  crop(c,masonry,0,0,836,395,0,deck-790);
  const margin=vault.naturalWidth/2;

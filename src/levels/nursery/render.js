@@ -3,7 +3,7 @@ import {transformed} from '../orchard/render.js';
 import {loadImage} from '../../render/image-loader.js';
 import {snapPixel as q,snapAngle} from '../../render/pixel-grid.js';
 import {drawCreationGlass} from './glass.js';
-import {crossing,refractBorders,contours} from './field-optics.js';
+import {crossing,refractBorders,contours,tearContour} from './field-optics.js';
 import {fields} from './campaign.js';
 
 import {pitches} from './pitches.js';
@@ -37,17 +37,6 @@ function region(c,i,t,camera){
   box(c,x-310+(j*83)%620+Math.sin(f*.04+j)*14,y+(i===1?205-f:f-205),6,4,color);
  }
  c.restore();
-}
-function rim(c,i,t){
- const color=fields[i][2];
- for(const [v,l,r] of contours[i]){
-  const k=Math.sin(v*47+Math.floor(t*9)),w=k>.84?18:4;
-  for(const u of [l,r]){
-   box(c,u-w,v,w*2,2,color);
-   box(c,u-2,v,4,2,'#fffae0');
-   if(k<-.86)box(c,u+8,v,14,2,color);
-  }
- }
 }
 function thread(c,i,t){
  const [x,y,color]=fields[i];
@@ -101,7 +90,7 @@ export function drawNursery(c,s,cam,view){
   visible.push(i);region(c,i,t,camera);
  }
  refractBorders(c,visible,t);
- for(const i of visible)rim(c,i,t);
+ for(const i of visible)tearContour(c,t,contours[i]);
  for(const x of [110,764,1890])beam(c,x,540,1080);
  // A crosshead seats both pinion axles on the central pedestal.
  beam(c,1000,850,1080);

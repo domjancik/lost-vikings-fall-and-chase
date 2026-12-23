@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chairRun} from '../routes/chair.js';
 import {createState,step} from '../../src/core/engine.js';
-import {serveAt,servedAt,takeAt,toastAt,endAt,summit,junction,dockY,fallTime,fallenFeed,ground,line,replacementLength,span} from '../../src/levels/chair/campaign.js';
+import {serveAt,servedAt,takeAt,toastAt,endAt,summit,junction,dockY,fallTime,fallenFeed,ground,line,homeOffset,replacementLength,span} from '../../src/levels/chair/campaign.js';
 const route=chairRun();
 function hold(s,id,input={},frames=1){
  s.active=id;
@@ -48,7 +48,7 @@ test('Fourth Chair seats the chamber and brings all four to dawn',()=>{
   assert.ok(s.won);
   assert.equal(s.machine.deck,summit);
   assert.ok(s.heroes.every(h=>h.y===summit-44&&h.prevY===summit-44&&h.prevX===h.x&&h.support==='quay'));
-  assert.equal(s.machine.friend,2500);
+  assert.equal(s.machine.friend,2500-homeOffset);
  }
 });
 for(const id of [0,1,2])test('Fourth Chair needs operator '+id+' before rescue',()=>{
@@ -218,4 +218,18 @@ test('the replacement stamp can actually free a second spark after early assembl
  hold(s,2,{},45);hold(s,2,{item:true});hold(s,2,{});hold(s,2,{item:true});
  hold(s,2,{},610);
  assert.equal(o.form,3);assert.ok(m.spark);assert.equal(s.items.length,0);
+});
+
+test('The panorama and open door both wait indefinitely while the sky keeps moving',()=>{
+ const s=at('after'),m=s.machine;
+ for(const [at,flag] of [[18,'door'],[23.96,'entered']]){
+  const start=m.skyTime;
+  hold(s,0,{},1500);
+  assert.equal(m.age,at);
+  assert.ok(m.skyTime>start+12&&!m[flag]&&!s.won);
+  hold(s,0,{interact:true});
+  assert.ok(m[flag]);
+ }
+ hold(s,0,{},330);
+ assert.ok(s.heroes.every(h=>h.x<2492)&&m.friend<2492);
 });

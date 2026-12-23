@@ -9,10 +9,9 @@ import {ease,summit} from './campaign.js';
 const wrap=(n,w)=>((n%w)+w)%w;
 export function dawnView(s,view){
  if(s.level.mechanic!=='chair'||s.machine.phase!=='dawn')return view;
- const k=ease(s.machine.age/5);
- const wide=q(view.height+(Math.min(1024,Math.max(660,750*view.height/view.width))-view.height)*k);
- const close=ease((s.machine.age-18)/7);
- const h=q(wide+(Math.max(430,Math.min(940,700*view.height/view.width))-wide)*close);
+ // One panorama framing throughout the lift. Track the party through
+ // the doorway without resampling the pixel grid on each frame.
+ const h=q(Math.min(760,Math.max(568,1040*view.height/view.width)));
  return {...view,width:q(h*view.width/view.height),height:h};
 }
 export function horizon(cam,view){

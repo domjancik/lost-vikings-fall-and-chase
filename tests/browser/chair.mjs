@@ -27,11 +27,16 @@ try{
  const pressed=new Set(),keys={left:'ArrowLeft',right:'ArrowRight',up:'ArrowUp',down:'ArrowDown',jump:' ',sword:'z',action:'d',item:'q',interact:'e'};
  function dispatch(k,on){
   if(${phone}){
+   if(k==='interact'&&s.machine.phase==='dawn'){
+    if(on)canvas.dispatchEvent(new PointerEvent('pointerdown',{pointerType:'touch',pointerId:40}));
+    return;
+   }
    const el=document.querySelector('[data-key="'+({jump:'primary',sword:'primary',action:'secondary'}[k]||k)+'"]');
    el.setPointerCapture=()=>{}; // synthetic contacts cannot own browser capture
    el.dispatchEvent(new PointerEvent(on?'pointerdown':'pointerup',{pointerType:'touch',pointerId:Object.keys(keys).indexOf(k)+1}));
   }else window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{key:keys[k]||k,code:keys[k]||k}));
  }
+ window.finaleAge=()=>s.machine.age;
  let frames=0;
  window.playFrames=batch=>{
   for(const {id,...input} of batch){
@@ -76,7 +81,15 @@ try{
  let n=0,result;
  for(const {name,frame} of milestones){
   if(endingOnly&&!['ascent','passing','world','answer','sleep','after','wake','trace','crossing','home','hill','light','usual','four','served','tomorrow','last','finish'].includes(name))continue;
-  if(live&&skyline.length===4&&name!=='finish')continue;
+  if(live&&skyline.length===4&&name!=='finish'){
+   // Let the real audio loop observe every step of the two player-driven cues.
+   if(name==='wake'||name==='crossing'){
+    await p.evaluate(()=>window.liveEnding=true);
+    await p.waitForFunction(t=>window.finaleAge()>=t,name==='wake'?18:23.96);
+    if(phone)await p.locator('#game').tap();else await p.keyboard.press('e');
+   }
+   continue;
+  }
   if(name==='finish'){
    await p.evaluate(()=>window.liveEnding=true);
    await p.locator('#win').waitFor({state:'visible',timeout:live?60000:10000});

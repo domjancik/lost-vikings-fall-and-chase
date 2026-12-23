@@ -1,0 +1,20 @@
+# Spark, field and homecoming review
+
+Baseline 51a58af. The three shared owners are sparkInput and flyArc in nightshift/campaign, drawSpark in spark-optics, and tearContour in nursery/field-optics. The rectangular vector fields retain their axis-aligned sampler. The curved fields use the same native scanline displacement, palette and broken highlights. The two circuits supply their own electrode coordinates.
+
+## Gameplay decisions
+
+1. The existing missed catch and cut-power states still signal the next action. The remote view tracks the impact, then switches to the print location. The inactive makers are scenery.
+2. Keep the same movement, jump and use controls. At the horizon the sky keeps moving. Use or a tap starts construction. A second input walks through. No timed input window.
+3. No change to the hero dependencies. The Chair route still fails when each of the three operators is withheld.
+4. The brake, marksman and live bypass still need coordination. Exercise a miss, early reset, rearm, failed release and second crossing in the route and unit suites.
+5. Existing elevations and returns retained. The lift reveals the skyline and the eye follows the walk back across a shared floor line.
+6. The grounded bird breaks on a missed catch. A maker reprints it at the tether. The final job is an ordinary door.
+
+## Visual review
+
+- Native source and processed art accepted for existing glass, workshop, crew and bird. No new sheets or resampling. The animated handle uses the existing mug. Particle and border effects draw on the native grid.
+- Runtime accepted at 1×, 2× and emulated 1.5× phone. The first review exposed a blank repair inset and face occlusion. Reframed the maker beside the print front, raised both prompts and allowed extra lift clearance. The phone controls still partially cover the crack in One More Thing.
+- Whole scenes accepted by separate reviewers against Clockwork and Freight. Reviewed entry, movement and joint samples in 12–16 and 19, missed and successful catch in 18, the two circuit crossings, and the final approach, lift, doorway and homecoming. The reviewers evaluated stills. Browser replays cover progression and the tap path. These checks do not measure physical phone frame pacing.
+
+Build before capture. Run tests/browser/geometry-views.mjs fields Z 12 13 14 15 16 19, tests/browser/suncrane.mjs Z, tests/browser/spark.mjs Z and tests/browser/chair.mjs Z with Node. Substitute 1, 1.5 or 2 for Z. Evidence directories under output are geometry/fields, suncrane, spark/final and chair.

@@ -1,3 +1,4 @@
+import {maker} from '../chair/glass.js';
 import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
@@ -8,6 +9,7 @@ import {crossContour} from '../nursery/field-optics.js';
 import {rows,halo,source,stops,dock,low} from './campaign.js';
 
 const [sky,twilight,middle,kit]=['sky','twilight','middle','hardware'].map(n=>loadImage('assets/suncrane/'+n+'.png'));
+const vision=loadImage('assets/chair/dawn.png');
 const stonework=loadImage('assets/suncrane/stone.png');
 const blocks=[[5,40,85,28],[104,24,80,55],[208,4,63,89],[291,3,90,90],
  [20,116,57,52],[127,99,33,88],[196,108,88,73],[301,102,72,79],
@@ -102,8 +104,13 @@ function back(c,s,cam,view){
  for(const band of [rows,halo]){
   if(cam.y>band.at(-1)[0]||cam.x>band[band.length/2][2]||cam.x+view.width<band[band.length/2][1])continue;
   c.save();c.beginPath();for(const [v,l,r] of band)c.rect(l,v,r-l,2);
-  c.clip();horizon(twilight);c.restore();
-  field(c,s.time,band);
+  c.clip();
+  // Project the world being built beyond these walls. Both windows
+  // keep the skyline in view even at the limits of vertical travel.
+  const [cy,cx,end]=band[band.length/2];
+  c.drawImage(band===rows?twilight:vision,q((cx+end)/2-960+(cam.x+view.width/2-(cx+end)/2)*.16),q(cy-762+(cam.y+view.height/2-cy)*.12),1920,1280);
+  c.restore();
+
  }
  const u=q(cx-960+(1536-cx)*.35),v=q(700+(cy-730)*.57);
  for(let i=Math.floor((cam.x-u)/1920);u+1920*i<cam.x+view.width;i++){
@@ -111,6 +118,7 @@ function back(c,s,cam,view){
   if(i%2){c.translate(1920,0);c.scale(-1,1)}
   c.drawImage(middle,0,0,1920,600);c.restore();
  }
+ for(const band of [rows,halo])field(c,s.time,band);
 }
 function clip(c,x,y,w,h){
  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
@@ -199,7 +207,44 @@ function architecture(c,s){
   c.drawImage(stonework,16,40,10,10,u,400,20,20);
  c.restore();
 }
+function printEdge(age){return q(816+112*Math.max(0,Math.min(1,(age-.35)/.68)))}
+function repair(c,m,t){
+ const age=t-m.shatter;
+ // Fragments of the actual bird fall back to the paving.
+ for(let i=0;i<16;i++){
+  const dx=i%4,dy=i>>2,f=Math.min(.6,age);
+  const x=source-56+dx*28+(dx-1.5)*98*f;
+  const y=Math.min(1272,1182+28*dy-(90+70*Math.sin(i*8))*f+610*f*f);
+  const h=Math.max(0,Math.min(14,Math.ceil((.83-age)*46-i*.32)));
+  if(h)c.drawImage(kit,37+14*dx,288+14*dy,14,h,q(x),q(y+28-2*h),28,2*h);
+ }
+ const edge=printEdge(age);
+ if(edge>816){
+  clip(c,source-60,816,120,edge-816);part(c,8,source,928);c.restore();
+  c.fillStyle='#ffffc4';c.fillRect(source-42,edge,84,2);
+  c.fillStyle='#e55330';c.fillRect(source-4,750,8,76);
+  light(c,source,edge,80,'#70ffff');
+ }
+}
 function tether(c,m,t){
+ const age=t-m.shatter,active=age<1.56;
+ const travel=active?Math.max(0,Math.min(1,age/.35,(1.56-age)/.53)):0;
+ const f=travel*travel*(3-2*travel);
+ const x=source+140-68*f,edge=active?printEdge(age):816;
+ const orbY=706+f*(edge-742)+(1-f)*10*Math.sin(t*2);
+ if(active&&age>.35&&age<1.03){
+  for(let i=0;i<13;i++){
+   const u=(t*4+i/13)%1;
+   c.fillStyle=i%3?'#aaffff':'#ffea81';
+   c.fillRect(q(x-38*u),q(edge+Math.sin(i*17)*5*u),2,2);
+  }
+ }
+ maker(c,x,orbY,12,t,active);
+ if(m.spirit==='return'){
+  drawConnection(c,[[source,180],[source,688]],'cable');
+  c.drawImage(stonework,127,99,33,38,source-32,674,66,76);
+  repair(c,m,t);return;
+ }
  if(m.spirit==='caught'||m.spirit==='docking'){
   drawConnection(c,[[source,180],[source,688]],'cable');
   c.drawImage(stonework,127,99,33,38,source-32,674,66,76);return;
@@ -285,9 +330,12 @@ function eagle(c,m,t){
  block(c,11,2690,1300);
 }
 export function drawSun(c,s,cam,view){
- if(![sky,twilight,middle,kit,ladder,stonework].every(imageReady)||!connectionsReady())return {ready:false};
+ if(![vision,sky,twilight,middle,kit,ladder,stonework].every(imageReady)||!connectionsReady())return {ready:false};
  c.save();c.imageSmoothingEnabled=false;
  back(c,s,cam,view);
+ maker(c,396,508+Math.sin(s.time)*18,10,s.time,true);
+ maker(c,1930,708+12*Math.sin(s.time*1.6),8,s.time);
+ maker(c,2560,412+26*Math.cos(s.time),11,s.time,true);
  architecture(c,s);
  tether(c,s.machine,s.time);
  load(c,s.machine,s.time);

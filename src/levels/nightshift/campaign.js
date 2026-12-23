@@ -119,13 +119,13 @@ export function press(s,dt,x){
 }
 function blow(s,h,source){
  const m=s.machine;
- m.broken=true;m.spark={x:h.x,y:1210};m.blastAt=s.time;
+ m.broken=true;m.spark={x:h.x,y:1210,birthX:h.x,birthY:h.y+14};m.blastAt=s.time;
  changeForm(s,h,3);h.vx=h.vy=0;h.climbing=false;
  cue(s,'bash',source);
 }
 function discharge(s){
  const p=s.machine.spark;
- p.y=650;p.x=1930;p.trail=[];
+ p.y=650;p.x=1930;p.trail=[];p.speed=0;
  cue(s,'reflect',p.x);
 }
 // Wire travel, arc ballistics, and local retry are identical on every circuit.
@@ -137,15 +137,22 @@ export function sparkInput(p,keys,dt){
   p.trail.unshift({x:p.x,y:p.y,at:p.clock});p.trail.length=Math.min(p.trail.length,18);
  }
  const dx=Number(!!keys.right)-Number(!!keys.left),dy=Number(!!keys.down)-Number(!!keys.up);
- const step=310*dt;
- return {dx,dy,step};
+ // Keep direction discrete for junction selection. Coast along the last
+ // conductor on release, brake before reversing, and turn at elbows.
+ const reversing=dx*p.dirX<0||dy*p.dirY<0;
+ const target=(dx||dy)&&!reversing?310:0;
+ const limit=dt*(reversing?3700:target?1850:2400);
+ const speed=p.speed||0;
+ p.speed=speed+Math.max(-limit,Math.min(limit,target-speed));
+ if(!p.speed||target){p.dirX=dx;p.dirY=dy}
+ return {dx:p.dirX||0,dy:p.dirY||0,step:p.speed*dt};
 }
 export function flyArc(s,dx,step,dt,y,left,start,end,right){
  const p=s.machine.spark;
  p.x+=dx*step;p.y+=p.vy*dt+600*dt*dt;p.vy+=1200*dt;
  if(p.y<y||p.vy<=0)return;
  if(!(p.x>=end&&p.x<=right||p.x<=start&&p.x>=left)){
-  p.x=p.flight>0?start-20:end+20;p.trail=[];
+  p.x=p.flight>0?start-20:end+20;p.trail=[];p.speed=0;
   cue(s,'reflect',p.x);
  }
  p.y=y;p.flight=0;p.vy=0;
@@ -153,7 +160,7 @@ export function flyArc(s,dx,step,dt,y,left,start,end,right){
 export function launchArc(p,dx,left,right){
  const direction=p.x<=left?1:-1;
  if(dx===-direction||Math.abs(p.x-(direction===1?left:right))>80)return;
- p.flight=direction;p.vy=-450;
+ p.flight=direction;p.vy=-450;p.arc={left,right,y:p.y};
 }
 function current(s,keys,dt){
  const m=s.machine,p=m.spark;

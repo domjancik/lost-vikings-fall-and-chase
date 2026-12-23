@@ -146,6 +146,39 @@ function wake(c,p){
   prev=a;
  }
 }
+// A hot snapped filament and colder secondary forks share fixed electrodes.
+function filament(c,x,y,u,v,t,seed,branch=false){
+ const n=Math.ceil(Math.hypot(u-x,v-y)/3),tick=Math.floor(t*24);
+ const a=Math.atan2(v-y,u-x);
+ let px=x,py=y;
+ for(let i=1;i<=n;i++){
+  const f=i/n;
+  const r=Math.sin(f*Math.PI)*(branch?4:9)*(Math.sin(f*23+tick+seed)+.48*Math.cos(f*55-tick*3));
+  const X=x+(u-x)*f-r*Math.sin(a),Y=y+(v-y)*f+r*Math.cos(a);
+  const count=Math.ceil(Math.hypot(X-px,Y-py)/2);
+  for(let j=1;j<=count;j++){
+   const h=px+(X-px)*j/count,k=py+(Y-py)*j/count;
+   if(!branch)pixel(c,h-2,k-2,'#318dff55',3);
+   pixel(c,h,k,branch?'#81deffb0':'#fffbc6');
+  }
+  if(!branch&&i===Math.floor(n*.42))filament(c,X,Y,X+24*Math.sin(tick),Y-22,t,seed+1,true);
+  px=X;py=Y;
+ }
+}
+function birth(c,p,x,y,t){
+ const u=p.clock/.76;
+ const radius=144*Math.sin(Math.PI*Math.pow(u,.63));
+ const f=u*u*(3-2*u);
+ const cx=p.birthX+(x-p.birthX)*f,cy=p.birthY+(y-p.birthY)*f;
+ halo(c,cx,cy,50+radius,'#fffaa8','#ed832933');
+ for(let i=0;i<112;i++){
+  const r=radius*(.28+.72*((i*37)%113)/112);
+  const a=i*2.4+f*(i%2?1:-1);
+  const X=cx+r*Math.cos(a),Y=cy+r*Math.sin(a)*.76;
+  pixel(c,X-3,Y-3,'#ff76194a',4);
+  pixel(c,X,Y,i%3?'#fff6ae':'#80faff',1+i%2);
+ }
+}
 export function drawSpark(c,x,y,time,p){
  x=q(x);y=q(y);
  const t=animationTime(time);
@@ -153,9 +186,18 @@ export function drawSpark(c,x,y,time,p){
  if(p){
   if(!refractSpark(c,x,y,t,p.flight)){c.restore();return}
   c.save();wake(c,p);c.restore();
+  if(p.arc&&p.flight)for(const u of [p.arc.left,p.arc.right]){
+   halo(c,u,p.arc.y,44,'#bfffff','#2988ff66');
+   filament(c,x,y,u,p.arc.y,t,u);
+  }
+  if(p.birthX!=null&&p.clock<.76){
+   birth(c,p,x,y,t);
+   if(p.clock<.48){c.restore();return}
+   c.globalAlpha*=(p.clock-.48)/.28;
+  }
  }
  c.globalCompositeOperation='lighter';
  halo(c,x,y,86+6*Math.sin(t*tau),'#ff9523','#fa50123c');
- c.restore();
- core(c,x,y,t);
+ c.globalCompositeOperation="source-over";
+ core(c,x,y,t);c.restore();
 }

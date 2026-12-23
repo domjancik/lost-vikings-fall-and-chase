@@ -96,12 +96,12 @@ function background(c,cam,view,s){
  }
  const sky=cy-602+(725-cy)*.23;
  plane(far,.17,sky);
+ plane(mid,.34,814+(cy-725)*.56);
  if(cam.x<990&&cam.y+view.height>1100){
   c.save();c.beginPath();
   for(const [v,l,r] of rows)c.rect(l,v,r-l,2);
   c.clip();plane(cool,.17,sky);c.restore();
  }
- plane(mid,.34,814+(cy-725)*.56);
  for(let i=0;i<108;i++){
   const x=(i*373+Math.sin(i*17)*240)%3320;
   const y=(i*237+s.time*324)%1260;

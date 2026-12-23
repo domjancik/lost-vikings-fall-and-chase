@@ -1,12 +1,12 @@
 import {passage,homeWords,homeReady} from './home.js';
-import {glaze} from './glass.js';
+import {glaze,maker} from './glass.js';
 import {horizon,farWorld,changedWorld,passingGlass,lensReady} from './dawn.js';
 import {sentries,forgeTime} from './volley.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
 import {cool,glassWell,station,fieldBackdrop,fuseArt,fuseText,bus,contact,stamp,fittings,workshopReady,ladder,mid,brick,floor,fitting,glow,dot} from '../nightshift/render.js';
-import {homeAt,takeAt,toastAt,contour,pressX,inlet,junction,blade,atSwitch,atInlet,brake,seat,ease,near,chamber,selector,gap,line,socket,wireReach,fallTime,fallenFeed,replacementLength,feedStart,span,ground} from './campaign.js';
+import {waiting,homeOffset,homeAt,takeAt,toastAt,contour,pressX,inlet,junction,blade,atSwitch,atInlet,brake,seat,ease,near,chamber,selector,gap,line,socket,wireReach,fallTime,fallenFeed,replacementLength,feedStart,span,ground} from './campaign.js';
 
 const [sky,kit,actor,orb]=['dawn','machine','crew','orbs'].map(n=>loadImage('assets/chair/'+n+'.png'));
 const parts=[[19,5,90,117],[138,5,110,118],[271,0,99,121],[394,12,109,106],[23,133,82,116],[130,148,124,94],[266,136,108,108],[385,169,125,53],[26,261,77,117],[130,262,124,114],[260,292,120,51],[390,256,116,119]];
@@ -31,7 +31,7 @@ function planes(c,s,cam,view){
  const sx=q((cx-960+(2420-cx)*.16)*(1-dawn)+skyEnd.x*dawn);
  const sy=q((cy-630+(740-cy)*.16)*(1-dawn)+skyEnd.y*dawn);
  layer(sky,sx,sy);
- if(dawn)farWorld(c,sky,sx,sy,cam,view,m.age);
+ if(dawn)farWorld(c,sky,sx,sy,cam,view,m.skyTime??m.age);
  c.fillStyle='rgba(10,16,44,'+(.69*(1-dawn))+')';c.fillRect(cam.x,cam.y,view.width,view.height);
  layer(mid,cx-960+(1580-cx)*.38,846+(cy-1080)*.48);
  if(dawn<1){
@@ -42,12 +42,54 @@ function planes(c,s,cam,view){
   }
   c.restore();
  }
- if(dawn)changedWorld(c,sky,cam,view,m.age);
+ if(dawn)changedWorld(c,sky,cam,view,m.skyTime??m.age);
 }
 function post(c,x,top,y){
  c.save();c.beginPath();c.rect(x-80,top,160,y-top);c.clip();
  for(let v=y-144;v>top;v-=80)c.drawImage(kit,55,303,19,40,x-18,v-80,38,80);
  part(c,8,x,y);c.restore();
+}
+// Both guards have jobs before the knock. Their last working positions
+// are also the departure points of their flight to the chamber.
+function job(i,t){
+ return i?[1274+8*Math.cos(3*t),1128+4*Math.sin(t*5)]:[300+44*Math.sin(t*2),1124+8*Math.cos(t*4)];
+}
+function workbench(c,s){
+ const t=s.time,m=s.machine;
+ const work=m.phase==='welcome'?t:m.phase==='rise'?t-m.age:0;
+ const f=m.phase==='welcome'?1:m.phase==='rise'?1-ease(m.age/1.5):0;
+ const x=1242;
+ // The cup and handle are separate native pieces on the table.
+ c.save();c.beginPath();c.rect(x-126,1198,252,102);c.clip();
+ part(c,5,x,1300);c.restore();
+ const y=1198;
+ const j=q(f*6*Math.sin(work*3.1));
+ put(c,actor,[102,103,15,19],x,y);
+ put(c,actor,[117,107,8,13],x+22,y-4+j);
+ if(!f)return;
+ const [u,v]=job(1,work);
+ glow(c,x+18,y-20,38,'#ffb43070');
+ if(f===1)for(let i=0;i<9;i++){
+  const a=(i/9+t*2)%1;
+  dot(c,u+(x+20-u)*a,v+30+(y-50+j-v)*a,2,i%2?'#ffc32a':'#fffcc0');
+ }
+}
+function revisions(c,s){
+ const t=s.time;
+ if(s.machine.phase==='dawn')return;
+ // Different lengths keep these half-finished projects out of step.
+ for(const [x,y,period] of [[540,1300,6.3],[2320,1300,8.1],[748,950,5.8]]){
+  const f=(1-Math.cos(t*6.283/period+x))*.5;
+  const h=q(224*f),edge=y-h;
+  if(h){
+   c.save();c.beginPath();c.rect(x-86,edge,172,h);c.clip();
+   part(c,4,x,y);c.restore();
+  }
+  const u=x+54*Math.sin(t*3+x);
+  maker(c,u,edge-34,10,t,true);
+  glow(c,u,edge,35,'#ffd82e88');
+  for(let j=0;j<11;j++)dot(c,x-64+j*12,edge+Math.sin(t*13+j)*4,2,j%2?'#9fefff':'#ffb32b');
+ }
 }
 function room(c,s){
  const m=s.machine,t=s.time;
@@ -58,10 +100,17 @@ function room(c,s){
  for(const x of [118,354,590,826,1062,1298,1534,1770,2006])part(c,10,x,310);
  post(c,2090,286,1300);post(c,50,286,928);
  part(c,9,300,1300);
- glow(c,300,1224,214+10*Math.sin(t*13),'#ff6f1659');
+ // Re-colour only the firebox. The stone surround stays fixed.
+ const tint=(m.phase==='welcome'?1:m.phase==='rise'?1-ease(m.age):0)*ease(1.5-1.6*Math.cos(t*1.52));
+ if(tint){
+  c.save();c.globalAlpha=tint;
+  c.filter='hue-rotate(166deg)';
+  c.drawImage(kit,166,313,52,39,248,1210,104,78);c.restore();
+ }
+ glow(c,300,1224,214+10*Math.sin(t*13),tint>.55?'#13daff65':'#ff6f1659');
  for(let i=0;i<12;i++){
   const k=(i/12+t*.62)%1;
-  dot(c,300+30*Math.sin(i*21+k*2),1270-82*k,2,'#ffc847');
+  dot(c,300+30*Math.sin(i*21+k*2),1270-100*k,2,tint>.55?'#92fff9':'#ffc847');
  }
  for(const x of [478,1770]){
   rail(c,x,298,738);part(c,11,x,970);glow(c,x,868,160,'#ff94233c');
@@ -69,6 +118,7 @@ function room(c,s){
  for(const x of [500,622,1080])small(c,4,x,1300);
  for(const x of [556,1144])small(c,5,x,1300);
  floor(c,692,950,322);
+ revisions(c,s);workbench(c,s);
  for(let y=950;y<1300;y+=26){
   const h=Math.min(26,1300-y);c.drawImage(ladder,0,0,24,h/2,814,y,48,h);
  }
@@ -201,14 +251,16 @@ function apparatus(c,s){
  c.restore();
  c.drawImage(kit,19,5,90,96,seat-90,glass-234,180,192);
  if(settle<1)c.drawImage(kit,19,101,90,21,seat-90,b-42,180,42);
- if(m.phase==='hoist'||m.phase==='rise'||free){
+ if(m.phase==='hoist'||m.phase==='rise'||free||m.phase==='welcome'){
   for(const d of [-1,1]){
    const welding=m.hits&&m.repair<1;
    const wire=d===1?wireReach(m,t):{socket:0,tip:0};
    const repair=welding?Math.min(ease(((m.releaseTime??t)-m.breakAt)/.45),ease((1-m.repair)*7)):0;
    const reroute=wire.socket+wire.tip;
    const reach=free?(m.phase==='free'?1-ease(m.age/.65):0):1;
-   const homeX=seat+d*(140+12*Math.sin(t*3)),homeY=glass-76+Math.sin(t*4+d)*30;
+   const handoff=m.phase==='welcome'?0:m.phase==='rise'?ease(m.age/1.4):1;
+   const homeX=seat+d*(140+12*Math.sin(t*3)+(1-handoff)*48);
+   const homeY=glass-76+Math.sin(t*4+d)*30-(1-handoff)*180;
    const place=(home,weld,tip,source=tip)=>q(home+reach*((weld-home)*repair*(1-reroute)+(tip-home)*wire.tip+(source-home)*wire.socket));
    const x=place(homeX,seat+62*d,feedStart+replacementLength(m),selector);
    const y=place(homeY,hub+34-76*m.repair,line-4);
@@ -229,10 +281,13 @@ function apparatus(c,s){
 }
 function patrol(c,s){
  const m=s.machine;
- if(!['rise','hoist','free'].includes(m.phase))return;
- const away=m.phase==='rise'?1-ease(m.age/2.7):m.phase==='free'?ease(m.age/.8):0;
+ if(!['welcome','rise','hoist','free'].includes(m.phase))return;
+ const away=m.phase==='welcome'?1:m.phase==='rise'?1-ease(m.age/2.7):m.phase==='free'?ease(m.age/.8):0;
  for(const g of sentries(m,m.bottom-314)){
-  const x=q(g.x-440*away),y=q(g.y-1160*away);
+  const [u,v]=job(g.i,m.phase==='welcome'?s.time:s.time-m.age);
+  const leaving=m.phase==='free';
+  const x=q(g.x+(leaving?-440:u-g.x)*away);
+  const y=q(g.y+(leaving?-1160:v-g.y)*away-130*Math.sin(away*Math.PI));
   const charge=Math.min(1,g.age/forgeTime);
   if(charge<1){
    const h=q(58*charge);
@@ -298,6 +353,8 @@ function words(c,s,cam,v,text){
   else if(h.x>2250)say('“We’ll take the lift together.”',2640,1120);
  }
  if(m.phase==='dawn'){
+  const choice=waiting(m);
+  if(choice)text((v.mobile?'TAP':'E')+' · '+choice,cam.x+v.width/2,m.deck-134,'#ffefa8',14,0,100,{kind:'speech',maxWidth:260});
   homeWords(s,say);
   if(a>6.7&&a<9.4)say('“That arch… I can still fix it.”',m.friend,m.deck-146);
   if(a>=9.4&&a<12.5)say('“I’ve got this watch. Sleep.”',s.heroes[2].x,m.deck-148);
@@ -307,13 +364,13 @@ export function drawChair(c,s,cam,v,text=()=>{}){
  if(!homeReady()||!lensReady()||![sky,kit,actor,orb,cool].every(imageReady)||!workshopReady()||!connectionsReady())return {ready:false};
  c.save();c.imageSmoothingEnabled=false;
  if(s.machine.phase==='dawn'&&s.machine.age>=21){
-  if(s.machine.age<homeAt+1.8){planes(c,s,cam,v);room(c,s)}
+  if(s.machine.age<homeAt+2.6){planes(c,s,cam,v);room(c,s)}
   passage(c,s,cam,v,sky);
   const {age,friend,deck}=s.machine;
-  if(age>homeAt+.18)small(c,4,friend+10,deck);
+  if(age>homeAt+1.8)small(c,4,2510-homeOffset,deck);
   c.save();c.translate(friend,deck);
   if(age>=homeAt&&age<takeAt)c.scale(-1,1);
-  person(c,age<homeAt?2:age<26?3:age<takeAt?8:age<toastAt?2:0,0,age>=26?-18:0);
+  person(c,s.machine.stride?stride[Math.floor(s.machine.walk/9)%stride.length]:age<homeAt?2:age<26.2?3:age<takeAt?8:age<toastAt?2:0,0,age>=26.2?-18:0);
   c.restore();
   words(c,s,cam,v,text);
   c.restore();return {ready:true};

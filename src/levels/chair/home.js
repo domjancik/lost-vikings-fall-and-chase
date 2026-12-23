@@ -4,7 +4,7 @@ import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawAlehallHearth} from '../pub/hearth.js';
 import {maker} from './glass.js';
 import {hamlet} from './dawn.js';
-import {ease,homeAt,serveAt,servedAt,takeAt,toastAt} from './campaign.js';
+import {ease,homeOffset,homeAt,serveAt,servedAt,takeAt,toastAt} from './campaign.js';
 
 const hall=n=>'assets/alehall135/'+n+'-native.png';
 const wood=createAtlas(hall('architecture'),4,4),props=createAtlas(hall('props'),4,4);
@@ -12,7 +12,7 @@ const patrons=createAtlas(hall('patrons'),4,4),cup=loadImage(hall('cup'));
 export const homeReady=()=>[wood.image,props.image,patrons.image,cup].every(imageReady);
 export function homeFocus(m){
  const approach=ease((m.age-18)/7),turn=ease((m.age-29)/6),settle=ease((m.age-35)/5);
- return {x:2600-72*approach+84*(turn-settle),y:m.deck-198+76*approach-48*(turn-settle)};
+ return {x:2600-homeOffset*ease((m.age-homeAt)/2.5)-72*approach+84*(turn-settle),y:m.deck-198+76*approach-48*(turn-settle)};
 }
 function set(c,atlas,n,x,y,w=64){
  atlas.drawGrounded(c,n,{x:q(x-w),y:y-w*2,w:w*2,h:w*2},[{x:-5000,y,w:10000}]);
@@ -40,7 +40,7 @@ function valley(c,sky,cam,v,t,y){
  }
  c.fillStyle='#17154591';c.fillRect(cam.x,cam.y,v.width,v.height);
  for(let i=0;i<16;i++){
-  maker(c,x-400+i*54+Math.sin(t*.3+i)*34,h+8+Math.sin(i*19+t*.27)*39,3+i%3,t+i);
+  maker(c,x-400+i*54+Math.sin(t*.3+i)*34,h+8+Math.sin(i*7.62+t*.27)*52,3+i%3,t+i);
  }
  // The roofline the friends once knew has come adrift.
  const roof=q(2760-(t-homeAt)*3+dx*.5),base=q(y-124+dy*.5+Math.sin(t*.55)*10);
@@ -95,27 +95,61 @@ function taproom(c,s,cam,v,sky){
 }
 // A glass worker traces the opening from the maker's hand. Its inside is the live
 // tavern, sharing the lift's foot line throughout the crossing.
+let pane;
+function threshold(c,x,y,t,open){
+ // Bend the live pixels of both rooms through the moving glass seam.
+ const {width,height}=c.canvas,m=c.getTransform();
+ if(!pane)pane=document.createElement('canvas');
+ if(pane.width!==width||pane.height!==height){pane.width=width;pane.height=height}
+ const g=pane.getContext('2d');g.globalCompositeOperation='copy';g.drawImage(c.canvas,0,0);
+ const top=-m.f/m.d,left=-m.e/m.a;
+ for(let v=q(top);v<top+height*2;v+=2){
+  const a=Math.min(1,open*3+Math.max(0,Math.min(1,(y-v+22)/22,(v-y+164)/22)));
+  if(!a)continue;
+  const d=q((Math.sin(v*.075+t*6)*5+Math.sin(v*.19-t*8)*2)*a);
+  for(const u of [-32,-16,0,16]){
+   const shift=q(((u<0?1:-1)*(u===-16||!u?12:4)+d)*a);
+   c.drawImage(pane,Math.round((x+u+shift-left)/2),Math.round((v-top)/2),8,1,x+u,v,16,2);
+  }
+  c.fillStyle='#5cdfff73';c.fillRect(x+d-6,v,12,2);
+  c.fillStyle='#fffbb9';c.fillRect(x+d,v,2,2);
+  if(Math.sin(v*40+t*12)>.84){c.fillStyle='#ffa840';c.fillRect(x-d-6,v,14,2)}
+ }
+}
 export function passage(c,s,cam,v,sky){
  const {age:t,deck:y}=s.machine;
- if(t<21)return;
- if(t>=homeAt+1.8){taproom(c,s,cam,v,sky);return}
- const draw=ease((t-22)/2),open=ease((t-homeAt)/1.8);
- const x=2452,h=y-56,r=q(34+Math.hypot(v.width,v.height)*open);
- if(t>=homeAt){
-  c.save();c.beginPath();c.arc(x,h,r,0,Math.PI*2);c.clip();taproom(c,s,cam,v,sky);c.restore();
+ const live=s.time;
+ const door=2492,open=ease((t-homeAt)/2.55),trace=ease((t-21.3)/2.54);
+ const drawRoom=()=>{
+  c.save();c.translate(-homeOffset,0);
+  taproom(c,s,{...cam,x:cam.x+homeOffset},v,sky);c.restore();
+ };
+ if(open===1){drawRoom();return}
+ const x=q(door+Math.max(0,cam.x+v.width-door+46)*ease((open-.46)/.54));
+ const w=q(88+2*v.width*ease(open*2)),h=q(150+v.height*ease(open*2));
+ if(trace===1){
+  c.save();c.beginPath();c.rect(x-w,y-h,w,h+q(open*v.height));c.clip();drawRoom();c.restore();
+  threshold(c,x,y,live,open);
+  light(c,x,y-80,108,'#ffbd4680');
  }
- const f=ease(t-21);
- if(open<.88){
-  const angle=draw*2*Math.PI,offset=2.55;
-  for(let i=0;i<angle*r;i+=2){
-   const u=q(x+r*Math.sin(offset+i/r)),b=q(h-r*Math.cos(offset+i/r));
-   if(u<cam.x-6||u>cam.x+v.width+6||b<cam.y-6||b>cam.y+v.height+6)continue;
-   c.fillStyle='#ffbe4266';c.fillRect(u-4,b-4,10,10);
-   c.fillStyle='#fffaaf';c.fillRect(u,b,4,4);
+ // Trace up the jamb, across the lintel and back to the sill.
+ const edges=[[door,y,door,y-150],[door,y-150,door-88,y-150],[door-88,y-150,door-88,y]];
+ let remaining=388*trace,tipX=door,tipY=y;
+ for(const [a,b,u,v] of edges){
+  const length=Math.hypot(u-a,v-b),f=Math.min(1,remaining/length);
+  if(f<=0)break;
+  tipX=q(a+(u-a)*f);tipY=q(b+(v-b)*f);
+  if(!open){
+   const l=Math.min(a,tipX),r=Math.min(b,tipY),dx=Math.abs(tipX-a),dy=Math.abs(tipY-b);
+   c.fillStyle='#ec86258c';c.fillRect(l-4,r-4,dx+10,dy+10);
+   c.fillStyle='#fff5bb';c.fillRect(l-1,r-1,dx+4,dy+4);
   }
-  const u=x+r*Math.sin(angle+offset),b=h-r*Math.cos(angle+offset);
-  light(c,u,b,38,'#ffb421af');
-  maker(c,u-(1-f)*140,b-28-(1-f)*340,7,t,true);
+  remaining-=length;
+ }
+ if(open<.4){
+  tipY-=ease(open/.4)*v.height;
+  light(c,tipX,tipY,50,'#ffb421af');
+  maker(c,tipX-(1-ease((t-21)/.4))*140,tipY-28-(1-ease((t-21)/.4))*340,7,live,true);
  }
 }
 export function homeWords(s,say){
@@ -129,5 +163,5 @@ export function homeWords(s,say){
   [37,39.3,2398,'Three, as usual?'],
   [39.5,41.55,2560,'Four.'],
   [42.25,45.3,2500,'Tomorrow, let’s go say hello.']
- ])if(t>=a&&t<b)say('“'+line+'”',x,y-90);
+ ])if(t>=a&&t<b)say('“'+line+'”',x-(a>homeAt?homeOffset:0),y-90);
 }

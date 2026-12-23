@@ -52,7 +52,7 @@ export function chairRun(hz=120){
  right(2,1764);mark('charger');tick(2,{interact:true});
  until(2,{right:true},()=>olaf.x>=1860);mark('boundary');right(2,1970);tick(2,{item:true});mark('intake');
  tick(2,{});tick(2,{item:true});hold(2,{},2.46);mark('fuse');
- hold(2,{},2.68);mark('energy');
+ hold(2,{},2.68);mark('energy');hold(2,{},.28);mark('collapse');hold(2,{},.4);mark('ignition');
  until(2,{up:true},()=>m.spark.y===junction);mark('inlet');
  until(2,{right:true},()=>m.spark.x===2220);mark('switch');
  until(2,{up:true},()=>m.spark.y===648);mark('wire');
@@ -82,8 +82,9 @@ export function chairRun(hz=120){
  right(0,2180);mark('walk');
  until(0,{right:true},()=>erik.x>=2700||m.phase==='dawn');
  until(0,{},()=>m.phase==='dawn');hold(0,{},2.5);mark('ascent');
- hold(0,{},1.5);mark('passing');hold(0,{},3);mark('world');hold(0,{},3);mark('answer');hold(0,{},4);mark('sleep');hold(0,{},4);mark('after');
- for(const [duration,name] of [[2,'wake'],[3,'trace'],[1.6,'crossing'],[3.4,'home'],[4,'hill'],[3,'light'],[3,'usual'],[2,'four'],[1.25,'served'],[1.75,'tomorrow'],[2.5,'last'],[1.5,'finish']]){
+ hold(0,{},1.5);mark('passing');hold(0,{},3);mark('world');hold(0,{},3);mark('answer');hold(0,{},4);mark('sleep');hold(0,{},4.2);mark('after');
+ for(const [duration,name] of [[2,'wake'],[4.4,'trace'],[1.6,'crossing'],[3.4,'home'],[4,'hill'],[3,'light'],[3,'usual'],[2,'four'],[1.25,'served'],[1.75,'tomorrow'],[1,'last'],[1.5,'finish']]){
+  if(name==='wake'||name==='crossing')tick(0,{interact:true});
   hold(0,{},duration);mark(name);
  }
  return {state,commands,milestones};

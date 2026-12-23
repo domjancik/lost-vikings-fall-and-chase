@@ -18,7 +18,7 @@ try{
  await p.route('**/game.js*',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync('dist/game.js','utf8')
   .replace('step(s,consumeGameControls(),SIM_STEP);','if(s.time<(window.stopAt||1.7))step(s,consumeGameControls(),SIM_STEP);')
   .replace('const camera=cameraAxis','if(window.inspectAt){cameraX=Math.max(0,Math.min(right,window.inspectAt[0]-viewWidth/2));cameraY=Math.max(top,Math.min(bottom,window.inspectAt[1]-sceneHeight/2))}const camera=cameraAxis')}));
- const points={2:[1420,1000],3:[600,540],4:[2100,540],5:[2080,804],7:[1140,704],8:[3130,300],9:[2100,710],12:[1000,820],14:[2000,590],15:[2400,370],16:[1040,268],17:[2440,290],18:[1560,220],19:[3320,0],20:[2420,0]};
+ const points={2:[1420,1000],3:[600,540],4:[2100,540],5:[2080,804],7:[1140,704],8:[3130,300],9:[2100,710],12:[1000,820],13:[160,610],14:[2000,590],15:[2400,370],16:[1040,268],17:[2440,290],18:[1560,220],19:[3320,0],20:[2420,0]};
  for(const [id,point] of Object.entries(points)){
   if(process.argv[4]&&!process.argv.slice(4).includes(id))continue;
   await reviewNavigate(p,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');

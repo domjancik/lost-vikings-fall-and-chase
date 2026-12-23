@@ -104,7 +104,7 @@ test('A spark must energise the shutter from the socket, even on a second approa
  const s=at('motor'),m=s.machine;
  hold(s,2,{up:true},120);assert.equal(m.gate,0);assert.equal(m.spark.y,1210);
  hold(s,2,{left:true},18);hold(s,2,{interact:true});assert.equal(m.live,undefined);
- hold(s,2,{right:true},8);hold(s,2,{interact:true});hold(s,2,{up:true},140);
+ hold(s,2,{right:true},32);hold(s,2,{interact:true});hold(s,2,{up:true},140);
  assert.equal(m.gate,1);assert.ok(m.spark.y<1000);
 });
 test('The loaded lift can brake, reverse and dock without slipping or taking input from another hero',()=>{

@@ -102,7 +102,7 @@ function spirit(s,dt){
   if(p.kind!=='arrow')return true;
   if(m.spirit==='bound'&&p.y>=720&&p.y<=820&&(p.prevX-source)*(p.x-source)<=0){
    m.spirit='falling';m.vy=0;cue(s,'cut',source,p.y);
-   show(s,'catch',source,962,2);return false;
+   show(s,'catch',source,962,2.55);return false;
   }
   return !(p.x>=1500&&p.x<1620&&p.y<830);
  });
@@ -112,11 +112,13 @@ function spirit(s,dt){
   if(Math.abs(m.x-source)<=60&&old<=m.y+20&&m.birdY>=m.y+20){
    m.offset=source-m.x;m.spirit='caught';cue(s,'pickup',source,m.y);
   }else if(m.birdY>=1238){
-   m.spirit='return';m.birdY=1238;m.vy=-180;
+   m.spirit='return';m.birdY=1238;m.vy=0;m.shatter=s.time;cue(s,'bash',source,1238);
   }
  }else if(m.spirit==='return'){
-  m.vy=Math.max(-420,m.vy-900*dt);m.birdY+=m.vy*dt;
-  if(m.birdY<=872){m.spirit='bound';m.birdY=872}
+  // A new bird is printed on the hanger while the lost one breaks up below.
+  const age=s.time-m.shatter;
+  m.birdY=age<.35?1238:872;
+  if(age>=1.08){m.spirit='bound';m.birdY=872}
  }else if(m.spirit==='caught'){
   // The shallow dish rolls the spark towards its centre after contact.
   m.slideSpeed=((m.slideSpeed||0)-m.offset*85*dt)*Math.exp(-13*dt);

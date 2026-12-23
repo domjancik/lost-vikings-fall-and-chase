@@ -6,6 +6,31 @@ export function fieldShift(position,time){
  return q(Math.sin(Math.floor(position/8)*17+Math.floor(time*10))*5);
 }
 
+// Broken native scanlines, with the same palette and cadence as the vector fields.
+let snapshot;
+export function tearContour(c,t,rows){
+ const m=c.getTransform(),{width,height}=c.canvas;
+ const left=-m.e/m.a,top=-m.f/m.d;
+ if(!snapshot||snapshot.canvas.width!==width||snapshot.canvas.height!==height)snapshot=buffer(width,height);
+ snapshot.globalCompositeOperation='copy';snapshot.drawImage(c.canvas,0,0);
+ for(const [y,l,r] of rows){
+  if(y<top||y>=top+height*2)continue;
+  for(const x of [l,r]){
+   if(x<left-28||x>left+width*2+28)continue;
+   const seed=Math.imul((y>>2)+127*Math.floor(t*10)+(x===l?0:313),0x45d9f3b)>>>0;
+   const d=fieldShift(seed>>>8,t);
+   if(!d)continue;
+   const u=Math.round((x-left)/2),v=Math.round((y-top)/2);
+   c.drawImage(snapshot.canvas,u-7+d,v,14,1,x-14,y,28,2);
+   if(Math.abs(d)<4||(seed>>>24)>108)continue;
+   const lip=x-2*d;
+   c.fillStyle='#ffc5648c';c.fillRect(lip-2,y,6,2);
+   c.fillStyle='#ffffca';c.fillRect(lip,y,2,2);
+   if(d===4){c.fillStyle='#a0fdfa';c.fillRect(lip+6,y,4,2)}
+  }
+ }
+}
+
 // Static world-space contours. The field, its lens and each sprite wipe use
 // the same scanlines, including the shallow curves at the top and bottom.
 export const contours=fields.map(([,cy],i)=>{

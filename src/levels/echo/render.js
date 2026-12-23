@@ -4,7 +4,7 @@ import {loadImage} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawTerrain,terrainReady} from '../../render/terrain-render.js';
 import {deck,orchardRows,orchardLayers} from '../orchard/campaign.js';
-import {transformed,field,cable} from '../orchard/render.js';
+import {transformed,field,cable,outsideField,exteriorReady} from '../orchard/render.js';
 import {crossContour} from '../nursery/field-optics.js';
 import {angle,beds,hub,handle,base,span,terraces,contour,brakeY} from './gardens.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
@@ -16,7 +16,7 @@ const skyline=loadImage('assets/orchard/valley.png');
 const actions=loadImage('assets/echo/actions.png');
 const dash=loadImage('assets/echo/dash.png');
 const prince=loadImage('assets/echo/prince.png');
-const ready=()=>dash.naturalWidth&&prince.naturalWidth&&garden.naturalWidth&&skyline.naturalWidth&&actions.naturalWidth&&terrainReady()&&[far,mid,kit,travel,vault,gate].every(i=>i.naturalWidth);
+const ready=()=>exteriorReady()&&dash.naturalWidth&&prince.naturalWidth&&garden.naturalWidth&&skyline.naturalWidth&&actions.naturalWidth&&terrainReady()&&[far,mid,kit,travel,vault,gate].every(i=>i.naturalWidth);
 function prop(c,n,x,y){
  const bottom=[41,45,44,42,45,46,45,41,44,41,42,44,43,43,43,43][n];
  c.drawImage(kit,n%4*48,(n>>2)*48,48,48,q(x)-48,q(y)-2*(bottom+1),96,96);
@@ -172,6 +172,7 @@ function tide(c,s,camera,view){
   c.drawImage(mid,0,0,836,146,x+mx,880+my,1672,292);
   c.drawImage(mid,0,0,836,146,x+mx,1172+my,1672,292);
  }
+ outsideField(c,borders,camera,view);
  for(const x of [0,1956]){
   c.save();
   if(x){c.beginPath();c.rect(x,0,224,high);c.clip()}
@@ -309,6 +310,7 @@ function gardens(c,s,camera,view){
  const mx=q(camera.x*.32),my=q(camera.y*.17);
  for(let j=-1;j<=1;j++)c.drawImage(mid,0,149,836,159,mx+1672*j,850+my,1672,318);
  c.fillStyle='#32163d50';c.fillRect(0,0,span,1480);
+ outsideField(c,contour,camera,view);
  function pier(u,top,end){
   // Continue the fluting of the capital all the way to the foot.
   part(62,42,48,54,u-48,top);
@@ -470,6 +472,7 @@ export function drawEcho(c,s,camera,view,text){
  c.drawImage(far,0,i*470,836,470,f.x,f.y,1672,940);
  const start=[0,149,310][i],height=[146,159,160][i];
  c.drawImage(mid,0,start,836,height,b.x,deck-height*2+b.y,1672,height*2);
+ outsideField(c,orchardRows,camera,view);
  c.fillStyle='#16133342';c.fillRect(0,0,1672,940);
  for(const x of [0,1448])c.drawImage(vault,x?112:0,0,112,470,x,0,224,940);
  const material={campaign:'story',round:[5,0,6][i]};

@@ -8,6 +8,13 @@ import {revealMechanism} from '../../core/mechanism.js';
 
 export const summit=-420;
 export const homeAt=24,endAt=46;
+export const homeOffset=350;
+export function waiting(m){
+ if(m.phase!=='dawn')return '';
+ if(m.age>=18&&!m.door)return 'MAKE A DOOR';
+ if(m.age>=23.96&&!m.entered)return 'WALK HOME';
+ return '';
+}
 export const serveAt=39.85,servedAt=serveAt+.8,takeAt=41.65,toastAt=takeAt+.45;
 const coda=[[19,'wake',2500],[22.2,'lens',2500],[24,'portal',2500],[25.8,'hallCreak',2380],[28,'embers',2310],[32.5,'farSong',2770],[servedAt,'hallCups',2420],[41,'homeSong',2420]];
 export const seat=1500,brake=1180,ground=1300,dockY=ground-80;
@@ -187,12 +194,25 @@ export function stepRoom(s,input,dt){
  const m=s.machine,h=s.heroes[s.active];
  s.time+=dt;m.age+=dt;
  if(m.phase==='dawn'){
+  m.skyTime=(m.skyTime||0)+dt;
+  // Hold the script, never the world. A fresh command is needed at each threshold.
+  if(waiting(m)){
+   if(!m.door)m.age=18;else m.age=23.96;
+   if(input.interact||input.jump){
+    if(!m.door)m.door=true;else m.entered=true;
+   }
+  }
+  const crossing=m.age>=homeAt;
+  const last=m.friend;
+  if(crossing)m.friend=Math.max(2500-homeOffset,last-164*dt);
+  m.walk+=last-m.friend;
+  m.stride=m.friend!==last;
   const places=m.age<19?[2620,2680,2560]:m.age<26?[2650,2720,2580]:[2660,2738,2578];
   m.deck=ground+(summit-ground)*ease(m.age/6);
   for(const a of s.heroes){
    a.prevX=a.x;a.prevY=a.y;a.animTime+=dt;
-   const dx=places[a.id]-a.x;
-   const step=Math.sign(dx)*Math.min(Math.abs(dx),dt*95);
+   const dx=places[a.id]-(crossing?homeOffset:0)-a.x;
+   const step=Math.sign(dx)*Math.min(Math.abs(dx),dt*(crossing?158:95));
    a.x+=step;a.y=m.deck-44;a.walk=(a.walk||0)+Math.abs(step)/9;a.vx=step/dt||0;
    const glance=m.age-[.22,.58,0][a.id];
    const watch=glance>30&&glance<36.6||glance>43;

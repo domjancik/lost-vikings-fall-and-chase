@@ -31,7 +31,7 @@ export function sunRun(hz=120){
  right(1,366);
  mark('gallery');
  tick(1,{action:true});
- hold(1,{},2.34);mark('miss');hold(1,{},1.26);
+ hold(1,{},2.34);mark('miss');hold(1,{},.24);mark('shards');hold(1,{},.48);mark('recast');hold(1,{},1.72);
  if(m.spirit!=='bound')throw Error('Miss cannot reset');
  until(2,{right:true},()=>m.x>=1320);
  mark('catch');

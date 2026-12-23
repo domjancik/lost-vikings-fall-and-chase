@@ -1,3 +1,4 @@
+import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {drawDepthMidground,drawDepthWallFaces,depthReady} from '../../render/depth-render94.js?v=depth146';
 import {drawCycleGateField} from '../../campaigns/machines/cycle-gate.js?v=gate61';
@@ -17,11 +18,11 @@ export function drawWaterWorld(c,s,camera,viewport){
  const g=s.machine,f=g.float,placements=[];
  rect(c,'#0a1b28',camera.x,camera.y,viewport.width,viewport.height);
  // Preserve the scene's actual authored density. Its foundation stays beneath the basin floor.
- if(imageReady(scene)){const w=scene.naturalWidth*2,h=scene.naturalHeight*2,x=snapPixel(camera.x*.78),y=snapPixel(1120-h+camera.y*.12);c.drawImage(scene,x,y,w,h);}
+ if(imageReady(scene)){const w=scene.naturalWidth*2,h=scene.naturalHeight*2,x=snapPixel(camera.x*.78),y=snapPixel(1120-h+camera.y*.12);drawPanorama(c,camera,viewport,x,w,()=>c.drawImage(scene,0,coverAxis(y,camera.y,viewport.height,h),w,h));}
  const decor=drawDepthMidground(c,s);
  // The overhead intake has a complete pipe route, not a floating emitter.
  const intake=water92NozzlePlacement(710,444).inlet;
- drawConnection(c,[[240,160],[intake.x,160],[intake.x,intake.y]],'pipe');
+ drawConnection(c,[[-20,160],[intake.x,160],[intake.x,intake.y]],'pipe');
  const valvePlacement=water92GroundPlacement(1100,900),valveInlet=water92Port(valvePlacement,WATER92.valve.inlet);
  drawConnection(c,[[valveInlet.x,valveInlet.y],[valveInlet.x,680],[804,680],[804,intake.y],[intake.x,intake.y]],'pipe');
  drawConnection(c,[[1732,976],[1810,976]],'cable');
@@ -30,8 +31,13 @@ export function drawWaterWorld(c,s,camera,viewport){
  for(const p of s.level.platforms)for(const x of [p.x+4,p.x+p.w-28])drawWaterTerrain(c,x,p.y+20,24,1000-p.y-20);
  drawDepthWallFaces(c,s);
  // The water ends against actual retaining masonry, never an exposed plane edge.
- for(const bank of waterBanks())drawWaterTerrain(c,bank.x,bank.top,bank.w,bank.bottom-bank.top);
- for(const p of s.level.floors)drawWaterTerrain(c,p.x,p.y,p.w,p.y===1000?120:20);
+ const banks=waterBanks();
+ for(const bank of banks)drawWaterTerrain(c,bank.x,bank.top,bank.w,bank.bottom-bank.top);
+ for(const p of s.level.floors){
+  const bank=banks.find(b=>b.top===p.y);
+  if(!bank)drawWaterTerrain(c,p.x,p.y,p.w,120);
+  else if(p.x<bank.x)drawWaterTerrain(c,p.x,p.y,bank.x-p.x,20);
+ }
  for(const p of s.level.platforms)drawWaterTerrain(c,p.x,p.y,p.w,20);
  drawWaterPlants(c,s);
  for(const l of s.level.ladders)ladderDraw(c,l);

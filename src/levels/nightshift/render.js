@@ -1,3 +1,4 @@
+import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
 import {drawSpark as spark,illuminatePipe,lightSocket} from '../../render/spark-optics.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
@@ -83,6 +84,10 @@ function background(c,cam,view,s){
  const cx=cam.x+view.width/2,cy=cam.y+view.height/2;
  function plane(image,rate,y){
   const start=q(cx-960+(1660-cx)*rate);
+  if(image!==mid){
+   const h=image.naturalHeight*2;
+   drawPanorama(c,cam,view,start,1920,()=>c.drawImage(image,0,coverAxis(y,cam.y,view.height,h),1920,h));return;
+  }
   for(let i=Math.floor((cam.x-start)/1920);start+i*1920<cam.x+view.width;i++){
    c.save();c.translate(start+i*1920,q(y));
    if(i%2){c.translate(1920,0);c.scale(-1,1)}
@@ -120,8 +125,7 @@ function column(c,x,start,end){
  c.restore();
 }
 function lamp(c,x,y,t){
- drawConnection(c,[[x,0],[x,y-220]],'cable');
- drawConnection(c,[[x,y-220],[x,y-74]],'cable');fitting(c,10,x,y-44);glow(c,x,y-32,118+8*Math.sin(7*t+x),'#ff812074');
+ drawConnection(c,[[x,0],[x,y-74]],'cable');fitting(c,10,x,y-44);glow(c,x,y-32,118+8*Math.sin(7*t+x),'#ff812074');
 }
 function stone(c,s){
  brick(c,0,1300,3320,160);floor(c,0,1300,3320);

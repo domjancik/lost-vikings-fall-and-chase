@@ -1,3 +1,4 @@
+import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
@@ -94,12 +95,7 @@ function back(c,s,cam,view){
  const x=q(cx-960+(1536-cx)*.16),y=q(cy-640+(730-cy)*.15);
 
  function horizon(img){
-  for(let i=Math.floor((cam.x-x)/1920);x+1920*i<cam.x+view.width;i++){
-   c.save();c.translate(x+i*1920,y);
-   if(i%2){c.translate(1920,0);c.scale(-1,1)}
-   c.drawImage(img,0,0,1920,1280);
-   c.restore();
-  }
+  drawPanorama(c,cam,view,x,1920,()=>c.drawImage(img,0,coverAxis(y,cam.y,view.height,1280),1920,1280));
  }
  c.fillStyle='#bda1cd';c.fillRect(cam.x,cam.y,view.width,view.height);
  horizon(sky);
@@ -175,6 +171,8 @@ function architecture(c,s){
  // The upper buttress hangs from the truss. The lower one spans a clear cart tunnel.
  const [a,b]=stops;
  stone(c,a.left,a.top,a.right-a.left,a.bottom-a.top);
+ // Bolt the hanging masonry into the truss through the gap between caps.
+ for(const u of [1522,1598])drawConnection(c,[[u,146],[u,224]],'rail');
  block(c,2,1560,830);
  block(c,9,1560,642);part(c,9,1560,436);
  stone(c,b.left,b.top,b.right-b.left,1124-b.top);

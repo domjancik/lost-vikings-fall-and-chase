@@ -14,7 +14,7 @@ export function orbitScrapDepthPlan(time,camera){
 }
 export function plateArtPlacement(p){return{x:q(p.x-256),y:q(p.y-256),w:512,h:512,pivot:[q(p.x),q(p.y)]};}
 export function hookArtPlacement(k){return{x:q(k.x-64),y:q(k.y-88),w:128,h:128,stemX:q(k.x),stemY:q(k.y-82),tipY:q(k.y+24)};}
-export function orbitPlaneOffsets(camera){return{far:{x:q(camera.x*.82),y:q(100+camera.y*.6),factorX:.82,factorY:.6},middle:{x:q(camera.x*.26),y:q(156+camera.y*.025),factorX:.26,factorY:.025}};}
+export function orbitPlaneOffsets(camera){return{far:{x:q(camera.x*.82),y:q(32+camera.y*.6),factorX:.82,factorY:.6},middle:{x:q(camera.x*.26),y:q(156+camera.y*.025),factorX:.26,factorY:.025}};}
 export function orbitGearPlan(time){const d=ORBIT_ART.gear.pitch*4,a=time*.06;return[{x:768,y:360,angle:a},{x:768+d,y:360,angle:-a+Math.PI/16},{x:768+d,y:360+d,angle:a}];}
 export function orbitSupportPlan(level){
  const result=[],surfaces=[...level.floors,...level.platforms];

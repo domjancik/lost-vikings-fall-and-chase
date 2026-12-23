@@ -1,3 +1,4 @@
+import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
 import {width,height,high,lockBasin,ferryDeck,banks,rings,borders,hookTarget,landings} from './kingdom.js';
 import {loadImage} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
@@ -6,6 +7,7 @@ import {deck,orchardRows,orchardLayers} from '../orchard/campaign.js';
 import {transformed,field,cable} from '../orchard/render.js';
 import {crossContour} from '../nursery/field-optics.js';
 import {angle,beds,hub,handle,base,span,terraces,contour,brakeY} from './gardens.js';
+import {drawConnection,connectionsReady} from '../../render/connection-render.js';
 import {echoSurfaces} from './campaign.js';
 
 const [far,mid,kit,travel,vault,gate]=['echo/distance','echo/arcades','echo/kit','echo/travel','orchard/vault','orchard/native-wheel'].map(x=>loadImage('assets/'+x+'.png'));
@@ -155,11 +157,13 @@ function tide(c,s,camera,view){
  c.fillStyle='#0c2334';c.fillRect(0,0,width,height);
  // A distant skyline dissolves into mist above the domes. Crop off the fish
  // and sea surface baked into the old underwater panorama.
- c.drawImage(skyline,0,0,836,222,fx,fy,1672,444);
- c.drawImage(far,0,152,836,318,fx,fy+304,1672,636);
- const haze=c.createLinearGradient(0,fy+128,0,fy+440);
- haze.addColorStop(0,'#beebff00');haze.addColorStop(.56,'#b6ecff');haze.addColorStop(1,'#4bd4ff00');
- c.fillStyle=haze;c.fillRect(fx,fy+128,1672,312);
+ drawPanorama(c,camera,view,fx,1672,()=>{
+  c.drawImage(skyline,0,0,836,222,0,fy,1672,444);
+  c.drawImage(far,0,152,836,318,0,fy+304,1672,636);
+  const haze=c.createLinearGradient(0,fy+128,0,fy+440);
+  haze.addColorStop(0,'#beebff00');haze.addColorStop(.56,'#b6ecff');haze.addColorStop(1,'#4bd4ff00');
+  c.fillStyle=haze;c.fillRect(0,fy+128,1672,312);
+ });
  const mist=c.createLinearGradient(0,220,0,1310);
  mist.addColorStop(0,'#0f344200');mist.addColorStop(.5,'#04233669');mist.addColorStop(1,'#04182ce0');
  c.fillStyle=mist;c.fillRect(0,0,width,height);
@@ -178,15 +182,20 @@ function tide(c,s,camera,view){
  // in the recess on their dry faces, independently of the stone courses.
  masonry(c,680,lockBasin.bottom,1050,height-lockBasin.bottom,true);
  for(const p of banks){
+  // The east jamb occupies the first 110 units of the lower bank.
   const shelf=p.y===high||p.x===358;
-  drawTerrain(c,mat,p.x,p.y,p.w,shelf?54:height-p.y);
+  if(p.x===lockBasin.right&&!shelf){
+   masonry(c,p.x+110,p.y,p.w-110,height-p.y,true);
+   continue;
+  }
+  if(shelf)drawTerrain(c,mat,p.x,p.y,p.w,54);
   masonry(c,p.x,p.y,p.w,shelf?48:height-p.y,true);
  }
  for(const p of landings(m)){
-  masonry(c,p.x,high,p.w,height-high,true);
+  masonry(c,p.x,high+48,p.w,height-high-48);
   c.fillStyle='#021b2d66';c.fillRect(p.x+8,high+48,p.w-16,height-high-48);
   for(const dx of [8,p.w-8])shaft(c,p.x+dx,high+42,height);
-  masonry(c,p.x,p.y===m.surface?Y:p.y,p.w,48,true);
+  if(p.y>high)masonry(c,p.x,p.y===m.surface?Y:p.y,p.w,48,true);
  }
  // The lower gallery hangs from the same cantilever as the first eye.
  masonry(c,344,548,240,48);
@@ -294,7 +303,7 @@ function gardens(c,s,camera,view){
  const drift=(p,w,v,size)=>q(p*(1-Math.max(0,size-v)/Math.max(1,w-v)));
  const x=drift(camera.x,span,view.width,1672),y=drift(camera.y,1480,view.height,940);
  c.fillStyle='#79447a';c.fillRect(0,0,span,1480);
- c.drawImage(far,0,470,836,470,x,y,1672,940);
+ drawPanorama(c,camera,view,x,1672,()=>c.drawImage(far,0,470,836,470,0,coverAxis(y,camera.y,view.height,940),1672,940));
  // The lower arcade sinks out of sight during the ascent. Its feet remain
  // buried under the floor at both limits of the vertical camera.
  const mx=q(camera.x*.32),my=q(camera.y*.17);
@@ -427,6 +436,11 @@ function cold(c,n,x,y,heat){
 function cathedral(c,s){
  const m=s.machine,[gun]=s.heroes;
  const drop=q(288*(m.lower||0));
+ // Suspend both housings from the vault. These fixed stays sit
+ // behind the wheels, clear of the cuttable strand below.
+ for(const x of [904,1180]){
+  drawConnection(c,[[x,0],[x,254]],'rail');
+ }
  shaft(c,1180,254,430+drop);cold(c,8,1180,500+drop,m.heat);
  cable(c,904,254,1180,254);
  for(const x of [904,1180])prop(c,5,x,300);
@@ -449,7 +463,7 @@ function cathedral(c,s){
  if(m.heat&&!m.cut)glow(c,1274,744,m.heat*106,'#ff6324');
 }
 export function drawEcho(c,s,camera,view,text){
- if(!ready())return {ready:false};
+ if(!ready()||s.level.echo===2&&!connectionsReady())return {ready:false};
  if(s.level.echo===0)return tide(c,s,camera,view);
  if(s.level.echo===1)return gardens(c,s,camera,view);
  const i=s.level.echo,m=s.machine,t=s.time,{far:f,middle:b}=orchardLayers(camera);

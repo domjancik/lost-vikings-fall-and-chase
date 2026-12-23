@@ -20,7 +20,11 @@ function stone(c,x,y,w,h){
 function beam(c,x,y,w){
  rect(c,'#231d29',x,y,w,46);
  rect(c,'#c08f54',x+2,y+2,w-4,2);
- for(let u=0;u<w;u+=164)part(c,7,x+Math.min(u,w-176)+88,y+32);
+ // Trim the last bay at the jamb instead of stamping it back over
+ // the previous brace. The last twelve units are the joint overlap.
+ c.save();c.beginPath();c.rect(x,y-2,w,66);c.clip();
+ for(let u=0;u<w;u+=164)part(c,7,x+u+88,y+32);
+ c.restore();
 }
 // Rasterize after rotation and camera scaling. Each sample is exactly one
 // opaque native pixel, including portraits and the transition mask buffer.
@@ -194,8 +198,9 @@ export function drawObservatory(c,s,cam,view){
  // Fixed return gantry, upper barrel support and shutter rails.
  for(const [x,w,h] of [[540,98,1300],[2468,112,1310]]){
   stone(c,x,0,w,h);
-  for(const u of [x+6,x+w-6])drawConnection(c,[[u,0],[u,h]],'pipe');
+  for(const u of [x+6,x+w-6])drawConnection(c,[[u,0],[u,h-34]],'pipe');
   for(let y=176;y<h;y+=312)drawConnection(c,[[x,y],[x+w,y]],'pipe');
+  beam(c,x-12,h-54,w+24);
  }
  for(const u of [1570,2012])drawConnection(c,[[u,304],[u,950]],'rail');
  for(const u of [1780,1868])drawConnection(c,[[u,290],[u,770]],'rail');

@@ -14,3 +14,21 @@ export function farSceneY(cameraY,viewHeight,imageHeight,worldTop=0,worldBottom=
 export function backdropY(cameraY,anchorY,speed=.22){
  return snapPixel(anchorY+Math.max(0,cameraY)*(1-speed));
 }
+
+// Keep the authored camera motion while there is native overscan. Beyond
+// that, pin the last pixel to the view. Only reflect the uncovered margin
+// when the viewport itself is wider than the art.
+export function coverAxis(origin,camera,view,span){
+ const edge=camera+view-span;
+ return snapPixel(Math.max(Math.min(camera,edge),Math.min(Math.max(camera,edge),origin)));
+}
+export function drawPanorama(c,camera,view,origin,span,paint){
+ const left=coverAxis(origin,camera.x,view.width,span);
+ for(let i=Math.floor((camera.x-left)/span);left+i*span<camera.x+view.width;i++){
+  c.save();
+  c.translate(left+i*span,0);
+  if(i%2){c.translate(span,0);c.scale(-1,1)}
+  paint();
+  c.restore();
+ }
+}

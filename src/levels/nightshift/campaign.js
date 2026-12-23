@@ -102,7 +102,7 @@ export function rebuild(s,x){
 function nearSeam(h){return h.form===2&&h.ground&&h.x>=wall-142&&h.x<wall}
 export function setup(s){
  s.level=level;s.enemies=[];s.turret=s.crate=false;
- const m=s.machine={press:0,fuse:0,broken:false,age:0,gate:0,lift:0,feed:0,contact:0,turn:0,door:0,build:0};
+ const m=s.machine={kick:0,press:0,fuse:0,broken:false,age:0,gate:0,lift:0,feed:0,contact:0,turn:0,door:0,build:0};
  for(const h of s.heroes)Object.assign(h,{x:184-h.id*58,y:1256,ground:true,form:-1});
  installBomber(s,nearSeam);
 }

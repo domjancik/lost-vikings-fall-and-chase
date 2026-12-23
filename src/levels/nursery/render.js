@@ -63,6 +63,7 @@ function gear(c,x,y,t,size){
  c.save();c.translate(x,y);c.rotate(snapAngle(t));part(c,6,0,size/2,size);c.restore();
 }
 function deck(c,x,y,w){
+ c.save();c.beginPath();c.rect(x,y,w,40);c.clip();
  box(c,x,y,w,38,'#101828');
  for(let u=x;u<x+w;u+=40){
   if((u-x)%160===0)part(c,9,u+20,y+40,40);
@@ -71,14 +72,16 @@ function deck(c,x,y,w){
    box(c,u+6,y+18,28,10,'#14212c');box(c,u+4,y+34,36,2,'#86502a');
   }
  }
- box(c,x,y,w,4,'#ffdc81');box(c,x,y+4,w,4,'#855334');
+ box(c,x,y,w,4,'#ffdc81');box(c,x,y+4,w,4,'#855334');c.restore();
 }
 function track(c,x,y,w){
  box(c,x,y,w,14,'#111322');box(c,x,y,w,4,'#d69848');
  for(let u=x;u<x+w-12;u+=16)box(c,u,y+6,8,4,'#77828c');
 }
 function beam(c,x,y,end){
+ c.save();c.beginPath();c.rect(x-34,y,68,end-y);c.clip();
  for(let v=y;v<end;v+=64)part(c,13,x,v+64,68);
+ c.restore();
 }
 function cup(c,x,y){
  const tile=[3,8,7,11][(x<1000?0:2)+(y<710?0:1)];
@@ -100,7 +103,10 @@ export function drawNursery(c,s,cam,view){
  refractBorders(c,visible,t);
  for(const i of visible)rim(c,i,t);
  for(const x of [110,764,1890])beam(c,x,540,1080);
- beam(c,1000,868,1080);
+ // A crosshead seats both pinion axles on the central pedestal.
+ beam(c,1000,850,1080);
+ c.save();c.translate(908,862);c.rotate(-Math.PI/2);
+ beam(c,0,0,184);c.restore();
  for(const x of [90,480,840,1160,1520,1900])beam(c,x,1080,1260);
  c.save();c.translate(0,28);
  if(cam.x<1102&&cam.x+w>898&&cam.y<868&&cam.y+h>664){
@@ -110,7 +116,8 @@ export function drawNursery(c,s,cam,view){
   c.clip('evenodd');gear(c,1000,738,t*.32,204);c.restore();
   if(ready(parent))drawCreationGlass(c,parent,t,g=>part(g,2,0,24,20,18));
  }
- for(const x of [920,1080])gear(c,x,866,-t*.62,76);
+ // Pitch radii 97 and 36. Place the teeth on the rim, not below it.
+ for(const x of [908,1092])gear(c,x,834,-t*.32*97/36,76);
  c.restore();
  for(const y of [600,1140]){
   track(c,80,y,1840);

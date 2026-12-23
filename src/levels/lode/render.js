@@ -49,11 +49,11 @@ export function drawLodeWorld(c,s,camera,view){const g=s.machine,contacts=[];c.i
  beam(c,890,1110,1238);if(ready(stator))c.drawImage(stator,700,678,600,600);contacts.push({kind:'stator',body:[720,700,560,556],foundation:1260});
  for(const p of g.plates.slice(1)){const source=railArt(p),size=p.w===440?256:384;const b=source&&orbitRaster(source,p.angle,{size,pivotX:size/2,pivotY:size/2});if(b)c.drawImage(b,q(p.x-size),q(p.y-size),size*2,size*2);contacts.push({kind:'rail',id:p.id,x:p.x,y:p.y,w:p.w,h:p.h,angle:p.angle,nativePixel:2});}
  // Hinged axle sits in its permanent, floor-supported bearing.
- pier(c,2100,746,1260);if(ready(hardware))c.drawImage(hardware,96,0,32,32,2068,692,64,64);
+ pier(c,2100,612,1260);if(ready(hardware))c.drawImage(hardware,96,0,32,32,2068,692,64,64);
  const wheel=lodeControl(s,'bridge'),p=g.plates[1],r=railContact(p,24);c.save();c.translate(q(r.x+r.nx*28),q(r.y+r.ny*28));c.rotate(p.angle);spinningWheel(c,0,0,g.winding*Math.PI*4+(Math.PI/2-p.angle)*2);c.restore();
 
  // Rope ends visibly separate after the cut, while the bracket remains fixed.
- beam(c,1996,2100,612);pier(c,2100,612,1260);drawConnection(c,[[1996,724],[2100,724]],'cable');part(c,g.brakeCut?11:10,1932,618);if(g.brakeCut){c.fillStyle='#c4a166';const t=g.brakePose;c.fillRect(q(1996+Math.sin(t*4)*8),q(676+t*16),4,12);}
+ beam(c,1996,2100,612);drawConnection(c,[[1996,724],[2100,724]],'cable');part(c,g.brakeCut?11:10,1932,618);if(g.brakeCut){c.fillStyle='#c4a166';const t=g.brakePose;c.fillRect(q(1996+Math.sin(t*4)*8),q(676+t*16),4,12);}
  part(c,g.recovery?9:8,1076,584);for(const l of s.level.ladders)if(ready(ladder))for(let y=l.top;y<l.bottom;y+=26){const h=Math.min(26,l.bottom-y);c.drawImage(ladder,0,0,24,h/2,1756,q(y),48,h);}drawConnection(c,[[1140,700],[1140,778],[1780,778],[1780,700]],'cable');
  part(c,1,3160-54,600-24);part(c,0,ballast.x-64,ballast.y-26);contacts.push({kind:'ballast',wheelTop:ballast.y-2,contactPlane:ballast.y,bottom:ballast.y+92,banked:g.banked,worldX:ballast.x,worldY:ballast.y});
  // Fixed hoist pulleys turn with the actual opposing displacement, not a clock.

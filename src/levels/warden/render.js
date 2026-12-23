@@ -1,3 +1,4 @@
+import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
 import {drawBraceSweat} from './strain-effects.js?v=warden105';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {CART_ART,cartPlacement,cartPort,cartWheelPlacement,createCartPieces} from './cart-art.js?v=warden105';
@@ -58,6 +59,9 @@ function head(c,s,p){
 function cargo(c,s,p){
  if(!imageReady(carriage))return;
  carriagePieces??=createCartPieces(grade(carriage));
+ // Dock rams carry the raised chassis until the wheels meet the rail.
+ const dockX=WARDEN_TRACK[0][0],ramTop=q(850+76*s.machine.release);
+ for(const dx of [96,204])drawConnection(c,[[dockX+dx,ramTop],[dockX+dx,940]],'rail');
  const r=cartPlacement(p),[sx,sy,sw,sh]=CART_ART.sourceBounds;
  c.drawImage(carriagePieces.body,sx,sy,sw,sh,r.x+sx*2,r.y+sy*2,sw*2,sh*2);
  // Complete native caster components retain their outlines; their measured
@@ -76,7 +80,7 @@ function fixedWorld(c,s){
  for(const f of s.level.floors)ready=drawTerrain(c,{round:5,campaign:'story'},f.x,f.y,f.w,f.y===1120?80:140).ready&&ready;
  // The carriage wheels follow a solid rail; raised runs have floor-reaching brackets.
  drawConnection(c,WARDEN_TRACK.map(([x,y])=>[x+150,y+58]),'rail');
- for(const x of [2060,2120])drawConnection(c,[[x,558],[x,1120]],'rail');
+ // The horizontal track beds into the 940 deck. Only the upturn reaches the upper landing.
  for(const f of s.level.platforms)ready=drawTerrain(c,{round:5,campaign:'story'},f.x,f.y,f.w,20).ready&&ready;
  drawDepthWallFaces(c,s);
  ladders(c,wardenLevel.ladders);
@@ -98,7 +102,7 @@ function fixedChunks(c,s,view){
 export function drawWardenWorld(c,s,camera,viewport){
  const g=s.machine,p=wardenGeometry(s,footOffsets),view={...camera,width:viewport.width,height:viewport.height};renderView=view;
  c.fillStyle='#0b1925';c.fillRect(camera.x,camera.y,viewport.width,viewport.height);c.save();
- if(imageReady(scene)){const w=scene.naturalWidth*2,h=scene.naturalHeight*2,x=q(camera.x*.72+Math.max(0,(viewport.width-w)/2));c.drawImage(grade(scene),x,q(1200-h+camera.y*.15),w,h);}
+ if(imageReady(scene)){const w=scene.naturalWidth*2,h=scene.naturalHeight*2,x=q(camera.x*.72+Math.max(0,(viewport.width-w)/2));drawPanorama(c,camera,viewport,x,w,()=>c.drawImage(grade(scene),0,coverAxis(1200-h+camera.y*.15,camera.y,viewport.height,h),w,h));}
  const scenery=fixedChunks(c,s,view),decor=scenery.decor,floors=[...s.level.floors,...s.level.platforms];
  const ladderLayers=partitionLadders(s.level.ladders,wardenLevel.ladders);ladders(c,ladderLayers.dynamic);
  for(const l of p.legs){c.fillStyle='#081017';c.fillRect(q(l.foot.x-42),938,84,4);if(l.far)limb(c,l);}

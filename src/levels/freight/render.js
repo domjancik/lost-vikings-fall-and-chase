@@ -57,18 +57,26 @@ function draft(ctx,s,x,floor,target,enabled){
 }
 export function drawFreightWorld(ctx,s,camera,view){const g=s.machine,contacts=[],surfaces=[...s.level.floors,...s.level.platforms];
  ctx.fillStyle='#0b192b';ctx.fillRect(camera.x,camera.y,view.width,view.height);
- const farX=q(camera.x*.82),farY=q(56+camera.y*.62),middleX=q(camera.x*.35),middleY=q(56+camera.y*.04);
+ const farX=q(camera.x*.82),farY=q(30+camera.y*.62),middleX=q(camera.x*.35),middleY=q(56+camera.y*.04);
  if(far.complete&&far.naturalWidth)for(let x=farX-1536;x<camera.x+view.width;x+=1536)ctx.drawImage(far,x,farY,1536,1024);
  if(middle.complete&&middle.naturalWidth)for(let x=middleX-1536;x<camera.x+view.width;x+=1536)ctx.drawImage(middle,x,middleY,1536,1024);
  const wind=drawFreightWindRefraction(ctx,s,{...camera,...view});
+ // The lower step shares a post with the first rail joint.
+ const stepPost=s.level.platforms.find(p=>p.y===740);
+ const sharedX=stepPost.x+stepPost.w-20;
  // Foreground gallery supports connect to the nearest actual lower deck at each x.
  for(const p of [...s.level.platforms,...s.level.floors.filter(f=>f.y!==1080)])for(const x of [p.x+20,p.x+p.w-20]){
   const bottom=surfaces.filter(f=>f.y>p.y&&x>=f.x&&x<=f.x+f.w).sort((a,b)=>a.y-b.y)[0]?.y;
-  if(bottom){pier(ctx,x,p.y+24,bottom);contacts.push({kind:'pier',x,top:p.y+24,bottom});}
+  if(bottom){
+   if(p===stepPost&&x===sharedX)continue;
+   const top=p.y+(s.level.floors.includes(p)?64:24);
+   pier(ctx,x,top,bottom);contacts.push({kind:'pier',x,top,bottom});
+  }
  }
  // Rail has actual generated material top at720, matching visible tire soles.
  const rail=drawConnection(ctx,[[832,726],[1620,726]],'rail');
- for(const x of [850,1020,1190,1360,1530]){pier(ctx,x,732,1080);contacts.push({kind:'rail-pier',x,bottom:1080});}
+ // Deck columns at 1020 and 1360 already carry the rail.
+ for(const x of [sharedX,1190,1530]){pier(ctx,x,732,1080);contacts.push({kind:'rail-pier',x,bottom:1080});}
  for(const p of s.level.floors)drawTerrain(ctx,{campaign:'story',round:5},p.x,p.y,p.w,p.y===1080?100:64);
  for(const p of s.level.platforms)drawTerrain(ctx,{campaign:'story',round:5},p.x,p.y,p.w,24);
  const c=g.cart,raster=cartFrame((c.x-840)/22);

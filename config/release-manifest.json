@@ -4,6 +4,7 @@
     "index.html"
   ],
   "modules": [
+    { "source": "src/render/spark-optics.js", "output": "spark-optics.js" },
     { "source": "src/levels/chair/campaign.js", "output": "chair-campaign.js" },
     { "source": "src/levels/chair/render.js", "output": "chair-render.js" },
     { "source": "src/levels/nightshift/campaign.js", "output": "nightshift-campaign.js" },

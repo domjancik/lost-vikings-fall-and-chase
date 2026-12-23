@@ -97,14 +97,16 @@ function blow(s,h){
 }
 function discharge(s){
  const p=s.machine.spark;
- p.y=650;p.x=1930;
+ p.y=650;p.x=1930;p.trail=[];
  cue(s,'reflect',p.x);
 }
 // Wire travel, arc ballistics, and local retry are identical on every circuit.
 export function sparkInput(p,keys,dt){
+ p.clock=(p.clock||0)+dt;
  p.trail??=[];
+ while(p.trail.length&&p.clock-p.trail.at(-1).at>.24)p.trail.pop();
  if(!p.trail.length||Math.hypot(p.trail[0].x-p.x,p.trail[0].y-p.y)>4){
-  p.trail.unshift({x:p.x,y:p.y});p.trail.length=Math.min(p.trail.length,9);
+  p.trail.unshift({x:p.x,y:p.y,at:p.clock});p.trail.length=Math.min(p.trail.length,18);
  }
  const dx=Number(!!keys.right)-Number(!!keys.left),dy=Number(!!keys.down)-Number(!!keys.up);
  const step=310*dt;
@@ -115,7 +117,7 @@ export function flyArc(s,dx,step,dt,y,left,start,end,right){
  p.x+=dx*step;p.y+=p.vy*dt+600*dt*dt;p.vy+=1200*dt;
  if(p.y<y||p.vy<=0)return;
  if(!(p.x>=end&&p.x<=right||p.x<=start&&p.x>=left)){
-  p.x=p.flight>0?start-20:end+20;
+  p.x=p.flight>0?start-20:end+20;p.trail=[];
   cue(s,'reflect',p.x);
  }
  p.y=y;p.flight=0;p.vy=0;

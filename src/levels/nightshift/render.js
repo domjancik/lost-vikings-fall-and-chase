@@ -1,3 +1,4 @@
+import {drawSpark as spark,illuminatePipe,lightSocket} from '../../render/spark-optics.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
@@ -33,20 +34,7 @@ export function glow(c,x,y,r,color){
 export function dot(c,x,y,r,color){
  c.fillStyle=color;c.fillRect(q(x-r),q(y-r),2*r,2*r);
 }
-function spark(c,x,y,t){
- glow(c,x,y,80,'#ff9134');
- for(let j=-15;j<=15;j++){
-  const span=2*Math.round(14*Math.pow(1-Math.abs(j)/16,2));
-  c.fillStyle='#70262b';c.fillRect(q(x)-span-4,q(y)+2*j,2*span+8,4);
-  c.fillStyle='#ffb126';c.fillRect(q(x)-span,q(y)+2*j,span*2,2);
- }
- for(let j=0;j<24;j++){
-  const a=t*6+j*2.4,r=12+10*Math.sin(j*7+t*9);
-  dot(c,x+r*Math.cos(a),y+r*Math.sin(a),j%3?2:4,'#ffcb40');
- }
- dot(c,x,y,10,'#ffb01b');dot(c,x,y,7,'#fffef3');
-}
-export function sparkPortrait(c){c.fillStyle='#050919';c.fillRect(0,0,64,64);spark(c,32,32,0)}
+export function sparkPortrait(c){c.fillStyle='#050919';c.fillRect(0,0,64,64);c.save();c.translate(32,32);c.scale(.5,.5);spark(c,0,0,0);c.restore()}
 export function nightHero(c,s,h,normal,chamber=well){
  const m=s.machine,x=q(h.x),y=q(h.y+44);
  if(h.id===2&&m.spark){
@@ -63,8 +51,7 @@ export function nightHero(c,s,h,normal,chamber=well){
    spark(c,q(chamber+(cx-chamber)*f),q(1204+(edge-34-1204)*f),s.time);
    c.restore();return;
   }
-  for(const [i,p] of (m.spark.trail||[]).entries())dot(c,p.x,p.y,9-i,'#ffb737');
-  spark(c,x,h.y+10,s.time);return;
+  spark(c,x,h.y+10,s.time,m.spark);return;
  }
  crossContour(c,x,y-34,112,108,normal,g=>transformed(g,h,x,y),rows,'#81fffa');
 }
@@ -174,7 +161,7 @@ function workshop(c,s){
  }
  stamp(c,8,1192,1300);stamp(c,4,1192,1300-220*m.gate);
  if(m.broken){
-  contact(c,1190,1210,m.live);
+  contact(c,1190,1210,m.live,m.spark);
   if(!m.live)glow(c,1190,1210,68+16*Math.sin(t*6),'#ffaf48');
  }
  if(m.preview||m.fuse){
@@ -185,36 +172,38 @@ function workshop(c,s){
  }
 }
 // Clip whole conductor segments at the terminals, preserving their native pitch.
-function bus(c,x,y,length,angle,on,t){
+function bus(c,x,y,length,angle,on,t,p){
  c.save();c.translate(x,y);c.rotate(angle);
  clip(c,0,-18,length,36);
  for(let u=0;u<length;u+=224)stamp(c,14,u+114,18);
  if(!on){c.fillStyle='#100b26b0';c.fillRect(0,-18,length,36)}
  else for(let u=t*152%62;u<length;u+=62)dot(c,u,0,4,'#fff');
- c.restore();c.restore();
+ c.restore();
+ if(on)illuminatePipe(c,p,x,y,length,angle,t);
+ c.restore();
 }
-function contact(c,x,y,on){
+function contact(c,x,y,on,p){
  fitting(c,on?2:1,x,y);
- if(on)glow(c,x,y,46,'#00cbff78');
+ if(on){glow(c,x,y,46,'#00cbff78');lightSocket(c,p,x,y)}
 }
 function circuit(c,s){
  const m=s.machine,t=s.time,{x,y,r}=pivot;
- bus(c,754,1210,436,0,m.broken,t);
- bus(c,1190,1210,1210-roof,-Math.PI/2,m.live,t);
- bus(c,1190,roof,200,0,m.live,t);
- bus(c,1550,roof,218,0,m.live,t);
- bus(c,1768,roof,650-roof,Math.PI/2,m.live,t);
- bus(c,1768,650,196,0,m.live,t);
- bus(c,2476,650,304,0,m.turn===1||m.east,t);
+ bus(c,754,1210,436,0,m.broken,t,m.spark);
+ bus(c,1190,1210,1210-roof,-Math.PI/2,m.live,t,m.spark);
+ bus(c,1190,roof,200,0,m.live,t,m.spark);
+ bus(c,1550,roof,218,0,m.live,t,m.spark);
+ bus(c,1768,roof,650-roof,Math.PI/2,m.live,t,m.spark);
+ bus(c,1768,650,196,0,m.live,t,m.spark);
+ bus(c,2476,650,304,0,m.turn===1||m.east,t,m.spark);
  // The brass knife connects either the overhead workshop supply or the chamber.
  const routed=m.turn===1||m.east;
- bus(c,well,790,420,Math.PI/2,routed&&m.feed===1,t);
- bus(c,2920,650,650,-Math.PI/2,m.feed===0,t);
+ bus(c,well,790,420,Math.PI/2,routed&&m.feed===1,t,m.spark);
+ bus(c,2920,650,650,-Math.PI/2,m.feed===0,t,m.spark);
  const swing=m.feed*m.feed*(3-2*m.feed);
- bus(c,well,650,140,swing*Math.PI/2,m.feed===0||m.feed===1,t);
- contact(c,2920,650,m.feed===0);contact(c,well,790,routed&&m.feed===1);
+ bus(c,well,650,140,swing*Math.PI/2,m.feed===0||m.feed===1,t,m.spark);
+ contact(c,2920,650,m.feed===0,m.spark);contact(c,well,790,routed&&m.feed===1,m.spark);
  for(const [u,v] of [[1190,roof],[1390,roof],[1550,roof],[1768,roof],[1768,650],[1964,650],[2476,650],[well,650]])
-  contact(c,u,v,u<2000?m.live:m.turn===1||m.east);
+  contact(c,u,v,u<2000?m.live:m.turn===1||m.east,m.spark);
  // A pressure contact closes the latch circuit. The target hangs on the lower arm.
  drawConnection(c,[[1854,778],[1854,740],[2220,740],[2220,650]],'cable');
  fitting(c,11,1854,740);fitting(c,7,2220,740);
@@ -244,13 +233,13 @@ function circuit(c,s){
  }
  drawConnection(c,[[2220,0],[2220,650]],'rail');
  const f=m.turn*m.turn*(3-2*m.turn),angle=Math.PI/2*(1-f)-Math.sin(m.kick*Math.PI/.36)*.24;
- bus(c,x,y,r,angle,m.turn===1,t);
- bus(c,x,y,r,angle+Math.PI,m.turn===1,t);
+ bus(c,x,y,r,angle,m.turn===1,t,m.spark);
+ bus(c,x,y,r,angle+Math.PI,m.turn===1,t,m.spark);
  stamp(c,6,x,y+96);
  if(docked(m))glow(c,x,y,104,'#64ffff');
  const u=q(x+r*Math.cos(angle)),v=q(y+r*Math.sin(angle));
  fitting(c,0,u,v);
- if(m.turn===1){contact(c,u,v,true);contact(c,1964,650,true)}
+ if(m.turn===1){contact(c,u,v,true,m.spark);contact(c,1964,650,true,m.spark)}
 }
 function home(c,s){
  const m=s.machine;

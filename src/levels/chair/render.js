@@ -107,20 +107,20 @@ function powerCircuit(c,s){
  // Same reversible body chamber and copper contacts as One More Thing.
  stamp(c,5,chamber,1306);
  if(live)glow(c,chamber,1176,104,m.spark?'#00ceff':'#ffa52895');
- bus(c,chamber,line,454,Math.PI/2,live,t);
- bus(c,gap[1],line,chamber-gap[1],0,live,t);
- bus(c,selector,line,gap[0]-selector,0,live,t);
- bus(c,selector,line,150,Math.PI+ease(m.feed)*Math.PI/2,live&&(m.feed===0||m.feed===1),t);
+ bus(c,chamber,line,454,Math.PI/2,live,t,m.spark);
+ bus(c,gap[1],line,chamber-gap[1],0,live,t,m.spark);
+ bus(c,selector,line,gap[0]-selector,0,live,t,m.spark);
+ bus(c,selector,line,150,Math.PI+ease(m.feed)*Math.PI/2,live&&(m.feed===0||m.feed===1),t,m.spark);
  // The fork normally drives the claws. Throw it upward to feed the winch.
  drawConnection(c,[[1590,line],[1590,590],[seat,590]],'cable');
  drawConnection(c,[[selector,line-150],[selector,312],[seat,312]],'cable');
- for(const x of [chamber,...gap,selector])contact(c,x,line,live);
- contact(c,1590,line,live&&m.feed===0);
- contact(c,selector,line-150,m.feed===1);
+ for(const x of [chamber,...gap,selector])contact(c,x,line,live,m.spark);
+ contact(c,1590,line,live&&m.feed===0,m.spark);
+ contact(c,selector,line-150,m.feed===1,m.spark);
  if(m.divert||m.feed){
   const retract=m.phase==='free'?1-ease(m.age/.65):m.phase==='hoist'?(m.divert?1:ease(m.feed)):0;
   const length=q(150*(1-m.divert/bypassTime)*retract);
-  if(length)bus(c,1590,line,length,0,true,t);
+  if(length)bus(c,1590,line,length,0,true,t,m.spark);
   if(!length)return;
   const tip=1590+length;
   glow(c,tip,line,47,'#ff9432');

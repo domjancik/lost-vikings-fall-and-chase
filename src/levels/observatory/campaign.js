@@ -13,6 +13,13 @@ export const level={
 };
 export const forms=[['FIRE','THRUST'],['DRIFT','—'],['DROP','—']];
 export const names=['SHIP','ROCK','SAUCER'];
+// All stops are machine contacts, independent of the transformation fields.
+export const gantry={top:276,bottom:338,ends:[[0,540],[638,1260],[1480,2468]]};
+export const track={left:758,right:1444,halfHull:60};
+export function underGantry(x,m){
+ return gantry.ends.some(([a,b])=>x>=a&&x<b)||
+  (x>=1260+220*m.hatch&&x<1480);
+}
 export function setup(s){
  s.level=level;s.enemies=[];s.turret=s.crate=false;
  s.machine={lens:824,seat:0,shots:[],dust:[],gate:0,hatch:0,preview:[],struck:false};
@@ -68,7 +75,7 @@ function shots(s,dt){
   }
   // Only the barrel's sighting path terminates at the target deck.
   const wall=p.x>=540&&p.x<=638&&p.y<=1300;
-  const roof=p.y<=338&&(p.x<1260||p.x>=1260+220*m.hatch);
+  const roof=p.y<=gantry.bottom&&p.y>=gantry.top&&underGantry(p.x,m);
   const deck=level.platforms.some(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<r.y+42);
   if(p.bored?p.y>938||p.x>1750:wall||roof||deck||p.x<=0||p.x>=level.worldWidth||p.y<=0||p.y>=level.floors[0].y){
    burst(m,p.x,p.y);return false;
@@ -118,7 +125,6 @@ export function stepRoom(s,input,dt){
   }
  }
  s.cooldown=Math.max(0,s.cooldown-dt);
- const slit=m.hatch*220;
  integrateMotion(s,floors(s),[
   {x:540,w:98,top:0,bottom:1300,on:true},
   {x:2470,w:110,top:0,bottom:1550-240*m.gate,on:true}
@@ -133,16 +139,16 @@ export function stepRoom(s,input,dt){
   if(h.x>1744&&h.x<1904&&h.y+44>690.01&&h.y+(h.small?20:0)<916){
    h.x=v.x<1824?1744:1904;h.vx=0;
   }
-  if(h.x<540&&h.y<338){h.y=338;h.vy=0}
-  if(h.x>635&&h.y<338&&v.y>=338&&!(h.x>1260&&h.x<1260+slit)){
-   h.y=338;h.vy=0;
+  if(h.y<gantry.bottom&&v.y>=gantry.bottom&&underGantry(h.x,m)){
+   h.y=gantry.bottom;h.vy=0;
   }
-  if(h.y<36){h.y=36;h.vy=0}
+  if(h.y<level.worldTop){h.y=level.worldTop;h.vy=0}
   if(h.ground)h.coast=false;
   const zone=region(m,h.x,h.y+22);
   if(h===o&&zone===3&&!h.climbing){
    if(h.form!==2){h.y=1390;h.vy=0}
-   h.x=clamp(h.x,818,1384);
+   const contact=clamp(h.x,track.left+track.halfHull,track.right-track.halfHull);
+   if(contact!==h.x){h.x=contact;h.vx=0}
    if(a===h&&input.jump)h.lowering=true;
    if(h.lowering){h.y+=dt*180;h.vy=180;if(h.y>=1420)h.lowering=false}
   }

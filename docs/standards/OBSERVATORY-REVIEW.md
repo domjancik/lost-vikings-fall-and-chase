@@ -47,3 +47,7 @@ The shared Orchard displacement now samples live strips across all four edges of
 ## Star scatter
 
 Independent review accepted all six fields and the lens and bolt views at three zoom settings. The browser test checks for repeated offsets and compares native star positions before and after moving the lens. The dotted trajectory stays distinct.
+
+## Visible contact surfaces
+
+Gantry spans and end shoes use the same dimensions for rendering and collision. The shot and ship share the shutter opening. Independent review accepted sight, lens, start and launch across all three zooms. At 2× the whole rail cannot be seen at once. The distant right stop partly overlaps the HUD from the aiming position. Tests include reversal at both stops, overhead clearance after leaving a field, open sky beyond the gate and a partially retracted hatch.

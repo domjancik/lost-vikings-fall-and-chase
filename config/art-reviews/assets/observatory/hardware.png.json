@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/observatory/1-lens.png",
-        "sha256": "7065f71cff6539019de62d9055ef8785fa0fde6749ade3a7e0e225325ab462ce"
+        "sha256": "626c26411c2ff646496ee637343b150b20020bf8116f91a67b067d3f99095166"
       },
       "draws": [
         {
@@ -138,6 +138,20 @@
           "dest": [
             64,
             9
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/observatory/hardware.png",
+          "crop": [
+            205,
+            159,
+            17,
+            18
+          ],
+          "dest": [
+            17,
+            18
           ],
           "smoothing": false
         },
@@ -239,7 +253,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/observatory/2-lens.png",
-        "sha256": "3040a25ee66029ee1aa7ef95a301f5f84940bb867a213a34f0e40eb5b51c4fd1"
+        "sha256": "82760323b4b30e4c6450f0d663ec429c24a326f019464d4277e57e78a4fb64b3"
       },
       "draws": [
         {
@@ -337,6 +351,20 @@
           "dest": [
             64,
             9
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/observatory/hardware.png",
+          "crop": [
+            205,
+            159,
+            17,
+            18
+          ],
+          "dest": [
+            17,
+            18
           ],
           "smoothing": false
         },
@@ -438,7 +466,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/observatory/1.5-lens.png",
-        "sha256": "644416b413194144a6a0c46fc8f9770b6688c89649a8d66a7847cb2babcf6f31"
+        "sha256": "9c72d526cb5e39f462988df4e7c23b5b851324732141f6fd004900915a506496"
       },
       "draws": [
         {
@@ -536,6 +564,20 @@
           "dest": [
             64,
             9
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/observatory/hardware.png",
+          "crop": [
+            205,
+            159,
+            17,
+            18
+          ],
+          "dest": [
+            17,
+            18
           ],
           "smoothing": false
         },

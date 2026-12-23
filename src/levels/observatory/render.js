@@ -1,6 +1,6 @@
 import {scenery} from './scenery.js';
 import {drawItemSprite} from '../../render/inventory-render.js?v=alehall135';
-import {fields,region} from './campaign.js';
+import {fields,region,gantry,track} from './campaign.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {crossContour,fieldShift} from '../nursery/field-optics.js';
@@ -189,7 +189,10 @@ export function drawObservatory(c,s,cam,view){
  for(const u of [1780,1868])drawConnection(c,[[u,290],[u,770]],'rail');
  drawConnection(c,[[1824,780],[1824,264],[1480,264]],'cable');
  drawConnection(c,[[1390,208],[2518,208],[2518,1310]],'pipe');
- beam(c,638,276,622);beam(c,1480,276,988);
+ for(const [start,end] of gantry.ends){
+  beam(c,start,gantry.top,end-start);
+  drawConnection(c,[[start,gantry.bottom-8],[end,gantry.bottom-8]],'pipe');
+ }
  beam(c,1240,224,282);beam(c,1510,948,540);
  stone(c,1760,690,128,226);
  for(const u of [790,958])drawConnection(c,[[u,212],[u,284]],'pipe');
@@ -204,6 +207,12 @@ export function drawObservatory(c,s,cam,view){
  }
  drawConnection(c,[[736,1410],[1470,1410]],'rail');
  panes(c,s,cam,view);
+ // The brass shoes face inward at the two ends of the saucer rail.
+ for(const [end,side] of [[track.left,1],[track.right,-1]]){
+  c.save();c.translate(end,1412);c.scale(side,1);
+  c.drawImage(kit,205,159,17,18,-34,-18,34,36);
+  c.restore();
+ }
  part(c,1,580,368);
  // Sliding hatch retreats into the upper housing.
  c.save();c.beginPath();c.rect(1260,280,220,56);c.clip();

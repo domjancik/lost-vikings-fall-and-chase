@@ -224,3 +224,36 @@ test('Heading survives leaving the field, touching ground and jumping back',()=>
  r.until(0,{},()=>h.form===0);
  assert.equal(h.angle,heading);
 });
+
+test('Only solid overhead spans stop upward movement, including a partly withdrawn shutter',()=>{
+ for(const [x,blocked] of [[354,true],[840,true],[1330,false],[1420,true],[1900,true],[2700,false]]){
+  const r=observatoryRun(),h=r.state.heroes[0];
+  r.state.machine.hatch=.5;
+  Object.assign(h,{x,y:340,vy:-720,ground:false});
+  r.tick(0);
+  assert.equal(h.y===338,blocked,String(x));
+  assert.equal(h.vy===0,blocked,String(x));
+ }
+});
+
+test('Ship crosses the moving field top before meeting the overhead beam',()=>{
+ const r=observatoryRun(),h=r.state.heroes[0];
+ Object.assign(h,{x:824,y:380,vy:-600,ground:false,form:0});
+ r.tick(0);
+ assert.equal(h.form,-1);
+ assert.ok(h.y>338&&h.vy<0);
+ r.until(0,{},()=>h.y===338);
+ assert.equal(h.vy,0);
+});
+
+test('Saucer tips meet each rail shoe and can immediately reverse',()=>{
+ const r=observatoryRun(),o=r.state.heroes[2];
+ r.liftLens();
+ for(const [out,back,x] of [['right','left',1384],['left','right',818]]){
+  r.hold(2,{[out]:true},3);
+  assert.equal(o.x,x);
+  assert.equal(o.vx,0);
+  r.tick(2,{[back]:true});
+  assert.notEqual(o.x,x);
+ }
+});

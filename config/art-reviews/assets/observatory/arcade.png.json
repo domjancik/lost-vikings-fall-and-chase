@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/observatory/1-start.png",
-        "sha256": "325fa97392fc7d63f9a30511020fdab1095e71ed27d4a8ce8df6759d22fceac7"
+        "sha256": "e626b6809781e6c20a628a19514c89e1070a6461f050072d8b6bacbdb776d208"
       },
       "draws": [
         {
@@ -102,7 +102,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/observatory/1.5-start.png",
-        "sha256": "dd0fa34d264026059126f21ce185fe09f4215bbdd62e95ad1b3eec01b186a866"
+        "sha256": "b17664b2caf71eb71febd54413abc09f3239293e5cbca216e55d51f69d57a953"
       },
       "draws": [
         {

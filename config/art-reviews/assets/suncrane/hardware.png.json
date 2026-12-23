@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/suncrane/1-spark.png",
-        "sha256": "1c55a905ff0c5df54335e8ee27b5b85e9999dbfbf52f57a4bc1fe3ee2921ab35"
+        "sha256": "f19c1e870efaa68e080f062411fb4dc80a52b02cdf46c19adcd4c22072b4dc7d"
       },
       "draws": [
         {
@@ -91,11 +91,11 @@
             296,
             325,
             47,
-            46
+            47
           ],
           "dest": [
             47,
-            46
+            47
           ],
           "smoothing": false
         },
@@ -174,11 +174,25 @@
           "crop": [
             150,
             43,
-            85,
+            42,
             66
           ],
           "dest": [
-            85,
+            42,
+            66
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            192,
+            43,
+            43,
+            66
+          ],
+          "dest": [
+            43,
             66
           ],
           "smoothing": false
@@ -208,34 +222,6 @@
           "dest": [
             15,
             12
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/suncrane/hardware.png",
-          "crop": [
-            157,
-            80,
-            25,
-            26
-          ],
-          "dest": [
-            25,
-            26
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/suncrane/hardware.png",
-          "crop": [
-            202,
-            80,
-            25,
-            26
-          ],
-          "dest": [
-            25,
-            26
           ],
           "smoothing": false
         },
@@ -295,7 +281,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/suncrane/1.5-spark.png",
-        "sha256": "f192f8daf1e330ee7eb4e150db85d824b09399d979bab1ad4363d103a7f44720"
+        "sha256": "d3562d04344ea0a89a08d8371cd460dcd028ea03ff91ce4dd7addce1032c8c0d"
       },
       "draws": [
         {
@@ -346,11 +332,11 @@
             296,
             325,
             47,
-            46
+            47
           ],
           "dest": [
             47,
-            46
+            47
           ],
           "smoothing": false
         },
@@ -429,11 +415,25 @@
           "crop": [
             150,
             43,
-            85,
+            42,
             66
           ],
           "dest": [
-            85,
+            42,
+            66
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            192,
+            43,
+            43,
+            66
+          ],
+          "dest": [
+            43,
             66
           ],
           "smoothing": false
@@ -463,34 +463,6 @@
           "dest": [
             15,
             12
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/suncrane/hardware.png",
-          "crop": [
-            157,
-            80,
-            25,
-            26
-          ],
-          "dest": [
-            25,
-            26
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/suncrane/hardware.png",
-          "crop": [
-            202,
-            80,
-            25,
-            26
-          ],
-          "dest": [
-            25,
-            26
           ],
           "smoothing": false
         },
@@ -601,11 +573,11 @@
             296,
             325,
             47,
-            46
+            47
           ],
           "dest": [
             47,
-            46
+            47
           ],
           "smoothing": false
         },
@@ -684,11 +656,25 @@
           "crop": [
             150,
             43,
-            85,
+            42,
             66
           ],
           "dest": [
-            85,
+            42,
+            66
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/hardware.png",
+          "crop": [
+            192,
+            43,
+            43,
+            66
+          ],
+          "dest": [
+            43,
             66
           ],
           "smoothing": false
@@ -718,34 +704,6 @@
           "dest": [
             15,
             12
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/suncrane/hardware.png",
-          "crop": [
-            157,
-            80,
-            25,
-            26
-          ],
-          "dest": [
-            25,
-            26
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/suncrane/hardware.png",
-          "crop": [
-            202,
-            80,
-            25,
-            26
-          ],
-          "dest": [
-            25,
-            26
           ],
           "smoothing": false
         },

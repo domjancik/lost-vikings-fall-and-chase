@@ -414,3 +414,9 @@ Before approving any new or revised Fall & Chase room, include matched, same-zoo
 - Compare silhouettes and light across distance, middle, fixed structure, walkable edges and near occlusion. Mask each layer in turn. Repeating a middle strip as foreground does not establish a distinct plane. Reject props whose top face or horizon contradicts neighbouring tread surfaces.
 - Trace every load from anchor through guides to moving attachment at rest, halfway, full travel and reversal. Mark stationary bracket, rotating sheave and axle separately. Track rope length, tension and tangency. A branch needs visible hardware and a mechanical purpose. Reject generic stroked lines in place of finished fittings and routes.
 - Check the entire assembly at gameplay scale before accepting reused parts. A reused crop needs a matching material, viewpoint, mounting and moving boundary. Commission a dedicated part if these do not match.
+
+### Rotating hardware veto
+
+Before approval, isolate the moving material. Label the axle, bearing, yoke, rails, belt exits, spoke area and outer rim. A freely turning gear can carry teeth. A fixed fork, fastener, chain stub, shadow, highlight on a housing or surrounding chassis moving with the wheel rejects the scene. A round crop is insufficient when a bracket crosses the axle.
+
+Capture the actual renderer at rest, several non-quarter-turn angles, reverse and return to origin. For a travelling assembly subtract its carriage translation first. Compare native pixels against independent stationary regions. Require zero changes on fixed parts, visible change on the rotor and exact recovery when reversing to the same angle. Inspect successive poses enlarged. Also check the complete installed mechanism in play, including both cable tangents. A still showing good contact cannot pass motion. Reference test in tests/browser/suncrane.mjs.

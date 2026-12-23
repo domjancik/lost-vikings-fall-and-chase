@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/suncrane/1-start.png",
-        "sha256": "6fbd466e32a4e4309b678087cbd7b8d1c51c2f83dcb09b13ff9dbdc7f4ba2c9c"
+        "sha256": "65a769763f33876b0a379de4c8b337e0831fe44bb80d4b240570c760a1f1b4f5"
       },
       "draws": [
         {
@@ -71,7 +71,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/suncrane/1.5-start.png",
-        "sha256": "a7453e0bddbec4699ed636849a04cbdd035ab3fcd2f8d9487f41640eee008148"
+        "sha256": "4245862982b8731c63fd161857e605971f3d4e955a8af5e75a732f1d6e61123e"
       },
       "draws": [
         {

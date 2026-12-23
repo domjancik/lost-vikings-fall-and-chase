@@ -44,3 +44,9 @@ Audio follows the tether break, contact stop, pickup, changing form, each length
 ### Final verdict
 
 Independent source, aesthetic, runtime and scene review by blind accepted after the last rope and capstan retest. Independent motion review by crane_motion accepted using contact frames, simulation and the two directions of cable travel in code. No full-speed recording was reviewed. Design, playable slice and release checks accepted after the revisions above.
+
+## Rotor correction after fb9bb7c
+
+The original review missed the rotating yoke and the baked cart wheels underneath turning crops. Cable travel and contact alone failed to detect these errors. The revised native rotor mask keeps mounts, hubs, cart panels and the overlaid hoist strap stationary. The tread teeth turn with their wheel. No source sheet changed.
+
+Replayed the keyboard and touch routes at all three zooms. The visual reviewer blind passed nine matched installed views against fb9bb7c. Motion reviewer crane_motion checked the renderer and eight poses in config/art-reviews/assets/suncrane/rotors.png. Fixed pixels changed zero times, both repeated angles recovered exactly, and at 0.46 radians the hoist, return pulley, tread and cart wheels changed 446, 722, 7779, 292 and 292 pixels respectively. The installed scene check rejects new off-axis rotations of unseparated atlas crops. Both reviews accepted. This tests pose registration and reversal, without measuring cadence on a physical device.

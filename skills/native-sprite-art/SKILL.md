@@ -160,3 +160,7 @@ Before making level assets check the [gameplay design veto](../../docs/standards
 ## Match shared actions
 
 Check the same action in two rooms against the [shared mechanic owners](../../docs/ARCHITECTURE.md#shared-campaign-mechanics). Derive projectile origins and contact from the simulation pose, including a rotated sole. Capture separated actors before, during and after a boundary crossing. Reject action-specific art that requires a second movement timer or leaves a previous form visible after release.
+
+## Axles and rotating assemblies
+
+Separate fixed frame, axle and moving race at native density. Keep axle-crossing straps and supports in front and reconstruct any covered spoke before rotation. Never rotate an entire hoist or duplicate a turning crop over baked-in spokes. Check the rotating hardware veto in docs/standards/VISUAL-REVIEW-GATE.md, including pixel differences at irregular angles, reverse travel and installed views. Record a moving-region result alongside the stationary-region result.

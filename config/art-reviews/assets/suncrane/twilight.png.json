@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/suncrane/1-high.png",
-        "sha256": "1e8325cd4aea2f5cad8ac521330846b353a9a2258dbc99025a761c6184ca6ed5"
+        "sha256": "2ead89d0be5a87ab124c54be2645b7e743aa919c95546be615b72b4be1f73845"
       },
       "draws": [
         {
@@ -71,7 +71,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/suncrane/1.5-high.png",
-        "sha256": "171bd1f3893d6b0bbf18fd4bd92ec878b3a7fc7a6334923acc2a80b86f2212e6"
+        "sha256": "9f9ff323353e3ef2c21127d0002449a08ce985d633d3b618549400a65ec7b4c8"
       },
       "draws": [
         {
@@ -102,7 +102,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/suncrane/2-high.png",
-        "sha256": "da1a0c83509d4248ff9f15fbc19158fcc417325dd8f4f40b3b36310ec5d49b23"
+        "sha256": "caed3e1c055d0704ad0fcf098bd81f12cc30627eda0b5a1e3a81b91baf475ab0"
       },
       "draws": [
         {

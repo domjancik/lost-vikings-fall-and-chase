@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/suncrane/1-stop.png",
-        "sha256": "f67b8997ab73e4c6c60094e8c9d4eb3ade84009b2b130b36a6c5f28bfa64a582"
+        "sha256": "bd40d8edd2069c8a1eacc47dd2d756e1dfe69a8db951e31acc55a17dfae4dfee"
       },
       "draws": [
         {
@@ -88,13 +88,13 @@
         {
           "asset": "assets/suncrane/stone.png",
           "crop": [
-            24,
+            20,
             116,
-            50,
+            57,
             52
           ],
           "dest": [
-            50,
+            57,
             52
           ],
           "smoothing": false
@@ -243,7 +243,7 @@
     },
     {
       "camera": {
-        "x": 1226,
+        "x": 1224,
         "y": 932,
         "width": 1140,
         "height": 527,
@@ -253,7 +253,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/suncrane/1.5-stop.png",
-        "sha256": "0a33cc65c52bffd57c0b65c57802883039e0d9074233faadae581974d949de50"
+        "sha256": "83591f3dd40452d9417d7d9535603d6b2cf9e0b276ce7d01e5444405b0c63534"
       },
       "draws": [
         {
@@ -301,13 +301,13 @@
         {
           "asset": "assets/suncrane/stone.png",
           "crop": [
-            24,
+            20,
             116,
-            50,
+            57,
             52
           ],
           "dest": [
-            50,
+            57,
             52
           ],
           "smoothing": false
@@ -466,7 +466,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/suncrane/2-stop.png",
-        "sha256": "d8a7cd0689054fe14b8b0a47fefe241b96d55ee33e163abd1aa2add74414d60c"
+        "sha256": "9eb7e0c260bee97b3bcd7e3b617a656e4d2d0bbeb2e4a8fa1356cb67f73ef600"
       },
       "draws": [
         {
@@ -514,13 +514,13 @@
         {
           "asset": "assets/suncrane/stone.png",
           "crop": [
-            24,
+            20,
             116,
-            50,
+            57,
             52
           ],
           "dest": [
-            50,
+            57,
             52
           ],
           "smoothing": false

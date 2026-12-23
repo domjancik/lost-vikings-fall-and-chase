@@ -30,9 +30,52 @@ function part(c,i,x,base){
  const [u,v,w,h]=parts[i];
  c.drawImage(kit,u,v,w,h,q(x-w),q(base-h*2),w*2,h*2);
 }
-function wheel(c,x,y,theta){
- c.save();c.translate(q(x),q(y));c.rotate(Math.round(theta*40)/40);
- c.drawImage(kit,...parts[3],-107,-107,214,214);c.restore();
+// Native axle coordinates are pixel centres. Keep the original shading and
+// silhouette of each housing. Only sample moving material within its race.
+const rotors={
+ hoist:{image:kit,rect:[296,325,47,47],cx:23,cy:26,hub:6,radius:15,strap:6},
+ return:{image:stonework,rect:[20,116,57,52],cx:28,cy:25,hub:9,radius:18},
+ tread:{image:kit,rect:parts[3],cx:53,cy:53,hub:11,radius:76},
+ cartLeft:{image:kit,rect:[150,43,42,66],cx:19,cy:50,hub:5,radius:11},
+ cartRight:{image:kit,rect:[192,43,43,66],cx:22,cy:50,hub:5,radius:11}
+};
+function rotorFrame(r,angle){
+ const steps=r===rotors.tread?256:96;
+ const k=(Math.round(angle*steps/(2*Math.PI))%steps+steps)%steps;
+ if(r.frames?.has(k))return r.frames.get(k);
+ const [u,v,w,h]=r.rect;
+ if(!r.source){
+  const src=document.createElement('canvas');src.width=w;src.height=h;
+  const g=src.getContext('2d');g.imageSmoothingEnabled=false;
+  g.drawImage(r.image,u,v,w,h,0,0,w,h);
+  r.source=new Uint32Array(g.getImageData(0,0,w,h).data.buffer);
+  r.frames=new Map();
+ }
+ const frame=document.createElement('canvas');frame.width=w;frame.height=h;
+ const g=frame.getContext('2d'),data=g.createImageData(w,h);
+ const pixels=new Uint32Array(data.data.buffer);
+ const a=k*2*Math.PI/steps,co=Math.cos(a),si=Math.sin(a);
+ pixels.set(r.source);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const dx=x-r.cx,dy=y-r.cy,d=dx*dx+dy*dy;
+  // The source hoist also contains chain ends. Installed lines belong to
+  // the cable pass and must not leave little prongs beside the bearing.
+  if(r.strap&&dy<0&&Math.abs(dx)>r.strap&&d>21*21){pixels[y*w+x]=0;continue}
+  if(d<=r.hub*r.hub||d>=r.radius*r.radius)continue;
+  if(r.strap&&dy<0&&Math.abs(dx)<=r.strap)continue;
+  const sx=Math.round(dx*co+dy*si);
+  let sy=Math.round(dy*co-dx*si);
+  // Reconstruct the spoke behind the fixed yoke from its opposite half.
+  if(r.strap&&sy<0)sy=-sy;
+  const i=r.cx+sx,j=r.cy+sy;
+  pixels[y*w+x]=i>=0&&i<w&&j>=0&&j<h?r.source[j*w+i]:0;
+ }
+ g.putImageData(data,0,0);r.frames.set(k,frame);
+ return frame;
+}
+export function drawRotor(c,name,x,y,angle){
+ const r=rotors[name],frame=rotorFrame(r,angle);
+ c.drawImage(frame,q(x)-r.cx*2,q(y)-r.cy*2,frame.width*2,frame.height*2);
 }
 function light(c,x,y,r,colour){
  const g=c.createRadialGradient(x,y,1,x,y,r);
@@ -87,8 +130,7 @@ function beam(c,x,end,y){
  c.restore();
 }
 function sheave(c,x,y,angle){
- c.save();c.translate(q(x),q(y));c.rotate(Math.round(angle*32)/32);
- c.drawImage(kit,296,325,47,46,-46,-46,94,92);c.restore();
+ drawRotor(c,'hoist',x,y,angle);
 }
 // Mark the traction line at a fixed pitch. The marks follow actual cable
 // travel both on the horizontal run and around each turning block.
@@ -127,8 +169,7 @@ function architecture(c,s){
  line(c,2620,232,972,-travel,true);
  line(c,982,82,1588,travel);
  for(const x of [982,2570])for(const y of [132,232,1204]){
-  c.save();c.translate(x,y);c.rotate((y===132?1:-1)*travel/50);
-  c.drawImage(stonework,24,116,50,52,-50,-52,100,104);c.restore();
+  drawRotor(c,'return',x,y,(y===132?1:-1)*travel/50);
  }
  drawConnection(c,[[982,1300],[2570,1300]],'rail');
  // The upper buttress hangs from the truss. The lower one spans a clear cart tunnel.
@@ -152,7 +193,7 @@ function architecture(c,s){
  sheave(c,982,weight-90,(1060-m.x)/68);
  c.drawImage(stonework,4,218,88,43,894,weight-86,176,86);
  sheave(c,982,514,feed/46);
- wheel(c,826,514,(low-m.y)/106);
+ drawRotor(c,'tread',826,514,(low-m.y)/106);
  // The belt gives the roller a continuous contact across the whole tread.
  drawConnection(c,[[718,410],[934,410]],'rail');
  clip(c,724,400,204,20);
@@ -189,13 +230,11 @@ function load(c,m,t){
  c.save();c.translate(x-66,y-26);c.rotate(-1.42*m.lid);
  c.drawImage(kit,29,6,70,46,-4,-90,140,92);c.restore();
  // Register the push grips at the centre of the forward shield.
- c.drawImage(kit,150,43,85,66,x-84,1168,170,132);
+ drawRotor(c,'cartLeft',x-46,1268,x/30);
+ drawRotor(c,'cartRight',x+44,1268,x/30);
  c.drawImage(kit,135,61,15,12,x-114,1244,30,24);
  c.drawImage(kit,235,61,15,12,x+84,1244,30,24);
- for(const dx of [-46,46]){
-  c.save();c.translate(x+dx,1268);c.rotate(Math.round(x*.65)/20);
-  c.drawImage(kit,dx<0?157:202,80,25,26,-24,-26,50,52);c.restore();
- }
+
  if(m.spirit==='caught'||m.spirit==='docking'&&m.transfer<1){
   const f=m.transfer;
   const u=q(x+(m.offset||0)*(1-f)+(2482-dock)*f),v=q(y+18-20*f-142*Math.sin(Math.PI*f));

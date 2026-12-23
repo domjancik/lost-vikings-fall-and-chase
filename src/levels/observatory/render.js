@@ -79,6 +79,26 @@ export function vectorHero(c,s,h,normal){
  const rows=Array.from({length:d/2},(_,j)=>[t+2*j,q(l),q(l+w)]);
  crossContour(c,x,y,130,100,body,g=>vector(g,h,x,y),rows,'#fff',true);
 }
+// Sample once in local native pixels. Neither the camera nor the travelling
+// lens's horizontal position should change the constellation.
+const skies=new Map();
+function stars(y,w,h){
+ const key=y+':'+w+':'+h;
+ if(skies.has(key))return skies.get(key);
+ let seed=(y<<16)^(w<<8)^h;
+ function random(){
+  seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;
+  return (seed>>>0)/4294967296;
+ }
+ const points=[],count=Math.ceil(w*h/3400);
+ for(let tries=0;points.length<count&&tries<count*12;tries++){
+  const u=3+Math.floor(random()*(w/2-6)),v=3+Math.floor(random()*(h/2-6));
+  if(points.some(([a,b])=>(a-u)**2+(b-v)**2<81))continue;
+  points.push([u,v,random()<.2?'#eee':'#666']);
+ }
+ skies.set(key,points);
+ return points;
+}
 let buffer;
 function panes(c,s,camera,view){
  const m=c.getTransform(),visible=fields(s.machine).filter(([x,y,w,h])=>x+w>=camera.x-30&&x<=camera.x+view.width+30&&y+h>=camera.y-30&&y<=camera.y+view.height+30);
@@ -88,7 +108,7 @@ function panes(c,s,camera,view){
  for(const [u,y,w,h] of visible){
   const x=q(u);
   rect(c,'#000',x,y,w,h);
-  for(let i=0;i<h*w/3400;i++)rect(c,i%5?'#666':'#eee',x+6+i*163%(w-12),y+6+i*113%(h-12),2,2);
+  for(const [u,v,color] of stars(y,w,h))rect(c,color,x+2*u,y+2*v,2,2);
  }
  // Capture both sides, including the void. Pull strips of sky into the
  // field and push black strips out, before drawing machinery or actors.

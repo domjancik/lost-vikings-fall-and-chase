@@ -74,6 +74,38 @@ try{
  });
  assert.ok(changes.slice(0,4).every(n=>n>40),JSON.stringify(changes));
  assert.equal(changes[4],0);
+ const sky=await p.evaluate(async()=>{
+  const {drawObservatory}=await import('/observatory-render.js');
+  const {setup,fields}=await import('/observatory-campaign.js');
+  const state={heroes:[0,1,2].map(id=>({id})),active:0,time:0};setup(state);
+  const c=document.createElement('canvas');c.width=780;c.height=654;
+  const g=c.getContext('2d',{willReadFrequently:true});
+  g.setTransform(.5,0,0,.5,-100,-110);
+  function capture(lens){
+   state.machine.lens=lens;
+   drawObservatory(g,state,{x:200,y:220},{width:1560,height:1308});
+   return fields(state.machine).map(([x,y,w,h])=>{
+    const pixels=g.getImageData((x-200)/2+8,(y-220)/2+8,w/2-16,h/2-16);
+    const points=[],steps=new Map();
+    for(const [i,pixel] of new Uint32Array(pixels.data.buffer).entries()){
+     if(pixel!==0xff666666&&pixel!==0xffeeeeee)continue;
+     const u=i%pixels.width,v=Math.floor(i/pixels.width);
+     for(const [a,b] of points){
+      const d=(v-b)*1024+u-a;
+      steps.set(d,(steps.get(d)||0)+1);
+     }
+     points.push([u,v]);
+    }
+    if(points.length<3||Math.max(...steps.values())>Math.max(3,points.length*.2))
+     throw Error('Missing or regularly repeating stars in field at '+y);
+    return points;
+   });
+  }
+  const first=capture(824),image=c.toDataURL();
+  if(JSON.stringify(first.at(-1))!==JSON.stringify(capture(1128).at(-1)))throw Error('Lens stars shifted');
+  return image;
+ });
+ fs.writeFileSync(dir+'fields.png',Buffer.from(sky.split(',')[1],'base64'));
  let n=0,result;
  for(const {name,frame} of milestones){
   result=await p.evaluate(batch=>window.playFrames(batch),commands.slice(n,frame));n=frame;

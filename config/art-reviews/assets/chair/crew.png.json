@@ -11,7 +11,7 @@
   },
   "prompt": {
     "path": "assets/concepts/chair/elder3.txt",
-    "sha256": "84b295b92485334822638e224f38913dd2266593122333ea11683ed26fe2931d"
+    "sha256": "3172119c26d087038160443705eeead4d919ba7cdb00797737e9089b52b1347b"
   },
   "extras": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "path": "assets/concepts/chair/elder-walk.txt",
-      "sha256": "17c8befc7fc8b6f1b4cac3b7d951b635a23a1e1718da3f7131c0fe967f7e7e86"
+      "sha256": "a9a9fe1c3d7d55a9f96e7285e549c1a0031b23e7596dadae07a8570c0bb37126"
     },
     {
       "path": "tools/art/chair-elder.cjs",

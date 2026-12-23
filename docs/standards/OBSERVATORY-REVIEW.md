@@ -29,3 +29,7 @@ Raw and processed assets accepted. Runtime and whole scene accepted after the fi
 ## Reproduction
 
 Build with npm run build. Run node --test tests/unit/observatory.test.js and node tests/browser/observatory-input.mjs for the engine and keyboard routes. Run node tests/browser/observatory.mjs separately with 1, 1.5 and 2 as arguments. This last test replays commands in the built game with a controlled clock. The phone case is emulated landscape with touch layout, not hardware input. Captures and draw receipts are in config/art-reviews/assets/observatory. Run npm run release:check after building.
+
+## Flight control and border revision
+
+Ship Action fires. Hold Alt (D) for thrust. Release to coast and turn against the velocity to slow down. Vertical arrows no longer control the engine. Saucer Action drops the projector. The field outline and guide rails were removed, leaving local refraction and intermittent glitch pixels. Independent whole-scene review accepted start, sight, lens and launch at all three zooms. The keyboard run cleared in 61.57 simulation seconds including a miss. Both simulation rates and all twelve room tests passed.

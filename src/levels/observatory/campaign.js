@@ -6,12 +6,12 @@ export const level={
  name:'THE WEIGHT OF NOTHING',mechanic:'observatory',worldWidth:2880,worldTop:0,worldBottom:1760,deathY:1850,
  subtitle:'He has drawn a place where even weight can be erased.',
  story:['He has drawn a place where even weight can be erased.'],
- hint:'Climb to the hanging rock with Baleog. Lift the projector on Olaf’s saucer. Jump into the left well. Up thrusts, Left and Right turn, Alt brakes, Down descends. Face right and fire through the barrel. Shift the window to bend the path. Take the small passage, then launch through the open roof.',
+ hint:'Climb to the hanging rock with Baleog. Lift the projector on Olaf’s saucer. Jump into the left well. Turn with Left and Right. Hold Alt to thrust, release to coast. Turn around and thrust to slow down. Face right and fire through the barrel. Shift the window to bend the path. Take the small passage, then launch through the open roof.',
  floors:[{x:0,w:2880,y:1540}],platforms:[{x:1760,w:128,y:690},{x:1510,w:540,y:948},{x:1240,w:282,y:224},{x:1258,w:164,y:190}],
  ladders:[{x:824,top:1434,bottom:1540},{x:1650,top:948,bottom:1540},{x:1340,top:1240,bottom:1540}],
  exit:{x:2740,y:1540,w:180}
 };
-export const forms=[['FIRE','BRAKE'],['DRIFT','—'],['GLIDE','—']];
+export const forms=[['FIRE','THRUST'],['DRIFT','—'],['DROP','—']];
 export const names=['SHIP','ROCK','SAUCER'];
 export function setup(s){
  s.level=level;s.enemies=[];s.turret=s.crate=false;
@@ -95,9 +95,8 @@ export function stepRoom(s,input,dt){
    if(keys.left||keys.right)h.angle+=dir*dt*3.4;
    else if(Math.abs(Math.sin(2*h.angle))<.32)h.angle=Math.round(h.angle/(Math.PI/2))*Math.PI/2;
    const dx=Math.sin(h.angle),dy=-Math.cos(h.angle);
-   if(keys.up){h.vx+=dx*dt*1420;h.vy+=dy*dt*1420}
-   h.thrust=!!keys.up;
-   if(keys.down||keys.action){h.vx=approach(h.vx,0,2400*dt);h.vy=approach(h.vy,keys.down?310:0,2400*dt)}
+   h.thrust=!!(keys.altHeld||keys.action);
+   if(h.thrust){h.vx+=dx*dt*1420;h.vy+=dy*dt*1420}
    h.vx=clamp(h.vx,-740,740);h.vy=clamp(h.vy,-960,880);
    h.moveX=h.vx*dt;h.vy-=1250*dt;
    if(keys.jump&&!s.cooldown){
@@ -138,7 +137,7 @@ export function stepRoom(s,input,dt){
   if(h===o&&zone===3&&!h.climbing){
    if(h.form!==2){h.y=1390;h.vy=0}
    h.x=clamp(h.x,818,1384);
-   if(a===h&&input.down)h.lowering=true;
+   if(a===h&&input.jump)h.lowering=true;
    if(h.lowering){h.y+=dt*180;h.vy=180;if(h.y>=1420)h.lowering=false}
   }
   if(h===b&&zone===4&&h.climbing&&h.y<=904){h.climbing=false;h.vy=h.vx=0}
@@ -146,7 +145,7 @@ export function stepRoom(s,input,dt){
   if(next!==h.form){
    if(h.form===0)h.coast=true;
    h.form=next;h.changed=s.time;
-   if(next===0)h.angle=0;
+   if(next===0&&!h.coast)h.angle=0;
   }
  }
  if(b.small&&b.y>=904&&b.y<906&&b.x>=1740)b.form=-1;

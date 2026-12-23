@@ -35,7 +35,7 @@ try{
   await until(s=>s.id===id,1500);
  }
  async function hold(direction,check,limit){
-  const key='Arrow'+direction;
+  const key=direction==='Thrust'?'d':'Arrow'+direction;
   await p.keyboard.down(key);
   try{return await until(check,limit)}finally{await p.keyboard.up(key)}
  }
@@ -49,7 +49,7 @@ try{
  await hold('Up',s=>s.h.form===1);
  await walk(0,360);
  await p.keyboard.press('Space');
- await hold('Up',s=>s.h.y===338);
+ await hold('Thrust',s=>s.h.y===338);
  const start=(await read()).time;
  await hold('Right',s=>s.time-start>=.44);
  await p.waitForTimeout(120);
@@ -72,17 +72,21 @@ try{
  await walk(1,2400);
  await until(s=>s.hatch===1);
  await select(0);
- await hold('Down',s=>s.h.ground);
+ const turn=(await read()).time;
+ await hold('Right',s=>s.time-turn>=.44);
+ await hold('Thrust',s=>s.h.ground);
  await walk(2,1340,22);
  await walk(0,1340);
- await hold('Up',s=>s.h.y<150);
+ await hold('Up',s=>s.h.form===0&&s.h.y<1220);
+ await hold('Thrust',s=>s.h.y<150);
  await until(s=>s.struck);
  console.log('bell');
  await select(2);
- await hold('Down',s=>s.h.y===1496);
+ await p.keyboard.press('Space');
+ await until(s=>s.h.y===1496);
  await select(0);
  await hold('Left',s=>s.h.x<1190);
- await hold('Down',s=>s.h.y===1496);
+ await until(s=>s.h.y===1496);
  await walk(0,2730);
  await walk(1,2780);
  await walk(2,2710);

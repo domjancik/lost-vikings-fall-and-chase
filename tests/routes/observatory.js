@@ -40,7 +40,7 @@ export function observatoryRun(hz=120){
  function sight(){
   right(0,350);
   tick(0,{jump:true});
-  until(0,{up:true},()=>erik.y===338);
+  until(0,{altHeld:true},()=>erik.y===338);
   hold(0,{right:true},.46);
   tick(0);
   mark('sight');
@@ -66,17 +66,20 @@ export function simulateObservatoryRoute(hz=120){
  until(1,{},()=>m.hatch===1);
  mark('hatch');
  right(1,2400);
- until(0,{down:true},()=>erik.ground);
+ run.hold(0,{right:true},.46);
+ until(0,{altHeld:true},()=>erik.ground);
  right(2,1324);
  mark('return');
  right(0,1330);
- until(0,{up:true},()=>erik.y<150);
+ until(0,{up:true},()=>erik.form===0&&erik.y<1220);
+ until(0,{altHeld:true},()=>erik.y<150);
  mark('launch');
  until(0,{},()=>m.struck);
  mark('bell');
- until(2,{down:true},()=>state.heroes[2].y===1496);
+ tick(2,{jump:true});
+ until(2,{},()=>state.heroes[2].y===1496);
  until(0,{left:true},()=>erik.x<1190);
- until(0,{down:true},()=>erik.y===1496);
+ until(0,{},()=>erik.y===1496);
  right(0,2730);
  right(1,2780);
  right(2,2710);

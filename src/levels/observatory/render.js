@@ -78,14 +78,14 @@ function panes(c,s,camera,view){
   }
   rect(c,'#000',x,y,w,h);
   for(let i=0;i<h*w/3400;i++)rect(c,i%5?'#666':'#eee',x+6+i*163%(w-12),y+6+i*113%(h-12),2,2);
-  c.strokeStyle='#f4ffff';c.lineWidth=2;c.strokeRect(x,y,w,h);
-  for(let j=0;j<h/22;j++){
+  // Only intermittent chromatic tears mark the boundary.
+  for(let j=0;j<h/60;j++){
    const top=y+(j*73+q(s.time*62))%(h-10),dx=Math.sin(Math.floor(s.time*15)+j*7);
    for(const edge of [x,x+w]){
     rect(c,'#ff5894',edge-6*dx,top,6,4);rect(c,'#71faff',edge+10*dx,top+4,10,2);
    }
   }
-  for(let j=0;j<w/32;j++)for(const edge of [y,y+h]){
+  for(let j=0;j<w/112;j++)for(const edge of [y,y+h]){
    const v=x+(j*67+q(s.time*42))%(w-18);
    rect(c,j%2?'#96ffff':'#f977bc',v,edge+(j%3-1)*4,18,2);
   }
@@ -139,7 +139,6 @@ export function drawObservatory(c,s,cam,view){
    const h=Math.min(26,l.bottom-y);c.drawImage(ladder,0,0,24,h/2,l.x-24,y,48,h);
   }
  }
- for(const x of [238,508])drawConnection(c,[[x,340],[x,1540]],'rail',{anchors:false});
  drawConnection(c,[[736,1410],[1470,1410]],'rail');
  panes(c,s,cam,view);
  part(c,1,580,368);

@@ -405,3 +405,12 @@ Reject a bucket drawing water inside a flooded chamber, a stamp that reads as a 
 Stylized visuals and arcade controls still require natural, believable environmental animation. Show the source of force. Plant feet, load joints before takeoff, preserve rigid volumes and absorb impacts through moving parts. A thrown object inherits its velocity at release and follows gravity until contact. Never ease sideways toward a destination in midair without a visible force.
 
 Review at game speed and frame by frame through preparation, release, flight, impact and handoff. Reject sliding contacts, abrupt velocity changes without cause, or a pickup that snaps when it becomes interactive.
+
+## Campaign comparison
+
+Before approving any new or revised Fall & Chase room, include matched, same-zoom gameplay frames from Ember Freight and Inside the Clockwork in the evidence. Give the reviewer unlabelled play first. Then require a direct comparison with both references. Missing comparisons block approval, even with native crops and successful routes.
+
+- Follow one exposed floor span and one vertical traverse. Mark repeated motifs, end caps, corners, changes in material, buried supports and grounding. Reject identical conspicuous repeats and disconnected platforms without visible suspension.
+- Compare silhouettes and light across distance, middle, fixed structure, walkable edges and near occlusion. Mask each layer in turn. Repeating a middle strip as foreground does not establish a distinct plane. Reject props whose top face or horizon contradicts neighbouring tread surfaces.
+- Trace every load from anchor through guides to moving attachment at rest, halfway, full travel and reversal. Mark stationary bracket, rotating sheave and axle separately. Track rope length, tension and tangency. A branch needs visible hardware and a mechanical purpose. Reject generic stroked lines in place of finished fittings and routes.
+- Check the entire assembly at gameplay scale before accepting reused parts. A reused crop needs a matching material, viewpoint, mounting and moving boundary. Commission a dedicated part if these do not match.

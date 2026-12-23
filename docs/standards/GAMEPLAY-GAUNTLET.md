@@ -16,3 +16,7 @@ One traveller definition owns input, jump impulse, locomotion and labels across 
 ## Evidence
 
 Record baseline and build, reviewer, real input route, failed attempts, recovery, the six answers, residual risks and decision. Use normal controls on keyboard and touch. Capture 1×, 2× and phone gameplay including entry, staging, moving handoff, return and exit. Keep the separate visual and motion gates.
+
+## Operating range
+
+At each review, draw the visible contact area over the actual input region. Try both edges, the center, both approach directions, a near miss and a change of operator. A visible tread must drive wherever feet engage it. Narrow grips need visible sockets and actual reach checks on both axes. Reject automatic centering that hides a dead zone, actor identity as a substitute for capability, and cables that move a load without a continuous physical path. Record failed attempts alongside the successful route.

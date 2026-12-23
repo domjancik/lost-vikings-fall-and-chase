@@ -96,3 +96,7 @@ Apply the [gameplay design veto](../../docs/standards/GAMEPLAY-GAUNTLET.md) befo
 Stylized visuals and arcade controls still require natural, believable environmental animation. Show the source of force. Plant feet, load joints before takeoff, preserve rigid volumes and absorb impacts through moving parts. A thrown object inherits its velocity at release and follows gravity until contact. Never ease sideways toward a destination in midair without a visible force.
 
 Review at game speed and frame by frame through preparation, release, flight, impact and handoff. Reject sliding contacts, abrupt velocity changes without cause, or a pickup that snaps when it becomes interactive.
+
+## Reference discipline
+
+Build the Fall & Chase reference packet from Ember Freight hardware and routing and Inside the Clockwork architecture and mechanisms. Exclude legacy campaigns and rooms under review. Follow the campaign comparison in docs/standards/VISUAL-REVIEW-GATE.md and operating range checks in docs/standards/GAMEPLAY-GAUNTLET.md. Prototype linework and borrowed kit pieces require an explicit production replacement or a verified match before release.

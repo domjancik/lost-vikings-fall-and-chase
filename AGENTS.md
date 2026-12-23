@@ -54,3 +54,6 @@ Run the [gameplay design veto](docs/standards/GAMEPLAY-GAUNTLET.md) before produ
 ## Environmental motion
 
 Stylized visuals and arcade controls still require natural, believable environmental animation. Show the source of force. Plant feet, load joints before takeoff, preserve rigid volumes and absorb impacts through moving parts. A thrown object inherits its velocity at release and follows gravity until contact. Never ease sideways toward a destination in midair without a visible force.
+## Campaign reference selection
+
+For The Fall & The Chase, start with src/levels/freight and src/levels/clockwork and the [campaign comparison](docs/standards/VISUAL-REVIEW-GATE.md#campaign-comparison). Use the active campaign order in src/campaigns/machines/cycle-order.js. Exclude archive, Arcade, Return Address and Machine Rooms examples from art direction and agent reference packets. Trace shared engine dependencies as needed. New chapters under review cannot establish the standard for the next room.

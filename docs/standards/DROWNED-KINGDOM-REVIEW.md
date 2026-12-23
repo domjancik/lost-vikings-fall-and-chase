@@ -38,3 +38,7 @@ Native verdict — reuse approved. The same 44 × 44 traveller frames, registrat
 
 Gameplay checks — run tests/unit/traveller-continuity.test.js and tests/unit/echo.test.js. They cover cross-host inputs, a stationary ferry without roll, braking in mid-channel, reverse, rider offset, recovery after a fall, low tide, release of tension and the complete round trip. The ordinary control script in tests/browser/echo.mjs captures matched boarding, four moving samples, both landings and the exit at three zoom levels.
 Scene verdict — accepted by independent reviewer ferryread after correction. Initial motion showed the pulley housing orbiting its axle. The retest kept the mount, rim and boss fixed and turned only the spokes. Reviewed at 1×, phone 1.5× and 2×, including matched boarding and four moving samples. Refraction remains visible across the submerged wheel.
+
+## Reopened after player review
+
+Hold as an art and mechanism reference. In src/levels/echo/kingdom.js a rolling runner on the 160-unit deck is pulled toward center + 30 and drive is gated to within 18 units of that spot. Test the visible tread across its full extent. Show how input reaches the ferry through fixed supports and moving parts. Review cable tangencies, contact, depth and materials beside Ember Freight and Inside the Clockwork. Prior route evidence remains valid for solvability only.

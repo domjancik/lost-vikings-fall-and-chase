@@ -10,6 +10,12 @@
 
 Independent review identified the brake, jacks and repair loop from the first capture sequence. The initial 2× inset obscured the arrow. Revised left placement passed the scene recheck. Native fittings retain their source density. Runtime checks passed at 1× and 2× desktop and 1.5× emulated touch. The route holds aim for four seconds before firing. No physical phone playtest.
 
+### Cut and repair
+
+A cut de-energizes the 150-unit span immediately. The detached bar falls onto the quay and rebounds once. Repeated impacts leave one piece of cold scrap in the background. The right claw spends 0.65 seconds reaching the empty socket before printing a new span. Only the completed conductor powers the claws. No second hinged arm returns through the new conductor.
+
+The existing native copper strip and contacts are unchanged. Runtime and whole-scene review passed at all three zooms. The independent reader identified the falling piece, unpowered terminal, repair direction and shooting window. Compare fork, falling, divert, bypass, joining and reset captures. Tests cover separation, gravity, bounce, re-cut and the complete rescue.
+
 The earlier shield catch failed the causal reading in play and is retired. The following notes document previous passes.
 
 ## Historical design and art handoff

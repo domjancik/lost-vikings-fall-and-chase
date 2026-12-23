@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/chair/1-knock.png",
-        "sha256": "63fc389d42423bd33353dcb5031f0288a54ea234fa96c6e8b992fd426902f17c"
+        "sha256": "5b3a1c8a38f61c5639b36385d23d0f674d5de047392594f823052a921b396b3d"
       },
       "draws": [
         {
@@ -231,11 +231,25 @@
             55,
             303,
             19,
-            28
+            29
           ],
           "dest": [
             19,
-            28
+            29
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            55,
+            303,
+            19,
+            26
+          ],
+          "dest": [
+            19,
+            26
           ],
           "smoothing": false
         },
@@ -259,11 +273,11 @@
             55,
             303,
             19,
-            23
+            20
           ],
           "dest": [
             19,
-            23
+            20
           ],
           "smoothing": false
         },
@@ -273,11 +287,11 @@
             55,
             303,
             19,
-            16
+            12
           ],
           "dest": [
             19,
-            16
+            12
           ],
           "smoothing": false
         },
@@ -287,11 +301,11 @@
             55,
             303,
             19,
-            8
+            4
           ],
           "dest": [
             19,
-            8
+            4
           ],
           "smoothing": false
         }
@@ -500,11 +514,25 @@
             55,
             303,
             19,
-            28
+            29
           ],
           "dest": [
             19,
-            28
+            29
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            55,
+            303,
+            19,
+            26
+          ],
+          "dest": [
+            19,
+            26
           ],
           "smoothing": false
         },
@@ -528,11 +556,11 @@
             55,
             303,
             19,
-            23
+            20
           ],
           "dest": [
             19,
-            23
+            20
           ],
           "smoothing": false
         },
@@ -542,11 +570,11 @@
             55,
             303,
             19,
-            16
+            12
           ],
           "dest": [
             19,
-            16
+            12
           ],
           "smoothing": false
         },
@@ -556,11 +584,11 @@
             55,
             303,
             19,
-            8
+            4
           ],
           "dest": [
             19,
-            8
+            4
           ],
           "smoothing": false
         }
@@ -769,11 +797,25 @@
             55,
             303,
             19,
-            28
+            29
           ],
           "dest": [
             19,
-            28
+            29
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            55,
+            303,
+            19,
+            26
+          ],
+          "dest": [
+            19,
+            26
           ],
           "smoothing": false
         },
@@ -797,11 +839,11 @@
             55,
             303,
             19,
-            23
+            20
           ],
           "dest": [
             19,
-            23
+            20
           ],
           "smoothing": false
         },
@@ -811,11 +853,11 @@
             55,
             303,
             19,
-            16
+            12
           ],
           "dest": [
             19,
-            16
+            12
           ],
           "smoothing": false
         },
@@ -825,11 +867,11 @@
             55,
             303,
             19,
-            8
+            4
           ],
           "dest": [
             19,
-            8
+            4
           ],
           "smoothing": false
         }

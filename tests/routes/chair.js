@@ -47,8 +47,9 @@ export function chairRun(hz=120){
  until(2,{left:true},()=>m.spark.x===2060);
  tick(2,{left:true,jump:true});hold(2,{left:true},.43);mark('arc');
  until(2,{left:true},()=>m.spark.x===1740);mark('fork');
- tick(2,{interact:true});hold(2,{},.8);mark('divert');
+ tick(2,{interact:true});hold(2,{},.3);mark('falling');hold(2,{},.5);mark('divert');
  hold(2,{},4.6);mark('bypass');
+ hold(2,{},2.4);mark('joining');
  until(2,{},()=>!m.divert&&!m.feed);mark('reset');
  tick(2,{interact:true});hold(2,{},.8);
  tick(1,{action:true});hold(1,{},.6);mark('second');

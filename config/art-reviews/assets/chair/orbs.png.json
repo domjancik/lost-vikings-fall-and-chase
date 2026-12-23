@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/chair/1-lower.png",
-        "sha256": "22a38b175fd5131ec5a390ef28540ce0c66a8a36aff735b3bf7e224caa994116"
+        "sha256": "12b0ffe1ec87c2b66d230af104a859decb86e72c1ebc36d1fa96fa08b74a7bce"
       },
       "draws": [
         {
@@ -85,7 +85,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/chair/1.5-lower.png",
-        "sha256": "ac3b1419bbbcde841b61a93e0e5168b53e62ba5c2474643a7c77d1d154361c06"
+        "sha256": "9cac880f00c52abd042e4a91102c70e5868fe06da5770ecd10bc5a65e1f75381"
       },
       "draws": [
         {

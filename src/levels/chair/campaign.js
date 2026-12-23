@@ -7,6 +7,18 @@ import {revealMechanism} from '../../core/mechanism.js';
 
 export const seat=1500,brake=1180,ground=1300,dockY=ground-80;
 export const chamber=2220,selector=1740,line=648,gap=[1900,2060],bypassTime=8;
+export const feedStart=1590,span=selector-feedStart;
+export const fallTime=Math.sqrt((ground-16-line)/600);
+export function fallenFeed(age){
+ if(age<fallTime)return line+600*age*age;
+ const t=age-fallTime;
+ return ground-16+Math.min(0,t*(600*t-138));
+}
+// Keep the gap open until the claw reaches the exposed socket.
+export function replacementLength(m){
+ if(!m.divert)return span;
+ return span*clamp((bypassTime-m.divert-.65)/(bypassTime-.65));
+}
 export const level={chamber,
  name:'THE FOURTH CHAIR',mechanic:'chair',worldWidth:2940,worldTop:0,worldBottom:1440,deathY:1600,
  subtitle:'“There you are. I’ve been getting this just right.”',
@@ -80,11 +92,12 @@ function counter(s,dt){
  const m=s.machine;
  if(!m.hits||m.phase!=='hoist')return;
  if(m.reveal?.kind==='weld')m.reveal.focus.y=pin(m)-112;
+ if(m.cutAt!=null&&s.time-m.cutAt>=fallTime&&s.time-dt-m.cutAt<fallTime)cue(s,'bash',feedStart);
  if(m.divert){
   m.divert=Math.max(0,m.divert-dt);
-  if(!m.divert){cue(s,'chain',selector);show(s,'rewired',selector,line)}
+  if(!m.divert){m.feed=0;m.rewiredAt=s.time;cue(s,'chain',selector);show(s,'rewired',selector,line)}
  }
- m.feed=clamp(m.feed+(m.divert?1:-1)*dt*1.6);
+
  if(m.feed===1&&m.divert&&m.repair<1&&m.docked){
   m.releaseTime=s.time;phase(m,'free');cue(s,'unlock');show(s,'release',seat,1132,3);return;
  }
@@ -116,7 +129,8 @@ function circuit(s,keys,dt){
   if(keys.jump&&west&&p.x>=gap[0]-80&&dx>0)launchArc(p,1);
   if(keys.jump&&!west&&p.x<=gap[1]+80&&dx<0)launchArc(p,-1);
   if(keys.interact&&socket(p)&&m.phase==='hoist'&&!m.divert&&m.feed===0){
-   m.divert=bypassTime;cue(s,'lift',selector);show(s,'exposed',seat,pin(m),2.2);
+   m.previousScrap=m.cutAt!=null;m.cutAt=s.time;m.divert=bypassTime;m.feed=1;
+   cue(s,'bash',selector);show(s,'exposed',seat,pin(m),2.2);
   }
  }
  Object.assign(o,{x:p.x,y:p.y-10,ground:false,support:null,vx:0,vy:0});

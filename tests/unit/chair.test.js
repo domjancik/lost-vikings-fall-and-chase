@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chairRun} from '../routes/chair.js';
 import {createState,step} from '../../src/core/engine.js';
-import {dockY} from '../../src/levels/chair/campaign.js';
+import {dockY,fallTime,fallenFeed,ground,line,replacementLength,span} from '../../src/levels/chair/campaign.js';
 const route=chairRun();
 function hold(s,id,input={},frames=1){
  s.active=id;
@@ -93,4 +93,23 @@ test('Cutting the feed during welding also prevents a replacement pin',()=>{
  hold(s,1,{action:true});hold(s,1,{},136);
  assert.equal(m.hits,2);hold(s,2,{interact:true});hold(s,2,{},90);
  assert.equal(m.phase,'free');assert.ok(m.repair<1);
+});
+test('the cut bar falls clear before printing, settles and stays out of the live span',()=>{
+ const s=at('falling'),m=s.machine;
+ assert.equal(fallenFeed(0),line);
+ assert.equal(fallenFeed(fallTime),ground-16);
+ assert.ok(fallenFeed(fallTime+.1)<ground-16);
+ assert.equal(fallenFeed(fallTime+.3),ground-16);
+ assert.equal(replacementLength(m),0);
+ let length=0;
+ while(m.divert){
+  hold(s,2,{});
+  const next=replacementLength(m);
+  assert.ok(next>=length&&next-length<.2);
+  if(next)assert.ok(fallenFeed(s.time-m.cutAt)>line+36);
+  length=next;
+ }
+ assert.equal(length,span);
+ hold(s,2,{interact:true});
+ assert.equal(m.previousScrap,true);assert.equal(replacementLength(m),0);
 });

@@ -2,7 +2,7 @@ import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
 import {bus,contact,stamp,fittings,workshopReady,ladder,mid,brick,floor,fitting,glow,dot} from '../nightshift/render.js';
-import {brake,seat,ease,near,chamber,selector,gap,line,socket,bypassTime} from './campaign.js';
+import {brake,seat,ease,near,chamber,selector,gap,line,socket,bypassTime,fallTime,fallenFeed,replacementLength,feedStart,span,ground} from './campaign.js';
 
 const [sky,kit,actor,orb]=['dawn','machine','crew','orbs'].map(n=>loadImage('assets/chair/'+n+'.png'));
 const parts=[[19,5,90,117],[138,5,110,118],[271,0,99,121],[394,12,109,106],[23,133,82,116],[130,148,124,94],[266,136,108,108],[385,169,125,53],[26,261,77,117],[130,262,124,114],[260,292,120,51],[390,256,116,119]];
@@ -110,19 +110,24 @@ function powerCircuit(c,s){
  bus(c,chamber,line,454,Math.PI/2,live,t,m.spark);
  bus(c,gap[1],line,chamber-gap[1],0,live,t,m.spark);
  bus(c,selector,line,gap[0]-selector,0,live,t,m.spark);
- bus(c,selector,line,150,Math.PI+ease(m.feed)*Math.PI/2,live&&(m.feed===0||m.feed===1),t,m.spark);
- // The fork normally drives the claws. Throw it upward to feed the winch.
- drawConnection(c,[[1590,line],[1590,590],[seat,590]],'cable');
- drawConnection(c,[[selector,line-150],[selector,312],[seat,312]],'cable');
+ // The broken bar and the one being printed never share a span.
+ drawConnection(c,[[feedStart,line],[feedStart,590],[seat,590]],'cable');
+ const age=t-m.cutAt;
+ if(m.cutAt!=null){
+  const y=fallenFeed(age);
+  if(m.previousScrap&&age<fallTime)bus(c,feedStart,ground-16,span,0,false,t);
+  bus(c,feedStart,q(y),span,0,false,t);
+  const impact=age-fallTime;
+  if(impact>=0&&impact<.25){
+   for(let i=0;i<16;i++)dot(c,feedStart+i*10+(i-8)*16*impact,ground-12-(140+i%4*22)*impact+600*impact*impact,2,'#ffb440');
+  }
+ }
+ const length=q(replacementLength(m));
+ if(length)bus(c,feedStart,line,length,0,live&&!m.divert,t,m.spark);
  for(const x of [chamber,...gap,selector])contact(c,x,line,live,m.spark);
- contact(c,1590,line,live&&m.feed===0,m.spark);
- contact(c,selector,line-150,m.feed===1,m.spark);
- if(m.divert||m.feed){
-  const retract=m.phase==='free'?1-ease(m.age/.65):m.phase==='hoist'?(m.divert?1:ease(m.feed)):0;
-  const length=q(150*(1-m.divert/bypassTime)*retract);
-  if(length)bus(c,1590,line,length,0,true,t,m.spark);
-  if(!length)return;
-  const tip=1590+length;
+ contact(c,feedStart,line,live&&!m.divert,m.spark);
+ if(m.divert&&m.phase==='hoist'&&length){
+  const tip=feedStart+length;
   glow(c,tip,line,47,'#ff9432');
   for(let j=0;j<8;j++){
    const f=(j/8+t*3)%1;
@@ -206,11 +211,12 @@ function apparatus(c,s){
    const welding=m.hits&&m.repair<1;
    const bypass=d===1&&m.divert;
    const repair=welding?Math.min(ease(((m.releaseTime??t)-m.breakAt)/.45),ease((1-m.repair)*7)):0;
-   const reroute=bypass?Math.min(ease((bypassTime-m.divert)*2),ease(m.divert*3)):0;
+   const reroute=bypass?ease((bypassTime-m.divert)/.65)
+    :d===1&&m.rewiredAt!=null?1-ease((t-m.rewiredAt)/.48):0;
    const reach=free?(m.phase==='free'?1-ease(m.age/.65):0):1;
    const homeX=seat+d*(140+12*Math.sin(t*3)),homeY=glass-76+Math.sin(t*4+d)*30;
    const place=(home,weld,wire)=>q(home+reach*((weld-home)*repair*(1-reroute)+(wire-home)*reroute));
-   const x=place(homeX,seat+62*d,1590+150*(1-m.divert/bypassTime));
+   const x=place(homeX,seat+62*d,feedStart+replacementLength(m));
    const y=place(homeY,hub+34-76*m.repair,line-4);
    if(!free&&repair>.8&&!reroute){
     glow(c,x-d*27,y,46,'#ffb230');

@@ -4,6 +4,8 @@
     "index.html"
   ],
   "modules": [
+    { "source": "src/levels/chair/campaign.js", "output": "chair-campaign.js" },
+    { "source": "src/levels/chair/render.js", "output": "chair-render.js" },
     { "source": "src/levels/nightshift/campaign.js", "output": "nightshift-campaign.js" },
     { "source": "src/levels/nightshift/render.js", "output": "nightshift-render.js" },
     { "source": "src/levels/suncrane/campaign.js", "output": "suncrane-campaign.js" },
@@ -778,6 +780,10 @@
     "assets/echo/distance.png",
     "assets/echo/arcades.png",
     "assets/suncrane/stone.png",
+    "assets/chair/dawn.png",
+    "assets/chair/machine.png",
+    "assets/chair/crew.png",
+    "assets/chair/orbs.png",
     "assets/nightshift/fittings.png",
     "assets/nightshift/sky.png",
     "assets/nightshift/twilight.png",

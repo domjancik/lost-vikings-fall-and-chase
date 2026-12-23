@@ -10,7 +10,7 @@ const fittings=loadImage('assets/nightshift/fittings.png');
 const sockets=[[6,6,36,37],[54,7,35,35],[102,7,35,35],[150,7,36,35],
  [5,69,38,11],[60,53,25,35],[101,60,38,24],[151,52,34,36],
  [5,109,38,21],[51,99,39,39],[110,96,20,45],[152,104,32,32]];
-function fitting(c,i,x,y){
+export function fitting(c,i,x,y){
  const [u,v,w,h]=sockets[i];
  c.drawImage(fittings,u,v,w,h,q(x-w),q(y-h),2*w,2*h);
 }
@@ -25,12 +25,12 @@ function stamp(c,i,x,y){
  c.drawImage(i<12?kit:shop,u,v,w,h,q(x-w),q(y-2*h),2*w,2*h);
 }
 function clip(c,x,y,w,h){c.save();c.beginPath();c.rect(x,y,w,h);c.clip()}
-function glow(c,x,y,r,color){
+export function glow(c,x,y,r,color){
  const g=c.createRadialGradient(x,y,0,x,y,r);
  g.addColorStop(0,color);g.addColorStop(1,'transparent');
  c.save();c.globalCompositeOperation='lighter';c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.restore();
 }
-function dot(c,x,y,r,color){
+export function dot(c,x,y,r,color){
  c.fillStyle=color;c.fillRect(q(x-r),q(y-r),2*r,2*r);
 }
 function spark(c,x,y,t){
@@ -83,12 +83,12 @@ function background(c,cam,view,s){
   c.fillStyle='#a5eeff45';c.fillRect(q(x),q(y),2,10);
  }
 }
-function brick(c,x,y,w,h){
+export function brick(c,x,y,w,h){
  clip(c,x,y,w,h);
  for(let j=0;j<h;j+=90)for(let i=-((j/90)%2)*72;i<w;i+=218)stamp(c,13,x+i+110,y+j+94);
  c.restore();
 }
-function floor(c,x,y,w){
+export function floor(c,x,y,w){
  clip(c,x,y,w,62);
  for(let u=x;u<x+w;u+=236)stamp(c,12,u+120,y+58);
  c.restore();
@@ -251,6 +251,8 @@ function home(c,s){
  if(m.door)glow(c,3078,1190,140*m.door,'#ff9d36');
  stamp(c,4,3078,1300-218*m.door);
 }
+export const workshopReady=()=>[shop,fittings,ladder,mid].every(imageReady);
+export {ladder,mid,fittings};
 export function drawNight(c,s,cam,view,text=()=>{}){
  if(![far,cool,mid,kit,shop,ladder,fittings].every(imageReady)||!connectionsReady())return {ready:false};
  const m=s.machine;

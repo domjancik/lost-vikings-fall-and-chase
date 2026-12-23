@@ -1,0 +1,545 @@
+{
+  "reviewVersion": 3,
+  "kind": "sprite",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "90c8eeaee169854ea37c95659213d5bc5f77ff103992bb56b60b383de3146fb9",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/chair/crew.png",
+    "sha256": "697c712425c4ffd91c76ba3c34e774e8104aa08c2ccf55b3d829d552c53936f3"
+  },
+  "prompt": {
+    "path": "assets/concepts/chair/crew.txt",
+    "sha256": "5dd1ba61f6ce4e81edc817029dbc7e796ba4b4f169f61a81a43ce844ace5f17c"
+  },
+  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. Separate silhouettes and grounded feet at the handoff. Dedicated small-scale poses, chair and cups.",
+  "artReviewer": "blind",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Raw and native sheets checked separately. Separate silhouettes and grounded feet at the handoff. Dedicated small-scale poses, chair and cups."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. Separate silhouettes and grounded feet at the handoff. Dedicated small-scale poses, chair and cups."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Separate silhouettes and grounded feet at the handoff. Dedicated small-scale poses, chair and cups."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 796,
+        "y": 650,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/chair/1-rest.png",
+        "sha256": "233f94a94387c187d0bc430fcc7f6bb219ce28f733f924041d416dd107bdfbf0"
+      },
+      "draws": [
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            5,
+            99,
+            19,
+            28
+          ],
+          "dest": [
+            19,
+            28
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            32,
+            105,
+            32,
+            21
+          ],
+          "dest": [
+            32,
+            21
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            2,
+            6,
+            27,
+            25
+          ],
+          "dest": [
+            27,
+            25
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            65,
+            5,
+            28,
+            26
+          ],
+          "dest": [
+            28,
+            26
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            37,
+            7,
+            23,
+            24
+          ],
+          "dest": [
+            23,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            102,
+            2,
+            19,
+            29
+          ],
+          "dest": [
+            19,
+            29
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            39,
+            35,
+            19,
+            28
+          ],
+          "dest": [
+            19,
+            28
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            69,
+            69,
+            21,
+            23
+          ],
+          "dest": [
+            21,
+            23
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            98,
+            69,
+            28,
+            18
+          ],
+          "dest": [
+            28,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            5,
+            69,
+            22,
+            24
+          ],
+          "dest": [
+            22,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            33,
+            76,
+            29,
+            17
+          ],
+          "dest": [
+            29,
+            17
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 928,
+        "y": 912,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/chair/1.5-rest.png",
+        "sha256": "9751c93bfea2d451e26ff56149a173220a1120564cb1ac864028aa5c94a09054"
+      },
+      "draws": [
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            5,
+            99,
+            19,
+            28
+          ],
+          "dest": [
+            19,
+            28
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            32,
+            105,
+            32,
+            21
+          ],
+          "dest": [
+            32,
+            21
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            2,
+            6,
+            27,
+            25
+          ],
+          "dest": [
+            27,
+            25
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            65,
+            5,
+            28,
+            26
+          ],
+          "dest": [
+            28,
+            26
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            37,
+            7,
+            23,
+            24
+          ],
+          "dest": [
+            23,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            102,
+            2,
+            19,
+            29
+          ],
+          "dest": [
+            19,
+            29
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            39,
+            35,
+            19,
+            28
+          ],
+          "dest": [
+            19,
+            28
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            69,
+            69,
+            21,
+            23
+          ],
+          "dest": [
+            21,
+            23
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            98,
+            69,
+            28,
+            18
+          ],
+          "dest": [
+            28,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            5,
+            69,
+            22,
+            24
+          ],
+          "dest": [
+            22,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            33,
+            76,
+            29,
+            17
+          ],
+          "dest": [
+            29,
+            17
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1148,
+        "y": 1044,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/chair/2-rest.png",
+        "sha256": "861195295b2c1beffe9c5996e1d03e052696ea115e3d004684b938689a392de9"
+      },
+      "draws": [
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            5,
+            99,
+            19,
+            28
+          ],
+          "dest": [
+            19,
+            28
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            32,
+            105,
+            32,
+            21
+          ],
+          "dest": [
+            32,
+            21
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            2,
+            6,
+            27,
+            25
+          ],
+          "dest": [
+            27,
+            25
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            65,
+            5,
+            28,
+            26
+          ],
+          "dest": [
+            28,
+            26
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            37,
+            7,
+            23,
+            24
+          ],
+          "dest": [
+            23,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            102,
+            2,
+            19,
+            29
+          ],
+          "dest": [
+            19,
+            29
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            39,
+            35,
+            19,
+            28
+          ],
+          "dest": [
+            19,
+            28
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            69,
+            69,
+            21,
+            23
+          ],
+          "dest": [
+            21,
+            23
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            98,
+            69,
+            28,
+            18
+          ],
+          "dest": [
+            28,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            5,
+            69,
+            22,
+            24
+          ],
+          "dest": [
+            22,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/crew.png",
+          "crop": [
+            33,
+            76,
+            29,
+            17
+          ],
+          "dest": [
+            29,
+            17
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

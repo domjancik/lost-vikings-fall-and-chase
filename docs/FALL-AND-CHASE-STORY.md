@@ -1,6 +1,6 @@
 # The Fall & The Chase — campaign progression
 
-**Ending spoilers.** Chapters 1–18 are playable. See [the earlier chapter proposals](FOURTH-CHAIR.md) for the story pass. Chapter 19 and the remaining jobs are proposals. Chapter numbers follow the picker. Preserve stable level IDs when extending the campaign. The guest lineups are provisional.
+**Ending spoilers.** Chapters 1–19 are playable. See [the earlier chapter proposals](FOURTH-CHAIR.md) for the story pass. See [the finale review](standards/FOURTH-CHAIR.md) for the playable rescue. The remaining jobs are proposals. Chapter numbers follow the picker. Preserve stable level IDs when extending the campaign. The guest lineups are provisional.
 
 ## The person inside
 
@@ -68,7 +68,7 @@ The creator is trying to recreate the games he loved. Each world should be beaut
 2. Keep control with Olaf. Follow the spark into the circuit, steering through junctions, powering machinery and crossing short gaps. A missed jump returns him to the last live node. Use the first terminal to raise the shutter for the other two.
 3. Erik and Baleog walk through the breach. Erik jumps onto the spring carrier. Olaf can raise, stop and reverse the lift from its motor. With the loaded contact docked, Baleog shoots the vane. Olaf crosses the conductor and switches off the inspection loop. One window stays lit. The same feed now runs down into the reconstruction apparatus.
 4. Rebuild Olaf in front of his friends. The apparatus now projects a doorway to the origin of every transformation. Let the player walk all three through it. Only then load chapter 19.
-5. The same three emerge at the hearth. The fire is warm and their old friend sits in the fourth chair. A sunny welcome gives way to odd repetitions. Rain at the window repeats every seven seconds, the lute player knows four notes and the mugs refill themselves.
+5. The same three emerge at the hearth. The fire is warm and their old friend sits in the fourth chair. Rain repeats every seven seconds. His hand keeps going back to the mug. Knock on the glass and the chair rises into the repair machinery. Erik loads the brake, Olaf catches the chair and Baleog shoots the exposed retaining pin. Lower the shield, offer a hand and walk together to the quay.
 
 > “There you are. I've been getting this just right.”
 
@@ -76,6 +76,6 @@ Give him time to resist. Let the trio use what they learned about returning some
 
 ## Last shot
 
-The four friends watch the horizon together. It buzzes with Creation Orbs of every shape and size. They make things, change them, break them and fix them. The work carries on after their friend is free.
+The quay rises past the rain. The four friends watch the horizon together. One of the passing Creation Orbs is repairing a broken viaduct. Their friend starts to offer a correction, then falls asleep. The work carries on after their friend is free.
 
 This is the new world.

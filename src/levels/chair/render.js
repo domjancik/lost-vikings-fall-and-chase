@@ -1,0 +1,191 @@
+import {loadImage,imageReady} from '../../render/image-loader.js';
+import {snapPixel as q} from '../../render/pixel-grid.js';
+import {drawConnection,connectionsReady} from '../../render/connection-render.js';
+import {fittings,workshopReady,ladder,mid,brick,floor,fitting,glow,dot} from '../nightshift/render.js';
+import {brake,seat,ease,near} from './campaign.js';
+
+const [sky,kit,actor,orb]=['dawn','machine','crew','orbs'].map(n=>loadImage('assets/chair/'+n+'.png'));
+const parts=[[19,5,90,117],[138,5,110,118],[271,0,99,121],[394,12,109,106],[23,133,82,116],[130,148,124,94],[266,136,108,108],[385,169,125,53],[26,261,77,117],[130,262,124,114],[260,292,120,51],[390,256,116,119]];
+const people=[[2,6,27,25],[37,7,23,24],[65,5,28,26],[102,2,19,29],[5,35,22,28],[39,35,19,28],[69,35,21,28],[103,35,19,28],[5,69,22,24],[33,76,29,17],[69,69,21,23],[98,69,28,18],[5,99,19,28],[32,105,32,21]];
+function put(c,image,[u,v,w,h],x,y){c.drawImage(image,u,v,w,h,q(x-w),q(y-2*h),2*w,2*h)}
+const part=(c,i,x,y)=>put(c,kit,parts[i],x,y);
+const small=(c,i,x,y)=>put(c,actor,people[i+8],x,y);
+const person=(c,i,x,y)=>put(c,actor,people[i],x,y);
+function rail(c,x,a,b){if(b>a)drawConnection(c,[[x,q(a)],[x,q(b)]],'rail')}
+function planes(c,s,cam,view){
+ const m=s.machine,t=s.time,cx=cam.x+view.width/2,cy=cam.y+view.height/2;
+ const dawn=m.phase==='dawn'?ease(m.age/4):0;
+ function layer(image,x,y){
+  for(let i=-1;i<=1;i++){
+   c.save();c.translate(q(x+1920*i),q(y));if(i)c.scale(-1,1);
+   if(i)c.translate(-1920,0);
+   c.drawImage(image,0,0,1920,2*image.naturalHeight);c.restore();
+  }
+ }
+ const sx=q(cx-960+(2420-cx)*.16-dawn*((cx-2200)*.83-166));
+ const sy=q(cy-630+(740-cy)*.16-dawn*124);
+ layer(sky,sx,sy);
+ // A small maker rebuilds the missing spans of the actual far viaduct.
+ if(dawn){
+  const start=sx+1478,y=sy+770;
+  const length=q(146*ease((m.age-4)/9));
+  c.save();c.globalAlpha=dawn;
+  if(length){
+   c.save();c.beginPath();c.rect(start-length,y-4,length,66);c.clip();
+   for(let i=1;i<=4;i++)c.drawImage(sky,751,383,22,32,start-i*44,y-4,44,64);
+   c.restore();
+  }
+  const tip=start-length;
+  person(c,10,tip,y-6+Math.sin(t*4)*4);
+  if(m.age>4&&m.age<13){
+   glow(c,tip,y,30,'#fff847');
+   for(let j=0;j<8;j++){
+    const p=(t*2+j/8)%1;
+    dot(c,tip+(j-4)*6*p,y-28*p+58*p*p,2,'#fffbac');
+   }
+  }
+  c.restore();
+ }
+ c.fillStyle='rgba(10,16,44,'+(.69*(1-dawn))+')';c.fillRect(cam.x,cam.y,view.width,view.height);
+ layer(mid,cx-960+(1580-cx)*.38,846+(cy-1080)*.48);
+ if(dawn<1){
+  c.save();c.globalAlpha=1-dawn;
+  for(let i=0;i<230;i++){
+   const y=(i*373+(t%7)*420)%1470;
+   c.fillStyle='#9ceaff65';c.fillRect(q((i*1277+Math.sin(i*3)*76)%2960-y*.08),q(y),2,14);
+  }
+  c.restore();
+ }
+ if(dawn>0){
+  c.save();c.globalAlpha=dawn;
+  for(let i=0;i<13;i++){
+   const x=1480+(i*283+t*(12+i%4*9))%2040,y=128+i*127%288+14*Math.sin(t+i*5);
+   if(i%3===0)put(c,orb,i%2?[99,101,41,29]:[149,100,37,37],x,y);
+   else person(c,i%2?10:11,x,y);
+   glow(c,x,y-18,38,'#ffc66861');
+  }
+  c.restore();
+ }
+}
+function post(c,x,top,y){
+ c.save();c.beginPath();c.rect(x-80,top,160,y-top);c.clip();
+ for(let v=y-144;v>top;v-=80)c.drawImage(kit,55,303,19,40,x-18,v-80,38,80);
+ part(c,8,x,y);c.restore();
+}
+function room(c,s){
+ const m=s.machine,t=s.time;
+ brick(c,0,1300,2940,160);floor(c,0,1300,2400);
+ brick(c,0,0,650,1300);
+ for(const x of [108,324,540])part(c,6,x,1018);
+ for(const x of [70,590,738,972])post(c,x,x<650?710:944,1300);
+ for(const x of [118,354,590,826,1062,1298,1534,1770,2006])part(c,10,x,310);
+ post(c,2090,286,1300);post(c,50,286,928);
+ part(c,9,300,1300);
+ glow(c,300,1224,214+10*Math.sin(t*13),'#ff6f1659');
+ for(let i=0;i<12;i++){
+  const k=(i/12+t*.62)%1;
+  dot(c,300+30*Math.sin(i*21+k*2),1270-82*k,2,'#ffc847');
+ }
+ for(const x of [478,1940]){
+  rail(c,x,298,738);part(c,11,x,970);glow(c,x,868,160,'#ff94233c');
+ }
+ for(const x of [500,622,1080])small(c,4,x,1300);
+ for(const x of [556,1144])small(c,5,x,1300);
+ floor(c,692,950,322);
+ for(let y=950;y<1300;y+=26){
+  const h=Math.min(26,1300-y);c.drawImage(ladder,0,0,24,h/2,814,y,48,h);
+ }
+ // The quay lifts all four into the open, leaving the rain below.
+ for(const x of [2420,2920]){
+  rail(c,x,0,m.deck+28);fitting(c,7,x,m.deck+28);
+ }
+ floor(c,2400,q(m.deck),540);
+ for(const x of [2520,2758,2870])part(c,10,x,q(m.deck)+116);
+}
+function apparatus(c,s){
+ const m=s.machine,t=s.time,b=q(m.bottom);
+ const free=['free','rest','walk','dawn'].includes(m.phase);
+ const pull=m.phase==='welcome'?0:m.phase==='rise'?ease(m.age/1.4):1;
+ const away=m.phase==='free'?ease(m.age/1.6):free?1:0;
+ const glass=q(b-680*away);
+ const tread=q(834+18*m.tension);
+ drawConnection(c,[[brake,294],[brake,188],[seat,188],[seat,300]],'cable');
+ drawConnection(c,[[brake+54,884],[brake+54,590],[seat,590],[seat,400]],'cable');
+ for(const x of [brake-54,brake+54])rail(c,x,270,888);
+ if(m.tension>0)for(let j=0;j<14;j++)dot(c,1234+q((t*220+j*24)%266),590,3,'#ffd654');
+ part(c,1,brake,458);
+ for(const x of [brake-40,brake+40])fitting(c,4,x,tread+10);
+ c.drawImage(kit,385,198,96,6,brake-96,882,192,12);
+ for(const x of [brake-54,brake+54]){
+  const h=(882-tread-16)/2;
+  c.drawImage(fittings,60,88-h,25,h,x-24,tread+16,50,h*2);
+ }
+ if(m.tension===1)glow(c,brake,tread+24,90,'#ffbc36');
+ const hub=q(glass-314);
+ rail(c,seat,260,hub);rail(c,seat,hub,glass-208);
+ part(c,1,seat,420);
+ if(!free)fitting(c,0,seat,hub);
+ const hatch=q(m.cover*52);
+ c.drawImage(kit,402,16,92,21,seat-92,hub-42-hatch,184,42);
+ c.drawImage(kit,402,92,92,21,seat-92,hub+hatch,184,42);
+ if(m.caught&&!free)glow(c,seat,hub,88,'#ffad46');
+ if(m.miss)glow(c,seat,glass-28,95,'#ff2b16');
+ const settle=free?m.phase==='free'?ease((m.settle||0)/.72):1:0;
+ const foot=q(b-94*(1-settle));
+ if(foot<b-34){
+  const length=(b-34-foot)/2;
+  c.drawImage(kit,55,303,19,length,seat-18,foot,38,length*2);
+ }
+ small(c,4,seat,foot);
+ if(!free||m.phase==='free'&&settle<1){
+  person(c,m.phase==='welcome'?((t%7)>5?1:0):m.phase==='free'?1:2,seat,foot-10);
+ }else{
+  const ending=m.phase==='dawn';
+  const frame=ending?(m.age>11?9:8):m.phase==='rest'?1:m.stride||m.phase==='free'?4+Math.floor(m.walk/10)%4:3;
+  person(c,frame,m.friend,m.deck);
+ }
+ c.save();
+ c.beginPath();c.arc(seat,glass-110,86,0,Math.PI*2);c.clip();
+ c.fillStyle='rgba(48,202,255,'+(.08+.14*pull)+')';c.fillRect(seat-90,glass-206,180,190);
+ for(let i=0;i<18;i++){
+  const a=t*1.6+i*2.39;dot(c,seat+76*Math.cos(a),glass-110+78*Math.sin(a),2,'#cefcff');
+ }
+ c.restore();
+ c.drawImage(kit,19,5,90,96,seat-90,glass-234,180,192);
+ if(settle<1)c.drawImage(kit,19,101,90,21,seat-90,b-42,180,42);
+ if(m.phase==='hoist'||m.phase==='rise'||free){
+  for(const d of [-1,1]){
+   const x=seat+d*(140+12*Math.sin(t*3)),y=glass-76+Math.sin(t*4+d)*30;
+   drawConnection(c,[[seat,glass-208],[x,glass-208],[x,y-34]],'cable');
+   put(c,orb,[149,100,37,37],x,y);
+   glow(c,x,y-20,55,'#77cfff90');
+  }
+ }
+}
+function words(c,s,cam,v,text){
+ const m=s.machine,h=s.heroes[s.active],a=m.age;
+ const say=(line,x,y)=>text(line,x,Math.max(y,cam.y+108),'#fff1c7',13,0,100,{kind:'speech',maxWidth:248,insetTop:84});
+ if(m.phase==='welcome'){
+  if(h.x<650&&s.time<6)say('“There you are. I got the fire right.”',344,1050);
+  if(near(h,seat))text('USE · KNOCK',seat,1086,'#ffe6a9',14);
+  else if(h.x>980)say('“Wait. The handle’s crooked.”',seat,1086);
+ }
+ if(m.phase==='rise')say('“Just let me finish this one.”',seat+108,1160);
+ if(m.phase==='hoist'&&m.miss&&h.x>1300)say('“It keeps pulling him back!”',seat-170,1140);
+ if(m.phase==='free'&&!m.settle&&a>.85)text('LOWER SHIELD',seat-108,1120,'#ffe19c',13);
+ if(m.phase==='rest')say(a>1.2&&near(h,m.friend)?'USE · OFFER A HAND':'“I never fixed your cup.”',m.friend,1160);
+ if(m.phase==='walk'){
+  if(a<4)say('“It fits my hand just fine.”',seat,1140);
+  else if(h.x>2250)say('“We’ll take the lift together.”',2640,1120);
+ }
+ if(m.phase==='dawn'){
+  if(a>5&&a<8)say('“That arch. I should go back…”',2570,cam.y+112);
+  if(a>=8&&a<11)say('“Leave it till morning.”',2570,cam.y+112);
+ }
+}
+export function drawChair(c,s,cam,v,text=()=>{}){
+ if(![sky,kit,actor,orb].every(imageReady)||!workshopReady()||!connectionsReady())return {ready:false};
+ c.save();c.imageSmoothingEnabled=false;
+ planes(c,s,cam,v);room(c,s);apparatus(c,s);words(c,s,cam,v,text);
+ c.restore();return {ready:true};
+}

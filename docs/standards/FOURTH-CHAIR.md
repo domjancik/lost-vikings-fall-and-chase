@@ -1,0 +1,22 @@
+# The Fourth Chair
+## Design and art handoff
+Choose the false tavern and the dawn of the third study. The bell factory repeats the workshop. A friend endlessly retouches the welcome. His seat is pulled into the glass when he tries to restart the machine. The shield carries the load, a runner jumps to a high brake, an arrow trips the exposed release. The player must catch him. Keep the moving force legible, permit retries and finish with four people together above a world that carries on working.
+Use the shared crew, collisions, ladders, shield, projectile and inset system. Compare the load path with Inside the Clockwork and the sky reveal with Ember Freight. No rotating assemblies.
+Two world units per native pixel. Far 960 × 640 Nordic dawn, layered storm to clear, independent XY parallax. Middle skyline 960 × 270. Fixed timber hall, galleries, ladders and rim from campaign kit. Hardware 512 × 384 in 128 square cells. Glass shell, crown, cup table, hoist, timber arch, press, chair, stone. Actors 32 × 40 cells, 31 to 36 high, soles on bottom, handoff to sleeping pose. Flying glass makers 48 cells. Focus on grounded furniture, elbow and cable contacts, adult scale. Implementation owns source and integration. Independent scene and motion reviewers own acceptance.
+
+## Playable slice and release checks
+
+Baseline 8b20791. Campaign position 19, stable ID 20. Implementation owns render and simulation. Reviewers blind and crane_motion independently read the capture sequence before seeing the input route. Both recognised the weight on the spring, overhead catch, exposed pin, rescue and ascent. This is evidence of legibility from sequential captures, not a cold human playtest.
+
+1. Pass. The winch pulls the seat away. Load the brake to lower the chair and take the weight off the cable to uncover the retaining pin.
+2. Pass. Weighted tread and spring, moving glass, shield contact, retracting cover, bullseye and arrow trajectory teach the chain. The brake and exposed pin get directional cutaways.
+3. Pass. Removing any operator after knocking prevents release. A missed catch rewinds the suspended load. Both shield edges and near misses tested.
+4. Pass. Erik must stay on the brake and Olaf under the seat through arrow flight. Release either before impact and the mechanism closes. Retry locally, lower the shield and offer a hand.
+5. Pass. Ladder gallery, jumping gap, elevated brake, overhead winches and return to quay. Shared contact physics and anchored load paths follow Inside the Clockwork. The skyline opens beyond the rain after the final ascent, following Ember Freight.
+6. Pass. Catch a chair on a shield and shoot the pin without hurting the passenger. The last lift waits for all four. The distant arch continues growing while he sleeps.
+
+Rejected first small maker and furniture reductions. Retained only large claw devices from maker.png at 48 native cells. Recommissioned the small figures, furniture and distant devices together on the 32 grid. Preserve purple ink during keying. Original machine housing stays still. Untouched sheets, prompts and three-way concept comparison live in assets/concepts/chair. Rebuild with node tools/art/chair.mjs.
+
+Motion initially rejected. Fixes include planted spring base, compressing coils, visible cable route, shield-controlled lowering, walk clear of the rescuer, and refreshed per-tick positions for every passenger. crane_motion passed the revised motion and found no bypass. Reproduce with tests/unit/chair.test.js and tests/browser/chair.mjs at 1, 1.5 and 2 after build. Keyboard and synthetic landscape touch use deterministic input batches followed by a real-time ending. No physical device run.
+
+Source, processed, runtime and whole-scene gates pass by blind on the revised artwork and captures. Purple keying regression now checks every occupied row. The directional inset follows the chair upward and clears at the handoff. The unveiling uses three depth planes and a separate moving worker extending the broken viaduct while the maker sleeps. The player sees the final tableau before the replay prompt. Tested 970 Node checks, 30/60/120 Hz rescue routes, 1× and 2× desktop, 1.5× emulated phone, and chapter 20 inset checks at all three sizes. Both keyboard and touch returned to the opening tavern.

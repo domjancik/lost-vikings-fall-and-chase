@@ -1,0 +1,629 @@
+{
+  "reviewVersion": 3,
+  "kind": "sprite",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "ac6d7a2141e04f1fcf700e146ec3b904719164dabb679dbceab6a3866c086023",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/chair/machine.png",
+    "sha256": "680fce398845e6e0c9e0f252e05773520ce600e7f729a25ddf8ffdd89f96d03c"
+  },
+  "prompt": {
+    "path": "assets/concepts/chair/machine.txt",
+    "sha256": "418c10b88866f17cda03871638357f482fb33531837456b7a60f2ae30f60b9fc"
+  },
+  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. Brass collar, throne support and glass highlights keep the maker visible against the rain.",
+  "artReviewer": "blind",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Raw and native sheets checked separately. Brass collar, throne support and glass highlights keep the maker visible against the rain."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. Brass collar, throne support and glass highlights keep the maker visible against the rain."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Brass collar, throne support and glass highlights keep the maker visible against the rain."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 796,
+        "y": 650,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/chair/1-knock.png",
+        "sha256": "3a4d91b9996b757a9d990492c373f65926c7f7016b18b6f60b50157f4a9a3469"
+      },
+      "draws": [
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            266,
+            136,
+            108,
+            108
+          ],
+          "dest": [
+            108,
+            108
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            55,
+            303,
+            19,
+            40
+          ],
+          "dest": [
+            19,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            26,
+            261,
+            77,
+            117
+          ],
+          "dest": [
+            77,
+            117
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            260,
+            292,
+            120,
+            51
+          ],
+          "dest": [
+            120,
+            51
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            130,
+            262,
+            124,
+            114
+          ],
+          "dest": [
+            124,
+            114
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            390,
+            256,
+            116,
+            119
+          ],
+          "dest": [
+            116,
+            119
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            138,
+            5,
+            110,
+            118
+          ],
+          "dest": [
+            110,
+            118
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            385,
+            198,
+            96,
+            6
+          ],
+          "dest": [
+            96,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            402,
+            16,
+            92,
+            21
+          ],
+          "dest": [
+            92,
+            21
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            402,
+            92,
+            92,
+            21
+          ],
+          "dest": [
+            92,
+            21
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            55,
+            303,
+            19,
+            30
+          ],
+          "dest": [
+            19,
+            30
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            19,
+            5,
+            90,
+            96
+          ],
+          "dest": [
+            90,
+            96
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            19,
+            101,
+            90,
+            21
+          ],
+          "dest": [
+            90,
+            21
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 928,
+        "y": 912,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/chair/1.5-knock.png",
+        "sha256": "968d8d65cc446ff970e453c18462c7277240185e3de5d621ed237a7e2157ca90"
+      },
+      "draws": [
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            266,
+            136,
+            108,
+            108
+          ],
+          "dest": [
+            108,
+            108
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            55,
+            303,
+            19,
+            40
+          ],
+          "dest": [
+            19,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            26,
+            261,
+            77,
+            117
+          ],
+          "dest": [
+            77,
+            117
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            260,
+            292,
+            120,
+            51
+          ],
+          "dest": [
+            120,
+            51
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            130,
+            262,
+            124,
+            114
+          ],
+          "dest": [
+            124,
+            114
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            390,
+            256,
+            116,
+            119
+          ],
+          "dest": [
+            116,
+            119
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            138,
+            5,
+            110,
+            118
+          ],
+          "dest": [
+            110,
+            118
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            385,
+            198,
+            96,
+            6
+          ],
+          "dest": [
+            96,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            402,
+            16,
+            92,
+            21
+          ],
+          "dest": [
+            92,
+            21
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            402,
+            92,
+            92,
+            21
+          ],
+          "dest": [
+            92,
+            21
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            55,
+            303,
+            19,
+            30
+          ],
+          "dest": [
+            19,
+            30
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            19,
+            5,
+            90,
+            96
+          ],
+          "dest": [
+            90,
+            96
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            19,
+            101,
+            90,
+            21
+          ],
+          "dest": [
+            90,
+            21
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1146,
+        "y": 1044,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/chair/2-knock.png",
+        "sha256": "2afb24faba15a64dbbb85cf3dcab5c0bc75df162dfaa45e3503bf9ed5dc59499"
+      },
+      "draws": [
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            266,
+            136,
+            108,
+            108
+          ],
+          "dest": [
+            108,
+            108
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            55,
+            303,
+            19,
+            40
+          ],
+          "dest": [
+            19,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            26,
+            261,
+            77,
+            117
+          ],
+          "dest": [
+            77,
+            117
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            260,
+            292,
+            120,
+            51
+          ],
+          "dest": [
+            120,
+            51
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            130,
+            262,
+            124,
+            114
+          ],
+          "dest": [
+            124,
+            114
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            390,
+            256,
+            116,
+            119
+          ],
+          "dest": [
+            116,
+            119
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            138,
+            5,
+            110,
+            118
+          ],
+          "dest": [
+            110,
+            118
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            385,
+            198,
+            96,
+            6
+          ],
+          "dest": [
+            96,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            402,
+            16,
+            92,
+            21
+          ],
+          "dest": [
+            92,
+            21
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            402,
+            92,
+            92,
+            21
+          ],
+          "dest": [
+            92,
+            21
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            55,
+            303,
+            19,
+            30
+          ],
+          "dest": [
+            19,
+            30
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            19,
+            5,
+            90,
+            96
+          ],
+          "dest": [
+            90,
+            96
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/machine.png",
+          "crop": [
+            19,
+            101,
+            90,
+            21
+          ],
+          "dest": [
+            90,
+            21
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

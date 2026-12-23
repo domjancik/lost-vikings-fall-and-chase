@@ -1,0 +1,167 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "e93d5db34646a48ff10a8fcd36c9935ea4d3c20240bc2f1fffbaf2666db35eea",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/chair/dawn.png",
+    "sha256": "677e5cf025423ede5a7f3b2ab1ea6578dc24ca5d9ebfa0ed9dd425c607dadcd9"
+  },
+  "prompt": {
+    "path": "assets/concepts/chair/dawn.txt",
+    "sha256": "415e966aee1c6d3aedf855f9db823c4fe1a7f1d7c1269f0695c8141d4d61b628"
+  },
+  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. The storm clears as the quay rises above the town and the four companions look over the fjord.",
+  "artReviewer": "blind",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Raw and native sheets checked separately. The storm clears as the quay rises above the town and the four companions look over the fjord."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. The storm clears as the quay rises above the town and the four companions look over the fjord."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "The storm clears as the quay rises above the town and the four companions look over the fjord."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 1536,
+        "y": 12,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/chair/1-sleep.png",
+        "sha256": "5333503471eaa492f3019694153d2671c0f3ee8f5838465a9a980f446d6c119d"
+      },
+      "draws": [
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            751,
+            383,
+            22,
+            32
+          ],
+          "dest": [
+            22,
+            32
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1800,
+        "y": 162,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/chair/1.5-sleep.png",
+        "sha256": "a70d1480350d0967c8d4e1deff9ad5981e6796c515cd2eaee482967374270595"
+      },
+      "draws": [
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            751,
+            383,
+            22,
+            32
+          ],
+          "dest": [
+            22,
+            32
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 2238,
+        "y": 236,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/chair/2-sleep.png",
+        "sha256": "ca6c5911b48f00d69b6a7c078e2e5527c9ff1f28759bf921b43fd9670ec073f0"
+      },
+      "draws": [
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            751,
+            383,
+            22,
+            32
+          ],
+          "dest": [
+            22,
+            32
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "reviewVersion": 3,
+  "kind": "sprite",
+  "preparation": "prepareScenePixels",
+  "captureSkin": "imagegen90",
+  "sha256": "0264a51120b74df6e40baf2aaa9e0f710a9c462a33c913bab2c52f2a79eadf85",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/chair/maker.png",
+    "sha256": "bc6c401e3d98415ff4e4b7a1fdaaaae8b88c1ae0df38ca33d433162c5be59cb5"
+  },
+  "prompt": {
+    "path": "assets/concepts/chair/maker.txt",
+    "sha256": "cf76e23ad904c517c52de2117d0c2e134115188405e6ec17f0172f7c3a859bc1"
+  },
+  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. Only the two claw machines use this atlas. Brass and blue pincer arms track the capsule on cables.",
+  "artReviewer": "blind",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Raw and native sheets checked separately. Only the two claw machines use this atlas. Brass and blue pincer arms track the capsule on cables."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. Only the two claw machines use this atlas. Brass and blue pincer arms track the capsule on cables."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Only the two claw machines use this atlas. Brass and blue pincer arms track the capsule on cables."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 470,
+        "y": 380,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/chair/1-lower.png",
+        "sha256": "240840a5d14d36119d3c8f5d7f6c1e74f39b7207d06c45e2af4fba19814565cc"
+      },
+      "draws": [
+        {
+          "asset": "assets/chair/orbs.png",
+          "crop": [
+            149,
+            100,
+            37,
+            37
+          ],
+          "dest": [
+            37,
+            37
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/orbs.png",
+          "crop": [
+            99,
+            101,
+            41,
+            29
+          ],
+          "dest": [
+            41,
+            29
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 602,
+        "y": 530,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/chair/1.5-lower.png",
+        "sha256": "8c5e2b67d29d80114b382ede2abaf32417b5cfbd996b2a5822de8948adb4ccc2"
+      },
+      "draws": [
+        {
+          "asset": "assets/chair/orbs.png",
+          "crop": [
+            149,
+            100,
+            37,
+            37
+          ],
+          "dest": [
+            37,
+            37
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/orbs.png",
+          "crop": [
+            99,
+            101,
+            41,
+            29
+          ],
+          "dest": [
+            41,
+            29
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 820,
+        "y": 604,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/chair/2-lower.png",
+        "sha256": "2d43d7d1ae8f1265e4697b8a860ca197516eff5d87b0da8e55183196551335cf"
+      },
+      "draws": [
+        {
+          "asset": "assets/chair/orbs.png",
+          "crop": [
+            149,
+            100,
+            37,
+            37
+          ],
+          "dest": [
+            37,
+            37
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/orbs.png",
+          "crop": [
+            99,
+            101,
+            41,
+            29
+          ],
+          "dest": [
+            41,
+            29
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

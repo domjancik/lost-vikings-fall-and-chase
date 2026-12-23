@@ -57,13 +57,17 @@ try{
  const item=()=>key('item'),act=()=>key('primary'),alt=()=>key('secondary');
  assert.deepEqual((await state()).h.map(h=>h.form),[-1,-1,-1]);
  if(round===14){
-  await walk(1,766);await walk(2,754);await shot('boarding');
+  await walk(1,793);await walk(2,754);await shot('matched');await walk(2,718);await shot('boarding');
   await walk(0,308);await act();await wait(960);await shot('hook');
   await act();await wait(960);await alt();await until(s=>s.m.hook===1);await shot('sluice');await until(s=>s.m.surface===780);await shot('crank');
-  await select(1);await hold('right',s=>s.h[1].x>=1650);await shot('spillway');
+  await select(1);await act();
+  const trip=hold('right',s=>s.m.ferry===1650);
+  await until(s=>s.m.ferry>925);
+  for(let n=0;n<4;n++){await shot('drive'+n);await wait(100)}
+  await trip;await shot('spillway');
   await walk(2,1792);await item();await until(s=>s.m.drain>.48);await shot('drain');
-  await until(s=>s.m.gate===1);await select(1);await hold('left',s=>s.h[1].x<=760);
-  await walk(0,762);await shot('return');await select(1);await hold('right',s=>s.h[1].x>1660);
+  await until(s=>s.m.gate===1);await select(1);await hold('left',s=>s.m.ferry===760);
+  await walk(0,718);await shot('return');await select(1);await hold('right',s=>s.m.ferry===1650);await alt();
  }else if(round===15){
   await walk(2,1248);await shot('dock');await walk(1,230);
   for(const x of [320,442,320,442,564,686,884]){

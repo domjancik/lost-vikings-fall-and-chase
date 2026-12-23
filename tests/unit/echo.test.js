@@ -20,16 +20,16 @@ for(const id of [14,15,16])test('Echo chapter '+id+' from arrival to exit',()=>{
  select(2);tick({item:true});assert.ok(o.inventory[0]);
  walk(2,310);assert.equal(o.form,2);
  if(id===14){
-  walk(1,764);walk(2,756);assert.equal(o.support,'ferry');
+  walk(1,764);walk(2,718);assert.equal(o.support,'ferry');
   walk(0,314);tick({jump:true});tick({},100);tick({jump:true});tick({},100);
   tick({action:true});until(()=>m.surface===780);
   tick({action:true});tick({},170);assert.ok(m.surface>860);
   assert.equal(o.support,'ferry');assert.equal(o.y+44,m.surface);
   tick({action:true});until(()=>m.surface===780);
-  select(1);until(()=>b.x===1650,{right:true});walk(2,1798);
+  select(1);tick({sword:true});until(()=>m.ferry===1650,{right:true});walk(2,1798);
   tick({item:true});until(()=>m.gate===1);
-  select(1);until(()=>b.x===760,{left:true});walk(0,758);
-  select(1);until(()=>b.x>1660,{right:true});
+  select(1);until(()=>m.ferry===760,{left:true});walk(0,718);
+  select(1);until(()=>m.ferry===1650,{right:true});tick({action:true});
  }else if(id===15){
   // The worker cannot jump to the terraces or reach the far receiver alone.
   walk(2,320);tick({jump:true});tick({},95);assert.equal(o.y,1112);

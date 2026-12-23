@@ -37,7 +37,7 @@ function variant(c,s,h,x,y){
  const m=s.machine,i=s.level.echo;
  if(h.id===0)traveller(c,{...h,cast:m.hook},i,x,y,h.tool||i===0&&(h.hook||h.hauling)||i===1&&(!h.ground||h.land>0)||i===2&&(h.charge||m.charged)&&Math.abs(h.vx)<4);
  else if(h.id===1&&i===0){
-  c.save();c.translate(x,y);c.scale(h.face,1);prop(c,0,0,0);c.restore();
+  traveller(c,h,3,x,y,h.roll);
  }else if(h.id===1&&i===1){
   transformed(c,{...h,id:0},x,y);
  }else{
@@ -69,7 +69,7 @@ function support(c,x,y,end){
  drawTerrain(c,{campaign:'story',round:6},x-22,y,44,end-y);
 }
 function tide(c,s,camera,view){
- const m=s.machine,t=s.time,[link,sub]=s.heroes,Y=q(m.surface);
+ const m=s.machine,t=s.time,[link]=s.heroes,Y=q(m.surface);
  const mat={campaign:'story',round:5};
  const scroll=(x,w,v,span)=>q(x*(1-Math.max(0,span-v)/Math.max(1,w-v)));
  const fx=scroll(camera.x,width,view.width,1672),fy=scroll(camera.y,height,view.height,940);
@@ -176,13 +176,23 @@ function tide(c,s,camera,view){
   c.fillStyle=i%3?'#75deff80':'#dafbffab';c.fillRect(x,Y+q(370*(1-u)),4,4);
  }
  const raft=ferryDeck(s);
- if(raft){
-  const x=raft.x+80;
-  drawTerrain(c,mat,raft.x,Y,raft.w,raft.h);
-  if(!m.landed)for(const dx of [-58,58]){cable(c,x+dx,Y+18,x+Math.sign(dx)*22,Y+44)}
-  glow(c,x,Y+42,90,'#fbb84580');
- }
- if(m.moored)prop(c,1,sub.x,Y+136);
+ const axle=raft.x+110;
+ drawTerrain(c,mat,raft.x,Y,raft.w,raft.h);
+ for(const dx of [-58,58])cable(c,raft.x+80+dx,Y+14,axle,Y+42);
+ glow(c,axle,Y+36,72,'#ffba5250');
+ // The painted drum has a sidewall. Its face is centred on atlas (74,76),
+ // not the centre of its cell. Only the spokes turn, behind a fixed boss.
+ c.save();c.translate(axle,Y+38);
+ const wheel=()=>c.drawImage(kit,54,57,35,38,-40,-38,70,76);
+ c.save();c.beginPath();c.rect(-40,-38,70,76);c.arc(0,0,21,0,Math.PI*2);c.clip('evenodd');
+ wheel();c.restore();
+ c.save();c.beginPath();c.arc(0,0,22,0,Math.PI*2);c.clip();
+ c.rotate(-q((m.ferry-760)*.6)/24);wheel();c.restore();
+ c.beginPath();c.arc(0,0,8,0,Math.PI*2);c.clip();wheel();c.restore();
+ // Raised brass treads travel with the drum under the runner's feet.
+ cable(c,axle-42,Y+4,axle+42,Y+4);
+ c.fillStyle='#ffdb75';
+ for(let n=0;n<7;n++)c.fillRect(axle-42+12*n+q((12-(m.ferry-760)%12)%12),Y,4,8);
  if(m.gate)glow(c,2070,330,160,'#ffb332ad');
  for(const item of s.items)prop(c,13,item.x,item.y+44);
  field(c,t,borders);

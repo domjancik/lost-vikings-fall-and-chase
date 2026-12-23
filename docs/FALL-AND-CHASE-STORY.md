@@ -31,7 +31,7 @@ The creator is trying to recreate the games he loved. Each world should be beaut
 | --- | --- | --- | --- | --- |
 | 11. The Clockwork Orchard | Dizzy | Samurai | Lemming | Dig out the clay, ride the mill, ring the bell and cut the knot. The orchard resembles somewhere the four once knew. |
 | 12. The Pattern Nursery | Field-dependent | Field-dependent | Field-dependent | Keep the existing shared fields and Build/Block lesson. The perfect copies include one cup with the crooked handle. The trio now suspect who is inside. |
-| 13. The Drowned Kingdom | Link | Submarine pilot | Lemming | Hook up to the winch and hold it. Sail the Digger to the spillway, then return on the high tide for the winch operator. |
+| 13. The Drowned Kingdom | Link | Sonic | Lemming | Hook up to the winch and hold it. Roll on the ferry drum to carry the Digger to the spillway, then return on the high tide for the winch operator. |
 | 14. The Hanging Gardens | Prince of Persia | Dizzy | Lemming | Hang on the brake while Dizzy weighs down one swinging garden. Ride the other into the wind and sail to the counterweight of the palace door. |
 | 15. The Iron Cathedral | Mega Man | Samurai | Lemming | Cut the suspension rope, charge and fire at the lowered furnace, then bash through the softened seam. |
 | 16. The Unfinished Kingdom | Returning forms | Returning forms | Lemming and returning forms | Overlapping fields interrupt familiar routes. Carry a creation between worlds and practise routing a spark back to a body before risking a friend. |

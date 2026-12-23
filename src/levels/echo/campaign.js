@@ -8,7 +8,7 @@ import {orchardRows,deck} from '../orchard/campaign.js';
 const floor={x:0,y:deck,w:1672};
 export const echoLevels=[
  ['THE DROWNED KINGDOM','The tide keeps the old city breathing.',
- 'Board the sub at the quay. Hook up both rings and haul the left sluice with Alt. Ferry the Lemming to the clay spillway, dig with Item, then sail back for Link.'],
+ 'Board the paddle ferry. Roll as Sonic and steer left or right. Brake to step off. Hook up both rings and haul the left sluice with Alt. Ferry the Lemming to the clay spillway, dig with Item, then sail back for Link.'],
  ['THE HANGING GARDENS','One garden still blooms for the fourth chair.',
  'Board the low garden with the Lemming. Tumble up the terraces onto the opposite planter. Leap for the brake ring as the Prince. Use the umbrella at the top and glide right with the petals. Drop the ring to rewind.'],
  ['THE IRON CATHEDRAL','The fire is fed with yesterday’s masterpieces.',
@@ -19,12 +19,12 @@ export const echoLevels=[
  floors:[floor],ladders:[],exit:{x:1554,y:deck,w:164},
  platforms:[],...(i===0?kingdom:i===1?gardenLevel:{})
 }));
-export const echoNames=[['LINK','DIVER','LEMMING'],['PRINCE','DIZZY','LEMMING'],['MEGA MAN','SAMURAI','LEMMING']];
+export const echoNames=[['LINK','SONIC','LEMMING'],['PRINCE','DIZZY','LEMMING'],['MEGA MAN','SAMURAI','LEMMING']];
 export const echoForms=echoes.map(labels);
 export function setupEcho(s){
  s.level=echoLevels[s.round-14];s.enemies=[];s.turret=false;
  const i=s.level.echo;
- s.machine={surface:low,hook:0,drain:0,gate:0,
+ s.machine={...(i===0?{ferry:760}:{}),surface:low,hook:0,drain:0,gate:0,
   latch:false,roll:0,basket:0,flower:false,charged:false,heat:0,cut:0,pulse:0};
  for(const h of s.heroes)Object.assign(h,{x:34+46*h.id,y:i===0?low-44:i===1?base-44:750,form:-1,ground:true,tool:0});
  for(const item of [['jobDig'],['jobFloat'],['jobBash']][i])giveItem(s.heroes[2],item);

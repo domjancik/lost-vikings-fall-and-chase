@@ -2,10 +2,10 @@ import {prepareMotion} from '../../core/movement.js';
 export const roster={
  dizzy:['TUMBLE','DROP',570,0],samurai:['JUMP','SLASH',460,1],lemming:['JUMP','BLOCK',398,2],
  link:['HOOK','HAUL',0,0],sonic:['ROLL','BRAKE',0,0],prince:['LEAP','DROP',570,0],
- gunner:['JUMP','BUSTER',570,0],diver:['MOOR','RELEASE',0,1]
+ gunner:['JUMP','BUSTER',570,0]
 };
 export const orchard=['dizzy','samurai','lemming'],nursery=['sonic','lemming','link','samurai'];
-export const echoes=[['link','diver','lemming'],['prince','dizzy','lemming'],['gunner','samurai','lemming']];
+export const echoes=[['link','sonic','lemming'],['prince','dizzy','lemming'],['gunner','samurai','lemming']];
 export const labels=row=>row.map(k=>roster[k].slice(0,2));
 export function advanceHook(h,x,y,dt){
  const k=h.hook;k.t=Math.min(1,k.t+dt*1.42);

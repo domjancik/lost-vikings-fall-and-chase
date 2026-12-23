@@ -5,7 +5,7 @@ import {prepareTravellers,orchard,echoes,nursery,labels} from '../../src/levels/
 import {integrateMotion} from '../../src/core/movement.js';
 import {orbGlow,sewerGlobeIntro} from '../../src/levels/sewer/globe.js';
 
-for(const role of ['dizzy','samurai','lemming','link'])test(role+' has the same controls and motion for every host and room',()=>{
+for(const role of ['dizzy','samurai','lemming','link','sonic'])test(role+' has the same controls and motion for every host and room',()=>{
  const traces=[];
  for(const row of [orchard,nursery,...echoes])if(row.includes(role))for(let id=0;id<3;id++){
   const s=createState(14,'cycle');s.active=id;
@@ -15,7 +15,7 @@ for(const role of ['dizzy','samurai','lemming','link'])test(role+' has the same 
   for(let n=0;n<160;n++){
    prepareTravellers(s,{jump:n===0&&id!==1,sword:n===0&&id===1,right:n<47,action:n===36||n===145},1/120,row);
    integrateMotion(s,[{x:0,w:2000,y:500}],[],1/120);
-   trace.push([h.x,h.y,h.vy,h.slash,h.block,h.hook?.t,h.shield]);
+   trace.push([h.x,h.y,h.vy,h.slash,h.block,h.hook?.t,h.shield,h.roll,h.spin]);
   }
   traces.push(trace);
  }
@@ -37,15 +37,39 @@ test('first lamp is still in the shell when control returns, final glow fades co
  assert.ok(fade>10);assert.equal(last,0);
 });
 test('low water cannot reach the clay, missed riders can reboard and a missed dig costs nothing',()=>{
- const s=createState(14,'cycle'),[link,sub,h]=s.heroes;
+ const s=createState(14,'cycle'),[link,runner,h]=s.heroes;
  const run=(k,n)=>{while(n--)step(s,k,1/120)};
- s.active=2;run({right:true},660);run({item:true},1);
- assert.equal(h.inventory[0],'jobDig');assert.ok(h.x<=680);
- s.active=1;run({right:true},512);run({},32);
- s.active=2;run({right:true},74);assert.equal(h.support,'ferry');
- s.active=1;run({right:true},720);
- assert.equal(sub.x,1650);assert.equal(h.support,'ferry');
+ s.active=2;run({right:true},480);run({item:true},1);
+ assert.equal(h.inventory[0],'jobDig');assert.equal(h.support,'ferry');assert.equal(s.machine.ferry,760);
+ s.active=1;run({right:true},366);run({},32);
+ assert.equal(runner.support,'ferry');assert.equal(s.machine.ferry,760);
+ s.active=1;run({sword:true},1);run({right:true},720);
+ assert.equal(s.machine.ferry,1650);assert.equal(h.support,'ferry');
  s.active=2;run({jump:true,right:true},1);run({right:true},100);
  run({item:true},1);assert.equal(h.inventory[0],'jobDig');
  assert.equal(s.machine.surface,1140);assert.ok(!link.hauling);
+});
+
+test('Kingdom • brake mid-channel, reverse, recover a fall and leave the ferry behind',()=>{
+ const s=createState(14,'cycle'),[,driver,rider]=s.heroes,m=s.machine;
+ const run=(k,n)=>{while(n--)step(s,k,1/120)};
+ s.active=2;run({right:true},478);run({},30);
+ s.active=1;run({right:true},366);run({},30);
+ const offset=rider.x-m.ferry;
+ assert.equal(driver.support,'ferry');
+ run({sword:true},1);run({right:true},160);
+ const stop=m.ferry;
+ assert.ok(stop>960&&stop<1400);
+ run({action:true},1);run({},40);
+ assert.equal(m.ferry,stop);
+ assert.ok(!driver.roll);
+ assert.ok(Math.abs(rider.x-m.ferry-offset)<.01);
+ run({sword:true},1);run({left:true},70);
+ assert.ok(m.ferry<stop);
+ run({action:true},1);run({left:true},80);
+ assert.notEqual(driver.support,'ferry');
+ run({},400);
+ assert.equal(m.ferry,760);
+ assert.equal(rider.support,'ferry');
+ assert.ok(driver.x<=680);
 });

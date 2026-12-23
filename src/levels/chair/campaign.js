@@ -7,6 +7,9 @@ import {segmentHit} from '../../core/projectile-collision.js';
 import {revealMechanism} from '../../core/mechanism.js';
 
 export const summit=-420;
+export const homeAt=24,endAt=46;
+export const serveAt=39.85,servedAt=serveAt+.8,takeAt=41.65,toastAt=takeAt+.45;
+const coda=[[19,'wake',2500],[22.2,'lens',2500],[24,'portal',2500],[25.8,'hallCreak',2380],[28,'embers',2310],[32.5,'farSong',2770],[servedAt,'hallCups',2420],[41,'homeSong',2420]];
 export const seat=1500,brake=1180,ground=1300,dockY=ground-80;
 export const chamber=2220,selector=1740,line=648,gap=[1900,2060],bypassTime=8;
 export const feedStart=1590,span=selector-feedStart;
@@ -184,15 +187,20 @@ export function stepRoom(s,input,dt){
  const m=s.machine,h=s.heroes[s.active];
  s.time+=dt;m.age+=dt;
  if(m.phase==='dawn'){
+  const places=m.age<19?[2620,2680,2560]:m.age<26?[2650,2720,2580]:[2660,2738,2578];
   m.deck=ground+(summit-ground)*ease(m.age/6);
   for(const a of s.heroes){
    a.prevX=a.x;a.prevY=a.y;a.animTime+=dt;
-   const dx=[2620,2680,2560][a.id]-a.x;
+   const dx=places[a.id]-a.x;
    const step=Math.sign(dx)*Math.min(Math.abs(dx),dt*95);
-   a.x+=step;a.y=m.deck-44;a.walk=(a.walk||0)+Math.abs(step)/9;a.vx=step/dt||0;a.face=step<0||a.id===2&&m.age>8.65?-1:1;
+   a.x+=step;a.y=m.deck-44;a.walk=(a.walk||0)+Math.abs(step)/9;a.vx=step/dt||0;
+   const glance=m.age-[.22,.58,0][a.id];
+   const watch=glance>30&&glance<36.6||glance>43;
+   a.face=step?Math.sign(step):watch?1:m.age>24||a.id===2&&m.age>8.65?-1:1;
    a.shieldUp=false;a.bow=a.swing=a.bash=0;
   }
-  if(m.age>20)s.won=true;
+  for(const [at,name,x] of coda)if(m.age>=at&&m.age-dt<at)cue(s,name,x);
+  if(m.age>endAt)s.won=true;
   return;
  }
  if(m.phase==='rest'&&near(h,m.friend)&&!m.greeting)m.greeting=s.time;

@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chairRun} from '../routes/chair.js';
 import {createState,step} from '../../src/core/engine.js';
-import {summit,junction,dockY,fallTime,fallenFeed,ground,line,replacementLength,span} from '../../src/levels/chair/campaign.js';
+import {serveAt,servedAt,takeAt,toastAt,endAt,summit,junction,dockY,fallTime,fallenFeed,ground,line,replacementLength,span} from '../../src/levels/chair/campaign.js';
 const route=chairRun();
 function hold(s,id,input={},frames=1){
  s.active=id;
@@ -25,6 +25,23 @@ function at(name,skip=-1){
   hold(s,id,id===skip&&s.machine.phase!=='welcome'?{}:input);
  return s;
 }
+test('Homecoming leaves time for the answer, the pour and the toast before restart',()=>{
+ const s=at('after'),m=s.machine,cues=[];
+ let previous=m.sound;
+ while(!s.won&&m.age<endAt+1){
+  hold(s,0,{jump:true,up:true,interact:true});
+  if(m.sound!==previous){
+   cues.push([m.sound.name,m.age]);previous=m.sound;
+  }
+  assert.equal(m.phase,'dawn');
+  assert.ok(s.heroes.every(h=>h.y===summit-44));
+ }
+ assert.deepEqual(cues.map(([name])=>name),['wake','lens','portal','hallCreak','embers','farSong','hallCups','homeSong']);
+ const clink=cues.find(([name])=>name==='hallCups')[1];
+ assert.ok(39.5<serveAt&&serveAt<servedAt&&Math.abs(clink-servedAt)<.01);
+ assert.ok(clink<takeAt&&takeAt<toastAt&&toastAt+3<m.age);
+ assert.ok(s.won&&m.age>=endAt);
+});
 test('Fourth Chair seats the chamber and brings all four to dawn',()=>{
  for(const hz of [30,60,120]){
   const {state:s}=chairRun(hz);

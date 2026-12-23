@@ -4,6 +4,10 @@ const noise=(frequency,end,duration,volume=.16,delay=0)=>tone(frequency,end,dura
 const metal=(f=720)=>[noise(2800,500,.045,.13),tone(f,f*.97,.34,.1,'sine'),tone(f*2.71,f*2.68,.2,.04,'sine')];
 const chime=(f=440)=>[tone(f,f,.18,.13,'sine'),tone(f*1.25,f*1.25,.2,.1,'sine',.09),tone(f*1.5,f*1.5,.32,.1,'sine',.18)];
 export const effects={
+ wake:[noise(490,240,1.6,.035),tone(196,196,2,.038,'sine')],
+ embers:[noise(630,320,3,.023),noise(1200,650,.13,.05,.8),noise(950,510,.12,.05,2.3)],
+ farSong:[392,330,294].map((f,i)=>tone(f,f,1.6,.046,'sine',i*.74)),
+ homeSong:[196,294,330,392,494,588].flatMap((f,i)=>[tone(f,f,2.6,.048,'sine',i*.47),tone(f*2,f*2,.54,.017,'triangle',i*.47)]),
  hallDoor:[noise(650,160,.6,.07),tone(130,75,.5,.05,'triangle')],
  hallCups:[noise(1800,600,.05,.05),tone(650,330,.08,.05,'triangle'),tone(480,220,.12,.03,'triangle',.1)],
  hallRope:[noise(2800,500,.12,.09),noise(800,250,.24,.04,.05)],

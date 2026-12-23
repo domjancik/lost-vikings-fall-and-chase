@@ -1,3 +1,4 @@
+import {passage,homeWords,homeReady} from './home.js';
 import {glaze} from './glass.js';
 import {horizon,farWorld,changedWorld,passingGlass,lensReady} from './dawn.js';
 import {sentries,forgeTime} from './volley.js';
@@ -5,7 +6,7 @@ import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
 import {cool,glassWell,station,fieldBackdrop,fuseArt,fuseText,bus,contact,stamp,fittings,workshopReady,ladder,mid,brick,floor,fitting,glow,dot} from '../nightshift/render.js';
-import {contour,pressX,inlet,junction,blade,atSwitch,atInlet,brake,seat,ease,near,chamber,selector,gap,line,socket,wireReach,fallTime,fallenFeed,replacementLength,feedStart,span,ground} from './campaign.js';
+import {homeAt,takeAt,toastAt,contour,pressX,inlet,junction,blade,atSwitch,atInlet,brake,seat,ease,near,chamber,selector,gap,line,socket,wireReach,fallTime,fallenFeed,replacementLength,feedStart,span,ground} from './campaign.js';
 
 const [sky,kit,actor,orb]=['dawn','machine','crew','orbs'].map(n=>loadImage('assets/chair/'+n+'.png'));
 const parts=[[19,5,90,117],[138,5,110,118],[271,0,99,121],[394,12,109,106],[23,133,82,116],[130,148,124,94],[266,136,108,108],[385,169,125,53],[26,261,77,117],[130,262,124,114],[260,292,120,51],[390,256,116,119]];
@@ -187,7 +188,7 @@ function apparatus(c,s){
   person(c,m.phase==='welcome'?((t%7)>5?1:0):m.phase==='free'||!working&&m.hits?1:2,seat,foot-10);
  }else{
   const ending=m.phase==='dawn';
-  const frame=ending?(m.age>13?9:8):m.phase==='rest'?1:m.stride||m.phase==='free'?4+Math.floor(m.walk/10)%4:3;
+  const frame=ending?(m.age>=19?3:m.age>18.6?8:m.age>13?9:8):m.phase==='rest'?1:m.stride||m.phase==='free'?4+Math.floor(m.walk/10)%4:3;
   person(c,frame,m.friend,m.deck);
  }
  c.save();
@@ -296,13 +297,26 @@ function words(c,s,cam,v,text){
   else if(h.x>2250)say('“We’ll take the lift together.”',2640,1120);
  }
  if(m.phase==='dawn'){
+  homeWords(s,say);
   if(a>6.7&&a<9.4)say('“That arch… I can still fix it.”',m.friend,m.deck-146);
   if(a>=9.4&&a<12.5)say('“I’ve got this watch. Sleep.”',s.heroes[2].x,m.deck-148);
  }
 }
 export function drawChair(c,s,cam,v,text=()=>{}){
- if(!lensReady()||![sky,kit,actor,orb,cool].every(imageReady)||!workshopReady()||!connectionsReady())return {ready:false};
+ if(!homeReady()||!lensReady()||![sky,kit,actor,orb,cool].every(imageReady)||!workshopReady()||!connectionsReady())return {ready:false};
  c.save();c.imageSmoothingEnabled=false;
+ if(s.machine.phase==='dawn'&&s.machine.age>=21){
+  if(s.machine.age<homeAt+1.8){planes(c,s,cam,v);room(c,s)}
+  passage(c,s,cam,v,sky);
+  const {age,friend,deck}=s.machine;
+  if(age>homeAt+.18)small(c,4,friend+10,deck);
+  c.save();c.translate(friend,deck);
+  if(age>=homeAt&&age<takeAt)c.scale(-1,1);
+  person(c,age<homeAt?2:age<26?3:age<takeAt?8:age<toastAt?2:0,0,age>=26?-18:0);
+  c.restore();
+  words(c,s,cam,v,text);
+  c.restore();return {ready:true};
+ }
  planes(c,s,cam,v);
  if(s.machine.hits&&!s.machine.broken)fieldBackdrop(c,s,contour,inlet);
  room(c,s);powerCircuit(c,s);apparatus(c,s);patrol(c,s);

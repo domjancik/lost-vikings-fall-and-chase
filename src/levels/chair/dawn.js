@@ -10,7 +10,9 @@ const wrap=(n,w)=>((n%w)+w)%w;
 export function dawnView(s,view){
  if(s.level.mechanic!=='chair'||s.machine.phase!=='dawn')return view;
  const k=ease(s.machine.age/5);
- const h=q(view.height+(Math.min(1024,Math.max(660,750*view.height/view.width))-view.height)*k);
+ const wide=q(view.height+(Math.min(1024,Math.max(660,750*view.height/view.width))-view.height)*k);
+ const close=ease((s.machine.age-18)/7);
+ const h=q(wide+(Math.max(430,Math.min(940,700*view.height/view.width))-wide)*close);
  return {...view,width:q(h*view.width/view.height),height:h};
 }
 export function horizon(cam,view){
@@ -39,7 +41,7 @@ function citadel(c,sky,x,y,progress=1){
   c.drawImage(sky,left,end-height,right-left,height,q(x+(left-480)*2),q(y+(end-height-397)*2),2*(right-left),2*height);
  }
 }
-function hamlet(c,sky,x,y,f){
+export function hamlet(c,sky,x,y,f){
  // Rebuild the longhouse from the waterfront on a drifting outcrop.
  const base=Math.min(1,f*2);
  for(let j=0;j<26;j++){

@@ -77,6 +77,8 @@ export function chairRun(hz=120){
  until(0,{right:true},()=>erik.x>=2700||m.phase==='dawn');
  until(0,{},()=>m.phase==='dawn');hold(0,{},2.5);mark('ascent');
  hold(0,{},1.5);mark('passing');hold(0,{},3);mark('world');hold(0,{},3);mark('answer');hold(0,{},4);mark('sleep');hold(0,{},4);mark('after');
- hold(0,{},3.5);mark('finish');
+ for(const [duration,name] of [[2,'wake'],[3,'trace'],[1.6,'crossing'],[3.4,'home'],[4,'hill'],[3,'light'],[3,'usual'],[2,'four'],[1.25,'served'],[1.75,'tomorrow'],[2.5,'last'],[1.5,'finish']]){
+  hold(0,{},duration);mark(name);
+ }
  return {state,commands,milestones};
 }

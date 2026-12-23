@@ -5,6 +5,7 @@
   ],
   "modules": [
     { "source": "src/render/spark-optics.js", "output": "spark-optics.js" },
+    { "source": "src/levels/chair/home.js", "output": "chair-home.js" },
     { "source": "src/levels/chair/glass.js", "output": "chair-glass.js" },
     { "source": "src/levels/chair/dawn.js", "output": "chair-dawn.js" },
     { "source": "src/levels/chair/volley.js", "output": "chair-volley.js" },

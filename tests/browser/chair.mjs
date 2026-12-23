@@ -7,7 +7,8 @@ import {traceArtwork} from './art-trace.mjs';
 import {chairRun} from '../routes/chair.js';
 const {chromium}=createRequire(process.env.PLAYWRIGHT_PACKAGE||'C:/Users/magne/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json')('playwright');
 const zoom=Number(process.argv[2]||1),phone=zoom===1.5;
-const endingOnly=process.argv[3]==='dawn';
+const live=process.argv[3]==='live';
+const endingOnly=live||process.argv[3]==='dawn';
 const dir='output/chair/'+zoom+'/';
 fs.mkdirSync(dir,{recursive:true});
 const server=await createDevServer({built:true});
@@ -74,12 +75,20 @@ try{
  for(const probe of probes)assert.ok(probe.shifted>0&&!probe.leaked,JSON.stringify(probe));
  let n=0,result;
  for(const {name,frame} of milestones){
-  if(endingOnly&&!['ascent','passing','world','answer','sleep','after','finish'].includes(name))continue;
+  if(endingOnly&&!['ascent','passing','world','answer','sleep','after','wake','trace','crossing','home','hill','light','usual','four','served','tomorrow','last','finish'].includes(name))continue;
+  if(live&&skyline.length===4&&name!=='finish')continue;
   if(name==='finish'){
    await p.evaluate(()=>window.liveEnding=true);
-   await p.locator('#win').waitFor({state:'visible',timeout:10000});
+   await p.locator('#win').waitFor({state:'visible',timeout:live?60000:10000});
+   if(live){
+    const {played,state}=await p.evaluate(()=>JSON.parse(document.querySelector('#game').dataset.audio));
+    console.log(state,played.slice(-20));
+    assert.equal(played.slice(played.lastIndexOf('wake')).filter(cue=>cue==='portal').length,1);
+    for(const cue of ['wake','lens','portal','hallCreak','embers','farSong','hallCups','homeSong'])assert.ok(played.includes(cue),cue);
+   }
    assert.equal(await p.locator('#game').getAttribute('data-won'),'true');
-   assert.match(await p.locator('#win p').innerText(),/Orbs kept working/i);
+   assert.equal(await p.locator('#win h2').innerText().then(t=>t.toLowerCase()),'four cups.');
+   assert.match(await p.locator('#win p').innerText(),/first new light/i);
    break;
   }
   if(name==='world')await p.keyboard.down('ArrowUp');

@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/observatory/1-rock.png",
-        "sha256": "2bb29625d483fa5f1de70f5fd4ec9fe139099887abf5b729dc5f41e803939d41"
+        "sha256": "af2824ff09aff3c590c603f0a117c992f41bac67ca287ad2f23cc4f8ae961818"
       },
       "draws": [
         {
@@ -127,7 +127,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/observatory/2-rock.png",
-        "sha256": "fcd0606b29f0cf69afcfe76d2fcb05065ca27c5dbde26d70ffa0761da76e97f3"
+        "sha256": "1727b5ea55149523b7747649d1709b7cba5c76f52ee16036fbca5936b89f2ff2"
       },
       "draws": [
         {
@@ -214,7 +214,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/observatory/1.5-rock.png",
-        "sha256": "889bdadeba89f6c85c943f53453b7f920ff9bec1577a80a2c417149575ad5cb2"
+        "sha256": "88a9d39abe2d6f10df0acbc7712c863f4b641d434567e02ee7b3dfe69c3ec3ae"
       },
       "draws": [
         {

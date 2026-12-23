@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/observatory/1-launch.png",
-        "sha256": "de2cece6820b009edaa96dc822ff79aa017a042d0934144e7d92fed2d2aab6de"
+        "sha256": "1af40f719209e9544f69bc1d8a369cebe2717a925100d27dc0724d0ece4fc587"
       },
       "draws": [
         {
@@ -71,7 +71,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/observatory/2-launch.png",
-        "sha256": "48360e46c913add9e85e3aff601da804b6e885f23155c6525501817d87ff96b9"
+        "sha256": "23a8ce06bc0a48d10ce39b5846fab2dc997161d247143736986715cec574dfd9"
       },
       "draws": [
         {
@@ -102,7 +102,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/observatory/1.5-launch.png",
-        "sha256": "01e9d76824d378fc69697c22c4fb0a9eaaa3f033b58ed3c7ef580c6aa1304b34"
+        "sha256": "e990931614acb5d0ca1621cf272e4ab3357659b265ed4682440f1872aec9c72a"
       },
       "draws": [
         {

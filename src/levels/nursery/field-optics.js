@@ -1,6 +1,11 @@
 import {fields,span} from './campaign.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 
+// Sample offset in native pixels for a four-pixel strip of a transformation edge.
+export function fieldShift(position,time){
+ return q(Math.sin(Math.floor(position/8)*17+Math.floor(time*10))*5);
+}
+
 // Static world-space contours. The field, its lens and each sprite wipe use
 // the same scanlines, including the shallow curves at the top and bottom.
 export const contours=fields.map(([,cy],i)=>{

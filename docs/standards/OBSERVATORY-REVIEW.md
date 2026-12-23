@@ -39,3 +39,7 @@ Ship Action fires. Hold Alt (D) for thrust. Release to coast and turn against th
 Draw the transformed endpoints on the native raster with integer line steps. The browser test checks for binary channels under rotation and fractional camera offset and four isolated one-pixel saucer edges. The independent scene review accepted the bolt, sight, rock and saucer in the three viewports. A second pass cleared the HUD after rendering at the displayed portrait size.
 
 The target deck cutoff applies only to barrel shots. Free shots travel from the nose and regain gravity outside a field. Baleog can descend and re-grab a ladder in rock form. Ship rotation persists across landing and re-entry, so the keyboard clear includes a deliberate half turn before the final launch. Sixteen room tests passed.
+
+## Unframed field edges
+
+The shared Orchard displacement now samples live strips across all four edges of the black field. Staggered scanlines break the silhouette and the highlights. An earlier equal-width pass read like a zipper and was discarded. Collision and crossing positions remain fixed. Independent scene review accepted start, bolt, lens and rock at three zooms. A locked-camera browser test checks that black coverage changes on all four sides between two frames and remains steady inside. Full command replays passed on all three views.

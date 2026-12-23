@@ -3,7 +3,7 @@ import {drawItemSprite} from '../../render/inventory-render.js?v=alehall135';
 import {fields,region} from './campaign.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
-import {crossContour} from '../nursery/field-optics.js';
+import {crossContour,fieldShift} from '../nursery/field-optics.js';
 import {drawConnection} from '../../render/connection-render.js';
 const station=loadImage('assets/observatory/station.png');
 const kit=loadImage('assets/observatory/hardware.png'),ladder=loadImage('assets/platform56/ladder.png');
@@ -85,28 +85,53 @@ function panes(c,s,camera,view){
  if(!visible.length)return;
  if(!buffer)buffer=document.createElement('canvas');
  if(buffer.width!==c.canvas.width||buffer.height!==c.canvas.height){buffer.width=c.canvas.width;buffer.height=c.canvas.height}
- buffer.getContext('2d').drawImage(c.canvas,0,0);
  for(const [u,y,w,h] of visible){
   const x=q(u);
-  for(const pad of [16,8]){
-   c.save();c.beginPath();c.rect(x-pad,y-pad,w+pad*2,h+pad*2);c.clip();
-   const k=pad===16?1.012:1.042;
-   const cx=x+w/2,cy=y+h/2;
-   c.drawImage(buffer,q(cx+(-m.e/m.a-cx)*k),q(cy+(-m.f/m.d-cy)*k),q(buffer.width/m.a*k),q(buffer.height/m.d*k));c.restore();
-  }
   rect(c,'#000',x,y,w,h);
   for(let i=0;i<h*w/3400;i++)rect(c,i%5?'#666':'#eee',x+6+i*163%(w-12),y+6+i*113%(h-12),2,2);
-  // Only intermittent chromatic tears mark the boundary.
-  for(let j=0;j<h/60;j++){
-   const top=y+(j*73+q(s.time*62))%(h-10),dx=Math.sin(Math.floor(s.time*15)+j*7);
-   for(const edge of [x,x+w]){
-    rect(c,'#ff5894',edge-6*dx,top,6,4);rect(c,'#71faff',edge+10*dx,top+4,10,2);
-   }
+ }
+ // Capture both sides, including the void. Pull strips of sky into the
+ // field and push black strips out, before drawing machinery or actors.
+ const g=buffer.getContext('2d');
+ g.globalCompositeOperation='copy';g.drawImage(c.canvas,0,0);
+ const left=-m.e/m.a,top=-m.f/m.d;
+ function tear(edge,start,length,horizontal,phase){
+  const near=horizontal?top:left,along=horizontal?left:top;
+  const extent=horizontal?view.height:view.width;
+  if(edge<near-16||edge>near+extent+16)return;
+  const end=Math.min(length,along+(horizontal?view.width:view.height));
+  // Stagger short scanline bursts. Long horizontal slices and thin vertical
+  // cuts keep the same screen-space grain where a field turns a corner.
+  const frame=Math.floor(s.time*10);
+  for(let i=0,run=0;i<end;i+=run){
+   let seed=Math.imul(phase+13*i+127*frame,0x45d9f3b);
+   seed=Math.imul(seed^(seed>>>16),0x45d9f3b);
+   seed=(seed^(seed>>>16))>>>0;
+   run=horizontal?10+2*(seed%19):2+2*(seed%4);
+   if(start+i+run<along)continue;
+   const d=fieldShift((seed>>>8)%1024,s.time);
+   if(!d)continue;
+   const span=Math.min(run,length-i),p=start+i;
+   const x=horizontal?p:edge-14,y=horizontal?edge-14:p;
+   const w=horizontal?span:28,h=horizontal?28:span;
+   const u=Math.round((x-left)/2),v=Math.round((y-top)/2);
+   c.drawImage(buffer,u+(horizontal?0:d),v+(horizontal?d:0),w/2,h/2,x,y,w,h);
+   // Broken highlights follow the displaced silhouette, never a fixed rim.
+   if(Math.abs(d)<4||(seed>>>24)>108)continue;
+   const lip=edge-2*d;
+   const stripe=(offset,width,color)=>horizontal
+    ?rect(c,color,p,lip+offset,span,width):rect(c,color,lip+offset,p,width,span);
+   stripe(-2,6,'#ffc5648c');
+   stripe(0,2,'#ffffca');
+   if(d===4)stripe(6,4,'#a0fdfa');
   }
-  for(let j=0;j<w/112;j++)for(const edge of [y,y+h]){
-   const v=x+(j*67+q(s.time*42))%(w-18);
-   rect(c,j%2?'#96ffff':'#f977bc',v,edge+(j%3-1)*4,18,2);
-  }
+ }
+ for(const [u,y,w,h] of visible){
+  const x=q(u);
+  tear(x,y,h,false,y);
+  tear(x+w,y,h,false,y+56);
+  tear(y,x,w,true,y+104);
+  tear(y+h,x,w,true,y+160);
  }
 }
 // A small optical finder on each control shows the same simulated shot.

@@ -1,6 +1,6 @@
 import {loadImage} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
-import {crossContour} from '../nursery/field-optics.js';
+import {crossContour,fieldShift} from '../nursery/field-optics.js';
 import {drawTerrain,terrainReady} from '../../render/terrain-render.js';
 import {orchardLayers,deck,axle,ladder,orchardRows,scoop,streamX} from './campaign.js';
 const [valley,aqueduct,masonry,garden,wheel,poses,parts]=['valley','aqueduct','masonry','garden','native-wheel','native-poses','native-parts'].map(n=>loadImage('assets/orchard/'+n+'.png'));
@@ -72,7 +72,7 @@ export function field(c,t,rows=orchardRows){
   if(y<top||y>=top+height*2)continue;
   for(const x of [l,r]){
    if(x<left-28||x>left+width*2+28)continue;
-   const k=Math.floor(y/8)*17+Math.floor(t*10),d=q(Math.sin(k)*5);
+   const d=fieldShift(y,t);
    const u=Math.round((x-left)/2),v=Math.round((y-top)/2);
    c.drawImage(sample,u-7+d,v,14,1,x-14,y,28,2);
    c.fillStyle='#ffc5648c';c.fillRect(x-6,y,12,2);

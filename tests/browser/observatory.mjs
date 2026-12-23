@@ -45,6 +45,35 @@ try{
   return counts;
  });
  assert.ok(pixels.every(n=>n>0));
+ // Compare black coverage, so colored sparks alone cannot pass for a
+ // moving edge. Render the entry well twice with a locked native camera.
+ const changes=await p.evaluate(async()=>{
+  const {drawObservatory}=await import('/observatory-render.js');
+  const {setup,fields}=await import('/observatory-campaign.js');
+  const state={heroes:[0,1,2].map(id=>({id})),active:0};setup(state);
+  const [x,y,w,h]=fields(state.machine)[0],camera={x:x-20,y:y-20};
+  const view={width:w+40,height:h+40},c=document.createElement('canvas');
+  c.width=view.width/2;c.height=view.height/2;
+  const g=c.getContext('2d',{willReadFrequently:true});
+  g.setTransform(.5,0,0,.5,-camera.x/2,-camera.y/2);
+  function sample(time){
+   state.time=time;
+   if(!drawObservatory(g,state,camera,view).ready)throw Error('Missing Observatory layers');
+   return new Uint32Array(g.getImageData(0,0,c.width,c.height).data.buffer);
+  }
+  const a=sample(0),b=sample(.11);
+  const count=[0,0,0,0,0];
+  for(let i=0;i<a.length;i++){
+   if((a[i]===0xff000000)===(b[i]===0xff000000))continue;
+   const u=i%c.width,v=Math.floor(i/c.width);
+   if(v<18||v>=c.height-18)count[v<18?0:1]++;
+   else if(u<18||u>=c.width-18)count[u<18?2:3]++;
+   else count[4]++;
+  }
+  return count;
+ });
+ assert.ok(changes.slice(0,4).every(n=>n>40),JSON.stringify(changes));
+ assert.equal(changes[4],0);
  let n=0,result;
  for(const {name,frame} of milestones){
   result=await p.evaluate(batch=>window.playFrames(batch),commands.slice(n,frame));n=frame;

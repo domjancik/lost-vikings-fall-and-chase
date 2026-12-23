@@ -7,7 +7,7 @@ export function createSoundEvents(){let previous=null,state=null,lastStep=[0,0,0
  if(state!==s){state=s;previous=current;lastStep=[s.time,s.time,s.time];lastFuse=lastMachine=lastAmbient=s.time;return [];}
  const events=[],add=(name,x=s.heroes[s.active].x,id=s.active)=>events.push({name,x,id}),p=previous;
  if(s.level.mechanic==='observatory'){
-  if(g.sound&&g.sound!==p.g.sound)add(g.sound.name==='break'?'bash':'arrow',g.sound.x);
+  if(g.sound&&g.sound!==p.g.sound)add(g.sound.name==='break'?'bash':g.sound.name==='join'?'reflect':'arrow',g.sound.x);
   if(g.seat&&!p.g.seat||g.released&&!p.g.released)add('chain');
   if(g.struck&&!p.g.struck)add('portal');
   for(const h of heroes)if(h.form!==p.heroes[h.id].form)add('reflect',h.x,h.id);

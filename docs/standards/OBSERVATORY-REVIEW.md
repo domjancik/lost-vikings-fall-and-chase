@@ -51,3 +51,7 @@ Independent review accepted all six fields and the lens and bolt views at three 
 ## Visible contact surfaces
 
 Gantry spans and end shoes use the same dimensions for rendering and collision. The shot and ship share the shutter opening. Independent review accepted sight, lens, start and launch across all three zooms. At 2× the whole rail cannot be seen at once. The distant right stop partly overlaps the HUD from the aiming position. Tests include reversal at both stops, overhead clearance after leaving a field, open sky beyond the gate and a partially retracted hatch.
+
+## Split, recovery and mechanism feedback
+
+The shot splits the rock along a shared edge. The ladder holds the left half while the other travels with the impact. A return through the field can coast into the matching half. No food or automatic recovery on falling. The small form can climb back from below. A regression repeats the full split and join twice. The standard weapon inputs work in Viking form. Live views show the retracting roof and exit without taking control. The repeated browser route checks the return, the other keyboard route leaves by the lower path. The loaded plunger uses the first full-width tread row for contact.

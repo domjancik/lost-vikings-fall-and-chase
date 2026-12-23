@@ -1,5 +1,4 @@
 import {scenery} from './scenery.js';
-import {drawItemSprite} from '../../render/inventory-render.js?v=alehall135';
 import {fields,region,gantry,track} from './campaign.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
@@ -44,6 +43,9 @@ function line(c,points,color='#fff'){
  }
  c.restore();
 }
+const seam=[[-6,-38],[4,-16],[-6,4],[6,18],[0,38]];
+const leftHalf=[...seam,[-30,24],[-36,0],[-28,-28],seam[0]];
+const rightHalf=[...seam,[28,28],[26,12],[40,-4],[26,-28],[12,-24],seam[0]];
 function vector(c,h,x,y){
  c.save();c.translate(q(x),q(y));
  if(h.id===0){
@@ -51,8 +53,18 @@ function vector(c,h,x,y){
   line(c,[[0,-26],[18,18],[0,10],[-18,18],[0,-26]]);
   if(h.thrust)line(c,[[-8,16],[0,26+Math.floor(h.animTime*30)%3*6],[8,16]]);
  }else if(h.id===1){
-  c.rotate(h.animTime*.42);
-  if(h.small)c.scale(.42,.42);
+  if(h.small){
+   const gap=Math.min(1,Math.abs(h.x-1650)/50);
+   c.translate(-12*gap,0);c.scale(1-.42*gap,1-.42*gap);
+   line(c,rightHalf);line(c,[[-6,4],[26,12]]);
+   c.restore();return;
+  }
+  if(h.y!==904)c.rotate(h.animTime*.42);
+  if(h.joinedAt!=null){
+   const phase=Math.min(1,(h.animTime-h.joinedAt)/.24);
+   const pulse=1+.12*Math.sin(phase*Math.PI);
+   c.scale(pulse,pulse);
+  }
   line(c,[[-36,0],[-28,-28],[-6,-38],[12,-24],[26,-28],[40,-4],[26,12],[28,28],[0,38],[-30,24],[-36,0]]);
   line(c,[[-28,-28],[-4,-8],[12,-24]]);line(c,[[-4,-8],[4,14],[28,28]]);
  }else{
@@ -174,7 +186,37 @@ function projection(c,m,cx,y){
  const u=X(1650),v=Y(926);
  line(c,[[u-9,v],[u,v-8],[u+9,v],[u,v+8],[u-9,v]]);
 }
+let inset;
 export function drawObservatory(c,s,cam,view){
+ const result=drawRoom(c,s,cam,view);
+ const event=s.machine.reveal;
+ if(!result.ready||!event)return result;
+ const gate=event.kind==='gate',age=s.time-event.start;
+ const duration=gate?2.2:1.8;
+ if(age>=duration)return result;
+ // Show the live mechanism from contact through the last part of its travel.
+ // Keep the active hero and normal controls in the main view.
+ const focus=gate?{x:2470,y:1312}:{x:1226,y:232};
+ const width=gate?286:288,height=gate?244:148;
+ if(focus.x>=cam.x&&focus.x+width<=cam.x+view.width&&
+    focus.y>=cam.y&&focus.y+height<=cam.y+view.height)return result;
+ if(!inset)inset=document.createElement('canvas');
+ if(inset.width!==width/2||inset.height!==height/2){
+  inset.width=width/2;inset.height=height/2;
+ }
+ const g=inset.getContext('2d');
+ g.setTransform(.5,0,0,.5,-focus.x/2,-focus.y/2);
+ drawRoom(g,s,focus,{width,height});
+ const left=q(cam.x+14),top=q(cam.y+Math.min(view.height-height-12,Math.max(78,view.height*.23)));
+ c.save();
+ c.globalAlpha=Math.min(1,age/.1,(duration-age)/.25);
+ rect(c,'#1e1520',left-6,top-6,width+12,height+12);
+ rect(c,'#d49b50',left-2,top-2,width+4,height+4);
+ c.drawImage(inset,left,top,width,height);
+ c.restore();
+ return result;
+}
+function drawRoom(c,s,cam,view){
  const ready=scenery(c,s,cam,view)&&imageReady(station)&&imageReady(kit)&&imageReady(ladder);
  if(!ready)return {ready:false};
  const m=s.machine;
@@ -225,7 +267,10 @@ export function drawObservatory(c,s,cam,view){
  // The release ring hangs into the crawlway and winds into the housing.
  c.drawImage(station,78,190,40,27,1784,q(890-50*m.hatch),80,54);
  c.drawImage(station,19,105,158,85,1666,722,316,170);
- if(!m.fed)drawItemSprite(c,4,1970,948,32,32);
+ if(m.fragment){
+  c.save();c.translate(q(m.fragment.x),q(m.fragment.y+22));
+  line(c,leftHalf);line(c,[[-28,-28],[-6,4]]);c.restore();
+ }
  const top=1340-12*m.seat;
  for(const d of [-50,50])rect(c,'#c3874c',m.lens+d-6,top+30,12,1388-top-30);
  part(c,0,m.lens,top);

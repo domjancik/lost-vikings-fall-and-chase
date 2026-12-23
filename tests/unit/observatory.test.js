@@ -257,3 +257,59 @@ test('Saucer tips meet each rail shoe and can immediately reverse',()=>{
   assert.notEqual(o.x,x);
  }
 });
+
+test('Baleog swings and fires in Viking form, with ordinary recovery and travelling arrows',()=>{
+ const r=observatoryRun(),b=r.state.heroes[1];
+ r.tick(1,{sword:true});
+ assert.equal(b.swing,.24);
+ r.tick(1,{action:true});
+ assert.equal(r.state.shots.length,0);
+ r.hold(1,{},.32);
+ assert.equal(b.swing,0);
+ r.tick(1,{action:true});
+ const arrow=r.state.shots[0];
+ assert.equal(arrow.kind,'arrow');
+ assert.equal(b.bow,.28);
+ r.hold(0,{},.3);
+ assert.ok(arrow.x>b.x+150);
+ assert.equal(b.bow,0);
+});
+
+test('Impact carries the fragment across the field without input but the ring still needs the player',()=>{
+ const r=observatoryRun(),b=r.state.heroes[1],m=r.state.machine;
+ r.stageRock();r.liftLens();r.sight();
+ r.tick(0,{jump:true});
+ r.until(0,{},()=>b.small);
+ const speed=b.vx;
+ assert.ok(speed>0);
+ r.hold(0,{},.3);
+ assert.ok(b.x>1680);
+ assert.equal(b.vx,speed);
+ r.hold(0,{},1);
+ assert.ok(b.x>=1740&&b.x<1820);
+ assert.equal(b.vx,0);
+ assert.equal(m.hatch,0);
+ r.until(1,{right:true},()=>m.released);
+ assert.equal(m.reveal.kind,'hatch');
+ const start=m.reveal.start;
+ r.hold(1,{right:true},.2);
+ assert.equal(m.reveal.start,start);
+ assert.ok(m.hatch>0&&m.hatch<1);
+});
+
+test('Returning under inertia rejoins both halves and the same shot can split them again',()=>{
+ const r=observatoryRun(),b=r.state.heroes[1],m=r.state.machine;
+ r.stageRock();r.liftLens();r.sight();
+ for(let i=0;i<2;i++){
+  r.tick(0,{jump:true});
+  r.until(0,{},()=>b.small,2);
+  assert.equal(m.fragment.x,1650);
+  r.right(1,1970);
+  assert.ok(b.small);
+  r.until(1,{left:true},()=>b.form===1);
+  r.until(1,{},()=>!b.small,2);
+  assert.equal(b.x,1650);
+  assert.equal(m.fragment,null);
+  assert.equal(b.vx,0);
+ }
+});

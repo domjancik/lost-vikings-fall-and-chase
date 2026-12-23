@@ -26,7 +26,8 @@ export function setup(s){
  s.machine.preview=aim(s.machine);
  for(const h of s.heroes)Object.assign(h,{x:160-54*h.id,y:1496,ground:true,form:-1,angle:0});
 }
-export const floors=s=>[{x:1312,w:56,y:156+14*(s?.machine.gate||0),support:'bell'},...level.floors,...level.platforms];
+// The tread reaches full width two native rows below its crop origin.
+export const floors=s=>[{x:1312,w:56,y:160+14*(s?.machine.gate||0),support:'bell'},...level.floors,...level.platforms];
 export function fields(m){
  return [
   [238,1180,290,324],[238,664,290,316],[238,338,290,174],
@@ -71,7 +72,9 @@ function shots(s,dt){
   if(p.bored&&p.x<640){p.y=360;p.vy=0}
   if(p.bored)m.lastFlight={x:p.x,y:p.y,until:s.time+.85};
   if(p.bored&&b.form===1&&!b.small&&Math.hypot(p.x-b.x,p.y-b.y-22)<46){
-   burst(m,b.x,b.y+22);b.small=true;cue(s,'break',p.x,p.y);return false;
+   m.fragment={x:b.x,y:b.y};
+   burst(m,b.x,b.y+22);b.small=true;b.vx=p.vx*.16;b.drifting=true;
+   cue(s,'break',p.x,p.y);return false;
   }
   // Only the barrel's sighting path terminates at the target deck.
   const wall=p.x>=540&&p.x<=638&&p.y<=1300;
@@ -90,13 +93,30 @@ export function stepRoom(s,input,dt){
  s.time+=dt;
  const old=s.heroes.map(h=>({vx:h.vx,vy:h.vy,x:h.x,y:h.y}));
  prepareMotion(s,a.form<0||a.small?input:{},dt);
+ b.swing=Math.max(0,(b.swing||0)-dt);
+ b.weaponDelay=Math.max(0,(b.weaponDelay||0)-dt);
+ if(a===b&&b.form<0&&!b.weaponDelay){
+  if(input.sword){b.swing=.24;b.weaponDelay=.3}
+  else if(input.action){
+   b.bow=.28;b.weaponDelay=.35;
+   s.shots.push({kind:'arrow',x:b.x+b.face*25,y:b.y+(b.small?22:0),v:b.face*580});
+  }
+ }
+ s.shots=s.shots.filter(p=>{
+  p.prevX=p.x;p.x+=p.v*dt;
+  if(p.x<=0||p.x>=level.worldWidth)return false;
+  if(p.x>=540&&p.x<=638&&p.y<1300)return false;
+  if(p.x>=2468&&p.x<=2580&&p.y<1550-240*m.gate)return false;
+  return !(p.x>=1760&&p.x<=1888&&p.y>=690&&p.y<916);
+ });
  const dir=Number(!!input.right)-Number(!!input.left);
  const climbs=[];
  for(const h of s.heroes){
   const keys=h===a?input:{},v=old[h.id];
   const ladder=level.ladders.find(l=>Math.abs(l.x-h.x)<34&&h.y+44>=l.top-3&&h.y+44<=l.bottom+1);
   // A rock resting on the ladder can always reverse back onto its rungs.
-  if(ladder&&(keys.up||keys.down)&&!h.formLocked&&(h.form<0||h.form===1)&&!h.small)h.climbing=true;
+  if(ladder&&(keys.up||keys.down)&&!h.formLocked&&(h.form<0||h.form===1)&&
+     (!h.small||ladder.x===1650&&h.y>904))h.climbing=true;
   if(!ladder||keys.left||keys.right||keys.jump||keys.sword)h.climbing=false;
   if(h.climbing){
    const y=clamp(h.y+(keys.up?-1:keys.down?1:0)*dt*220,ladder.top-44,1496);
@@ -116,6 +136,14 @@ export function stepRoom(s,input,dt){
     m.shots.push({x:h.x+dx*26,y:h.y+22+dy*26,vx:dx*900,vy:dy*900});
     s.cooldown=.24;cue(s,'arrow',h.x,h.y);
    }
+  }else if(h.drifting){
+   // Keep the shot's impulse through zero gravity, even with Erik selected.
+   // Steering blends into the drift. Only the deck outside slows the fragment.
+   const steer=h===a?dir:0;
+   h.vx=approach(v.vx,steer*175,dt*(steer?480:h.form===1?0:600));
+   h.moveX=(h.vx+v.vx)*dt*.5;
+   if(h.form===1)h.vy=-1250*dt;
+   else if(!h.vx||steer)h.drifting=false;
   }else if(h.form===1&&!h.small){
    h.vx=v.vx;h.moveX=v.vx*dt;h.vy=v.vy-1250*dt;
   }else if(h.form===2){
@@ -156,13 +184,27 @@ export function stepRoom(s,input,dt){
   const next=h.climbing?-1:region(m,h.x,h.y+22)>=0?h.id:-1;
   if(next!==h.form){
    if(h.form===0){h.coast=true;h.steering=h.thrust=false}
+   if(h.small&&zone===4&&next===1){
+    h.drifting=true;
+    h.vx=clamp(h.vx,-110,110);
+   }
    h.form=next;h.changed=s.time;
   }
  }
  if(b.small&&b.y>=904&&b.y<906&&b.x>=1740)b.form=-1;
- if(b.small&&b.x>1820&&b.x<1860&&b.y===904)m.released=true;
- if(b.small&&(b.y>1100||b.x>=1950&&b.y===904)){b.small=false;m.fed=true;burst(m,b.x,b.y+25)}
- if(s.heroes.some(h=>h.support==='bell'))m.struck=true;
+ if(!m.released&&b.small&&b.x>1820&&b.x<1860&&b.y===904){
+  m.released=true;m.reveal={kind:'hatch',start:s.time};
+ }
+ const half=m.fragment;
+ if(half&&b.form===1&&Math.abs(b.y-half.y)<2&&
+    (b.x-half.x)*(old[1].x-half.x)<=0&&b.vx<=0){
+  b.x=half.x;b.y=half.y;b.vx=b.vy=0;
+  b.small=b.drifting=false;m.fragment=null;b.joinedAt=b.animTime;
+  cue(s,'join',b.x,b.y);
+ }
+ if(!m.struck&&s.heroes.some(h=>h.support==='bell')){
+  m.struck=true;m.reveal={kind:'gate',start:s.time};
+ }
  m.hatch=approach(m.hatch,m.released?1:0,dt*1.1);
  const previousGate=m.gate;
  m.gate=approach(m.gate,m.struck?1:0,dt*.7);

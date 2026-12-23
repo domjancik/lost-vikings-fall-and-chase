@@ -186,34 +186,6 @@
         {
           "asset": "assets/chair/crew.png",
           "crop": [
-            69,
-            69,
-            21,
-            23
-          ],
-          "dest": [
-            21,
-            23
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/crew.png",
-          "crop": [
-            98,
-            69,
-            28,
-            18
-          ],
-          "dest": [
-            28,
-            18
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/crew.png",
-          "crop": [
             5,
             69,
             22,
@@ -253,7 +225,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/chair/1.5-rest.png",
-        "sha256": "efb383f3a5ad02dc4c870039073e96df650e7cc81bf54ef6727fbef0877ebe6d"
+        "sha256": "f02620f062686f9cd19f368778839e7d153fa90a124b731d59964f3e5572ad8d"
       },
       "draws": [
         {
@@ -393,34 +365,6 @@
           "dest": [
             19,
             29
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/crew.png",
-          "crop": [
-            69,
-            69,
-            21,
-            23
-          ],
-          "dest": [
-            21,
-            23
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/crew.png",
-          "crop": [
-            98,
-            69,
-            28,
-            18
-          ],
-          "dest": [
-            28,
-            18
           ],
           "smoothing": false
         },
@@ -606,34 +550,6 @@
           "dest": [
             19,
             29
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/crew.png",
-          "crop": [
-            69,
-            69,
-            21,
-            23
-          ],
-          "dest": [
-            21,
-            23
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/crew.png",
-          "crop": [
-            98,
-            69,
-            28,
-            18
-          ],
-          "dest": [
-            28,
-            18
           ],
           "smoothing": false
         },

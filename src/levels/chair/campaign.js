@@ -6,6 +6,7 @@ import {integrateMotion,finishClimb} from '../../core/movement.js';
 import {segmentHit} from '../../core/projectile-collision.js';
 import {revealMechanism} from '../../core/mechanism.js';
 
+export const summit=-420;
 export const seat=1500,brake=1180,ground=1300,dockY=ground-80;
 export const chamber=2220,selector=1740,line=648,gap=[1900,2060],bypassTime=8;
 export const feedStart=1590,span=selector-feedStart;
@@ -176,22 +177,22 @@ function walkHome(s,dt){
  const step=Math.max(0,Math.min(118*dt,(aboard?2500:last-42)-m.friend,2500-m.friend));
  m.walk+=step;m.friend+=step;m.stride=step>0;
  if(m.friend===2500&&aboard){
-  phase(m,'dawn');m.reveal=null;s.shots=[];cue(s,'lift',2650);
+  s.level={...level,worldTop:-1800,worldWidth:3900};phase(m,'dawn');m.reveal=null;s.shots=[];cue(s,'lift',2650);
  }
 }
 export function stepRoom(s,input,dt){
  const m=s.machine,h=s.heroes[s.active];
  s.time+=dt;m.age+=dt;
  if(m.phase==='dawn'){
-  m.deck=ground-760*ease(m.age/5);
+  m.deck=ground+(summit-ground)*ease(m.age/6);
   for(const a of s.heroes){
    a.prevX=a.x;a.prevY=a.y;a.animTime+=dt;
    const dx=[2620,2680,2560][a.id]-a.x;
    const step=Math.sign(dx)*Math.min(Math.abs(dx),dt*95);
-   a.x+=step;a.y=m.deck-44;a.walk=(a.walk||0)+Math.abs(step)/9;a.vx=step/dt||0;a.face=step<0?-1:1;
+   a.x+=step;a.y=m.deck-44;a.walk=(a.walk||0)+Math.abs(step)/9;a.vx=step/dt||0;a.face=step<0||a.id===2&&m.age>8.65?-1:1;
    a.shieldUp=false;a.bow=a.swing=a.bash=0;
   }
-  if(m.age>16)s.won=true;
+  if(m.age>20)s.won=true;
   return;
  }
  if(m.phase==='rest'&&near(h,m.friend)&&!m.greeting)m.greeting=s.time;

@@ -66,23 +66,29 @@ function arm(c,side,reach){
  c.restore();
 }
 
-export function drawCreationGlass(c,shell,time,cup){
+export function drawCreationGlass(c,shell,time,cup,x=1000,y=738,flying=false){
  // Never sample the operator, HUD, claw tips or front reflection.
- lens(c,918,656);
- c.save();c.translate(1000,738);c.scale(2,2);
+ lens(c,x-diameter,y-diameter);
+ c.save();c.translate(x,y);c.scale(2,2);
  const frame=Math.floor(time*12)%48;
+ const release=flying?Math.max(0,Math.min(1,(frame-21)/5)):0;
  const reach=Math.min(1,Math.floor(Math.min(frame,48-frame)/2)/6);
  const size=Math.max(0,Math.min(1,(frame-9)/13,(44-frame)/6));
  if(size){
-  const h=Math.ceil(size*15);
-  c.save();c.beginPath();c.rect(-12,23-h,24,h);c.clip();cup(c);c.restore();
+  const h=Math.ceil(size*(flying?18:15));
+  c.save();c.beginPath();c.rect(-12,(flying?24:23)-h,24,h);c.clip();cup(c);c.restore();
  }
- arm(c,-1,reach);arm(c,1,reach);
+ arm(c,-1,reach);arm(c,1,reach*(1-release));
  if(frame>=9&&frame<24){
   c.fillStyle='#fff5ca';
   for(let i=-1;i<=1;i++)c.fillRect(i*(frame%5+3),20-Math.round(size*15)-Math.abs(i)*2,2,2);
  }
- c.drawImage(shell,-48,-43);
+ if(flying){
+  // Discard the plinth, retaining the curved lower edge of the glass.
+  c.drawImage(shell,0,0,96,82,-48,-43,96,82);
+  c.drawImage(shell,32,82,32,2,-16,39,32,2);
+ }
+ else c.drawImage(shell,-48,-43);
  const glint=frame<5?2:1;
  c.fillStyle='#fff9de';c.fillRect(-20,-32,glint,glint);
  c.fillStyle='#d5e8eb';c.fillRect(26,21,1,1);

@@ -7,6 +7,7 @@ import {traceArtwork} from './art-trace.mjs';
 import {chairRun} from '../routes/chair.js';
 const {chromium}=createRequire(process.env.PLAYWRIGHT_PACKAGE||'C:/Users/magne/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json')('playwright');
 const zoom=Number(process.argv[2]||1),phone=zoom===1.5;
+const endingOnly=process.argv[3]==='dawn';
 const dir='output/chair/'+zoom+'/';
 fs.mkdirSync(dir,{recursive:true});
 const server=await createDevServer({built:true});
@@ -16,6 +17,8 @@ const p=await browser.newPage(phone?{viewport:{width:844,height:390},isMobile:tr
 const errors=[];p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)});
 try{
  const {commands,milestones}=chairRun();
+ const skyline=[];
+
  await p.addInitScript(z=>localStorage.setItem('last-call-zoom',String(z)),zoom);
  await traceArtwork(p,'/assets/chair/');
  await p.route('**/game.js*',route=>route.fulfill({contentType:'text/javascript',body:fs.readFileSync('dist/game.js','utf8').replace('step(s,consumeGameControls(),SIM_STEP);',"if(s.round!==20||window.liveEnding)step(s,consumeGameControls(),SIM_STEP);")+ `
@@ -38,15 +41,40 @@ try{
    }
    for(const k in input)if(!pressed.has(k)){dispatch(k,true);pressed.add(k)}
    step(s,consumeGameControls(),1/120);
-   if(s.machine.hits&&['hoist','free'].includes(s.machine.phase)&&++frames%10===0)draw();
+   if(!${endingOnly}&&s.machine.hits&&['hoist','free'].includes(s.machine.phase)&&++frames%10===0)draw();
   }
   return [s.time,s.won,s.machine.phase,s.active];
  };`}));
  await reviewNavigate(p,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
  await p.locator('#start-picker .level-card[data-round="20"]').click({timeout:8000});
  await p.waitForFunction(()=>document.querySelector('#game').dataset.transition==='idle'&&JSON.parse(document.querySelector('#game').dataset.cycleArt||'{}').ready,null,{timeout:8000});
+ // Check real displacement with a synthetic stripe and an identical unmarked control.
+ const probes=await p.evaluate(async()=>{
+  const {glaze}=await import('/chair-glass.js');
+  return [5,10,11,16,41].map(r=>{
+   const stripe=65+Math.round(r*.38);
+   function render(mark){
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=130;
+    const c=canvas.getContext('2d');c.fillRect(0,0,130,130);
+    if(mark){c.fillStyle='lime';c.fillRect(stripe,0,1,130)}
+    c.scale(.5,.5);glaze(c,130,130,r,0);
+    return c.getImageData(0,0,130,130).data;
+   }
+   const a=render(true),b=render(false);
+   let shifted=0,leaked=0;
+   for(let i=0;i<a.length;i+=4){
+    const x=i/4%130,y=Math.floor(i/520);
+    if(x===stripe||a[i+1]===b[i+1])continue;
+    if(Math.hypot(x-64.5,y-64.5)>r+.5)leaked++;
+    else shifted++;
+   }
+   return {r,shifted,leaked};
+  });
+ });
+ for(const probe of probes)assert.ok(probe.shifted>0&&!probe.leaked,JSON.stringify(probe));
  let n=0,result;
  for(const {name,frame} of milestones){
+  if(endingOnly&&!['ascent','passing','world','answer','sleep','after','finish'].includes(name))continue;
   if(name==='finish'){
    await p.evaluate(()=>window.liveEnding=true);
    await p.locator('#win').waitFor({state:'visible',timeout:10000});
@@ -54,15 +82,26 @@ try{
    assert.match(await p.locator('#win p').innerText(),/Orbs kept working/i);
    break;
   }
+  if(name==='world')await p.keyboard.down('ArrowUp');
+  if(name==='answer'){await p.keyboard.up('ArrowUp');await p.keyboard.down('ArrowDown')}
+  if(name==='sleep')await p.keyboard.up('ArrowDown');
   result=await p.evaluate(batch=>window.playFrames(batch),commands.slice(n,frame));n=frame;
   await p.waitForTimeout(690);assert.deepEqual(errors,[]);
+  if(['world','answer','sleep','after'].includes(name)){
+   const camera=await p.evaluate(()=>JSON.parse(document.querySelector('#game').dataset.camera));
+   const {x,y,width,height,look}=camera;
+   assert.equal(look,0);
+   assert.ok(x<2460&&x+width>2870&&y< -770&&y+height> -390,JSON.stringify(camera));
+   skyline.push(camera);
+  }
   await p.screenshot({path:dir+name+'.png'});console.log(name);
  }
+ assert.equal(skyline.length,4);
  assert.equal(result[2],'dawn');assert.deepEqual(errors,[]);
  const draws=await p.evaluate(()=>window.readArtDraws());
  assert.ok(draws.length>=20);
  assert.deepEqual(draws.filter(d=>d.smoothing||d.dest.some((v,i)=>v!==d.crop[i+2])),[]);
- fs.writeFileSync(dir+'draws.json',JSON.stringify(draws));
+ fs.writeFileSync(dir+(endingOnly?'dawn-draws.json':'draws.json'),JSON.stringify(draws));
  if(phone)await p.locator('#next-round').tap();else await p.keyboard.press('Enter');
  await p.waitForFunction(()=>document.querySelector('#game').dataset.round==='11',null,{timeout:6000});
  assert.deepEqual(errors,[]);

@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chairRun} from '../routes/chair.js';
 import {createState,step} from '../../src/core/engine.js';
-import {junction,dockY,fallTime,fallenFeed,ground,line,replacementLength,span} from '../../src/levels/chair/campaign.js';
+import {summit,junction,dockY,fallTime,fallenFeed,ground,line,replacementLength,span} from '../../src/levels/chair/campaign.js';
 const route=chairRun();
 function hold(s,id,input={},frames=1){
  s.active=id;
@@ -29,8 +29,8 @@ test('Fourth Chair seats the chamber and brings all four to dawn',()=>{
  for(const hz of [30,60,120]){
   const {state:s}=chairRun(hz);
   assert.ok(s.won);
-  assert.equal(s.machine.deck,540);
-  assert.ok(s.heroes.every(h=>h.y===496&&h.prevY===496&&h.prevX===h.x&&h.support==='quay'));
+  assert.equal(s.machine.deck,summit);
+  assert.ok(s.heroes.every(h=>h.y===summit-44&&h.prevY===summit-44&&h.prevX===h.x&&h.support==='quay'));
   assert.equal(s.machine.friend,2500);
  }
 });

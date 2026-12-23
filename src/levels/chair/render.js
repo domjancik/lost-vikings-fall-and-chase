@@ -1,3 +1,5 @@
+import {glaze} from './glass.js';
+import {horizon,farWorld,changedWorld,passingGlass,lensReady} from './dawn.js';
 import {sentries,forgeTime} from './volley.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
@@ -23,30 +25,11 @@ function planes(c,s,cam,view){
    c.drawImage(image,0,0,1920,2*image.naturalHeight);c.restore();
   }
  }
- const sx=q(cx-960+(2420-cx)*.16-dawn*((cx-2200)*.83-166));
- const sy=q(cy-630+(740-cy)*.16-dawn*124);
+ const skyEnd=horizon(cam,view);
+ const sx=q((cx-960+(2420-cx)*.16)*(1-dawn)+skyEnd.x*dawn);
+ const sy=q((cy-630+(740-cy)*.16)*(1-dawn)+skyEnd.y*dawn);
  layer(sky,sx,sy);
- // A small maker rebuilds the missing spans of the actual far viaduct.
- if(dawn){
-  const start=sx+1478,y=sy+770;
-  const length=q(146*ease((m.age-4)/9));
-  c.save();c.globalAlpha=dawn;
-  if(length){
-   c.save();c.beginPath();c.rect(start-length,y-4,length,66);c.clip();
-   for(let i=1;i<=4;i++)c.drawImage(sky,751,383,22,32,start-i*44,y-4,44,64);
-   c.restore();
-  }
-  const tip=start-length;
-  person(c,10,tip,y-6+Math.sin(t*4)*4);
-  if(m.age>4&&m.age<13){
-   glow(c,tip,y,30,'#fff847');
-   for(let j=0;j<8;j++){
-    const p=(t*2+j/8)%1;
-    dot(c,tip+(j-4)*6*p,y-28*p+58*p*p,2,'#fffbac');
-   }
-  }
-  c.restore();
- }
+ if(dawn)farWorld(c,sky,sx,sy,cam,view,m.age);
  c.fillStyle='rgba(10,16,44,'+(.69*(1-dawn))+')';c.fillRect(cam.x,cam.y,view.width,view.height);
  layer(mid,cx-960+(1580-cx)*.38,846+(cy-1080)*.48);
  if(dawn<1){
@@ -57,16 +40,7 @@ function planes(c,s,cam,view){
   }
   c.restore();
  }
- if(dawn>0){
-  c.save();c.globalAlpha=dawn;
-  for(let i=0;i<13;i++){
-   const x=1480+(i*283+t*(12+i%4*9))%2040,y=128+i*127%288+14*Math.sin(t+i*5);
-   if(i%3===0)put(c,orb,i%2?[99,101,41,29]:[149,100,37,37],x,y);
-   else person(c,i%2?10:11,x,y);
-   glow(c,x,y-18,38,'#ffc66861');
-  }
-  c.restore();
- }
+ if(dawn)changedWorld(c,sky,cam,view,m.age);
 }
 function post(c,x,top,y){
  c.save();c.beginPath();c.rect(x-80,top,160,y-top);c.clip();
@@ -98,7 +72,7 @@ function room(c,s){
  }
  // The quay lifts all four into the open, leaving the rain below.
  for(const x of [2420,2920]){
-  rail(c,x,0,m.deck+28);fitting(c,7,x,m.deck+28);
+  rail(c,x,m.phase==='dawn'?-1400:0,m.deck+28);fitting(c,7,x,m.deck+28);
  }
  floor(c,2400,q(m.deck),540);
  for(const x of [2520,2758,2870])part(c,10,x,q(m.deck)+116);
@@ -207,12 +181,13 @@ function apparatus(c,s){
   c.drawImage(kit,55,303,19,length,seat-18,foot,38,length*2);
  }
  small(c,4,seat,foot);
+ glaze(c,seat,glass-112,41,t);
  if(!free||m.phase==='free'&&settle<1){
   const working=m.repair<1&&!free||m.divert&&!free;
   person(c,m.phase==='welcome'?((t%7)>5?1:0):m.phase==='free'||!working&&m.hits?1:2,seat,foot-10);
  }else{
   const ending=m.phase==='dawn';
-  const frame=ending?(m.age>11?9:8):m.phase==='rest'?1:m.stride||m.phase==='free'?4+Math.floor(m.walk/10)%4:3;
+  const frame=ending?(m.age>13?9:8):m.phase==='rest'?1:m.stride||m.phase==='free'?4+Math.floor(m.walk/10)%4:3;
   person(c,frame,m.friend,m.deck);
  }
  c.save();
@@ -246,8 +221,7 @@ function apparatus(c,s){
    const cable=[[seat,elbow],[x,elbow]];
    if(Math.abs(y-34-elbow)>=32)cable.push([x,y-34]);
    drawConnection(c,cable,'cable');
-   put(c,orb,[149,100,37,37],x,y);
-   glow(c,x,y-20,55,'#77cfff90');
+   glaze(c,x,y-42,10,t,()=>put(c,orb,[149,100,37,37],x,y));
   }
  }
 }
@@ -261,7 +235,7 @@ function patrol(c,s){
   if(charge<1){
    const h=q(58*charge);
    c.save();c.beginPath();c.rect(x-42,y+28-h,84,h);c.clip();
-   put(c,orb,[99,101,41,29],x,y+28);c.restore();
+   glaze(c,x,y,11,s.time,()=>put(c,orb,[99,101,41,29],x,y+28));c.restore();
    for(let j=0;j<14;j++){
     const a=j*2.4+charge*4,r=(1-charge)*(34+j%4*9);
     dot(c,x+Math.cos(a)*r,y+Math.sin(a)*r,2,j%2?'#ffcf4a':'#a9eaff');
@@ -269,8 +243,8 @@ function patrol(c,s){
    glow(c,x,y,48+32*charge,'#ff3522');
    dot(c,x,y,4+charge*7,'#fff3a4');
   }else{
-   put(c,orb,[99,101,41,29],x,y+28);
-   glow(c,x,y,42,'#ff52228a');
+   glaze(c,x,y,11,s.time,()=>put(c,orb,[99,101,41,29],x,y+28));
+   glow(c,x,y,34,'#ff92263c');
   }
  }
  // Ember tail points back at the maker. The common projectile draws the tip.
@@ -322,15 +296,17 @@ function words(c,s,cam,v,text){
   else if(h.x>2250)say('“We’ll take the lift together.”',2640,1120);
  }
  if(m.phase==='dawn'){
-  if(a>5&&a<8)say('“That arch. I should go back…”',2570,cam.y+112);
-  if(a>=8&&a<11)say('“Leave it till morning.”',2570,cam.y+112);
+  if(a>6.7&&a<9.4)say('“That arch… I can still fix it.”',m.friend,m.deck-146);
+  if(a>=9.4&&a<12.5)say('“I’ve got this watch. Sleep.”',s.heroes[2].x,m.deck-148);
  }
 }
 export function drawChair(c,s,cam,v,text=()=>{}){
- if(![sky,kit,actor,orb,cool].every(imageReady)||!workshopReady()||!connectionsReady())return {ready:false};
+ if(!lensReady()||![sky,kit,actor,orb,cool].every(imageReady)||!workshopReady()||!connectionsReady())return {ready:false};
  c.save();c.imageSmoothingEnabled=false;
  planes(c,s,cam,v);
  if(s.machine.hits&&!s.machine.broken)fieldBackdrop(c,s,contour,inlet);
- room(c,s);powerCircuit(c,s);apparatus(c,s);patrol(c,s);words(c,s,cam,v,text);
+ room(c,s);powerCircuit(c,s);apparatus(c,s);patrol(c,s);
+ if(s.machine.phase==='dawn')passingGlass(c,cam,v,s.machine.age);
+ words(c,s,cam,v,text);
  c.restore();return {ready:true};
 }

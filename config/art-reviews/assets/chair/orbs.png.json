@@ -13,19 +13,19 @@
     "path": "assets/concepts/chair/maker.txt",
     "sha256": "cf76e23ad904c517c52de2117d0c2e134115188405e6ec17f0172f7c3a859bc1"
   },
-  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. Only the two claw machines use this atlas. Brass and blue pincer arms track the capsule on cables.",
+  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. Patrol and repair mechanisms retain native claw mounts around refractive glass. The welding claw reaches the damaged conductor.",
   "artReviewer": "blind",
   "sourceGate": {
     "verdict": "accepted",
-    "findings": "Raw and native sheets checked separately. Only the two claw machines use this atlas. Brass and blue pincer arms track the capsule on cables."
+    "findings": "Raw and native sheets checked separately. Patrol and repair mechanisms retain native claw mounts around refractive glass. The welding claw reaches the damaged conductor."
   },
   "runtimeGate": {
     "verdict": "accepted",
-    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. Only the two claw machines use this atlas. Brass and blue pincer arms track the capsule on cables."
+    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. Patrol and repair mechanisms retain native claw mounts around refractive glass. The welding claw reaches the damaged conductor."
   },
   "aestheticGate": {
     "verdict": "accepted",
-    "findings": "Only the two claw machines use this atlas. Brass and blue pincer arms track the capsule on cables."
+    "findings": "Patrol and repair mechanisms retain native claw mounts around refractive glass. The welding claw reaches the damaged conductor."
   },
   "views": [
     {
@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/chair/1-lower.png",
-        "sha256": "177e31582bfb4bdcf4aae692fab10ea0441057542be1c104c9fac1c2df83db1f"
+        "sha256": "d77d04d21a424e7b598b0f7fd684a5b698ed694777fed4aa567c6b8d7c439211"
       },
       "draws": [
         {
@@ -85,7 +85,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/chair/1.5-lower.png",
-        "sha256": "1fa9ff8b71e3adf93d7944052171e79d0ef08b93024be1d15456ca90971103b6"
+        "sha256": "efa32cb6061dd587d1edb9f6f4a7097a499b37da5a66d7b9fae8e0f7d0bd7b4d"
       },
       "draws": [
         {
@@ -130,7 +130,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/chair/2-lower.png",
-        "sha256": "0da6f1a40928af2d6ec39ea33aa6bec1c3a86c3e2003071e98fe165ba7a963fd"
+        "sha256": "254fcee536eadebec25f6a62a54bd01f6e82a84013eb08da811606567397a22b"
       },
       "draws": [
         {

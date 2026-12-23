@@ -1,8 +1,9 @@
+import {sentries,forgeTime} from './volley.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
 import {bus,contact,stamp,fittings,workshopReady,ladder,mid,brick,floor,fitting,glow,dot} from '../nightshift/render.js';
-import {brake,seat,ease,near,chamber,selector,gap,line,socket,bypassTime,fallTime,fallenFeed,replacementLength,feedStart,span,ground} from './campaign.js';
+import {brake,seat,ease,near,chamber,selector,gap,line,socket,wireReach,fallTime,fallenFeed,replacementLength,feedStart,span,ground} from './campaign.js';
 
 const [sky,kit,actor,orb]=['dawn','machine','crew','orbs'].map(n=>loadImage('assets/chair/'+n+'.png'));
 const parts=[[19,5,90,117],[138,5,110,118],[271,0,99,121],[394,12,109,106],[23,133,82,116],[130,148,124,94],[266,136,108,108],[385,169,125,53],[26,261,77,117],[130,262,124,114],[260,292,120,51],[390,256,116,119]];
@@ -209,14 +210,13 @@ function apparatus(c,s){
  if(m.phase==='hoist'||m.phase==='rise'||free){
   for(const d of [-1,1]){
    const welding=m.hits&&m.repair<1;
-   const bypass=d===1&&m.divert;
+   const wire=d===1?wireReach(m,t):{socket:0,tip:0};
    const repair=welding?Math.min(ease(((m.releaseTime??t)-m.breakAt)/.45),ease((1-m.repair)*7)):0;
-   const reroute=bypass?ease((bypassTime-m.divert)/.65)
-    :d===1&&m.rewiredAt!=null?1-ease((t-m.rewiredAt)/.48):0;
+   const reroute=wire.socket+wire.tip;
    const reach=free?(m.phase==='free'?1-ease(m.age/.65):0):1;
    const homeX=seat+d*(140+12*Math.sin(t*3)),homeY=glass-76+Math.sin(t*4+d)*30;
-   const place=(home,weld,wire)=>q(home+reach*((weld-home)*repair*(1-reroute)+(wire-home)*reroute));
-   const x=place(homeX,seat+62*d,feedStart+replacementLength(m));
+   const place=(home,weld,tip,source=tip)=>q(home+reach*((weld-home)*repair*(1-reroute)+(tip-home)*wire.tip+(source-home)*wire.socket));
+   const x=place(homeX,seat+62*d,feedStart+replacementLength(m),selector);
    const y=place(homeY,hub+34-76*m.repair,line-4);
    if(!free&&repair>.8&&!reroute){
     glow(c,x-d*27,y,46,'#ffb230');
@@ -232,6 +232,43 @@ function apparatus(c,s){
    put(c,orb,[149,100,37,37],x,y);
    glow(c,x,y-20,55,'#77cfff90');
   }
+ }
+}
+function patrol(c,s){
+ const m=s.machine;
+ if(!['rise','hoist','free'].includes(m.phase))return;
+ const away=m.phase==='rise'?1-ease(m.age/2.7):m.phase==='free'?ease(m.age/.8):0;
+ for(const g of sentries(m,m.bottom-314)){
+  const x=q(g.x-440*away),y=q(g.y-1160*away);
+  const charge=Math.min(1,g.age/forgeTime);
+  if(charge<1){
+   const h=q(58*charge);
+   c.save();c.beginPath();c.rect(x-42,y+28-h,84,h);c.clip();
+   put(c,orb,[99,101,41,29],x,y+28);c.restore();
+   for(let j=0;j<14;j++){
+    const a=j*2.4+charge*4,r=(1-charge)*(34+j%4*9);
+    dot(c,x+Math.cos(a)*r,y+Math.sin(a)*r,2,j%2?'#ffcf4a':'#a9eaff');
+   }
+   glow(c,x,y,48+32*charge,'#ff3522');
+   dot(c,x,y,4+charge*7,'#fff3a4');
+  }else{
+   put(c,orb,[99,101,41,29],x,y+28);
+   glow(c,x,y,42,'#ff52228a');
+  }
+ }
+ // Ember tail points back at the maker. The common projectile draws the tip.
+ for(const p of s.shots)if(p.kind==='bolt'){
+  glow(c,p.x,p.y,40,'#ff2b23ce');
+  for(let i=1;i<8;i++){
+   const offset=4*Math.sin(i*2+Math.floor(s.time*24));
+   dot(c,p.x+6*i,p.y+offset,i<4?4:2,i<4?'#ffab4a':'#fa5148');
+  }
+ }
+ const a=m.parry;
+ if(a&&s.time-a.at<.28){
+  const u=s.time-a.at;
+  glow(c,a.x,a.y,60*(1-u/.28),'#ffdb65');
+  for(let i=0;i<9;i++)dot(c,a.x+u*(i-3)*54,a.y-260*u+u*u*720+Math.sin(i)*u*90,2,'#ffefa2');
  }
 }
 function words(c,s,cam,v,text){
@@ -268,6 +305,6 @@ function words(c,s,cam,v,text){
 export function drawChair(c,s,cam,v,text=()=>{}){
  if(![sky,kit,actor,orb].every(imageReady)||!workshopReady()||!connectionsReady())return {ready:false};
  c.save();c.imageSmoothingEnabled=false;
- planes(c,s,cam,v);room(c,s);powerCircuit(c,s);apparatus(c,s);words(c,s,cam,v,text);
+ planes(c,s,cam,v);room(c,s);powerCircuit(c,s);apparatus(c,s);patrol(c,s);words(c,s,cam,v,text);
  c.restore();return {ready:true};
 }

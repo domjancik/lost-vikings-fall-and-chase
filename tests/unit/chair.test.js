@@ -1,3 +1,4 @@
+import {period} from '../../src/levels/chair/volley.js';
 import fs from 'node:fs';
 import {PNG} from 'pngjs';
 import test from 'node:test';
@@ -9,6 +10,13 @@ const route=chairRun();
 function hold(s,id,input={},frames=1){
  s.active=id;
  for(let i=0;i<frames;i++)step(s,input,1/120);
+}
+function open(s){
+ for(let i=0;i<350;i++){
+  if(Math.abs(s.machine.patrol%period-.92)<.01)return;
+  hold(s,1,{});
+ }
+ throw Error('no opening');
 }
 function at(name,skip=-1){
  const s=createState(20,'cycle');
@@ -32,10 +40,10 @@ for(const id of [0,1,2])test('Fourth Chair needs operator '+id+' before rescue',
 test('Only the brake holds the chamber down. A premature shot can be retried',()=>{
  const s=at('dock'),m=s.machine;
  assert.equal(m.bottom,dockY);assert.equal(m.cover,1);
- hold(s,1,{action:true});hold(s,0,{jump:true});hold(s,1,{},150);
+ open(s);hold(s,1,{action:true});hold(s,0,{jump:true});hold(s,1,{},150);
  assert.equal(m.hits,undefined);assert.ok(m.bottom<dockY);
  hold(s,1,{},700);assert.equal(m.cover,1);
- hold(s,1,{action:true});hold(s,1,{},145);assert.equal(m.hits,1);
+ open(s);hold(s,1,{action:true});hold(s,1,{},145);assert.equal(m.hits,1);
 });
 test('The floor stops work with Olaf absent, shield down or shield raised',()=>{
  for(const x of [500,1500,2150]){
@@ -69,7 +77,7 @@ test('Unopposed claws fabricate a working replacement after every shot',()=>{
  for(let i=1;i<=3;i++){
   hold(s,1,{},320);
   assert.equal(m.phase,'hoist');assert.equal(m.repair,1);assert.equal(m.hits,i);
-  hold(s,1,{action:true});hold(s,1,{},140);
+  open(s);hold(s,1,{action:true});hold(s,1,{},140);
   assert.equal(m.hits,i+1);assert.ok(m.repair<1);
  }
 });
@@ -85,12 +93,12 @@ test('A bypass renews power and the brake has to remain held through impact',()=
  const s=at('bypass'),m=s.machine;
  hold(s,1,{},420);assert.equal(m.feed,0);assert.equal(m.divert,0);
  hold(s,2,{interact:true});hold(s,2,{},110);
- hold(s,1,{action:true});hold(s,0,{right:true},160);
+ open(s);hold(s,1,{action:true});hold(s,0,{right:true},160);
  assert.equal(m.phase,'hoist');assert.equal(m.tension,0);
 });
 test('Cutting the feed during welding also prevents a replacement pin',()=>{
  const s=at('fork'),m=s.machine;
- hold(s,1,{action:true});hold(s,1,{},136);
+ open(s);hold(s,1,{action:true});hold(s,1,{},136);
  assert.equal(m.hits,2);hold(s,2,{interact:true});hold(s,2,{},90);
  assert.equal(m.phase,'free');assert.ok(m.repair<1);
 });

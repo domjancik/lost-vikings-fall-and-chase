@@ -69,6 +69,7 @@ function drawRemoteRoom(c,state,focus,view){
    c.save();hero(c,h,h.x,h.y);c.restore();
   }
  }
+ if(state.level.mechanic==='chair')for(const p of state.shots)drawProjectile(c,p,renderAlpha,state.time);
  if(state.level.basin)drawWaterOverlay(c,state);
  return scene;
 }

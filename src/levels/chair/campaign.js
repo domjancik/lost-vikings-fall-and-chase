@@ -1,3 +1,4 @@
+import {volley} from './volley.js';
 import {sparkInput,flyArc,launchArc} from '../nightshift/campaign.js';
 import {prepareCrew,changeForm} from '../../core/crew.js';
 import {planClimbs} from '../../core/ladder-context.js';
@@ -19,16 +20,23 @@ export function replacementLength(m){
  if(!m.divert)return span;
  return span*clamp((bypassTime-m.divert-.65)/(bypassTime-.65));
 }
+// A repeat cut can interrupt the return trip. Blend from the claw's last
+// contact instead of starting a second approach from its resting position.
+export function wireReach(m,t){
+ const back=m.rewiredAt==null?0:1-ease(((m.divert?m.cutAt:t)-m.rewiredAt)/.48);
+ const approach=m.divert?ease((bypassTime-m.divert)/.65):0;
+ return {socket:back*(1-approach),tip:approach};
+}
 export const level={chamber,
  name:'THE FOURTH CHAIR',mechanic:'chair',worldWidth:2940,worldTop:0,worldBottom:1440,deathY:1600,
  subtitle:'“There you are. I’ve been getting this just right.”',
- hint:'Use the fourth chair. Jump onto the brake to lower the glass onto its stops. Shoot the red bullseye above the glass from the ladder gallery. When the claws replace it, take Olaf to the chamber on the right. Use it, climb and arc left. Divert power with Use and shoot before the claws reconnect. Arc back and descend to rebuild Olaf.',
+ hint:'Use the fourth chair. Jump onto the brake to lower the glass onto its stops. Fire from the ladder gallery as the two orbs part. Knock returned bolts away with the sword. When the claws replace it, take Olaf to the chamber on the right. Use it, climb and arc left. Divert power with Use and shoot before the claws reconnect. Arc back and descend to rebuild Olaf.',
  platforms:[],exit:{x:2650,y:1300,w:500},floors:[{x:0,y:ground,w:2400},{x:692,y:950,w:322}],
  ladders:[{x:838,top:950,bottom:ground}]
 };
 export function setup(s){
  s.level=level;s.turret=s.crate=false;s.enemies=[];
- s.machine={phase:'welcome',age:0,bottom:ground,tension:0,cover:0,friend:seat,walk:0,deck:ground,repair:1,divert:0,feed:0,stand:0,build:0};
+ s.machine={phase:'welcome',forges:[],age:0,bottom:ground,tension:0,cover:0,friend:seat,walk:0,deck:ground,repair:1,divert:0,feed:0,stand:0,build:0};
  for(const h of s.heroes)Object.assign(h,{x:212-h.id*64,y:ground-44,ground:true});
 }
 export const floors=s=>[...level.floors,{x:brake-82,y:834+18*s.machine.tension,w:164,support:'brake'},
@@ -185,11 +193,13 @@ export function stepRoom(s,input,dt){
  lift(s,dt);
  // The two floor jacks rise into the cleared space and retract with the load.
  m.stand=clamp((ground-m.bottom)/(ground-dockY));
+ if(m.phase==='hoist')volley(s,dt,pin(m));
  arrows(s);counter(s,dt);
+ if(m.phase==='free')s.shots=s.shots.filter(p=>p.kind!=='bolt');
  const aiming=m.phase==='hoist'&&m.cover===1&&m.repair===1&&h.id===1&&h.ground&&h.y===906;
  if(aiming&&(!m.reveal||['pin','exposed'].includes(m.reveal.kind)||s.time>=m.reveal.start+m.reveal.duration||m.reveal.kind==='aim')){
   if(m.reveal?.kind!=='aim'){
-   revealMechanism(s,'aim',1,{x:seat-96,y:pin(m)-100,width:192,height:200,track:true});
+   revealMechanism(s,'aim',1,{x:1290,y:pin(m)-114,width:294,height:228,track:true});
    m.reveal.keepRightClear=true;
   }
   m.reveal.duration=s.time-m.reveal.start+1;

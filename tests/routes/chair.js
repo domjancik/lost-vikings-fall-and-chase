@@ -1,3 +1,4 @@
+import {period} from '../../src/levels/chair/volley.js';
 import {createState,step} from '../../src/core/engine.js';
 
 export function chairRun(hz=120){
@@ -37,7 +38,13 @@ export function chairRun(hz=120){
  tick(0,{right:true,jump:true});right(0,1160);hold(0,{},1.5);mark('lower');
  until(2,{},()=>m.bottom>=1100);mark('approach');
  until(2,{},()=>m.cover===1);mark('dock');
- hold(1,{},4);mark('aim');
+ function sight(phase){until(1,{},()=>Math.abs(m.patrol%period-phase)<.022)}
+ hold(1,{},3);sight(2.37);mark('closing');
+ tick(1,{action:true});until(1,{},()=>m.forges.some(Boolean));mark('blocked');
+ hold(1,{},.34);mark('remake');
+ until(1,{},()=>state.shots.some(p=>p.kind==='bolt'&&p.x<baleog.x+108));mark('reply');
+ tick(1,{sword:true});until(1,{},()=>m.parry);mark('parry');
+ hold(1,{},.42);sight(.92);mark('aim');
  tick(1,{action:true});hold(1,{},.46);mark('arrow');
  until(1,{},()=>m.hits===1);hold(1,{},1.36);mark('printing');
  until(1,{},()=>m.repair===1);hold(1,{},.45);mark('rebuilt');
@@ -51,8 +58,8 @@ export function chairRun(hz=120){
  hold(2,{},4.6);mark('bypass');
  hold(2,{},2.4);mark('joining');
  until(2,{},()=>!m.divert&&!m.feed);mark('reset');
- tick(2,{interact:true});hold(2,{},.8);
- tick(1,{action:true});hold(1,{},.6);mark('second');
+ tick(2,{interact:true});hold(2,{},.3);mark('recut');hold(2,{},.5);
+ sight(.92);tick(1,{action:true});hold(1,{},.6);mark('second');
  until(1,{},()=>m.phase==='free');hold(1,{},.28);mark('retract');hold(1,{},.32);mark('release');
  until(2,{right:true},()=>m.spark.x===1900);
  tick(2,{right:true,jump:true});until(2,{right:true},()=>m.spark.x===2220);

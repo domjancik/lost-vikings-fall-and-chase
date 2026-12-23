@@ -3,7 +3,7 @@
 
 1. Erik loads the suspended brake. The winch pays out until the feet seat on two floor jacks. The covers open as the jacks take the weight.
 2. The spring tread, striped stops and red bullseye explain the sequence. The gallery keeps the remote target visible beyond the initial reveal. The left inset preserves the firing lane.
-3. The first arrow provokes the maker. For a lasting release, Erik holds the brake, Olaf interrupts the repair feed and Baleog shoots. Dropping any operator blocks rescue.
+3. Fire as the two sentries part. The first clean hit provokes the maker. See [the timed shot review](CHAIR-VOLLEY.md). For a lasting release, Erik holds the brake, Olaf interrupts the repair feed and Baleog shoots. Dropping any operator blocks rescue.
 4. Stepping off early closes the covers. Retry by loading the brake again. The claws replace a broken pin indefinitely with power. The eight-second bypass and interruption during welding both work.
 5. The ladder, jumping gap, overhead circuit, chamber return and rising quay retain their routes. The jacks rise as the chair clears them and retract under the released seat.
 6. The discovery is that a perfect shot cannot beat the maker until someone enters the power line. Olaf can stay away from the base regardless of shield position.

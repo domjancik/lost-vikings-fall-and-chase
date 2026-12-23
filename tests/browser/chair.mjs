@@ -20,10 +20,10 @@ try{
  await traceArtwork(p,'/assets/chair/');
  await p.route('**/game.js*',route=>route.fulfill({contentType:'text/javascript',body:fs.readFileSync('dist/game.js','utf8').replace('step(s,consumeGameControls(),SIM_STEP);',"if(s.round!==20||window.liveEnding)step(s,consumeGameControls(),SIM_STEP);")+ `
  // Exercise DOM input bindings while keeping simulation ticks deterministic.
- const pressed=new Set(),keys={left:'ArrowLeft',right:'ArrowRight',up:'ArrowUp',down:'ArrowDown',jump:' ',action:'d',item:'q',interact:'e'};
+ const pressed=new Set(),keys={left:'ArrowLeft',right:'ArrowRight',up:'ArrowUp',down:'ArrowDown',jump:' ',sword:'z',action:'d',item:'q',interact:'e'};
  function dispatch(k,on){
   if(${phone}){
-   const el=document.querySelector('[data-key="'+({jump:'primary',action:'secondary'}[k]||k)+'"]');
+   const el=document.querySelector('[data-key="'+({jump:'primary',sword:'primary',action:'secondary'}[k]||k)+'"]');
    el.setPointerCapture=()=>{}; // synthetic contacts cannot own browser capture
    el.dispatchEvent(new PointerEvent(on?'pointerdown':'pointerup',{pointerType:'touch',pointerId:Object.keys(keys).indexOf(k)+1}));
   }else window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{key:keys[k]||k,code:keys[k]||k}));

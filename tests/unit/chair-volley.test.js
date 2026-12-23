@@ -1,0 +1,65 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {chairRun} from '../routes/chair.js';
+import {createState,step} from '../../src/core/engine.js';
+import {wireReach,feedStart,replacementLength,selector} from '../../src/levels/chair/campaign.js';
+import {period} from '../../src/levels/chair/volley.js';
+const {commands,milestones}=chairRun();
+function at(name){
+ const s=createState(20,'cycle');
+ for(const {id,...input} of commands.slice(0,milestones.find(m=>m.name===name).frame)){
+  s.active=id;step(s,input,1/120);
+ }
+ return s;
+}
+function advance(s,frames,input={}){
+ for(let i=0;i<frames;i++)step(s,input,1/120);
+}
+const ready=at('aim');
+test('release sweep across the gallery gives both a readable opening and a real interception',()=>{
+ for(const x of [700,830,935,1005]){
+  const outcomes=[];
+  for(let f=0;f<Math.round(period*30);f++){
+   const s=structuredClone(ready),h=s.heroes[1];
+   h.x=h.prevX=x;s.machine.patrol=period*12+f/30;
+   advance(s,1,{action:true});advance(s,171);
+   outcomes.push(s.machine.hits?'o':'x');
+  }
+  const spans=outcomes.join('').repeat(2);
+  const longest=Math.max(...spans.split('x').map(s=>s.length))/30;
+  console.log(x,outcomes.join(''),longest);
+  assert.ok(longest>.75&&longest<period*.75);
+  assert.equal(outcomes[Math.round(.92*30)],'o');
+ }
+});
+test('a missed shot forges a real bolt and the sword can save its owner',()=>{
+ const s=at('blocked'),h=s.heroes[1];
+ assert.ok(!s.machine.hits);
+ advance(s,250);assert.equal(h.hp,2);
+ const parried=at('parry');
+ assert.equal(parried.heroes[1].hp,3);
+ assert.ok(parried.machine.parry);assert.equal(parried.shots.length,0);
+ const escape=at('blocked');
+ advance(escape,90,{right:true});advance(escape,200);
+ assert.equal(escape.heroes[1].hp,3);
+});
+test('release clears return fire and neither guard carries on attacking during the reunion',()=>{
+ const s=at('release');
+ advance(s,180);assert.equal(s.shots.length,0);
+});
+test('rapid fire under the brake has a cost',()=>{
+ const s=at('closing');
+ for(let i=0;i<550;i++)advance(s,1,{action:i%44===0});
+ assert.ok(s.heroes[1].hp<3);assert.ok(!s.machine.hits);
+});
+test('immediate recut moves the claw continuously from the last socket',()=>{
+ const s=at('reset'),m=s.machine;
+ let last=selector;
+ for(let i=0;i<78;i++){
+  advance(s,1,{interact:!i});
+  const {socket,tip}=wireReach(m,s.time);
+  const x=socket*selector+tip*(feedStart+replacementLength(m))+(1-socket-tip)*1640;
+  assert.ok(Math.abs(x-last)<5);last=x;
+ }
+ assert.ok(Math.abs(last-feedStart)<1);
+});

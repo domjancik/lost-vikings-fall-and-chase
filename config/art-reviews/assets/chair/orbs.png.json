@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/chair/1-lower.png",
-        "sha256": "12b0ffe1ec87c2b66d230af104a859decb86e72c1ebc36d1fa96fa08b74a7bce"
+        "sha256": "f72353c7e7669d2614c5960de5bdf7871606232b580dc33ff080898853284c3f"
       },
       "draws": [
         {
@@ -85,7 +85,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/chair/1.5-lower.png",
-        "sha256": "9cac880f00c52abd042e4a91102c70e5868fe06da5770ecd10bc5a65e1f75381"
+        "sha256": "4e35f5f0d7aea6775f318744d54a78768401db10b90780dcb3d52d1d43285672"
       },
       "draws": [
         {
@@ -130,7 +130,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/chair/2-lower.png",
-        "sha256": "a658e2b113279ef7adb8c528e3e19e914d2901590c1dbab1c5703e687cf90b90"
+        "sha256": "af1768093cbfc0b7564d1a52a2ec464deff3f63ebf5285809ad0eafee5ac9d23"
       },
       "draws": [
         {

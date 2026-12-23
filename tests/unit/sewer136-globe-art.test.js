@@ -53,3 +53,72 @@ test('the roof grip and inverted steps stay planted through fabrication',async()
   for(const phase of ['vault','make','escape','detach','gone'])assert.ok(seen.has(phase),phase);
  }
 });
+
+test('both powered jumps load planted legs before takeoff and absorb the return',async()=>{
+ const {createState,step}=await import('../../src/core/engine.js');
+ for(const hz of [60,120]){
+  const s=createState(10,'cycle'),g=s.machine.globe;
+  const samples={settle:[],crouch:[],landing:[]};
+  for(let i=0;i<hz*10;i++){
+   step(s,{},1/hz);
+   const row=samples[g.phase];
+   if(!row||g.legs<1||g.phase==='crouch'&&g.phaseTime<.08)continue;
+   const feet=sewerGlobeRig(g).map(a=>[a.foot.x,a.foot.y]);
+   assert.ok(feet.every(([,y])=>y===760));
+   if(row.length)assert.deepEqual(feet,row[0].feet);
+   row.push({feet,y:g.y});
+  }
+  for(const row of Object.values(samples)){
+   assert.ok(Math.abs(row[0].y-716)<.2);
+   assert.ok(Math.max(...row.map(a=>a.y))>=726);
+   assert.ok(row.at(-1).y<Math.max(...row.map(a=>a.y))-3);
+  }
+ }
+});
+
+test('all three supplies follow a single throw until impact and settle at their actual pickup',async()=>{
+ const {fabrication}=await import('../../src/levels/sewer/globe.js');
+ for(const [made,x] of [390,445,500].entries()){
+  const pose=phaseTime=>fabrication({phase:'make',made,phaseTime,x:450,y:474});
+  const frames=Array.from({length:63},(_,i)=>pose(.76+i*.01));
+  const vx=frames[1].x-frames[0].x;
+  assert.equal(frames[0].x,450);
+  assert.equal(Math.sign(vx),Math.sign(x-450));
+  for(let i=2;i<frames.length;i++){
+   const [a,b,c]=frames.slice(i-2,i+1);
+   assert.ok(Math.abs(c.x-b.x-vx)<1e-8);
+   assert.ok(Math.abs(c.bottom-2*b.bottom+a.bottom-1250*.01**2)<1e-8);
+  }
+  assert.equal(frames.at(-1).bottom,760);
+  assert.ok(pose(1.49).bottom<760);
+  assert.equal(pose(1.6).x,x);
+  assert.equal(pose(1.6).bottom,760);
+ }
+});
+
+test('each audible impact coincides with contact and each handoff follows the bounce',async()=>{
+ const {createState,step}=await import('../../src/core/engine.js');
+ for(const hz of [60,120]){
+  const s=createState(10,'cycle'),m=s.machine,g=m.globe;
+  let hits=0,count=0;
+  for(let i=0;i<10*hz;i++){
+   const serial=m.eventSerial;
+   step(s,{},1/hz);
+   if(g.phase==='make'&&g.phaseTime>1.3){
+    for(const e of m.events.filter(e=>e.id>=serial)){
+     if(e.name!==['globeBounce','lever','click'][hits])continue;
+     assert.ok(Math.abs(g.phaseTime-1.38)<1/hz);
+     assert.ok(Math.abs(e.y-760)<3);
+     hits++;
+    }
+   }
+   if(g.made>count){
+    assert.equal(hits,++count);
+    const item=s.items.find(a=>a.id===['sewer-lamp','sewer-oil','sewer-lens'][count-1]);
+    assert.equal(item.y+44,760);
+    assert.equal(item.x,390+(count-1)*55);
+   }
+  }
+  assert.equal(count,3);
+ }
+});

@@ -399,3 +399,9 @@ Reject a bucket drawing water inside a flooded chamber, a stamp that reads as a 
 ## Puzzle review
 
 [Gameplay design veto](GAMEPLAY-GAUNTLET.md) is a prerequisite. An attractive image or a scripted clear cannot overturn a failed puzzle critique.
+
+## Environmental motion
+
+Stylized visuals and arcade controls still require natural, believable environmental animation. Show the source of force. Plant feet, load joints before takeoff, preserve rigid volumes and absorb impacts through moving parts. A thrown object inherits its velocity at release and follows gravity until contact. Never ease sideways toward a destination in midair without a visible force.
+
+Review at game speed and frame by frame through preparation, release, flight, impact and handoff. Reject sliding contacts, abrupt velocity changes without cause, or a pickup that snaps when it becomes interactive.

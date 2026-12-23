@@ -17,11 +17,12 @@ try{
  page.setDefaultTimeout(25000);
  page.on('pageerror',e=>{if(!errors.length)console.log(e);errors.push(String(e));});
  const baseline=process.argv.includes('--baseline');
- if(baseline){
+ const previous=process.argv.includes('--previous');
+ if(baseline||previous){
   const entries=validateManifest(await readManifest());
   const mapping=new Map(entries.map(a=>[a.source,a.output]));
   for(const f of entries.filter(a=>a.source.startsWith('src/levels/sewer/')&&a.kind==='module')){
-   const source=execFileSync('git',['show','53757b3:'+f.source],{encoding:'utf8'});
+   const source=execFileSync('git',['show',(previous?'5b9b138:':'53757b3:')+f.source],{encoding:'utf8'});
    await page.route('**/'+f.output+'*',route=>route.fulfill({contentType:'text/javascript',body:rewriteModule(source,f.source,mapping)}));
   }
  }
@@ -29,7 +30,31 @@ try{
  await page.addInitScript(z=>localStorage.setItem('last-call-zoom',String(z)),zoom);
  await reviewNavigate(page,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
  await page.locator('#start-picker .level-card[data-round="10"]').click();
- const prefix='output/fabrication/'+(baseline?'A':'B')+(phone?'mobile':'desktop')+'-'+zoom;
+ const prefix='output/fabrication/'+(previous?'prior':baseline?'A':'B')+(phone?'mobile':'desktop')+'-'+zoom;
+ if(!baseline){
+  await page.evaluate(previous=>{
+   const game=document.querySelector('#game'),strip=document.createElement('canvas');
+   strip.width=960;strip.height=560;
+   const ctx=strip.getContext('2d');
+   const frames=previous?[[.07,.12,.16,.21],[.02,.05,.09,.13]]:[[.09,.18,.26,.38,.45],[.03,.08,.16,.22,.26]];
+   const rows=[['settle',frames[0],328],['hop',[.02,.10,.20],328], [previous?'run':'crouch',frames[1],418],['vault',[.008,.04,.08],418],['make',[.76,.85,.94,1.03,1.12,1.21,1.30,1.38],450]];
+   function capture(){
+    const g=JSON.parse(game.dataset.puzzle).machine.globe,cam=JSON.parse(game.dataset.camera);
+    if(g.phase==='gone')return;
+    rows.forEach(([phase,times,x],i)=>{
+     if(g.phase!==phase||g.made>0)return;
+     const y=i===4?460:652,h=i===4?320:120;
+     times.forEach((t,j)=>{
+      if(t>g.phaseTime)return;
+      times[j]=Infinity;
+      ctx.drawImage(game,x-60-cam.x,y-cam.y,120,h,120*(j+(i%2?5:0)),120*Math.floor(i/2),120,h);
+     });
+    });
+    requestAnimationFrame(capture);
+   }
+   window.motionStrip=strip;requestAnimationFrame(capture);
+  },previous);
+ }
  async function phase(name,t){
   await page.waitForFunction(([name,t])=>{
    const g=JSON.parse(document.querySelector('#game').dataset.puzzle).machine.globe;
@@ -72,5 +97,6 @@ try{
  if(!baseline){await phase('escape',.23);await phase('detach',.24);}
  await page.waitForFunction(()=>JSON.parse(document.querySelector('#game').dataset.puzzle).machine.globe.phase==='gone');
  await page.screenshot({path:prefix+'-ready.png'});
+ if(!baseline)fs.writeFileSync(prefix+'-motion.png',Buffer.from(await page.evaluate(()=>window.motionStrip.toDataURL().split(',')[1]),'base64'));
  assert.deepEqual(errors,[]);
 }finally{await browser.close();server.close()}

@@ -5,7 +5,7 @@ export function simulateSewerRoute(hz=120){
  function until(id,predicate,input={},seconds=20){const end=s.time+seconds;while(!predicate(s)){if(s.won)return;if(s.time>end)throw Error('Timeout '+stage+' '+JSON.stringify({heroes:s.heroes,machine:s.machine,time:s.time}));tick(id,typeof input==='function'?input(s):input);}}
  function move(id,x){until(id,s=>Math.abs(s.heroes[id].x-x)<3&&Math.abs(s.heroes[id].vx)<16,()=>{const h=s.heroes[id],error=x-h.x,stop=h.vx*h.vx/(2*(h.ground?[2600,2300,2100][id]:1875));return Math.abs(error)>stop+2?{[error>0?'right':'left']:true}:{};});}
  function mark(name){stage=name;milestones.push({name,time:s.time,heroes:s.heroes.map(h=>({x:h.x,y:h.y,hp:h.hp,inventory:[...h.inventory]})),machine:JSON.parse(JSON.stringify(s.machine))});if(globalThis.process?.env.SEWER_TRACE)console.log(name,s.time,s.heroes.map(h=>[Math.round(h.x),Math.round(h.y+44),h.hp]),s.machine.lurkers);}
- mark('ceiling-fall');until(0,s=>s.heroes.every(h=>h.ground),{},3);until(0,s=>s.machine.globe.phase==='gone',{},9);mark('lamphouse');
+ mark('ceiling-fall');until(0,s=>s.heroes.every(h=>h.ground),{},3);until(0,s=>s.machine.globe.made===3,{},9);mark('lamphouse');
  for(const x of [390,445,500]){move(0,x);tick(0,{interact:true});}s.heroes[0].itemSlot=2;tick(0,{item:true});s.heroes[0].itemSlot=0;
  move(0,615);mark('unshielded-spray');move(2,885);tick(2,{action:true});mark('shielded-spray');move(0,858);tick(0,{jump:true,right:true});until(0,s=>s.heroes[0].x>950,{right:true},2);until(0,s=>s.heroes[0].ground&&s.heroes[0].y+44===640,{},2);move(0,1050);tick(0,{interact:true});until(0,s=>s.machine.jet.pose===0,{},2);mark('valve-closed');
  move(0,1530);s.heroes[0].itemSlot=1;tick(0,{item:true});s.heroes[0].itemSlot=0;tick(0,{item:true});mark('permanent-refuge');

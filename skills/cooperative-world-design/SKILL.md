@@ -90,3 +90,9 @@ Prototype one room first. Show an independent reviewer ordinary play without exp
 ## Puzzle review
 
 Apply the [gameplay design veto](../../docs/standards/GAMEPLAY-GAUNTLET.md) before art. Map simultaneous roles and draw the load path. Remove each participant in turn. Replace a list of solo triggers with a shared moving system. Require a vertical route that reveals new space, a reason to revisit a height, and a safe retry. Keep the same form, controls and physics across every appearance. Only Lemming job items change available work.
+
+## Environmental motion
+
+Stylized visuals and arcade controls still require natural, believable environmental animation. Show the source of force. Plant feet, load joints before takeoff, preserve rigid volumes and absorb impacts through moving parts. A thrown object inherits its velocity at release and follows gravity until contact. Never ease sideways toward a destination in midair without a visible force.
+
+Review at game speed and frame by frame through preparation, release, flight, impact and handoff. Reject sliding contacts, abrupt velocity changes without cause, or a pickup that snaps when it becomes interactive.

@@ -50,3 +50,7 @@ For changes to existing rooms, follow the [whole-scene review](docs/standards/VI
 ## Puzzle review
 
 Run the [gameplay design veto](docs/standards/GAMEPLAY-GAUNTLET.md) before production art, again on the playable slice, and before rollout. Reject a room that fails any question even if it can be cleared.
+
+## Environmental motion
+
+Stylized visuals and arcade controls still require natural, believable environmental animation. Show the source of force. Plant feet, load joints before takeoff, preserve rigid volumes and absorb impacts through moving parts. A thrown object inherits its velocity at release and follows gravity until contact. Never ease sideways toward a destination in midair without a visible force.

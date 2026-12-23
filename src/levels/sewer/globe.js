@@ -13,11 +13,20 @@ export function fabrication(g){
  const n=g.made,t=g.phaseTime,item=supplies[n],progress=smooth((t-.08)/.48);
  const flight=Math.max(0,Math.min(1,(t-.76)/.62)),bounce=Math.max(0,Math.min(1,(t-1.38)/.22));
  const mouth=g.y+16;
- const x=g.x+(item.x-g.x)*smooth((flight-.31)/.69);
- const bottom=mouth+flight*(72+(760-mouth-72)*flight)-4*bounce*(1-bounce)*10;
+ // Launch once. Only floor contact can change lateral speed. The little
+ // rebound retains a quarter of the throw's speed until the pickup settles.
+ const skid=.25*.22/(2*.62);
+ const x=g.x+(item.x-g.x)*(flight+skid*bounce*(2-bounce))/(1+skid);
+ const bottom=mouth+(760-mouth)*flight-625*(.62**2*flight*(1-flight)+.22**2*bounce*(1-bounce));
  return {n,x,bottom,mouth,height:item.height,progress,flight,release:smooth((t-.67)/.23)};
 }
 const cue=(s,name,volume,x,y)=>{const g=s.machine,p=g.globe;g.events.push({name,x:x??p.x,y:y??p.y,id:g.eventSerial++,volume});if(g.events.length>16)g.events.shift();};
+// Feet lock to the floor. Load slowly, then drive up through the legs
+// with a final velocity close to the launch speed. Glass stays rigid.
+function spring(t,depth,drive){
+ const thrust=Math.max(0,Math.min(1,(t-.16)/drive));
+ return depth*(smooth(t/.14)-thrust*thrust);
+}
 export function stepSewerGlobe(s,dt){
  const g=s.machine.globe;if(!g||g.phase==='gone')return;
  g.age+=dt;g.phaseTime+=dt;const oldX=g.x;
@@ -29,9 +38,11 @@ export function stepSewerGlobe(s,dt){
   }
  }else if(g.phase==='settle'){
   g.vx=approach(g.vx,0,650*dt);g.x+=g.vx*dt;g.rotation=approach(g.rotation,0,dt);
-  if(g.phaseTime>=.23){g.phase='hop';g.phaseTime=0;g.vy=-440;g.vx=70;cue(s,'globeWake',.6);}
+  g.legs=smooth((g.phaseTime-.13)/.13);
+  g.y=736-20*g.legs+spring(g.phaseTime-.26,11,.065);
+  if(g.phaseTime>=.485){g.phase='hop';g.phaseTime=0;g.vy=-330;g.vx=90;cue(s,'globeWake',.6);}
  }else if(g.phase==='hop'){
-  g.legs=smooth((g.phaseTime-.05)/.32);g.vy+=1250*dt;g.x+=g.vx*dt;g.y+=g.vy*dt;g.rotation=approach(g.rotation,0,dt);
+  g.vy+=1250*dt;g.x+=g.vx*dt;g.y+=g.vy*dt;g.rotation=approach(g.rotation,0,dt);
   const sole=g.y+24+20*g.legs;
   if(g.vy>0&&sole>=760){g.y=716;g.vy=0;g.legs=1;g.phase='run';g.phaseTime=0;cue(s,'globeFeet',.3);}
  }else if(g.phase==='run'){
@@ -40,11 +51,14 @@ export function stepSewerGlobe(s,dt){
   g.x+=g.vx*dt;g.y=716;g.rotation=0;
   if(braking&&!g.vx){
    const roof=s.level.layout.solids.find(a=>a.roost);
-   g.ceiling=roof.y+roof.h;g.startX=g.x;g.phase='vault';g.phaseTime=0;
+   g.ceiling=roof.y+roof.h;g.startX=g.x;g.phase='crouch';g.phaseTime=0;
    cue(s,'globeWake',.45);
   }
   if(g.distance-g.stepAt>12){g.stepAt=g.distance;cue(s,'globeFeet',.12);}
   if(g.x>670){g.phase='gone';g.vx=0;}
+ }else if(g.phase==='crouch'){
+  g.y=716+spring(g.phaseTime-.08,16,.04);
+  if(g.phaseTime>=.28){g.phase='vault';g.phaseTime=0;}
  }else if(g.phase==='vault'){
   // A ballistic leap with one half-turn. Finish with six feet on the underside.
   const u=Math.min(1,g.phaseTime/.58);
@@ -60,11 +74,11 @@ export function stepSewerGlobe(s,dt){
   const u=Math.min(1,g.phaseTime/.52);
   g.y=g.ceiling+44+(716-g.ceiling-44)*u*u;
   g.flip=1-smooth((u-.1)/.72);
-  if(u===1){g.phase='rebound';g.phaseTime=0;cue(s,'globeBounce',.45);}
- }else if(g.phase==='rebound'){
-  const u=Math.min(1,g.phaseTime/.33);
-  g.x=578+34*u;g.y=716-132*u*(1-u);
-  if(u===1){g.phase='run';g.phaseTime=0;g.vx=105;cue(s,'globeFeet',.24);}
+  if(u===1){g.phase='landing';g.phaseTime=0;cue(s,'globeBounce',.45);}
+ }else if(g.phase==='landing'){
+  const t=g.phaseTime;
+  g.y=716+12*(1-Math.max(0,1-t/.04)**2-smooth((t-.04)/.10));
+  if(t>=.14){g.phase='run';g.phaseTime=0;g.vx=150;cue(s,'globeFeet',.24);}
  }else if(g.phase==='make'){
   const pose=fabrication(g);
   for(const [at,name,gain] of [[.14,'globeWake',.3],[.58,'click',.42],[1.38,['globeBounce','lever','click'][g.made],.55]]){

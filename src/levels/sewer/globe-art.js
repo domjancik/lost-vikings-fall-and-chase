@@ -21,11 +21,15 @@ function localRig(g){
   const base=[-20,0,20][column]+(near?0:2),target=origin+cycle*24+base-offset+6;
   const swing=stance?0:(phase-12)/12;
   const hip=point(g.x+[-12,0,12][column],g.y+(near?10:6));
-  const grip=g.phase==='make'?1:g.phase==='vault'?clamp((g.flip-.7)/.3,0,1):
-   g.phase==='escape'?clamp(1-(g.x-450)/9,0,1):0;
+  const planted=g.phase==='settle'||g.phase==='landing'||g.phase==='crouch';
+  const grip=g.phase==='crouch'?clamp(g.phaseTime/.08,0,1):
+   g.phase==='escape'?clamp(1-(g.x-450)/9,0,1):
+   g.phase==='run'?clamp(1-(g.phaseTime??1)/.08,0,1):1;
+  const tuck=g.phase==='vault'||g.phase==='detach'?12*Math.sin(Math.PI*g.flip)**2:
+   g.phase==='hop'?clamp((716-g.y)/4,0,10):0;
   const stepX=target+24*swing*swing*(3-2*swing);
   const stepY=(g.phase==='run'?760:g.y+44)-Math.sin(Math.PI*swing)*10;
-  const foot=point(mix(hip.x,mix(stepX,g.x+base,grip),extension),mix(g.y+24,mix(stepY,g.y+44,grip),extension));
+  const foot=point(mix(hip.x,mix(stepX,g.x+base,grip),extension),planted?mix(stepY,760,grip):mix(g.y+24,mix(stepY,g.y+44-tuck,grip),extension));
   const ankle=point(foot.x,foot.y-8);
   return {id,near,stance:grip===1||grip===0&&stance,hip,knee:knee(hip,ankle,column===0?1:column===2?-1:near?-1:1),ankle,foot};
  });

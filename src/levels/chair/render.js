@@ -1,8 +1,8 @@
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
-import {fittings,workshopReady,ladder,mid,brick,floor,fitting,glow,dot} from '../nightshift/render.js';
-import {brake,seat,ease,near} from './campaign.js';
+import {bus,contact,stamp,fittings,workshopReady,ladder,mid,brick,floor,fitting,glow,dot} from '../nightshift/render.js';
+import {brake,seat,ease,near,chamber,selector,gap,line,socket,bypassTime} from './campaign.js';
 
 const [sky,kit,actor,orb]=['dawn','machine','crew','orbs'].map(n=>loadImage('assets/chair/'+n+'.png'));
 const parts=[[19,5,90,117],[138,5,110,118],[271,0,99,121],[394,12,109,106],[23,133,82,116],[130,148,124,94],[266,136,108,108],[385,169,125,53],[26,261,77,117],[130,262,124,114],[260,292,120,51],[390,256,116,119]];
@@ -102,6 +102,34 @@ function room(c,s){
  floor(c,2400,q(m.deck),540);
  for(const x of [2520,2758,2870])part(c,10,x,q(m.deck)+116);
 }
+function powerCircuit(c,s){
+ const m=s.machine,t=s.time,live=!!m.hits;
+ // Same reversible body chamber and copper contacts as One More Thing.
+ stamp(c,5,chamber,1306);
+ if(live)glow(c,chamber,1176,104,m.spark?'#00ceff':'#ffa52895');
+ bus(c,chamber,line,454,Math.PI/2,live,t);
+ bus(c,gap[1],line,chamber-gap[1],0,live,t);
+ bus(c,selector,line,gap[0]-selector,0,live,t);
+ bus(c,selector,line,150,Math.PI+ease(m.feed)*Math.PI/2,live&&(m.feed===0||m.feed===1),t);
+ // The fork normally drives the claws. Throw it upward to feed the winch.
+ drawConnection(c,[[1590,line],[1590,590],[seat,590]],'cable');
+ drawConnection(c,[[selector,line-150],[selector,312],[seat,312]],'cable');
+ for(const x of [chamber,...gap,selector])contact(c,x,line,live);
+ contact(c,1590,line,live&&m.feed===0);
+ contact(c,selector,line-150,m.feed===1);
+ if(m.divert||m.feed){
+  const retract=m.phase==='free'?1-ease(m.age/.65):m.phase==='hoist'?(m.divert?1:ease(m.feed)):0;
+  const length=q(150*(1-m.divert/bypassTime)*retract);
+  if(length)bus(c,1590,line,length,0,true,t);
+  if(!length)return;
+  const tip=1590+length;
+  glow(c,tip,line,47,'#ff9432');
+  for(let j=0;j<8;j++){
+   const f=(j/8+t*3)%1;
+   dot(c,tip+(j-4)*9*f,line-35*f+62*f*f,2,'#ffe770');
+  }
+ }
+}
 function apparatus(c,s){
  const m=s.machine,t=s.time,b=q(m.bottom);
  const free=['free','rest','walk','dawn'].includes(m.phase);
@@ -124,11 +152,29 @@ function apparatus(c,s){
  const hub=q(glass-314);
  rail(c,seat,260,hub);rail(c,seat,hub,glass-208);
  part(c,1,seat,420);
- if(!free)fitting(c,0,seat,hub);
+ if(!free){
+  fitting(c,1,seat,hub);
+  const h=q(76*m.repair);
+  if(h){
+   c.save();c.beginPath();c.rect(seat-40,hub+38-h,80,h);c.clip();
+   fitting(c,0,seat,hub);c.restore();
+  }
+  if(m.hits&&t-m.breakAt<.55){
+   const dt=t-m.breakAt;
+   for(let i=0;i<18;i++)dot(c,seat+(i-9)*21*dt,hub-Math.cos(i*7)*148*dt+522*dt*dt,3,i%2?'#ffd875':'#b43a18');
+  }
+ }
+ if(m.stand&&b<1300){
+  const length=Math.min(1300-b,q(80*m.stand));
+  for(const dx of [-66,66]){
+   c.save();c.beginPath();c.rect(seat+dx-26,1300-length,52,length);c.clip();
+   fitting(c,7,seat+dx,1336-length);c.restore();
+  }
+ }
  const hatch=q(m.cover*52);
  c.drawImage(kit,402,16,92,21,seat-92,hub-42-hatch,184,42);
  c.drawImage(kit,402,92,92,21,seat-92,hub+hatch,184,42);
- if(m.caught&&!free)glow(c,seat,hub,88,'#ffad46');
+ if(m.caught&&!free&&m.repair===1)glow(c,seat,hub,88,'#ffad46');
  if(m.miss)glow(c,seat,glass-28,95,'#ff2b16');
  const settle=free?m.phase==='free'?ease((m.settle||0)/.72):1:0;
  const foot=q(b-94*(1-settle));
@@ -138,7 +184,8 @@ function apparatus(c,s){
  }
  small(c,4,seat,foot);
  if(!free||m.phase==='free'&&settle<1){
-  person(c,m.phase==='welcome'?((t%7)>5?1:0):m.phase==='free'?1:2,seat,foot-10);
+  const working=m.repair<1&&!free||m.divert&&!free;
+  person(c,m.phase==='welcome'?((t%7)>5?1:0):m.phase==='free'||!working&&m.hits?1:2,seat,foot-10);
  }else{
   const ending=m.phase==='dawn';
   const frame=ending?(m.age>11?9:8):m.phase==='rest'?1:m.stride||m.phase==='free'?4+Math.floor(m.walk/10)%4:3;
@@ -155,8 +202,26 @@ function apparatus(c,s){
  if(settle<1)c.drawImage(kit,19,101,90,21,seat-90,b-42,180,42);
  if(m.phase==='hoist'||m.phase==='rise'||free){
   for(const d of [-1,1]){
-   const x=seat+d*(140+12*Math.sin(t*3)),y=glass-76+Math.sin(t*4+d)*30;
-   drawConnection(c,[[seat,glass-208],[x,glass-208],[x,y-34]],'cable');
+   const welding=m.hits&&m.repair<1;
+   const bypass=d===1&&m.divert;
+   const repair=welding?Math.min(ease(((m.releaseTime??t)-m.breakAt)/.45),ease((1-m.repair)*7)):0;
+   const reroute=bypass?Math.min(ease((bypassTime-m.divert)*2),ease(m.divert*3)):0;
+   const reach=free?(m.phase==='free'?1-ease(m.age/.65):0):1;
+   const homeX=seat+d*(140+12*Math.sin(t*3)),homeY=glass-76+Math.sin(t*4+d)*30;
+   const place=(home,weld,wire)=>q(home+reach*((weld-home)*repair*(1-reroute)+(wire-home)*reroute));
+   const x=place(homeX,seat+62*d,1590+150*(1-m.divert/bypassTime));
+   const y=place(homeY,hub+34-76*m.repair,line-4);
+   if(!free&&repair>.8&&!reroute){
+    glow(c,x-d*27,y,46,'#ffb230');
+    for(let i=0;i<6;i++){
+     const f=(t*3+i/6)%1;
+     dot(c,x-d*(28+20*f),y-40*f+85*f*f,2,'#ffef75');
+    }
+   }
+   const elbow=glass-208;
+   const cable=[[seat,elbow],[x,elbow]];
+   if(Math.abs(y-34-elbow)>=32)cable.push([x,y-34]);
+   drawConnection(c,cable,'cable');
    put(c,orb,[149,100,37,37],x,y);
    glow(c,x,y-20,55,'#77cfff90');
   }
@@ -172,8 +237,20 @@ function words(c,s,cam,v,text){
  }
  if(m.phase==='rise')say('“Just let me finish this one.”',seat+108,1160);
  if(m.phase==='hoist'&&m.miss&&h.x>1300)say('“It keeps pulling him back!”',seat-170,1140);
+ if(m.hits&&m.phase==='hoist'){
+  if(s.time-m.breakAt<2.35){
+   const remote=seat>cam.x+v.width-(v.mobile?330:110)||m.bottom-138>cam.y+v.height-110;
+   say(m.hits===1?'“No. I need that. Make another!”':'“I can put it back.”',
+    remote?cam.x+v.width*.59:seat,remote?cam.y+v.height*.34:m.bottom-138);
+  }
+  else if(!m.spark&&near(h,chamber))text(h.id===2?'USE · ENTER CIRCUIT':'OLAF · SPARK',chamber,1140,'#ffeda2',14);
+  else if(m.spark&&socket(m.spark)&&h.id===2)text(m.divert?'REWIRING · '+Math.ceil(m.divert):'USE · CUT POWER',selector,line-84,'#ffeda2',14);
+  else if(m.divert&&h.id===1)text('REWIRING · '+Math.ceil(m.divert),h.x,h.y-94,'#ffeda2',14);
+  else if(!m.spark&&h.id===2&&near(h,seat))say('“The chamber. I can get into his wires.”',seat,1114);
+ }
+ if(m.spark&&m.phase!=='hoist'&&h.id===2&&!m.build)text(m.spark.x===chamber?'↓ REBUILD':'RETURN TO CHAMBER →',m.spark.x,m.spark.y-74,'#ffeda2',13);
  if(m.phase==='free'&&!m.settle&&a>.85)text('LOWER SHIELD',seat-108,1120,'#ffe19c',13);
- if(m.phase==='rest')say(a>1.2&&near(h,m.friend)?'USE · OFFER A HAND':'“I never fixed your cup.”',m.friend,1160);
+ if(m.phase==='rest'&&near(h,m.friend))say(s.time-m.greeting>2.35?'USE · OFFER A HAND':'“I never fixed your cup.”',m.friend,1160);
  if(m.phase==='walk'){
   if(a<4)say('“It fits my hand just fine.”',seat,1140);
   else if(h.x>2250)say('“We’ll take the lift together.”',2640,1120);
@@ -186,6 +263,6 @@ function words(c,s,cam,v,text){
 export function drawChair(c,s,cam,v,text=()=>{}){
  if(![sky,kit,actor,orb].every(imageReady)||!workshopReady()||!connectionsReady())return {ready:false};
  c.save();c.imageSmoothingEnabled=false;
- planes(c,s,cam,v);room(c,s);apparatus(c,s);words(c,s,cam,v,text);
+ planes(c,s,cam,v);room(c,s);powerCircuit(c,s);apparatus(c,s);words(c,s,cam,v,text);
  c.restore();return {ready:true};
 }

@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/nightshift/1-wait.png",
-        "sha256": "d615bee99206da2b8857f7701457af03dd610905ddb89f4069e86007c3619534"
+        "sha256": "409a08ebf7ffb0b0456fd59e335bced151854aef33bf728b92adb80f16edc457"
       },
       "draws": [
         {
@@ -152,6 +152,20 @@
           "dest": [
             36,
             37
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            60,
+            72,
+            25,
+            16
+          ],
+          "dest": [
+            25,
+            16
           ],
           "smoothing": false
         },
@@ -197,7 +211,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/nightshift/1.5-wait.png",
-        "sha256": "2ea985f534f6e7a718bc926b3bcf659cde07da7b987ebd3828557c1743f974b1"
+        "sha256": "86a7965507d9e6aef30082978a4da00ec2a623ac5580e9e73e6a6ac5e088c073"
       },
       "draws": [
         {
@@ -309,6 +323,20 @@
           "dest": [
             36,
             37
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            60,
+            72,
+            25,
+            16
+          ],
+          "dest": [
+            25,
+            16
           ],
           "smoothing": false
         },
@@ -354,7 +382,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/nightshift/2-wait.png",
-        "sha256": "a88d0be38acef0a43e05effddfc7cf79817a94a4cd12d0afbac2fe04168c8190"
+        "sha256": "d2e3690607a67dcf7ce0771fac3a9ee0b709d258ce15b34a8db5593f07778019"
       },
       "draws": [
         {
@@ -466,6 +494,20 @@
           "dest": [
             36,
             37
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nightshift/fittings.png",
+          "crop": [
+            60,
+            72,
+            25,
+            16
+          ],
+          "dest": [
+            25,
+            16
           ],
           "smoothing": false
         },

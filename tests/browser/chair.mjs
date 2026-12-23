@@ -28,6 +28,7 @@ try{
    el.dispatchEvent(new PointerEvent(on?'pointerdown':'pointerup',{pointerType:'touch',pointerId:Object.keys(keys).indexOf(k)+1}));
   }else window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{key:keys[k]||k,code:keys[k]||k}));
  }
+ let frames=0;
  window.playFrames=batch=>{
   for(const {id,...input} of batch){
    for(const k of pressed)if(!input[k]){dispatch(k,false);pressed.delete(k)}
@@ -37,6 +38,7 @@ try{
    }
    for(const k in input)if(!pressed.has(k)){dispatch(k,true);pressed.add(k)}
    step(s,consumeGameControls(),1/120);
+   if(s.machine.hits&&['hoist','free'].includes(s.machine.phase)&&++frames%10===0)draw();
   }
   return [s.time,s.won,s.machine.phase,s.active];
  };`}));

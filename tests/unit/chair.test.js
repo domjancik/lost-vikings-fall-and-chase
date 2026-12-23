@@ -38,7 +38,7 @@ test('The shot must arrive under load. Release either support and try again',()=
   hold(s,2,{jump:true});hold(s,2,{},700);
   assert.equal(m.cover,1);
   hold(s,1,{action:true});hold(s,1,{},145);
-  assert.equal(m.phase,'free');
+  assert.equal(m.hits,1);assert.ok(m.repair<1);
  }
 });
 test('Shield supports either edge, and missing the base loads no pin',()=>{
@@ -62,4 +62,36 @@ test('The maker keeps a connected silhouette from crown to boots after keying',(
   }
   assert.equal(alpha.size,Math.max(...alpha)-Math.min(...alpha)+1,'cell '+i);
  }
+});
+
+test('Unopposed claws fabricate a working replacement after every shot',()=>{
+ const s=at('printing'),m=s.machine;
+ assert.ok(m.repair>0&&m.repair<1);
+ for(let i=1;i<=3;i++){
+  hold(s,1,{},320);
+  assert.equal(m.phase,'hoist');assert.equal(m.repair,1);assert.equal(m.hits,i);
+  hold(s,1,{action:true});hold(s,1,{},140);
+  assert.equal(m.hits,i+1);assert.ok(m.repair<1);
+ }
+});
+test('Missed arc returns to the correct rail and the chamber can restore Olaf early',()=>{
+ const s=at('wire'),m=s.machine;
+ hold(s,2,{left:true},72);hold(s,2,{left:true,jump:true});hold(s,2,{left:true},28);hold(s,2,{},100);
+ assert.equal(m.spark.x,2080);assert.equal(m.spark.y,648);
+ hold(s,2,{right:true},100);hold(s,2,{down:true},390);
+ assert.equal(m.spark,null);assert.equal(s.heroes[2].form,-1);
+ hold(s,2,{interact:true});assert.equal(s.heroes[2].form,3);
+});
+test('A bypass renews power and the brake has to remain held through impact',()=>{
+ const s=at('bypass'),m=s.machine;
+ hold(s,1,{},420);assert.equal(m.feed,0);assert.equal(m.divert,0);
+ hold(s,2,{interact:true});hold(s,2,{},110);
+ hold(s,1,{action:true});hold(s,0,{right:true},160);
+ assert.equal(m.phase,'hoist');assert.equal(m.tension,0);
+});
+test('Cutting the feed during welding also prevents a replacement pin',()=>{
+ const s=at('fork'),m=s.machine;
+ hold(s,1,{action:true});hold(s,1,{},136);
+ assert.equal(m.hits,2);hold(s,2,{interact:true});hold(s,2,{},90);
+ assert.equal(m.phase,'free');assert.ok(m.repair<1);
 });

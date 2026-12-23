@@ -47,12 +47,21 @@ function spark(c,x,y,t){
  dot(c,x,y,10,'#ffb01b');dot(c,x,y,7,'#fffef3');
 }
 export function sparkPortrait(c){c.fillStyle='#050919';c.fillRect(0,0,64,64);spark(c,32,32,0)}
-export function nightHero(c,s,h,normal){
+export function nightHero(c,s,h,normal,chamber=well){
  const m=s.machine,x=q(h.x),y=q(h.y+44);
  if(h.id===2&&m.spark){
-  if(m.build){
-   clip(c,well-80,q(1300-100*m.build),160,100);
-   c.translate(q(well-h.x),q(1256-h.y));normal(c);c.restore();
+  const fraction=m.intake||m.build;
+  if(fraction){
+   const cx=m.intake?m.entryX:chamber;
+   const edge=q(1300-80*fraction);
+   clip(c,cx-80,edge,160,100);
+   c.translate(q(cx-h.x),q(1256-h.y));normal(c);c.restore();
+   glow(c,cx,edge,56,'#ffb33e');
+   for(let i=-9;i<=9;i++)dot(c,cx+4*i,edge+4*Math.sin(i*4+s.time*20),2,'#fff4ac');
+   const f=Math.min(1,fraction*5);
+   c.save();c.globalAlpha*=Math.min(1,(1-fraction)*4);
+   spark(c,q(chamber+(cx-chamber)*f),q(1204+(edge-34-1204)*f),s.time);
+   c.restore();return;
   }
   for(const [i,p] of (m.spark.trail||[]).entries())dot(c,p.x,p.y,9-i,'#ffb737');
   spark(c,x,h.y+10,s.time);return;
@@ -251,8 +260,8 @@ function home(c,s){
  if(m.door)glow(c,3078,1190,140*m.door,'#ff9d36');
  stamp(c,4,3078,1300-218*m.door);
 }
-export const workshopReady=()=>[shop,fittings,ladder,mid].every(imageReady);
-export {ladder,mid,fittings};
+export const workshopReady=()=>[kit,shop,fittings,ladder,mid].every(imageReady);
+export {ladder,mid,fittings,stamp,bus,contact};
 export function drawNight(c,s,cam,view,text=()=>{}){
  if(![far,cool,mid,kit,shop,ladder,fittings].every(imageReady)||!connectionsReady())return {ready:false};
  const m=s.machine;

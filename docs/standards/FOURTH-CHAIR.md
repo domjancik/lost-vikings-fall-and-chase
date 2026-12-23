@@ -20,3 +20,15 @@ Rejected first small maker and furniture reductions. Retained only large claw de
 Motion initially rejected. Fixes include planted spring base, compressing coils, visible cable route, shield-controlled lowering, walk clear of the rescuer, and refreshed per-tick positions for every passenger. crane_motion passed the revised motion and found no bypass. Reproduce with tests/unit/chair.test.js and tests/browser/chair.mjs at 1, 1.5 and 2 after build. Keyboard and synthetic landscape touch use deterministic input batches followed by a real-time ending. No physical device run.
 
 Source, processed, runtime and whole-scene gates pass by blind on the revised artwork and captures. Purple keying regression now checks every occupied row. The directional inset follows the chair upward and clears at the handoff. The unveiling uses three depth planes and a separate moving worker extending the broken viaduct while the maker sleeps. The player sees the final tableau before the replay prompt. Tested 970 Node checks, 30/60/120 Hz rescue routes, 1× and 2× desktop, 1.5× emulated phone, and chapter 20 inset checks at all three sizes. Both keyboard and touch returned to the opening tavern.
+
+## Counterplay pass against 71b8a4e
+
+The first shot proved the crew could catch a chair but gave the maker no agency. Both reviewers independently identified the claws replacing the pin, the chamber and torn wire to the right, the power switch and the timed switch back to the archer.
+
+- Resistance comes from physical changes. The new cradle supports take over for the shield. A replacement pin holds the shell shut. A new conductor restores the feed in eight seconds.
+- Existing spark steering, arc velocity, retry, portrait, contacts and reconstruction come from One More Thing. The chamber can take Olaf back into the live wire after the first break. No new key or inventory power.
+- Removing each operator still prevents release. Releasing the brake while a shot travels loses the opening. Both cutting power during a weld and shooting while power is diverted can win. Waiting out the bypass, repeating unpowered shots, leaving the chamber early and missing a crossing are recoverable.
+- A second elevation and return arc lead back to the body, then to the seated maker. Keep the dawn reveal intact. The memorable beat is being helped by the very supports built to undo the rescue.
+- The first motion review rejected a snapping claw and disappearing supports. Retract the tool from its current weld and lower the pistons with the cradle. Move the maker’s order into view at tight zoom and wait for a companion before the cup line. A moving light now follows the reconstruction edge instead of leaving a hard crop.
+
+Motion and gameplay recheck passed by crane_motion. Source sheets unchanged. Runtime and scene recheck passed by blind at all three zooms, including the cup exchange and both reconstruction chambers. The replay samples additional frames every ten ticks during repair and release. Both chapter routes passed at all three zooms and all 974 Node tests passed. Browser input was deterministic with emulated touch. No physical phone or continuous human playtest.

@@ -1,4 +1,5 @@
-import {prepareCrew} from '../../core/crew.js';
+import {sparkInput,flyArc,launchArc} from '../nightshift/campaign.js';
+import {prepareCrew,changeForm} from '../../core/crew.js';
 import {planClimbs} from '../../core/ladder-context.js';
 import {integrateMotion,finishClimb} from '../../core/movement.js';
 import {segmentHit} from '../../core/projectile-collision.js';
@@ -6,16 +7,17 @@ import {SHIELD} from '../../heroes/hero-geometry.js';
 import {revealMechanism} from '../../core/mechanism.js';
 
 export const seat=1500,brake=1180,ground=1300,catchY=ground-44+SHIELD.upTop;
-export const level={
+export const chamber=2220,selector=1740,line=648,gap=[1900,2060],bypassTime=8;
+export const level={chamber,
  name:'THE FOURTH CHAIR',mechanic:'chair',worldWidth:2940,worldTop:0,worldBottom:1440,deathY:1600,
  subtitle:'“There you are. I’ve been getting this just right.”',
- hint:'Use the fourth chair. Catch its base on the raised shield. Jump from the gallery to hold the brake and shoot the exposed pin from the gallery. Help your friend up and walk together to the quay.',
+ hint:'Use the fourth chair. Catch its base on the raised shield. Jump from the gallery to hold the brake and shoot the exposed pin from the gallery. When the claws replace it, take Olaf to the chamber on the right. Use it, climb and arc left. Divert power with Use and shoot before the claws reconnect. Arc back and descend to rebuild Olaf.',
  platforms:[],exit:{x:2650,y:1300,w:500},floors:[{x:0,y:ground,w:2400},{x:692,y:950,w:322}],
  ladders:[{x:838,top:950,bottom:ground}]
 };
 export function setup(s){
  s.level=level;s.turret=s.crate=false;s.enemies=[];
- s.machine={phase:'welcome',age:0,bottom:ground,tension:0,cover:0,friend:seat,walk:0,deck:ground,miss:0};
+ s.machine={phase:'welcome',age:0,bottom:ground,tension:0,cover:0,friend:seat,walk:0,deck:ground,miss:0,repair:1,divert:0,feed:0,stand:0,build:0};
  for(const h of s.heroes)Object.assign(h,{x:212-h.id*64,y:ground-44,ground:true});
 }
 export const floors=s=>[...level.floors,{x:brake-82,y:834+18*s.machine.tension,w:164,support:'brake'},
@@ -44,14 +46,14 @@ function lift(s,dt){
  }else if(m.phase==='hoist'){
   m.miss=Math.max(0,m.miss-dt);
   const down=m.tension===1&&!m.miss;
-  const end=down?(supports?catchY:1266):668;
+  const end=down?(supports||m.stand===1?catchY:1266):668;
   const delta=end-m.bottom;
   m.bottom+=Math.sign(delta)*Math.min(Math.abs(delta),dt*Math.min(206,50+Math.abs(delta)*3));
   if(m.reveal?.kind==='lower')m.reveal.focus.y=m.bottom-220;
   if(down&&m.bottom===1266){
    m.miss=2.6;cue(s,'bash');show(s,'catch',seat,1194);
   }
-  m.caught=down&&supports&&m.bottom===catchY;
+  m.caught=down&&(supports||m.stand===1)&&m.bottom===catchY;
   const old=m.cover;
   m.cover=clamp(m.cover+(m.caught?1:-1)*dt*2.4);
   if(old<1&&m.cover===1){cue(s,'unlock');show(s,'pin',seat,pin(m),3)}
@@ -72,11 +74,68 @@ function arrows(s){
  s.shots=s.shots.filter(p=>{
   if(p.kind!=='arrow'||m.phase!=='hoist')return true;
   if(!segmentHit(p.prevX,p.prevY,p.x,p.y,{x:seat-36,y:pin(m)-36,w:72,h:72}))return true;
-  if(m.caught&&m.cover===1){
-   phase(m,'free');cue(s,'unlock');show(s,'release',seat,1132,3);
+  if(m.caught&&m.cover===1&&m.repair===1){
+   m.repair=0;m.breakAt=s.time;m.hits=(m.hits||0)+1;
+   cue(s,'bash');show(s,'weld',seat,pin(m),2.6);
+   if(m.hits===1)m.counterAt=s.time;
   }else{cue(s,'bash');show(s,'guard',seat,pin(m))}
   return false;
  });
+}
+function counter(s,dt){
+ const m=s.machine;
+ if(!m.hits||m.phase!=='hoist')return;
+ const age=s.time-m.counterAt;
+ const previous=m.stand;
+ m.stand=clamp(age/1.1);
+ if(previous<1&&m.stand===1)cue(s,'chain');
+ if(m.reveal?.kind==='weld')m.reveal.focus.y=pin(m)-112;
+ if(m.divert){
+  m.divert=Math.max(0,m.divert-dt);
+  if(!m.divert){cue(s,'chain',selector);show(s,'rewired',selector,line)}
+ }
+ m.feed=clamp(m.feed+(m.divert?1:-1)*dt*1.6);
+ if(m.feed===1&&m.divert&&m.repair<1&&m.caught){
+  m.releaseTime=s.time;phase(m,'free');cue(s,'unlock');show(s,'release',seat,1132,3);return;
+ }
+ if(m.repair<1&&m.feed<1&&s.time-m.breakAt>.45){
+  m.repair=clamp(m.repair+dt/1.85);
+  if(m.repair===1){
+   cue(s,'chain');show(s,'charger',chamber,1192,3);
+  }
+ }
+}
+export function socket(p){
+ return p&&!p.flight&&p.y===line&&p.x<=selector+38;
+}
+function circuit(s,keys,dt){
+ const m=s.machine,o=s.heroes[2],p=m.spark;
+ if(!p)return;
+ if(m.intake){
+  m.intake=Math.max(0,m.intake-dt/.56);
+  if(m.intake)return;
+ }
+ const {dx,dy,step}=sparkInput(p,keys,dt);
+ if(p.flight)flyArc(s,dx,step,dt,line,selector,...gap,chamber);
+ else if(p.x===chamber&&(p.y>line||dy>0)){
+  if(!m.build)p.y=Math.max(line,Math.min(1204,p.y+dy*step));
+  if(p.y===1204&&(dy>0||m.build))m.build=clamp(m.build+dt/.98);
+ }else{
+  const west=p.x<=gap[0];
+  p.x=west?Math.max(selector,Math.min(gap[0],p.x+dx*step)):Math.max(gap[1],Math.min(chamber,p.x+dx*step));
+  if(keys.jump&&west&&p.x>=gap[0]-80&&dx>0)launchArc(p,1);
+  if(keys.jump&&!west&&p.x<=gap[1]+80&&dx<0)launchArc(p,-1);
+  if(keys.interact&&socket(p)&&m.phase==='hoist'&&!m.divert&&m.feed===0){
+   m.divert=bypassTime;cue(s,'lift',selector);show(s,'exposed',seat,pin(m),2.2);
+  }
+ }
+ Object.assign(o,{x:p.x,y:p.y-10,ground:false,support:null,vx:0,vy:0});
+ if(m.build===1){
+  m.spark=null;m.build=0;
+  Object.assign(o,{x:chamber,y:1256,prevY:1256,ground:true});
+  changeForm(s,o,-1);cue(s,'portal',chamber);
+  show(s,'friend',seat,m.phase==='hoist'?pin(m):1210);
+ }
 }
 function walkHome(s,dt){
  const m=s.machine;
@@ -104,14 +163,21 @@ export function stepRoom(s,input,dt){
   if(m.age>16)s.won=true;
   return;
  }
- prepareCrew(s,input,dt);
- const climbs=planClimbs(s,input,dt);
+ if(m.phase==='rest'&&near(h,m.friend)&&!m.greeting)m.greeting=s.time;
+ const energy=h===s.heroes[2]&&m.spark;
+ const keys=energy?{}:input;
+ prepareCrew(s,keys,dt);
+ const climbs=planClimbs(s,keys,dt);
  integrateMotion(s,floors(s),[],dt);
  for(const {h:a,x,y} of climbs)finishClimb(s,a,x,y,a===h?input:{});
- if(input.interact&&near(h,m.phase==='rest'?m.friend:seat)){
+ if(!m.spark&&h===s.heroes[2]&&m.phase==='hoist'&&m.hits&&input.interact&&near(h,chamber)){
+  m.spark={x:chamber,y:1204};m.intake=1;m.entryX=h.x;changeForm(s,h,3);cue(s,'portal',chamber);
+ }
+ if(!energy&&input.interact&&near(h,m.phase==='rest'?m.friend:seat)){
   if(m.phase==='welcome'){phase(m,'rise');cue(s,'lift');show(s,'rise',seat,ground-110,3)}
   else if(m.phase==='rest'&&near(h,m.friend)){phase(m,'walk');cue(s,'bell');show(s,'quay',2480,1270)}
  }
- lift(s,dt);arrows(s);
+ circuit(s,energy?input:{},dt);
+ lift(s,dt);arrows(s);counter(s,dt);
  if(m.phase==='walk')walkHome(s,dt);
 }

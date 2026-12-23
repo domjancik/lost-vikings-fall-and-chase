@@ -96,25 +96,39 @@ function blow(s,h){
  cue(s,'bash',wall);
 }
 function discharge(s){
- const m=s.machine,p=m.spark;
- p.y=p.flight?roof:650;p.x=p.flight?(p.flight>0?1370:1570):1930;p.flight=0;p.vy=0;
+ const p=s.machine.spark;
+ p.y=650;p.x=1930;
  cue(s,'reflect',p.x);
 }
-function current(s,keys,dt){
- const m=s.machine,p=m.spark;
+// Wire travel, arc ballistics, and local retry are identical on every circuit.
+export function sparkInput(p,keys,dt){
  p.trail??=[];
  if(!p.trail.length||Math.hypot(p.trail[0].x-p.x,p.trail[0].y-p.y)>4){
   p.trail.unshift({x:p.x,y:p.y});p.trail.length=Math.min(p.trail.length,9);
  }
  const dx=Number(!!keys.right)-Number(!!keys.left),dy=Number(!!keys.down)-Number(!!keys.up);
  const step=310*dt;
+ return {dx,dy,step};
+}
+export function flyArc(s,dx,step,dt,y,left,start,end,right){
+ const p=s.machine.spark;
+ p.x+=dx*step;p.y+=p.vy*dt+600*dt*dt;p.vy+=1200*dt;
+ if(p.y<y||p.vy<=0)return;
+ if(!(p.x>=end&&p.x<=right||p.x<=start&&p.x>=left)){
+  p.x=p.flight>0?start-20:end+20;
+  cue(s,'reflect',p.x);
+ }
+ p.y=y;p.flight=0;p.vy=0;
+}
+export function launchArc(p,direction){
+ p.flight=direction;p.vy=-450;
+}
+function current(s,keys,dt){
+ const m=s.machine,p=m.spark;
+ const {dx,dy,step}=sparkInput(p,keys,dt);
  if(operate(s,keys,dt))return;
  if(p.flight){
-  p.x+=dx*step;p.y+=p.vy*dt+600*dt*dt;p.vy+=1200*dt;
-  if(p.y>=roof&&p.vy>0){
-   if(p.x>=1550&&p.x<=1768||p.x<=1390&&p.x>=1190){p.y=roof;p.flight=0}
-   else discharge(s);
-  }
+  flyArc(s,dx,step,dt,roof,1190,1390,1550,1768);
  }else if(p.y>650&&p.x<1190){
   p.x=clamp(p.x+(m.live&&dy<0&&p.x>=1152&&!dx?1:dx)*step,754,1190);
  }else if(p.x===1190&&p.y>roof){
@@ -125,7 +139,7 @@ function current(s,keys,dt){
   else p.y=clamp(p.y+(dx>0&&p.y>=612&&!dy?1:dy)*step,roof,650);
  }else if(p.y===roof&&p.x>=1550){
   p.x=clamp(p.x+dx*step,1550,1768);
-  if(keys.jump&&p.x<=1630&&dx<0){p.flight=-1;p.vy=-450}
+  if(keys.jump&&p.x<=1630&&dx<0)launchArc(p,-1);
  }else if(p.x===well){
   if(m.cutoff&&m.feed===1&&!m.build)p.y=clamp(p.y+dy*step,650,1204);
   if(p.y===650&&dx<0)p.x-=step;
@@ -133,7 +147,7 @@ function current(s,keys,dt){
  }else if(p.x<1550){
   if(p.x===1190&&dy>0)p.y+=step;
   else p.x=clamp(p.x+dx*step,1190,1390);
-  if(keys.jump&&p.x>=1260){p.flight=1;p.vy=-450}
+  if(keys.jump&&p.x>=1260)launchArc(p,1);
  }else{
   if((m.turn<1||!docked(m))&&p.x>1964&&p.x<2476)discharge(s);
   else{

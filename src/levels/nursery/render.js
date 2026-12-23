@@ -164,6 +164,15 @@ export function drawNursery(c,s,cam,view){
   if(m.loaded)part(g,3,m.cartX,m.cartY-64,26,42);
  });
  part(c,7,1740,280,54);line(c,1740,232,1740,0,'#b8864e',8);
+ const user=s.heroes[s.active];
+ if(user.form===2&&!user.hook&&m.haul===null&&!m.drop){
+  const high=Math.abs(user.x-1740)<116&&Math.abs(user.y-346)<12;
+  if(!high||m.loaded){
+   const x=high?m.cartX:1740,y=high?m.cartY-48:256;
+   c.save();c.strokeStyle='#ffec8d';c.lineWidth=4;c.beginPath();
+   c.arc(x,y,30+q(4*Math.sin(t*6)),0,Math.PI*2);c.stroke();c.restore();
+  }
+ }
  if(m.haul!==null){
   const h=s.heroes[m.haul];line(c,h.x+h.face*26,h.y-8,m.cartX,m.cartY-48,'#45212a',8);
   c.setLineDash([8,4]);line(c,h.x+h.face*26,h.y-8,m.cartX,m.cartY-48,'#ffdc86');c.setLineDash([]);

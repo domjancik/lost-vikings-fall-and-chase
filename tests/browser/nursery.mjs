@@ -147,9 +147,10 @@ try{
   await page.keyboard.down(code);
   await page.waitForFunction(([id,x,right])=>{
    const el=document.querySelector('#game');
-   return el.dataset.won==='true'||(JSON.parse(el.dataset.heroes)[id].x-x)*(right?1:-1)>=-9;
+   const h=JSON.parse(el.dataset.heroes)[id];
+    return el.dataset.won==='true'||(h.x-x)*(right?1:-1)>=-(h.form===0&&x!==258?Math.max(9,h.vx*h.vx/3360):9);
   },[id,x,right]);
-  await page.keyboard.up(code);await page.waitForTimeout(220);
+  await page.keyboard.up(code);if(x===258)await key('d');await page.waitForTimeout(260);
  }
  async function climb(id){
   await walk(id,316);await walk(id,764);
@@ -158,11 +159,11 @@ try{
   await page.keyboard.up('ArrowUp');
  }
  await climb(2);await walk(2,916);
- await climb(1);await walk(1,620);await shot('kiln');await key('Space');
- await walk(1,232);await key('e');await walk(1,1100);await key('e');
+ await climb(1);await walk(1,660);await shot('kiln');await page.keyboard.down('ArrowDown');await key('Space');await page.keyboard.up('ArrowDown');
+ await walk(1,258);await key('e');await page.keyboard.down('ArrowDown');await page.keyboard.down('ArrowRight');await key('Space');await page.keyboard.up('ArrowDown');await walk(1,1100);await key('e');
  await wait(()=>JSON.parse(document.querySelector('#game').dataset.cycleArt).loaded);
  await walk(1,1320);await key('Space');await wait(()=>JSON.parse(document.querySelector('#game').dataset.heroes)[1].y===346);await shot('hook');
- await key('d');await shot('haul');await wait(()=>JSON.parse(document.querySelector('#game').dataset.cycleArt).drop===1);
+ await key('Space');await shot('haul');await wait(()=>JSON.parse(document.querySelector('#game').dataset.cycleArt).drop===1);
  await walk(0,1376);await shot('sword');await key('Space');await page.waitForTimeout(380);await key('d');
  await wait(()=>JSON.parse(document.querySelector('#game').dataset.cycleArt).cut);
  await walk(0,950);

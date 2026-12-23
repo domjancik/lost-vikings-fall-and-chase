@@ -6,8 +6,9 @@ import {reviewNavigate} from './review-skin.mjs';
 import {traceArtwork} from './art-trace.mjs';
 const {chromium}=createRequire(process.env.PLAYWRIGHT_PACKAGE||'C:/Users/magne/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json')('playwright');
 const phone=process.argv.includes('--phone'),zoom=phone?1.5:process.argv.includes('--close')?2:1;
-const round=Number(process.argv.find(k=>/^1[456]$/.test(k))||14);
-const dir='output/echo/'+round+'-'+zoom+'/';
+const round=Number(process.argv.find(k=>/^(?:1[456]|3|7)$/.test(k))||14);
+const study=process.argv.includes('--mantle');
+const dir='output/echo/'+round+'-'+zoom+(study?'-mantle':'')+'/';
 fs.mkdirSync(dir,{recursive:true});
 const server=await createDevServer({built:true});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -25,7 +26,7 @@ async function until(fn,limit=9500){
   await wait(20);
  }
 }
-try{
+async function play(){
  await traceArtwork(p,'/assets/echo/');
  await reviewNavigate(p,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
  await p.locator('#start-picker .level-card[data-round="'+round+'" ]').click();
@@ -53,14 +54,42 @@ try{
   await tap(p.locator('#zoom'));await wait(210);
  }
  await p.evaluate(()=>window.resetArtDraws());await wait(460);await shot('entry');
+ if(round<14){assert.deepEqual(errors,[]);return;}
 
+ await p.evaluate(round=>{
+  const canvas=document.querySelector('#game'),strip=document.createElement('canvas');
+  strip.width=1024;strip.height=800;
+  const ctx=strip.getContext('2d');
+  const counts=[0,0,0,0],last=[-1,-1,-1,-1];
+  window.motion=strip;
+  function capture(){
+   const h=JSON.parse(canvas.dataset.heroes)[round===14?1:0],t=+canvas.dataset.simTime;
+   const m=JSON.parse(canvas.dataset.puzzle).machine;
+   const row=round===14?(m.engaged?(m.ferry>760?h.vx<0?3:2:1):h.form===1&&h.vx>120?0:-1):
+    h.support==='lip'&&h.y<1002?3:h.support==='lip'?1:h.support==='ring'?2:h.form===0&&h.vx>60?0:-1;
+   if(row>=0&&counts[row]<8&&t-last[row]>(row===3?.048:.068)){
+    last[row]=t;
+    const cam=JSON.parse(canvas.dataset.camera);
+    ctx.drawImage(canvas,Math.round(h.x-cam.x)-64,Math.round(h.y-cam.y)-74,128,200,128*counts[row]++,200*row,128,200);
+   }
+   if(!canvas.dataset.won||canvas.dataset.won!=='true')requestAnimationFrame(capture);
+  }
+  requestAnimationFrame(capture);
+ },round);
  const item=()=>key('item'),act=()=>key('primary'),alt=()=>key('secondary');
  assert.deepEqual((await state()).h.map(h=>h.form),[-1,-1,-1]);
  if(round===14){
-  await walk(1,793);await walk(2,754);await shot('matched');await walk(2,718);await shot('boarding');
+  await walk(1,730);await walk(2,754);await shot('matched');await walk(2,718);await shot('boarding');
   await walk(0,308);await act();await wait(960);await shot('hook');
-  await act();await wait(960);await alt();await until(s=>s.m.hook===1);await shot('sluice');await until(s=>s.m.surface===780);await shot('crank');
-  await select(1);await act();
+  await act();await wait(960);await act();await until(s=>s.m.hook===1);await shot('sluice');await until(s=>s.m.surface===780);await shot('crank');
+  await select(1);
+  if(phone){
+   const points=await Promise.all(['down','primary'].map(async(k,id)=>{
+    const b=await p.locator('[data-key='+k+']').boundingBox();return {id,x:b.x+b.width/2,y:b.y+b.height/2};
+   }));
+   await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points});
+   await until(s=>s.m.engaged);await wait(850);await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  }else{await p.keyboard.down('ArrowDown');await act();await until(s=>s.m.engaged);await wait(850);await p.keyboard.up('ArrowDown')}
   const trip=hold('right',s=>s.m.ferry===1650);
   await until(s=>s.m.ferry>925);
   for(let n=0;n<4;n++){await shot('drive'+n);await wait(100)}
@@ -69,11 +98,14 @@ try{
   await until(s=>s.m.gate===1);await select(1);await hold('left',s=>s.m.ferry===760);
   await walk(0,718);await shot('return');await select(1);await hold('right',s=>s.m.ferry===1650);await alt();
  }else if(round===15){
-  await walk(2,1248);await shot('dock');await walk(1,230);
+  if(!study){await walk(2,1248);await shot('dock');await walk(1,230);
   for(const x of [320,442,320,442,564,686,884]){
    await act();await walk(1,x);await until(s=>s.h[1].ground);
   }
-  await shot('ballast');await walk(0,1090);await act();await until(s=>s.m.basket>.08);await shot('brake');
+  await shot('ballast');}await walk(0,792);await act();await hold('right',s=>s.h[0].support==='lip');await shot('grip');await wait(700);
+  await hold('up',s=>s.h[0].ground);
+  if(study){await shot('planted');fs.writeFileSync(dir+'pull.png',Buffer.from(await p.evaluate(()=>window.motion.toDataURL().split(',')[1]),'base64'));return}
+  await walk(0,978);await act();await hold('right',s=>s.m.latch);await until(s=>s.m.basket>.08);await shot('brake');
   await select(2);await until(s=>s.m.basket>.4);await shot('turn');await until(s=>s.m.basket===1);await shot('lift');
   await item();await hold('right',s=>s.h[2].x>1570);await shot('float');
   await hold('right',s=>s.h[2].x>1900);await until(s=>s.m.flower);await shot('landing');
@@ -84,7 +116,9 @@ try{
  await until(s=>s.m.gate===1);await shot('open');
  for(let i=0;i<3;i++)await walk(i,round===14?2070:round===15?2420:1564);
  await until(s=>s.won);await shot('won');
+ fs.writeFileSync(dir+'motion.png',Buffer.from(await p.evaluate(()=>window.motion.toDataURL().split(',')[1]),'base64'));
  fs.writeFileSync(dir+'draws.json',JSON.stringify(await p.evaluate(()=>window.readArtDraws()),null,2));
  assert.deepEqual(errors,[]);
-} catch(err){await p.screenshot({path:dir+'failed.png'});throw err}
+}
+try{await play()} catch(err){await p.screenshot({path:dir+'failed.png'});throw err}
 finally{await browser.close();server.close()}

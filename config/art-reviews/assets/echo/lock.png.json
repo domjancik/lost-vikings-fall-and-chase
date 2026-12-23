@@ -1,0 +1,503 @@
+{
+  "reviewVersion": 3,
+  "kind": "sprite",
+  "preparation": "native",
+  "captureSkin": "imagegen90",
+  "sha256": "ddf03349aba317ea5a7678908940278048160239739e80662301d7c7e8165371",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/echo/source/final.png",
+    "sha256": "a88260e02237b9032f20ccbe9f8856443ccefcef64effb3593a5f402d578f569"
+  },
+  "prompt": {
+    "path": "assets/echo/source/final.txt",
+    "sha256": "2fc535353835ba60bdf01a108036477537d342f3d46f3662af11358e40b7c6ed"
+  },
+  "comparison": "Compared with the previous room, Ember Freight and Inside the Clockwork at matched zoom. The staggered masonry, capstones, bearing case and submerged paddle retain separate materials. Lit tread and descending clutch identify engagement.",
+  "artReviewer": "readrooms",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Second-generation guided atlas. One pitch of 3.98 source pixels per native pixel across all hardware and poses. The staggered masonry, capstones, bearing case and submerged paddle retain separate materials. Lit tread and descending clutch identify engagement."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Gameplay and draw traces at 1x, 2x and landscape phone 1.5x. The staggered masonry, capstones, bearing case and submerged paddle retain separate materials. Lit tread and descending clutch identify engagement."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "The staggered masonry, capstones, bearing case and submerged paddle retain separate materials. Lit tread and descending clutch identify engagement."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 334,
+        "y": 308,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/rework-14-1-drive1.png",
+        "sha256": "466db556e7072ccdaa7ab00f42f3f5ef03e3194127ba60ed5a27393347238467"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            0,
+            48,
+            48,
+            24
+          ],
+          "dest": [
+            48,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            48,
+            48,
+            48,
+            24
+          ],
+          "dest": [
+            48,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            96,
+            48,
+            48,
+            24
+          ],
+          "dest": [
+            48,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            128,
+            72,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            0,
+            72,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            48,
+            72,
+            80,
+            24
+          ],
+          "dest": [
+            80,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            145,
+            89,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 658,
+        "y": 532,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/rework-14-2-drive1.png",
+        "sha256": "e6dca176b156c5b9ffdd237c7f31a8358f346086e820560b5668edbe131f7b60"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            0,
+            48,
+            48,
+            24
+          ],
+          "dest": [
+            48,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            48,
+            48,
+            48,
+            24
+          ],
+          "dest": [
+            48,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            96,
+            48,
+            48,
+            24
+          ],
+          "dest": [
+            48,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            128,
+            72,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            0,
+            72,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            48,
+            72,
+            80,
+            24
+          ],
+          "dest": [
+            80,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            145,
+            89,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 446,
+        "y": 458,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/rework-14-1.5-drive1.png",
+        "sha256": "830f3c25bd1e6478f20bca5ddd994d2931347091358c886cb8a86d371527b668"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            0,
+            48,
+            48,
+            24
+          ],
+          "dest": [
+            48,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            48,
+            48,
+            48,
+            24
+          ],
+          "dest": [
+            48,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            96,
+            48,
+            48,
+            24
+          ],
+          "dest": [
+            48,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            128,
+            72,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            0,
+            72,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            48,
+            72,
+            80,
+            24
+          ],
+          "dest": [
+            80,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/lock.png",
+          "crop": [
+            145,
+            89,
+            14,
+            14
+          ],
+          "dest": [
+            14,
+            14
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

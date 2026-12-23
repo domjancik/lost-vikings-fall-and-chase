@@ -100,3 +100,7 @@ Review at game speed and frame by frame through preparation, release, flight, im
 ## Reference discipline
 
 Build the Fall & Chase reference packet from Ember Freight hardware and routing and Inside the Clockwork architecture and mechanisms. Exclude legacy campaigns and rooms under review. Follow the campaign comparison in docs/standards/VISUAL-REVIEW-GATE.md and operating range checks in docs/standards/GAMEPLAY-GAUNTLET.md. Prototype linework and borrowed kit pieces require an explicit production replacement or a verified match before release.
+
+## Returning character controls
+
+Start with the defining locomotion, momentum and contacts of the supplied character reference. Preserve those across hosts and rooms. Let the target determine what a tool pulls and highlight that target before activation. Use one familiar action for the same verb. Do not introduce a second button, room-only speed change or invisible position lock to force an intended solution. Verify idle, careful approach, moving activation, reversal, release, an early miss and a retry with both touch and keyboard.

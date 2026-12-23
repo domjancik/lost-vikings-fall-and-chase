@@ -42,3 +42,17 @@ Scene verdict — accepted by independent reviewer ferryread after correction. I
 ## Reopened after player review
 
 Hold as an art and mechanism reference. In src/levels/echo/kingdom.js a rolling runner on the 160-unit deck is pulled toward center + 30 and drive is gated to within 18 units of that spot. Test the visible tread across its full extent. Show how input reaches the ferry through fixed supports and moving parts. Review cable tangencies, contact, depth and materials beside Ember Freight and Inside the Clockwork. Prior route evidence remains valid for solvability only.
+
+## Rework review
+
+The paper design keeps the operator high above a rising lock, the driver on its surface and the excavator at the far spillway. Both retaining faces extend down to the basin. A sliding landing shoe carries the return drum. The cable feeds the deck from the drum tangent. The tread drives a paddle through a sliding clutch. The upper ring holds the sluice until released. No separate haul binding.
+
+Source and processed-native gates accepted after replacing the fine first kit with the guided atlas. The lock uses three 48 × 48 courses, three 48 × 24 caps, 48 × 48 paddle and bearing, and 80 × 24 tread. Dash uses 32 × 32 cells. Run node tools/art/echo/pack.mjs to reproduce all four sheets from assets/echo/source/final.png. The earlier art and prompts are iteration records only.
+
+Independent scene reviewer readrooms identified the passenger, powered ferry, sluice, excavation and return. The first pass lacked the reel and a dressed ceiling. Both were corrected. The final scene was accepted against the former room, Inside the Clockwork and Ember Freight at 1×, 2× and phone 1.5×. Motionreview accepted the revised stride and grounded spin through reversal from sampled frames.
+
+Gameplay accepted. Test both tread edges, center, the near miss, inactive rider, early release, recovery and the return crossing in traveller-continuity.test.js and echo.test.js. Browser route 14 cleared all three scales. The driver can turn back and the operator can lower the surface before breach. The change of height reveals the next landing and carries the crew to the reunion.
+
+### Shared-control regression
+
+Pattern Nursery cleared on desktop and phone layout with 36 native draws per route. The independent reviewer accepted the refreshed press, perch and cart frames. Both hook targets use Primary and the cart line is visible under tension. The phone route combines keyboard movement and tapped actions.

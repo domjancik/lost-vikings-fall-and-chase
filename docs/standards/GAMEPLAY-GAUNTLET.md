@@ -20,3 +20,7 @@ Record baseline and build, reviewer, real input route, failed attempts, recovery
 ## Operating range
 
 At each review, draw the visible contact area over the actual input region. Try both edges, the center, both approach directions, a near miss and a change of operator. A visible tread must drive wherever feet engage it. Narrow grips need visible sockets and actual reach checks on both axes. Reject automatic centering that hides a dead zone, actor identity as a substitute for capability, and cables that move a load without a continuous physical path. Record failed attempts alongside the successful route.
+
+## Returning forms
+
+Test signature locomotion before designing a room around it. Apply the same input to each eligible target in every chapter. Indicate the selected target and reject arbitrary alternate bindings for the same interaction. Include stationary versus moving input and transfer between hosts in regression tests.

@@ -8,3 +8,4 @@
 assets/concepts/orchard/*.txt text eol=lf
 assets/concepts/echo/*.txt text eol=lf
 assets/nursery/source/*.txt text eol=lf
+assets/echo/source/*.txt text eol=lf

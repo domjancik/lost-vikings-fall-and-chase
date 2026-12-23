@@ -36,14 +36,19 @@ test('first lamp is still in the shell when control returns, final glow fades co
  assert.equal(first.phase,'make');assert.equal(first.made,0);assert.ok(first.phaseTime<.02);
  assert.ok(fade>10);assert.equal(last,0);
 });
+function boardDriver(s){
+ s.active=1;
+ for(let n=0;n<600&&s.heroes[1].x<730;n++)step(s,{right:true},1/120);
+ for(let n=0;n<50;n++)step(s,{},1/120);
+}
 test('low water cannot reach the clay, missed riders can reboard and a missed dig costs nothing',()=>{
  const s=createState(14,'cycle'),[link,runner,h]=s.heroes;
  const run=(k,n)=>{while(n--)step(s,k,1/120)};
  s.active=2;run({right:true},480);run({item:true},1);
  assert.equal(h.inventory[0],'jobDig');assert.equal(h.support,'ferry');assert.equal(s.machine.ferry,760);
- s.active=1;run({right:true},366);run({},32);
+ boardDriver(s);
  assert.equal(runner.support,'ferry');assert.equal(s.machine.ferry,760);
- s.active=1;run({sword:true},1);run({right:true},720);
+ run({down:true,sword:true},1);run({right:true},720);
  assert.equal(s.machine.ferry,1650);assert.equal(h.support,'ferry');
  s.active=2;run({jump:true,right:true},1);run({right:true},100);
  run({item:true},1);assert.equal(h.inventory[0],'jobDig');
@@ -54,17 +59,17 @@ test('Kingdom • brake mid-channel, reverse, recover a fall and leave the ferry
  const s=createState(14,'cycle'),[,driver,rider]=s.heroes,m=s.machine;
  const run=(k,n)=>{while(n--)step(s,k,1/120)};
  s.active=2;run({right:true},478);run({},30);
- s.active=1;run({right:true},366);run({},30);
+ boardDriver(s);
  const offset=rider.x-m.ferry;
  assert.equal(driver.support,'ferry');
- run({sword:true},1);run({right:true},160);
+ run({down:true,sword:true},1);run({right:true},120);
  const stop=m.ferry;
  assert.ok(stop>960&&stop<1400);
  run({action:true},1);run({},40);
  assert.equal(m.ferry,stop);
  assert.ok(!driver.roll);
  assert.ok(Math.abs(rider.x-m.ferry-offset)<.01);
- run({sword:true},1);run({left:true},70);
+ run({down:true,sword:true,left:true},1);run({left:true},70);
  assert.ok(m.ferry<stop);
  run({action:true},1);run({left:true},80);
  assert.notEqual(driver.support,'ferry');
@@ -72,4 +77,47 @@ test('Kingdom • brake mid-channel, reverse, recover a fall and leave the ferry
  assert.equal(m.ferry,760);
  assert.equal(rider.support,'ferry');
  assert.ok(driver.x<=680);
+});
+test('Kingdom • full tread engages either way without centering, just outside misses',()=>{
+ for(const offset of [-81,-80,-40,0,40,80,81])for(const dir of [-1,1]){
+  const s=createState(14,'cycle'),m=s.machine,h=s.heroes[1];
+  s.active=1;m.ferry=1140;
+  Object.assign(h,{form:1,support:'ferry',face:dir,x:m.ferry+offset});
+  step(s,{down:true,sword:true},1/120);
+  assert.equal(m.engaged,Math.abs(offset)<=80);
+  assert.equal(m.ferry,1140);
+  if(!m.engaged)continue;
+  for(let n=0;n<120;n++)step(s,{left:dir<0,right:dir>0},1/120);
+  assert.ok((m.ferry-1140)*dir>20);
+  assert.ok(Math.abs(h.x-m.ferry-offset)<1e-6);
+  const stop=m.ferry;
+  s.active=2;
+  for(let n=0;n<30;n++)step(s,{left:true},1/120);
+  assert.equal(m.ferry,stop);
+  assert.ok(m.engaged);
+ }
+});
+
+test('Momentum requires a run or a charged launch, on either host',()=>{
+ for(const [id,row] of [[0,nursery],[1,echoes[0]]])for(const hz of [60,120]){
+  const s=createState(14,'cycle'),h=s.heroes[id];s.active=id;
+  Object.assign(h,{form:row.indexOf('sonic'),x:400,y:456,ground:true});
+  function run(input,n=1){
+   while(n--){
+    prepareTravellers(s,input,1/hz,row);
+    integrateMotion(s,[{x:0,w:3000,y:500}],[],1/hz);
+   }
+  }
+  run({down:true},hz/4);
+  assert.equal(h.x,400);assert.ok(h.crouch&&!h.roll);
+  run({down:true,jump:true});run({down:true},hz/4);
+  assert.equal(h.x,400);assert.ok(h.roll&&h.spin>0);
+  run({});assert.ok(h.vx>500);
+  run({action:true});assert.ok(!h.roll&&h.vx===0);
+  run({right:true},hz);assert.equal(h.vx,400);
+  run({down:true});assert.ok(h.roll);
+  run({},hz/2);assert.ok(h.vx>300&&h.vx<400);
+  run({action:true});run({jump:true});
+  assert.ok(h.vy<0&&h.airSpin&&!h.roll);
+ }
 });

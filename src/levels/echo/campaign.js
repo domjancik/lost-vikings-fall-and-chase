@@ -8,9 +8,9 @@ import {orchardRows,deck} from '../orchard/campaign.js';
 const floor={x:0,y:deck,w:1672};
 export const echoLevels=[
  ['THE DROWNED KINGDOM','The tide keeps the old city breathing.',
- 'Board the paddle ferry. Roll as Sonic and steer left or right. Brake to step off. Hook up both rings and haul the left sluice with Alt. Ferry the Lemming to the clay spillway, dig with Item, then sail back for Link.'],
+ 'Board the paddle ferry. Hold Down and tap Jump to spin, release Down and steer. Brake to step off. Hook each glowing ring, then hook the sluice. Ferry the Lemming to the clay spillway, dig with Item, then sail back for Link.'],
  ['THE HANGING GARDENS','One garden still blooms for the fourth chair.',
- 'Board the low garden with the Lemming. Tumble up the terraces onto the opposite planter. Leap for the brake ring as the Prince. Use the umbrella at the top and glide right with the petals. Drop the ring to rewind.'],
+ 'Board the low garden with the Lemming. Tumble up the terraces onto the opposite planter. Leap right to catch the stone lip, press Up to climb and leap for the brake ring. Use the umbrella at the top and glide right with the petals. Drop the ring to rewind.'],
  ['THE IRON CATHEDRAL','The fire is fed with yesterday’s masterpieces.',
  'Slash the suspension rope to lower the furnace. Hold Alt and release a charged shot into the furnace. Bash through glowing stone with Olaf’s item.']
 ].map(([name,subtitle,hint],i)=>({
@@ -84,7 +84,7 @@ export function echoStep(s,input,dt){
   const row=(i===0?borders:i===1?contour:orchardRows)[Math.round((h.y+22)/2)];
   const form=row&&h.x>=row[1]&&h.x<row[2]?h.id:-1;
   if(form!==h.form){
-   h.form=form;h.changed=s.time;h.roll=h.block=false;
+   h.chargeSpin=0;h.airSpin=h.crouch=false;h.form=form;h.changed=s.time;h.roll=h.block=false;
    h.shield=h.id===2&&form<0;h.shieldUp=false;
   }
  }

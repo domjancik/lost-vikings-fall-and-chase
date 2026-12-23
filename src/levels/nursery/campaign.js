@@ -7,7 +7,7 @@ import {startBash} from '../../core/bash.js';
 export const nurseryLevel={
  name:'THE PATTERN NURSERY',mechanic:'nursery',subtitle:'The cup changes first. Then your hands.',
  story:['The makers turn out perfect copies. One cup still has a crooked handle.'],
- hint:'Block the carriers beside the brick feeder, then use the Builder item. Climb and leave a friend on the brass pedal. Roll under the lifted press and bring the spindle to the cart. Hook to the high perch, then haul. Kick from the red post and cut the rope in flight. Gather at the orb.',
+ hint:'Block the carriers beside the brick feeder, then use the Builder item. Climb and leave a friend on the brass pedal. Hold Down and tap Jump, then release Down to spin under the lifted press and bring the spindle to the cart. Hook to the high perch, then hook the cart. Kick from the red post and cut the rope in flight. Gather at the orb.',
  worldWidth:2000,worldTop:0,worldBottom:1260,deathY:1320,
  floors:[{x:0,y:1080,w:2000}],platforms:[{x:80,y:540,w:1840},{x:680,y:880,w:160},{x:1650,y:390,w:190}],
  ladders:[{x:764,top:540,bottom:880}],exit:{x:1000,y:1080,w:180}
@@ -91,9 +91,9 @@ export function nurseryStep(s,input,dt){
   if(a.id===1&&primary)a.swing=.24;
   if(a.id===1&&alt&&!s.cooldown){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x,y:a.y,v:a.face*580});}
  }else if(a.form===2){
-  if(alt){
+  if(primary&&near(a,1740,390,116)){
+   a.hook=null;
    if(!m.loaded)tell(s,'Seat the porcelain core in the carriage first.');
-   else if(!near(a,1740,390,116))tell(s,'Hook onto the upper ring for leverage.');
    else if(!m.drop){m.haul=a.id;a.face=-1;}
   }
  }else{
@@ -134,7 +134,7 @@ export function nurseryStep(s,input,dt){
    if(!h.stopped)tell(s,h.roll?'Someone needs to stand on the brass pedal.':'Curl up to fit under the press.');
    h.stopped=true;
   }else h.stopped=false;
-  if(h.x<566&&h.y<540&&h.form===0)h.roll=true;
+  if(h.x<566&&h.x>410&&h.y<540&&h.form===0)h.roll=true;
   if(h.y<540&&h.x<114)h.moveX=Math.max(h.moveX,0);
   if(h.ground&&!h.climbing&&h.moveX>0&&h.x>=340&&h.x<680&&h.y+44>=880){
    const step=Math.min(m.steps,Math.floor((h.x+h.moveX+15-360)/32)+1);
@@ -150,7 +150,7 @@ export function nurseryStep(s,input,dt){
   h.laying=h.form===1&&m.building&&m.steps<10&&near(h,344,1080,100);
   if(h.ground)h.kick=false;
   const f=patternAt(h.x,h.y+22);
-  if(f!==h.form){h.form=f;h.roll=h.block=h.kick=false;h.rollSpeed=undefined;h.changed=s.time;}
+  if(f!==h.form){h.form=f;h.roll=h.block=h.kick=false;h.chargeSpin=0;h.crouch=h.airSpin=false;h.changed=s.time;}
  }
  drive(s,dt);
 }

@@ -31,3 +31,13 @@ No production art generation. Codex owns native reuse and integration. Independe
 ## Reopened after player review
 
 Hold as an art and mechanism reference. In src/levels/echo/render.js the same middle arcade doubles as fixed trim, the drum rotates its whole crop, and the spring, basket frames and lines use the same stroked cable. Trace the brake to the axle, including stationary supports, and prove every terrace and suspension joint in side view. The latch in gardens.js checks upward movement and a horizontal window with only an upper bound on screen Y. Require visible hand contact and off-center trials. Prior route evidence remains valid for solvability only.
+
+## Rework review
+
+The weighted planter now turns the opposite passenger on rigid trusses. Both hang from distinct bearings. The brake at the axle needs a hand at the ring. The projecting stone lip puts that ring within reach after a pull-up. The separate receiver pays out rope through two sheaves to raise the exit.
+
+Source and processed-native gates accepted on the guided atlas. Native cells include the 92 × 24 planter, three 56 × 18 ledges, 36 × 36 wheel, 26 × 26 ring, 48 × 54 capital, 64 × 16 truss and 44 × 44 Prince. The same source pitch applies to every pose. Earlier attempts remain as guides only.
+
+Independent scene reviewer readrooms identified the suspended passenger, counterweight, brake, wheel and glide. First review flagged the grip silhouette. The revised grip with local contrast and contextual controls passed at 1×, 2× and phone 1.5× alongside matched Inside the Clockwork and Ember Freight frames. Motionreview accepted sampled stride, palm transfer and knee support. The 2× viewport cropped the end of the pull, so the wider 1× and phone captures were checked separately.
+
+Gameplay accepted. Browser route 15 cleared all three scales. Echo tests include approach from both sides, careful stepping, hanging through a character switch, dropping and returning, a missed ring, early release, reversal, missed glide, recovery and reunion. The role of the brake and the load are separable. The view over the city opens as the loaded wheel carries the passenger above the piers.

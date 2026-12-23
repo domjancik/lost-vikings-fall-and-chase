@@ -1,0 +1,1973 @@
+{
+  "reviewVersion": 3,
+  "kind": "sprite",
+  "preparation": "native",
+  "captureSkin": "imagegen90",
+  "sha256": "7af86a3122f464703800ac77554897bd8da78dd54439f72ff8a8f3528418fe2b",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/echo/source/final.png",
+    "sha256": "a88260e02237b9032f20ccbe9f8856443ccefcef64effb3593a5f402d578f569"
+  },
+  "prompt": {
+    "path": "assets/echo/source/final.txt",
+    "sha256": "2fc535353835ba60bdf01a108036477537d342f3d46f3662af11358e40b7c6ed"
+  },
+  "comparison": "Compared with the previous room, Ember Freight and Inside the Clockwork at matched zoom. The planter, carved ledges and rigid truss keep the same perspective. The bearing stays fixed as the spokes rotate.",
+  "artReviewer": "readrooms",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Second-generation guided atlas. One pitch of 3.98 source pixels per native pixel across all hardware and poses. The planter, carved ledges and rigid truss keep the same perspective. The bearing stays fixed as the spokes rotate."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Gameplay and draw traces at 1x, 2x and landscape phone 1.5x. The planter, carved ledges and rigid truss keep the same perspective. The bearing stays fixed as the spokes rotate."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "The planter, carved ledges and rigid truss keep the same perspective. The bearing stays fixed as the spokes rotate."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 756,
+        "y": 430,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/rework-15-1-turn.png",
+        "sha256": "c44e2b284f5c9ed4c9735615bd3f1ef2417d9196c23252595b7c530ee1c095a4"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            62,
+            42,
+            48,
+            54
+          ],
+          "dest": [
+            48,
+            54
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            7
+          ],
+          "dest": [
+            26,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            5
+          ],
+          "dest": [
+            26,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            68,
+            70,
+            36,
+            26
+          ],
+          "dest": [
+            36,
+            26
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            64,
+            16
+          ],
+          "dest": [
+            64,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            2,
+            16
+          ],
+          "dest": [
+            2,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            5,
+            16
+          ],
+          "dest": [
+            5,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            2
+          ],
+          "dest": [
+            26,
+            2
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            0,
+            24,
+            56,
+            18
+          ],
+          "dest": [
+            56,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            1
+          ],
+          "dest": [
+            26,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            56,
+            24,
+            56,
+            18
+          ],
+          "dest": [
+            56,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            112,
+            24,
+            56,
+            18
+          ],
+          "dest": [
+            56,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            4
+          ],
+          "dest": [
+            26,
+            4
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            3
+          ],
+          "dest": [
+            26,
+            3
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            22,
+            16
+          ],
+          "dest": [
+            22,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            36,
+            42,
+            26,
+            26
+          ],
+          "dest": [
+            26,
+            26
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            0,
+            42,
+            36,
+            36
+          ],
+          "dest": [
+            36,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            38,
+            16
+          ],
+          "dest": [
+            38,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            4,
+            16
+          ],
+          "dest": [
+            4,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            44,
+            16
+          ],
+          "dest": [
+            44,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            0,
+            0,
+            92,
+            24
+          ],
+          "dest": [
+            92,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            23,
+            16
+          ],
+          "dest": [
+            23,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            24,
+            16
+          ],
+          "dest": [
+            24,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            25,
+            16
+          ],
+          "dest": [
+            25,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            26,
+            16
+          ],
+          "dest": [
+            26,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            27,
+            16
+          ],
+          "dest": [
+            27,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            28,
+            16
+          ],
+          "dest": [
+            28,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            29,
+            16
+          ],
+          "dest": [
+            29,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            30,
+            16
+          ],
+          "dest": [
+            30,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            32,
+            16
+          ],
+          "dest": [
+            32,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            33,
+            16
+          ],
+          "dest": [
+            33,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            34,
+            16
+          ],
+          "dest": [
+            34,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            35,
+            16
+          ],
+          "dest": [
+            35,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            36,
+            16
+          ],
+          "dest": [
+            36,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            37,
+            16
+          ],
+          "dest": [
+            37,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            39,
+            16
+          ],
+          "dest": [
+            39,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            40,
+            16
+          ],
+          "dest": [
+            40,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            41,
+            16
+          ],
+          "dest": [
+            41,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            42,
+            16
+          ],
+          "dest": [
+            42,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            43,
+            16
+          ],
+          "dest": [
+            43,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            45,
+            16
+          ],
+          "dest": [
+            45,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            46,
+            16
+          ],
+          "dest": [
+            46,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            47,
+            16
+          ],
+          "dest": [
+            47,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            48,
+            16
+          ],
+          "dest": [
+            48,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            31,
+            16
+          ],
+          "dest": [
+            31,
+            16
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1108,
+        "y": 658,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/rework-15-2-turn.png",
+        "sha256": "77403e71e9b83d6a2cbb7472e2f40cb0a883545e750271781c2c511926a46337"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            62,
+            42,
+            48,
+            54
+          ],
+          "dest": [
+            48,
+            54
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            7
+          ],
+          "dest": [
+            26,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            5
+          ],
+          "dest": [
+            26,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            68,
+            70,
+            36,
+            26
+          ],
+          "dest": [
+            36,
+            26
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            64,
+            16
+          ],
+          "dest": [
+            64,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            2,
+            16
+          ],
+          "dest": [
+            2,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            5,
+            16
+          ],
+          "dest": [
+            5,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            2
+          ],
+          "dest": [
+            26,
+            2
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            0,
+            24,
+            56,
+            18
+          ],
+          "dest": [
+            56,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            1
+          ],
+          "dest": [
+            26,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            56,
+            24,
+            56,
+            18
+          ],
+          "dest": [
+            56,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            112,
+            24,
+            56,
+            18
+          ],
+          "dest": [
+            56,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            4
+          ],
+          "dest": [
+            26,
+            4
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            3
+          ],
+          "dest": [
+            26,
+            3
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            22,
+            16
+          ],
+          "dest": [
+            22,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            36,
+            42,
+            26,
+            26
+          ],
+          "dest": [
+            26,
+            26
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            0,
+            42,
+            36,
+            36
+          ],
+          "dest": [
+            36,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            38,
+            16
+          ],
+          "dest": [
+            38,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            4,
+            16
+          ],
+          "dest": [
+            4,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            44,
+            16
+          ],
+          "dest": [
+            44,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            0,
+            0,
+            92,
+            24
+          ],
+          "dest": [
+            92,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            23,
+            16
+          ],
+          "dest": [
+            23,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            24,
+            16
+          ],
+          "dest": [
+            24,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            25,
+            16
+          ],
+          "dest": [
+            25,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            26,
+            16
+          ],
+          "dest": [
+            26,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            27,
+            16
+          ],
+          "dest": [
+            27,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            28,
+            16
+          ],
+          "dest": [
+            28,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            29,
+            16
+          ],
+          "dest": [
+            29,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            30,
+            16
+          ],
+          "dest": [
+            30,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            31,
+            16
+          ],
+          "dest": [
+            31,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            32,
+            16
+          ],
+          "dest": [
+            32,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            33,
+            16
+          ],
+          "dest": [
+            33,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            34,
+            16
+          ],
+          "dest": [
+            34,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            35,
+            16
+          ],
+          "dest": [
+            35,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            36,
+            16
+          ],
+          "dest": [
+            36,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            37,
+            16
+          ],
+          "dest": [
+            37,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            39,
+            16
+          ],
+          "dest": [
+            39,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            40,
+            16
+          ],
+          "dest": [
+            40,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            41,
+            16
+          ],
+          "dest": [
+            41,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            42,
+            16
+          ],
+          "dest": [
+            42,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            43,
+            16
+          ],
+          "dest": [
+            43,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            45,
+            16
+          ],
+          "dest": [
+            45,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            46,
+            16
+          ],
+          "dest": [
+            46,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            47,
+            16
+          ],
+          "dest": [
+            47,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            48,
+            16
+          ],
+          "dest": [
+            48,
+            16
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 894,
+        "y": 580,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/rework-15-1.5-turn.png",
+        "sha256": "bf39591f21644907d7461e18083dcf1857934c77e473cf358556802f5ef1239d"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            62,
+            42,
+            48,
+            54
+          ],
+          "dest": [
+            48,
+            54
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            7
+          ],
+          "dest": [
+            26,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            5
+          ],
+          "dest": [
+            26,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            68,
+            70,
+            36,
+            26
+          ],
+          "dest": [
+            36,
+            26
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            64,
+            16
+          ],
+          "dest": [
+            64,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            2,
+            16
+          ],
+          "dest": [
+            2,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            5,
+            16
+          ],
+          "dest": [
+            5,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            2
+          ],
+          "dest": [
+            26,
+            2
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            0,
+            24,
+            56,
+            18
+          ],
+          "dest": [
+            56,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            1
+          ],
+          "dest": [
+            26,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            56,
+            24,
+            56,
+            18
+          ],
+          "dest": [
+            56,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            112,
+            24,
+            56,
+            18
+          ],
+          "dest": [
+            56,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            4
+          ],
+          "dest": [
+            26,
+            4
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            73,
+            87,
+            26,
+            3
+          ],
+          "dest": [
+            26,
+            3
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            22,
+            16
+          ],
+          "dest": [
+            22,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            36,
+            42,
+            26,
+            26
+          ],
+          "dest": [
+            26,
+            26
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            0,
+            42,
+            36,
+            36
+          ],
+          "dest": [
+            36,
+            36
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            38,
+            16
+          ],
+          "dest": [
+            38,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            4,
+            16
+          ],
+          "dest": [
+            4,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            44,
+            16
+          ],
+          "dest": [
+            44,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            0,
+            0,
+            92,
+            24
+          ],
+          "dest": [
+            92,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            23,
+            16
+          ],
+          "dest": [
+            23,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            24,
+            16
+          ],
+          "dest": [
+            24,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            25,
+            16
+          ],
+          "dest": [
+            25,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            26,
+            16
+          ],
+          "dest": [
+            26,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            27,
+            16
+          ],
+          "dest": [
+            27,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            28,
+            16
+          ],
+          "dest": [
+            28,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            29,
+            16
+          ],
+          "dest": [
+            29,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            30,
+            16
+          ],
+          "dest": [
+            30,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            31,
+            16
+          ],
+          "dest": [
+            31,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            32,
+            16
+          ],
+          "dest": [
+            32,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            33,
+            16
+          ],
+          "dest": [
+            33,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            34,
+            16
+          ],
+          "dest": [
+            34,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            35,
+            16
+          ],
+          "dest": [
+            35,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            36,
+            16
+          ],
+          "dest": [
+            36,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            37,
+            16
+          ],
+          "dest": [
+            37,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            39,
+            16
+          ],
+          "dest": [
+            39,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            41,
+            16
+          ],
+          "dest": [
+            41,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            42,
+            16
+          ],
+          "dest": [
+            42,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            43,
+            16
+          ],
+          "dest": [
+            43,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            45,
+            16
+          ],
+          "dest": [
+            45,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            46,
+            16
+          ],
+          "dest": [
+            46,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            47,
+            16
+          ],
+          "dest": [
+            47,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            48,
+            16
+          ],
+          "dest": [
+            48,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/bower.png",
+          "crop": [
+            110,
+            42,
+            40,
+            16
+          ],
+          "dest": [
+            40,
+            16
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

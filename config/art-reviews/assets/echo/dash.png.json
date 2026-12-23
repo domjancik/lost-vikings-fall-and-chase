@@ -1,0 +1,134 @@
+{
+  "reviewVersion": 3,
+  "kind": "animation",
+  "preparation": "native",
+  "captureSkin": "imagegen90",
+  "sha256": "02b49989894571d2c3270d3ba9280b41dddf0f1b936a4d4edf642e9472543192",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/echo/source/final.png",
+    "sha256": "a88260e02237b9032f20ccbe9f8856443ccefcef64effb3593a5f402d578f569"
+  },
+  "prompt": {
+    "path": "assets/echo/source/final.txt",
+    "sha256": "2fc535353835ba60bdf01a108036477537d342f3d46f3662af11358e40b7c6ed"
+  },
+  "comparison": "Compared with the previous room, Ember Freight and Inside the Clockwork at matched zoom. Crouch and spin replace the toggled ball. Stride uses the running cycle instead of a frozen top-speed pose.",
+  "artReviewer": "readrooms",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Second-generation guided atlas. One pitch of 3.98 source pixels per native pixel across all hardware and poses. Crouch and spin replace the toggled ball. Stride uses the running cycle instead of a frozen top-speed pose."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Gameplay and draw traces at 1x, 2x and landscape phone 1.5x. Crouch and spin replace the toggled ball. Stride uses the running cycle instead of a frozen top-speed pose."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Crouch and spin replace the toggled ball. Stride uses the running cycle instead of a frozen top-speed pose."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 334,
+        "y": 308,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/rework-14-1-drive1.png",
+        "sha256": "466db556e7072ccdaa7ab00f42f3f5ef03e3194127ba60ed5a27393347238467"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/dash.png",
+          "crop": [
+            64,
+            0,
+            32,
+            32
+          ],
+          "dest": [
+            32,
+            32
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 658,
+        "y": 532,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/rework-14-2-drive1.png",
+        "sha256": "e6dca176b156c5b9ffdd237c7f31a8358f346086e820560b5668edbe131f7b60"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/dash.png",
+          "crop": [
+            64,
+            0,
+            32,
+            32
+          ],
+          "dest": [
+            32,
+            32
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 446,
+        "y": 458,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/rework-14-1.5-drive1.png",
+        "sha256": "830f3c25bd1e6478f20bca5ddd994d2931347091358c886cb8a86d371527b668"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/dash.png",
+          "crop": [
+            64,
+            0,
+            32,
+            32
+          ],
+          "dest": [
+            32,
+            32
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ],
+  "motionReviewer": "motionreview",
+  "motionGate": {
+    "verdict": "accepted",
+    "findings": "Running stride cycles and ball stays on the tread through reversal.",
+    "evidence": {
+      "path": "config/art-reviews/assets/echo/rework-14-1-motion.png",
+      "sha256": "4fb00be42f0db74de37cb8f33bc187e4740fe33ead8c676a74ac6bbbcde474db"
+    }
+  }
+}

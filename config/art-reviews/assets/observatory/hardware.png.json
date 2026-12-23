@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/observatory/1-lens.png",
-        "sha256": "87dc13f691bc2ea8add09f5c6abe643dce31b90c8e3bab74088180f8ac506321"
+        "sha256": "49a9b97e46b00162a214e36db350ab70d7c3a4644b4ab38073ffe1991c8d634b"
       },
       "draws": [
         {
@@ -239,7 +239,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/observatory/2-lens.png",
-        "sha256": "f5a6092197ecd6231d0ed6c3764523bec544317ea7dd0bc9e7d12239696e0941"
+        "sha256": "4071f0d483336fb95da672552c0981dc22e323e39d68a133cd831f3f37abb609"
       },
       "draws": [
         {
@@ -438,7 +438,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/observatory/1.5-lens.png",
-        "sha256": "39e995c87060c16c2bd9387d87ea6f13fe4b035ed2a1954e8735a23a9d7fdfa4"
+        "sha256": "5666fa3c4bdbf60c5b0102d46f9fb5e0de7c1c68baffea81b054b20fe4af5e42"
       },
       "draws": [
         {

@@ -78,6 +78,9 @@ try{
  await walk(2,1340,22);
  await walk(0,1340);
  await hold('Up',s=>s.h.form===0&&s.h.y<1220);
+ const turnBack=(await read()).time;
+ await hold('Right',s=>s.time-turnBack>=.90);
+ await p.waitForTimeout(90);
  await hold('Thrust',s=>s.h.y<150);
  await until(s=>s.struck);
  console.log('bell');

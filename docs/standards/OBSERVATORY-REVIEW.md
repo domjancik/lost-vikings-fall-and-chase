@@ -33,3 +33,9 @@ Build with npm run build. Run node --test tests/unit/observatory.test.js and nod
 ## Flight control and border revision
 
 Ship Action fires. Hold Alt (D) for thrust. Release to coast and turn against the velocity to slow down. Vertical arrows no longer control the engine. Saucer Action drops the projector. The field outline and guide rails were removed, leaving local refraction and intermittent glitch pixels. Independent whole-scene review accepted start, sight, lens and launch at all three zooms. The keyboard run cleared in 61.57 simulation seconds including a miss. Both simulation rates and all twelve room tests passed.
+
+## Vector raster and recovery
+
+Draw the transformed endpoints on the native raster with integer line steps. The browser test checks for binary channels under rotation and fractional camera offset and four isolated one-pixel saucer edges. The independent scene review accepted the bolt, sight, rock and saucer in the three viewports. A second pass cleared the HUD after rendering at the displayed portrait size.
+
+The target deck cutoff applies only to barrel shots. Free shots travel from the nose and regain gravity outside a field. Baleog can descend and re-grab a ladder in rock form. Ship rotation persists across landing and re-entry, so the keyboard clear includes a deliberate half turn before the final launch. Sixteen room tests passed.

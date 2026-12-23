@@ -57,6 +57,8 @@ export function simulateObservatoryRoute(hz=120){
  liftLens();
  sight();
  tick(0,{jump:true});
+ until(0,{},()=>m.shots.some(p=>p.x>448));
+ mark('bolt');
  until(0,{},()=>m.shots.some(p=>p.x>1100));
  mark('flight');
  until(0,{},()=>baleog.small);
@@ -72,6 +74,8 @@ export function simulateObservatoryRoute(hz=120){
  mark('return');
  right(0,1330);
  until(0,{up:true},()=>erik.form===0&&erik.y<1220);
+ run.hold(0,{right:true},.92);
+ tick(0);
  until(0,{altHeld:true},()=>erik.y<150);
  mark('launch');
  until(0,{},()=>m.struck);

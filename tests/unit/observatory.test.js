@@ -169,3 +169,58 @@ test('Saucer stays engaged with Down and drops on Action',()=>{
  r.until(2,{},()=>r.state.heroes[2].ground);
  assert.equal(r.state.heroes[2].form,-1);
 });
+
+test('Baleog can reverse down the target ladder as a rock and climb back up',()=>{
+ const r=observatoryRun(),b=r.state.heroes[1];
+ r.stageRock();
+ r.hold(1,{down:true},.05);
+ assert.ok(b.climbing&&b.y>904);
+ r.hold(1,{},.3);
+ r.until(1,{down:true},()=>b.y===1496);
+ assert.equal(b.form,-1);
+ r.until(1,{up:true},()=>b.form===1);
+ assert.equal(b.y,904);
+});
+
+test('Rock can re-grab a ladder after stepping off inside the saucer strip',()=>{
+ const r=observatoryRun(),b=r.state.heroes[1];
+ r.right(1,818);
+ r.until(1,{up:true},()=>b.form===1);
+ r.tick(1,{down:true});
+ assert.ok(b.climbing);
+ r.tick(1,{left:true});
+ assert.equal(b.form,1);
+ r.until(1,{down:true},()=>b.y===1496);
+ assert.equal(b.form,-1);
+});
+
+test('Shot in the lowest pocket leaves the nose, crosses the field and continues under gravity',()=>{
+ const r=observatoryRun(),h=r.state.heroes[0],m=r.state.machine;
+ r.right(0,350);
+ r.tick(0,{jump:true});
+ r.until(0,{},()=>h.form===0);
+ r.tick(0,{jump:true});
+ assert.equal(m.shots.length,1);
+ const p=m.shots[0];
+ assert.ok(p.y<h.y+22-26);
+ r.hold(0,{},.18);
+ assert.ok(p.y<h.y-60&&p.vy===-900);
+ assert.equal(m.dust.length,0);
+ r.until(0,{},()=>p.y<1160,1);
+ assert.ok(p.vy>-900&&p.vy<0);
+ assert.equal(m.shots.length,1);
+});
+
+test('Heading survives leaving the field, touching ground and jumping back',()=>{
+ const r=observatoryRun(),h=r.state.heroes[0];
+ r.sight();
+ r.hold(0,{right:true},.46);
+ r.tick(0);
+ const heading=h.angle;
+ assert.equal(heading,Math.PI);
+ r.until(0,{altHeld:true},()=>h.ground);
+ assert.equal(h.form,-1);
+ r.tick(0,{jump:true});
+ r.until(0,{},()=>h.form===0);
+ assert.equal(h.angle,heading);
+});

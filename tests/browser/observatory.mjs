@@ -23,6 +23,28 @@ try{
  await reviewNavigate(p,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
  await p.locator('#start-picker .level-card[data-round="17"]').click({timeout:8000});
  await p.waitForFunction(()=>document.querySelector('#game').dataset.transition==='idle'&&JSON.parse(document.querySelector('#game').dataset.cycleArt||'{}').ready,null,{timeout:8000});
+ // Verify native pixels before browser scaling, with fractional camera offset.
+ const pixels=await p.evaluate(async()=>{
+  const {vectorHero}=await import('/observatory-render.js');
+  const c=document.createElement('canvas');c.width=c.height=96;
+  const g=c.getContext('2d',{willReadFrequently:true});
+  g.setTransform(.5,0,0,.5,-126.25,-631.75);
+  const counts=[];
+  for(const id of [0,1,2])for(const angle of [0,.44,1.21,Math.PI/2]){
+   g.clearRect(0,0,2000,2000);
+   vectorHero(g,{machine:{lens:824},time:1},{x:348,y:1338,id,form:id,angle,animTime:angle,changed:0,thrust:true},()=>{});
+   const data=g.getImageData(0,0,96,96).data;
+   if(data.some(v=>v!==0&&v!==255))throw Error('Antialiased vector');
+   counts.push(data.filter(v=>v===255).length);
+   if(id===2){
+    // A vertical scan through the saucer center crosses four horizontal edges.
+    const rows=Array.from({length:96},(_,y)=>data[(y*96+48)*4+3]);
+    if(rows.filter(Boolean).length!==4||rows.some((a,j)=>a&&rows[j+1]))throw Error('Saucer stroke width');
+   }
+  }
+  return counts;
+ });
+ assert.ok(pixels.every(n=>n>0));
  let n=0,result;
  for(const {name,frame} of milestones){
   result=await p.evaluate(batch=>window.playFrames(batch),commands.slice(n,frame));n=frame;

@@ -94,13 +94,17 @@ function hero(g,h,x,y,scale=1){
 for(const card of document.querySelectorAll('.hero-card')){const info=card.querySelector('div');info.classList.add('hero-info');const bag=document.createElement('span');bag.className='hud-bag';bag.setAttribute('role','group');bag.setAttribute('aria-label','Carried items');for(let slot=0;slot<4;slot++){const icon=document.createElement('canvas');icon.width=16;icon.height=16;icon.dataset.slot=String(slot);icon.setAttribute('role','img');bag.append(icon);}info.append(bag);mountHeroResource(card);}
 function updateHudBag(h,card){let badge=card.querySelector('.magnet-status');if(!badge){badge=document.createElement('span');badge.className='magnet-status';card.append(badge);}badge.hidden=!h.inventory.includes('magneticShoes');badge.textContent=h.boots?'MAG ON':'MAG OFF';badge.classList.toggle('on',!!h.boots);badge.title=h.boots?'Magnetic shoes engaged. Use their inventory slot to release.':'Use magnetic shoes from their inventory slot to engage.';const icons=card.querySelectorAll('.hud-bag canvas');icons.forEach((icon,slot)=>{const type=h.inventory[slot],selected=slot===h.itemSlot,label=(type?itemTypes[type].name:'Empty')+(selected?' · selected':'')+(type==='magneticShoes'&&h.boots?' · equipped':'');icon.dataset.item=type||'';icon.classList.toggle('selected',selected);icon.setAttribute('aria-label','Slot '+(slot+1)+': '+label);icon.title=label;const key=campaign+':'+(type||'empty')+(type==='magneticShoes'?String(!!h.boots):'');if(icon.dataset.painted!==key){const g=icon.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,16,16);if(!type||(campaign==='story'?drawStoryItem(g,type,8,14,12,12):drawItemSprite(g,itemTypes[type].icon,8,14,12,12))){icon.dataset.painted=key;if(type==='magneticShoes'&&h.boots){g.fillStyle='#8edee5';g.fillRect(1,15,14,1);g.fillRect(1,14,1,1);g.fillRect(14,14,1,1);}}}});}
 let orchardFaces='';
-function paintPortraits(){for(let i=0;i<3;i++){const g=document.querySelector('#portrait'+i).getContext('2d');g.clearRect(0,0,64,64);g.imageSmoothingEnabled=false;
+function paintPortraits(){for(let i=0;i<3;i++){const portrait=document.querySelector('#portrait'+i);
+ const wire=s.level.mechanic==='observatory'&&s.heroes[i].form===i;
+ const w=wire?portrait.clientWidth||24:64,h=wire?portrait.clientHeight||26:64;
+ if(portrait.width!==w||portrait.height!==h){portrait.width=w;portrait.height=h}
+ const g=portrait.getContext('2d');g.clearRect(0,0,w,h);g.imageSmoothingEnabled=false;
  const alternate=['orchard','echo','observatory'].includes(s.level.mechanic)&&s.heroes[i].form===i;
  const card=document.querySelector('[data-hero="'+i+'"]');
  const name=alternate?(s.level.mechanic==='observatory'?starNames:echoNames[s.level.echo]||['DIZZY','SAMURAI','LEMMING'])[i]:['ERIK','BALEOG','OLAF'][i];
  card.querySelector('.hero-name').lastChild.nodeValue=name;
  card.setAttribute('aria-label','Select '+name);
- if(alternate&&s.level.mechanic==='observatory'){vectorPortrait(g,i);continue}
+ if(wire){vectorPortrait(g,i);continue}
  if(alternate&&s.level.mechanic==='echo'&&echoPortrait(g,s,i))continue;
  if(alternate&&orchardPortrait(g,i))continue;
  hero(g,{id:i,face:1,shield:i===2,shieldUp:false,ground:true},32,25,.7);}}

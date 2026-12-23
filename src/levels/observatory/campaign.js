@@ -58,7 +58,7 @@ function shots(s,dt){
  const m=s.machine,b=s.heroes[1];
  m.shots=m.shots.filter(p=>{
   advance(p,m,dt);
-  if(!p.bored&&p.x>=526&&p.x<550&&p.vx>0&&Math.abs(p.y-360)<19&&Math.abs(p.vy)<130){
+  if(!p.bored&&p.x>=526&&p.x<574&&p.vx>0&&Math.abs(p.y-360)<19&&Math.abs(p.vy)<130){
    p.bored=true;p.y=360;p.vx=900;p.vy=0;
   }
   if(p.bored&&p.x<640){p.y=360;p.vy=0}
@@ -66,7 +66,11 @@ function shots(s,dt){
   if(p.bored&&b.form===1&&!b.small&&Math.hypot(p.x-b.x,p.y-b.y-22)<46){
    burst(m,b.x,b.y+22);b.small=true;cue(s,'break',p.x,p.y);return false;
   }
-  if(!p.bored&&(p.x>532&&p.x<640||p.x<20||p.y<330)||p.y>938||p.x>1750){
+  // Only the barrel's sighting path terminates at the target deck.
+  const wall=p.x>=540&&p.x<=638&&p.y<=1300;
+  const roof=p.y<=338&&(p.x<1260||p.x>=1260+220*m.hatch);
+  const deck=level.platforms.some(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<r.y+42);
+  if(p.bored?p.y>938||p.x>1750:wall||roof||deck||p.x<=0||p.x>=level.worldWidth||p.y<=0||p.y>=level.floors[0].y){
    burst(m,p.x,p.y);return false;
   }
   return true;
@@ -84,7 +88,8 @@ export function stepRoom(s,input,dt){
  for(const h of s.heroes){
   const keys=h===a?input:{},v=old[h.id];
   const ladder=level.ladders.find(l=>Math.abs(l.x-h.x)<34&&h.y+44>=l.top-3&&h.y+44<=l.bottom+1);
-  if(ladder&&(keys.up||keys.down)&&!h.formLocked&&h.form<0&&!h.small)h.climbing=true;
+  // A rock resting on the ladder can always reverse back onto its rungs.
+  if(ladder&&(keys.up||keys.down)&&!h.formLocked&&(h.form<0||h.form===1)&&!h.small)h.climbing=true;
   if(!ladder||keys.left||keys.right||keys.jump||keys.sword)h.climbing=false;
   if(h.climbing){
    const y=clamp(h.y+(keys.up?-1:keys.down?1:0)*dt*220,ladder.top-44,1496);
@@ -93,14 +98,15 @@ export function stepRoom(s,input,dt){
   if(h.form===0){
    h.vx=v.vx;h.vy=v.vy;h.ground=false;
    if(keys.left||keys.right)h.angle+=dir*dt*3.4;
-   else if(Math.abs(Math.sin(2*h.angle))<.32)h.angle=Math.round(h.angle/(Math.PI/2))*Math.PI/2;
+   else if(h.steering&&Math.abs(Math.sin(2*h.angle))<.32)h.angle=Math.round(h.angle/(Math.PI/2))*Math.PI/2;
+   h.steering=!!dir;
    const dx=Math.sin(h.angle),dy=-Math.cos(h.angle);
    h.thrust=!!(keys.altHeld||keys.action);
    if(h.thrust){h.vx+=dx*dt*1420;h.vy+=dy*dt*1420}
    h.vx=clamp(h.vx,-740,740);h.vy=clamp(h.vy,-960,880);
    h.moveX=h.vx*dt;h.vy-=1250*dt;
    if(keys.jump&&!s.cooldown){
-    m.shots.push({x:h.x,y:h.y+22,vx:dx*900,vy:dy*900});
+    m.shots.push({x:h.x+dx*26,y:h.y+22+dy*26,vx:dx*900,vy:dy*900});
     s.cooldown=.24;cue(s,'arrow',h.x,h.y);
    }
   }else if(h.form===1&&!h.small){
@@ -143,9 +149,8 @@ export function stepRoom(s,input,dt){
   if(h===b&&zone===4&&h.climbing&&h.y<=904){h.climbing=false;h.vy=h.vx=0}
   const next=h.climbing?-1:region(m,h.x,h.y+22)>=0?h.id:-1;
   if(next!==h.form){
-   if(h.form===0)h.coast=true;
+   if(h.form===0){h.coast=true;h.steering=h.thrust=false}
    h.form=next;h.changed=s.time;
-   if(next===0&&!h.coast)h.angle=0;
   }
  }
  if(b.small&&b.y>=904&&b.y<906&&b.x>=1740)b.form=-1;

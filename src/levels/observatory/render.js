@@ -23,13 +23,29 @@ function beam(c,x,y,w){
  rect(c,'#c08f54',x+2,y+2,w-4,2);
  for(let u=0;u<w;u+=164)part(c,7,x+Math.min(u,w-176)+88,y+32);
 }
-function line(c,points,color='#fff',width=2){
- c.beginPath();for(const p of points)c.lineTo(...p);
- c.strokeStyle=color;c.lineWidth=width;c.stroke();
+// Rasterize after rotation and camera scaling. Each sample is exactly one
+// opaque native pixel, including portraits and the transition mask buffer.
+function line(c,points,color='#fff'){
+ const m=c.getTransform();
+ c.save();c.resetTransform();c.fillStyle=color;
+ let x,y;
+ for(const [u,v] of points){
+  const endX=Math.round(m.a*u+m.c*v+m.e),endY=Math.round(m.b*u+m.d*v+m.f);
+  if(x===undefined){x=endX;y=endY;continue}
+  const dx=Math.abs(endX-x),dy=-Math.abs(endY-y),sx=x<endX?1:-1,sy=y<endY?1:-1;
+  let error=dx+dy;
+  for(;;){
+   c.fillRect(x,y,1,1);
+   if(x===endX&&y===endY)break;
+   const twice=2*error;
+   if(twice>=dy){error+=dy;x+=sx}
+   if(twice<=dx){error+=dx;y+=sy}
+  }
+ }
+ c.restore();
 }
 function vector(c,h,x,y){
- c.save();c.translate(q(x),q(y));c.lineJoin='round';
- c.shadowColor='#fff';c.shadowBlur=2;
+ c.save();c.translate(q(x),q(y));
  if(h.id===0){
   c.rotate(h.angle);
   line(c,[[0,-26],[18,18],[0,10],[-18,18],[0,-26]]);
@@ -46,7 +62,9 @@ function vector(c,h,x,y){
  c.restore();
 }
 export function vectorPortrait(c,id){
- c.save();c.scale(.48,.48);vector(c,{id,angle:0,animTime:0},66,66);c.restore();
+ const {width,height}=c.canvas,k=Math.min(width,height)/[56,94,134][id];
+ c.save();c.translate(Math.floor(width/2),Math.floor(height/2));c.scale(k,k);
+ vector(c,{id,angle:0,animTime:0},0,0);c.restore();
 }
 export function vectorHero(c,s,h,normal){
  const x=q(h.x),y=q(h.y+22);
@@ -56,7 +74,7 @@ export function vectorHero(c,s,h,normal){
  }
  const box=fields(s.machine).find(([l,t,w,d])=>x>=l-70&&x<=l+w+70&&y>=t-54&&y<=t+d+54);
  if(h.form>=0&&s.time-h.changed>.09)return vector(c,h,x,y);
- if(!box)return body(c);
+ if(!box||h.climbing&&s.time-h.changed>.09)return body(c);
  const [l,t,w,d]=box;
  const rows=Array.from({length:d/2},(_,j)=>[t+2*j,q(l),q(l+w)]);
  crossContour(c,x,y,130,100,body,g=>vector(g,h,x,y),rows,'#fff',true);
@@ -105,8 +123,8 @@ function finder(c,m,x,y){
 function projection(c,m,cx,y){
  const x=q(cx)-112;
  const X=v=>x+q((v-640)*.208),Y=v=>y+q((v-360)*.103);
- c.strokeStyle='#a2a2a2';c.lineWidth=2;
- c.strokeRect(X(m.lens-150),y-2,62,68);
+ const l=X(m.lens-150);
+ line(c,[[l,y-2],[l+62,y-2],[l+62,y+66],[l,y+66],[l,y-2]],'#a2a2a2');
  for(const [u,v] of m.preview)if(v<986)rect(c,'#fff',X(u),Y(v),4,4);
  const u=X(1650),v=Y(926);
  line(c,[[u-9,v],[u,v-8],[u+9,v],[u,v+8],[u-9,v]]);
@@ -164,7 +182,10 @@ export function drawObservatory(c,s,cam,view){
   for(const [x,y] of m.preview)if(y<952)rect(c,region(m,x,y)<0?'#ffe38aac':'#ffffff94',x,y,4,4);
  }
  for(const p of m.shots){
-  if(region(m,p.x,p.y)>=0)rect(c,'#fff',p.x-4,p.y-4,8,8);
+  if(region(m,p.x,p.y)>=0){
+   const k=14/Math.max(1,Math.hypot(p.vx,p.vy));
+   line(c,[[p.x-p.vx*k,p.y-p.vy*k],[p.x,p.y]]);
+  }
   else{c.beginPath();c.arc(q(p.x),q(p.y),10,0,7);c.fillStyle='#784625';c.fill();rect(c,'#fff2ab',p.x-6,p.y-6,8,8)}
  }
  for(const d of m.dust)rect(c,'#fff',d.x,d.y,4,4);

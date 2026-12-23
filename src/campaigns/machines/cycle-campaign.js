@@ -1,3 +1,4 @@
+import {prepareCrew} from '../../core/crew.js';
 import {level as observatory,setup as setupStars,stepRoom,floors as starFloors} from '../../levels/observatory/campaign.js';
 import {echoLevels,setupEcho,echoStep,echoSurfaces} from '../../levels/echo/campaign.js';
 import {orchardLevel,setupOrchard,orchardStep,orchardObjects,orchardSurfaces} from '../../levels/orchard/campaign.js';
@@ -12,10 +13,10 @@ import {wardenLevel,setupWarden,wardenStep,wardenObjects,wardenSurfaces} from '.
 import {clockworkLevel,setupClockwork,clockworkStep,clockObjects,clockSurfaces} from '../../levels/clockwork/campaign.js?v=clockwork71';
 import {waterLevel,setupWater,waterStep,waterObjects,waterSurfaces} from '../../levels/water/campaign.js?v=orbit116';
 import {momentumLevel,setupMomentum,momentumStep,momentumObjects,momentumSurfaces} from '../../levels/momentum/campaign.js?v=momentum72';
-import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js?v=vikings70';
+import {integrateMotion,finishClimb} from '../../core/movement.js?v=vikings70';
 import {segmentHit} from '../../core/projectile-collision.js?v=arc46';
 import {damage} from '../../core/health.js?v=arc46';
-import {ladderAtHero} from '../../core/ladder-context.js?v=look58';
+import {planClimbs} from '../../core/ladder-context.js?v=look58';
 import {refractionLevel,setupRefraction,refractionObjects,refractionStep} from '../../levels/refraction/campaign.js?v=vikings70';
 const floor=(x,y,w)=>({x,y,w});
 export const cycleLevels=[{
@@ -80,31 +81,22 @@ export function cycleStep(s,input,dt){if(s.level.mechanic==='observatory')return
  if(s.level.mechanic==='clockwork'){clockworkStep(s,input,dt);return;}
  if(s.level.mechanic==='momentum'){momentumStep(s,input,dt);return;}
  if(s.level.mechanic==='refraction'){refractionStep(s,input,dt);return;}
- s.time+=dt;s.cooldown=Math.max(0,s.cooldown-dt);const g=s.machine,a=s.heroes[s.active];
- for(const h of s.heroes)h.swing=Math.max(0,(h.swing||0)-dt);
- prepareMotion(s,input,dt);
+ s.time+=dt;const g=s.machine,a=s.heroes[s.active];
+
+ const strike=prepareCrew(s,input,dt);
  if(input.interact){const o=cycleObjects(s).find(o=>Math.abs(a.x-o.x)<o.radius&&Math.abs(a.y-o.y)<60);if(o)feedback(s,o.run());}
- if(a.id===1&&input.sword&&s.cooldown===0){a.swing=.24;s.cooldown=.3;
+ if(strike){
   if(!g.released&&Math.abs(a.x-450)<75&&Math.abs(a.y-896)<60){g.released=true;g.cutAt=s.time;feedback(s,'Shipping restraint cut. The passenger circuit is moving.');}
   if(!g.damperReleased&&(1324-a.x)*a.face>=0&&Math.abs(a.x-1324)<75&&Math.abs(a.y+20-456)<35){g.damperReleased=true;feedback(s,'Damper catch released.');}
  }
- if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580});}
- for(const p of s.shots){const px=p.x;p.x+=p.v*dt;
+
+ for(const p of s.shots){const px=p.prevX;
   if(!g.damperReleased&&segmentHit(px,p.y,p.x,p.y,{x:1312,y:444,w:24,h:24})){g.damperReleased=true;p.dead=true;}
- }s.shots=s.shots.filter(p=>!p.dead&&p.x>0&&p.x<2800);
+ }s.shots=s.shots.filter(p=>!p.dead);
  g.brakePose=approach(g.brakePose,g.brake?1:0,dt/.6);
  g.damper=approach(g.damper,g.damperReleased?1:0,dt/1.2);
  g.selectorPose=approach(g.selectorPose,g.selector?1:0,dt/.6);
- const climbers=[];
- for(const h of s.heroes){
-  if(h.id===s.active){const l=ladderAtHero(s.level,h);
-   if((input.up||input.down)&&l)h.climbing=true;
-   if(input.left||input.right||input.jump)h.climbing=false;
-  }
-  if(h.climbing){const l=s.level.ladders[0],dir=h.id===s.active?Number(!!input.down)-Number(!!input.up):0;
-   climbers.push({h,y:Math.max(l.top-44,Math.min(l.bottom-44,h.y+dir*150*dt))});h.moveX=0;h.vy=0;
-  }
- }
+ const climbers=planClimbs(s,input,dt);
  const riders=s.heroes.filter(h=>h.support==='cycle-carrier');
  advanceCycleCarrier(s,dt);
  const o=s.heroes[2],draft=g.brakePose===1&&g.damper===1&&o.shieldUp&&o.x>=1280&&o.x<=1440&&o.y+44>220&&o.y+44<=960;
@@ -114,7 +106,7 @@ export function cycleStep(s,input,dt){if(s.level.mechanic==='observatory')return
  // occupants keep their own support and must step aboard at its edge.
  const c=g.carrier;
  for(const h of riders)if(h.ground&&Math.abs(h.y+44-c.y)<2&&h.x+15>c.x&&h.x-15<c.x+c.w&&!h.climbing)h.support='cycle-carrier';
- for(const {h,y}of climbers)finishClimb(s,h,650,y,input);
+ for(const {h,x,y}of climbers)finishClimb(s,h,x,y,input);
  // Missed boarding remains a real fall; never relocate a hero or the cradle.
  for(const h of s.heroes)if(h.y>1170)damage(s,h,3,true);
  s.power=g.highArrival;s.won=!s.failed&&s.power&&s.heroes.every(h=>Math.abs(h.x-2600)<85&&Math.abs(h.y+44-260)<4);

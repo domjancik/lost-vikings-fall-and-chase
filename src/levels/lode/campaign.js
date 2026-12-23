@@ -1,8 +1,9 @@
-import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js';
+import {prepareCrew} from '../../core/crew.js';
+import {integrateMotion,finishClimb} from '../../core/movement.js';
 import {pickupItem,useItem,message} from '../../core/inventory.js?v=alehall135';
 import {damage} from '../../core/health.js';
 import {segmentHit,shieldHit} from '../../core/projectile-collision.js';
-import {ladderAtHero} from '../../core/ladder-context.js';
+import {planClimbs} from '../../core/ladder-context.js';
 import {magneticMotion,magneticPoint,magneticRails,railContact,railLength,resolveSteelCollisions,recoverFreeRotation,localHeroPoint} from '../orbit/magnetic.js';
 
 const approach=(a,b,d)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),d);
@@ -90,7 +91,7 @@ function projectiles(s,dt){
   e.warning=target?Math.max(0,1-(e.fireAt-e.clock)/.7):0;
   if(target&&e.clock>=e.fireAt){e.dir=target.x<e.x?-1:1;s.shots.push({kind:'bolt',x:e.x+e.dir*60,y:e.y-44,vx:e.dir*280,vy:0,life:3});e.fireAt=e.clock+2.6;emit(s,'shoot',e.x);}
  }
- for(const shot of s.shots){const a={x:shot.x,y:shot.y};shot.x+=shot.vx*dt;shot.y+=(shot.vy||0)*dt;shot.life-=dt;
+ for(const shot of s.shots){const a=shot.kind==='arrow'?{x:shot.prevX,y:shot.prevY}:{x:shot.x,y:shot.y};if(shot.kind!=='arrow'){shot.x+=shot.vx*dt;shot.y+=(shot.vy||0)*dt;shot.life-=dt;}
   const hits=[];for(const f of s.level.floors){const hit=segmentHit(a.x,a.y,shot.x,shot.y,{...f,h:48});if(hit)hits.push({t:hit.t,type:'solid'});}
   for(const p of g.plates){const t=steelHit(p,a,shot);if(t!==null)hits.push({t,type:'solid'});}
   if(shot.kind==='arrow'){
@@ -105,23 +106,23 @@ function projectiles(s,dt){
  s.shots=s.shots.filter(p=>!p.dead&&p.life>0&&p.x>=0&&p.x<=4200&&p.y>=0&&p.y<=1340);
 }
 export function lodeStep(s,input,dt){
- const g=s.machine,h=s.heroes[s.active];s.time+=dt;s.cooldown=Math.max(0,s.cooldown-dt);
- for(const a of s.heroes){a.swing=Math.max(0,(a.swing||0)-dt);a.bootPulse=Math.max(0,(a.bootPulse||0)-dt);}
- prepareMotion(s,input,dt);
+ const g=s.machine,h=s.heroes[s.active];s.time+=dt;
+ for(const a of s.heroes){a.bootPulse=Math.max(0,(a.bootPulse||0)-dt);}
+ const strike=prepareCrew(s,input,dt);
  if(input.item)useItem(s);
  if(input.interact&&!pickupItem(s)){const o=lodeObjects(s).filter(o=>Math.abs(h.x-o.x)<=o.radius&&Math.abs(h.y-o.y)<64).sort((a,b)=>Math.hypot(h.x-a.x,h.y-a.y)-Math.hypot(h.x-b.x,h.y-b.y))[0];if(o)message(s,o.ready?o.run():o.reason);}
- if(h.id===1&&input.action&&s.cooldown===0){const muzzle=localHeroPoint(h,h.face*25,-44),a=h.rotation||0;s.shots.push({kind:'arrow',...muzzle,vx:Math.cos(a)*h.face*580,vy:Math.sin(a)*h.face*580,life:4});h.bow=.28;s.cooldown=.35;}
- if(h.id===1&&input.sword&&s.cooldown===0){h.swing=.24;s.cooldown=.3;const from=localHeroPoint(h,h.face*18,-24),to=localHeroPoint(h,h.face*84,-24);if(!g.brakeCut&&segmentHit(from.x,from.y,to.x,to.y,{x:1988,y:654,w:16,h:44})){g.brakeCut=true;emit(s,'chain',1996);}}
+
+ if(strike){const from=localHeroPoint(h,h.face*18,-24),to=localHeroPoint(h,h.face*84,-24);if(!g.brakeCut&&segmentHit(from.x,from.y,to.x,to.y,{x:1988,y:654,w:16,h:44})){g.brakeCut=true;emit(s,'chain',1996);}}
  mechanisms(s,dt);
  const previous=new Map(s.heroes.filter(h=>h.magnet).map(h=>[h.id,{...h.magnet}]));
  const attached=magneticMotion(s,input,dt);pushBallast(s,previous);
  for(const a of attached)if(a.magnet.pull===undefined||a.magnet.pull===1){if(magneticTerrainHit(a,s.level.floors)&&previous.has(a.id)){const prior={...a,magnet:{...a.magnet,u:previous.get(a.id).u}};magneticPoint(prior,g.plates[a.magnet.plateId]);if(magneticTerrainDepth(a,s.level.floors)>magneticTerrainDepth(prior,s.level.floors)+.01){a.magnet.u=previous.get(a.id).u;a.magV=0;magneticPoint(a,g.plates[a.magnet.plateId]);}}}
  const walk=new Map(attached.map(a=>[a,a.walk])),climbs=[];
- for(const a of s.heroes)if(!a.magnet){const l=ladderAtHero(s.level,a),active=a.id===s.active;if(active){if((input.up||input.down)&&l)a.climbing=true;if(input.left||input.right||input.jump)a.climbing=false;}if(a.climbing&&l){const dir=active?Number(!!input.down)-Number(!!input.up):0;climbs.push({a,x:l.x,y:Math.max(l.top-44,Math.min(l.bottom-44,a.y+dir*150*dt))});a.moveX=0;a.vy=-1250*dt;}}
+ climbs.push(...planClimbs(s,input,dt));
  const up=s.heroes[2].shieldUp;if(Math.abs(s.heroes[2].rotation||0)>.05)s.heroes[2].shieldUp=false;
  integrateMotion(s,lodeSurfaces(s),[],dt);s.heroes[2].shieldUp=up;resolveSteelCollisions(s);
  for(const a of attached){a.walk=walk.get(a);magneticPoint(a,g.plates[a.magnet.plateId]);}
- for(const {a,x,y}of climbs)finishClimb(s,a,x,y,input);
+ for(const {h,x,y}of climbs)finishClimb(s,h,x,y,input);
  for(const a of s.heroes)recoverFreeRotation(a,dt);
  projectiles(s,dt);s.power=g.banked&&g.plates[2].y===340;
  s.won=!s.failed&&s.power&&s.heroes.every(a=>Math.abs(a.x-2480)<80&&Math.abs(a.y+44-316)<4);

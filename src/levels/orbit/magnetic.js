@@ -52,7 +52,7 @@ export function magneticMotion(s,input,dt){
  }
  return attached;
 }
-export function localHeroPoint(h,x,y){const a=h.rotation||0,c=Math.cos(a),s=Math.sin(a),sole=h.magnetSole||{x:h.x,y:h.y+44};return{x:sole.x+x*c-y*s,y:sole.y+x*s+y*c};}
+export {localHeroPoint} from '../../core/crew.js';
 
 // Convex rounded steel against the ordinary upright actor box. Resolve every face,
 // not just a one-way deck, while magnetic actors use their exact rail sole instead.

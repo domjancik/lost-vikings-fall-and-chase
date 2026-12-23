@@ -1,4 +1,4 @@
-import {prepareMotion} from '../../core/movement.js';
+import {prepareCrew} from '../../core/crew.js';
 export const roster={
  dizzy:['TUMBLE','DROP',570,0],samurai:['JUMP','SLASH',460,1],lemming:['JUMP','BLOCK',398,2],
  link:['HOOK','—',0,0],sonic:['JUMP','BRAKE',0,0],prince:['LEAP','STEP',570,0],
@@ -24,7 +24,7 @@ export function prepareTravellers(s,input,dt,row,{kickPost}={}){
   if(key==='samurai')h.slash=Math.max(0,(h.slash||0)-dt);
  }
  const previous=a.vx;
- prepareMotion(s,role?{...input,jump:false,action:false}:input,dt);
+ prepareCrew(s,input,dt);
  if(!role||a.climbing)return;
  const [, ,speed]=roster[role];
  if(primary&&speed&&(a.ground||a.coyote>0)){

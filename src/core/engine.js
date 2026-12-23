@@ -15,7 +15,7 @@ export function createState(round=0,campaign='arcade'){const state={campaign,rou
 export const platforms=[{x:245,y:490,w:130},{x:390,y:390,w:125},{x:535,y:290,w:125},{x:590,y:190,w:170}];
 export function step(s,input,dt){
  if(s.won||s.failed)return; dt=Math.min(dt,.033);for(const h of s.heroes){h.invulnerable=Math.max(0,(h.invulnerable||0)-dt);h.hurt=Math.max(0,(h.hurt||0)-dt);}
- if(s.active===2)shieldControls(s.heroes[2],input);if(s.campaign==='cycle'){cycleStep(s,input,dt);return;}if(s.campaign==='story'){storyStep(s,input,dt);return;}if(s.round>=9){verticalStep(s,input,dt);return;}if(s.round>=6){inventoryStep(s,input,dt);return;}if(input.item)useItem(s);if(input.interact&&pickupItem(s))input={...input,interact:false};
+ if(s.campaign!=='cycle'&&s.active===2)shieldControls(s.heroes[2],input);if(s.campaign==='cycle'){cycleStep(s,input,dt);return;}if(s.campaign==='story'){storyStep(s,input,dt);return;}if(s.round>=9){verticalStep(s,input,dt);return;}if(s.round>=6){inventoryStep(s,input,dt);return;}if(input.item)useItem(s);if(input.interact&&pickupItem(s))input={...input,interact:false};
  const overhead=s.heroes[2];if(s.active===2)shieldControls(overhead,input);
  if(s.round>0){campaignStep(s,input,dt);if(input.interact)useInteraction(s);return;}s.time+=dt;s.cooldown=Math.max(0,s.cooldown-dt);s.hurt=Math.max(0,s.hurt-dt);
  for(const h of s.heroes)h.swing=Math.max(0,(h.swing||0)-dt);

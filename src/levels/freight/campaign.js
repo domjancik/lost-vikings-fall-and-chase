@@ -1,8 +1,9 @@
-import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js?v=freight109';
+import {prepareCrew} from '../../core/crew.js';
+import {integrateMotion,finishClimb} from '../../core/movement.js?v=freight109';
 import {segmentHit,shieldHit} from '../../core/projectile-collision.js?v=freight109';
 import {damage} from '../../core/health.js?v=freight109';
-import {ladderAtHero} from '../../core/ladder-context.js?v=freight109';
-import {startBash,bashImpact} from '../../core/bash.js?v=freight109';
+import {planClimb} from '../../core/ladder-context.js?v=freight109';
+import {bashImpact} from '../../core/bash.js?v=freight109';
 import {pickupItem,useItem,message} from '../../core/inventory.js?v=alehall135';
 const approach=(a,b,d)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),d);
 const floor=(x,y,w)=>({x,y,w});
@@ -55,7 +56,7 @@ function items(s,dt){for(const i of s.items)if(i.type==='pressureCell'){
  for(const p of freightSurfaces(s))if(i.x+8>p.x&&i.x-8<p.x+p.w&&prev+12<=p.y+2&&i.y+12>=p.y&&i.vy>=0){i.y=p.y-12;i.vy=0;i.vx=0;i.locked=false;i.support=p.support||null;}
 }}
 function shots(s,dt){const g=s.machine,o=s.heroes[2];
- for(const p of s.shots){const before=p.x;p.x+=p.v*dt;p.life=(p.life??4)-dt;
+ for(const p of s.shots){const before=p.kind==='arrow'?p.prevX:p.x;if(p.kind!=='arrow'){p.x+=p.v*dt;p.life=(p.life??4)-dt;}
   if(!p.enemy){for(const e of g.inspectors)if(e.hp>0&&segmentHit(before,p.y,p.x,p.y,{x:e.x-24,y:e.floor-44,w:48,h:36})){p.dead=true;hitInspector(s,e);break;}}
   else{const block=shieldHit(o,p,before,p.y),body=s.heroes.map(h=>({h,hit:h.dead?null:segmentHit(before,p.y,p.x,p.y,{x:h.x-16,y:h.y,w:32,h:44})})).filter(x=>x.hit).sort((a,b)=>a.hit.t-b.hit.t)[0];
    if(block&&(!body||block.t<=body.hit.t)){p.dead=true;g.blocks++;g.blockAt=s.time;}
@@ -70,15 +71,15 @@ function fireSources(s,dt){const g=s.machine;if(!g.cellInstalled)return;const be
   for(const at of [.55,.8,1.05])if(phase>=at&&old<at)s.shots.push({x:x-24,y:336,v:-240,enemy:true,kind:'fire',life:5});
  }
 }
-export function freightStep(s,input,dt){const g=s.machine,a=s.heroes[s.active];s.time+=dt;s.cooldown=Math.max(0,s.cooldown-dt);
- for(const h of s.heroes){h.swing=Math.max(0,(h.swing||0)-dt);h.bow=Math.max(0,(h.bow||0)-dt);}
- prepareMotion(s,input,dt);startBash(s,dt);
+export function freightStep(s,input,dt){const g=s.machine,a=s.heroes[s.active];s.time+=dt;
+
+ const strike=prepareCrew(s,input,dt);
  if(a.id===0&&a.bash>.12)for(const [x,y,key]of [[480,940,'ventOpen'],[2300,200,'exhaustOpen']])if(!g[key]&&(x-a.x)*a.face>=-8&&Math.abs(a.x-x)<70&&Math.abs(a.y+44-y)<10){g[key]=true;bashImpact(s,x,y-35);message(s,key==='ventOpen'?'Steam reaches the service riser.':'The cracked exhaust opens. The furnace begins to purge.');}
- if(a.id===1&&input.sword&&s.cooldown===0){a.swing=.24;s.cooldown=.3;
+ if(strike){
   for(const e of g.inspectors)if((e.x-a.x)*a.face>=0&&Math.abs(e.x-a.x)<85&&Math.abs(a.y+44-e.floor)<40)hitInspector(s,e);
   for(const [n,x,y]of [[0,620,640],[1,1840,360]])if(!g.rescue[n]&&(x-a.x)*a.face>=-8&&Math.abs(a.x-x)<80&&Math.abs(a.y+44-y)<25){g.rescue[n]=true;message(s,'The tied return ladder unrolls into the recovery gallery.');}
  }
- if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580,life:4});}
+
  if(input.interact&&!pickupItem(s)){const object=freightObjects(s).find(o=>Math.abs(a.x-o.x)<o.radius&&Math.abs(a.y-o.y)<60);if(object)message(s,object.run());}
  if(input.item)useItem(s);
  g.ventPose=approach(g.ventPose,g.ventOpen?1:0,dt/.5);g.exhaustPose=approach(g.exhaustPose,g.exhaustOpen?1:0,dt/.5);
@@ -87,9 +88,8 @@ export function freightStep(s,input,dt){const g=s.machine,a=s.heroes[s.active];s
  for(let n=0;n<2;n++)g.rescuePose[n]=approach(g.rescuePose[n],g.rescue[n]?1:0,dt/.9);
  s.level={...freightLevel,ladders:[...freightLevel.ladders,...g.rescuePose.flatMap((p,n)=>p>0?[{x:[900,1880][n],top:[640,360][n],bottom:[640,360][n]+(1080-[640,360][n])*p}]:[])]};
  advanceCart(s,dt);const climbs=[];
- for(const h of s.heroes){const ladder=ladderAtHero(s.level,h),active=h.id===s.active;
-  if(active){if((input.up||input.down)&&ladder)h.climbing=true;if(input.left||input.right||input.jump)h.climbing=false;}
-  if(h.climbing&&ladder){const dir=active?Number(!!input.down)-Number(!!input.up):0;climbs.push({h,x:ladder.x,y:Math.max(ladder.top-44,Math.min(ladder.bottom-44,h.y+dir*150*dt))});h.moveX=0;h.vy=-1250*dt;continue;}
+ for(const h of s.heroes){
+  const plan=planClimb(s,h,input,dt);if(plan){climbs.push(plan);continue}
   if(h.id===2&&h.shieldUp)for(const [x,target,enabled,bottom]of [[480,490,g.ventPose,940],[1660,215,g.secondDraft,640]])if(enabled>.05&&Math.abs(h.x-x)<48&&h.y+44>target&&h.y-36<bottom){
    const accel=Math.max(-800,Math.min(800,16*(target-h.y)-7*h.vy));h.vy=Math.max(-145,Math.min(145,h.vy+accel*enabled*dt))-1250*dt;h.ground=false;
   }

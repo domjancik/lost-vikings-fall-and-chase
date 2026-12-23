@@ -1,4 +1,5 @@
-import {prepareMotion,integrateMotion} from '../../core/movement.js?v=vikings70';
+import {prepareCrew} from '../../core/crew.js';
+import {integrateMotion} from '../../core/movement.js?v=vikings70';
 import {segmentHit} from '../../core/projectile-collision.js?v=arc46';
 import {refractionArt} from './art-layout.js?v=refraction62';
 const approach=(a,b,d)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),d);
@@ -45,15 +46,15 @@ export function advanceRefractionLift(s,dt){
  if(c.y===target){c.dir*=-1;c.v=0;c.pause=3;}
 }
 export function refractionStep(s,input,dt){
- s.time+=dt;s.cooldown=Math.max(0,s.cooldown-dt);const g=s.machine,a=s.heroes[s.active];
- for(const h of s.heroes)h.swing=Math.max(0,(h.swing||0)-dt);
- prepareMotion(s,input,dt);
+ s.time+=dt;const g=s.machine,a=s.heroes[s.active];
+
+ const strike=prepareCrew(s,input,dt);
  const release=()=>{if(g.catchBroken)return;g.catchBroken=true;g.targets[0]=true;g.cutAt=s.time;feedback(s,'Glass catch shattered. The mirror and vent damper are swinging free.');};
  if(input.interact){const o=refractionObjects(s).find(o=>Math.abs(a.x-o.x)<o.radius&&Math.abs(a.y-o.y)<60);if(o)o.run();}
- if(a.id===1&&input.sword&&s.cooldown===0){a.swing=.24;s.cooldown=.3;if((600-a.x)*a.face>=0&&Math.abs(600-a.x)<75&&Math.abs(a.y+20-876)<35)release();}
- if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580});}
- for(const p of s.shots){const old=p.x;p.x+=p.v*dt;if(!g.catchBroken&&segmentHit(old,p.y,p.x,p.y,{x:588,y:844,w:24,h:44})){release();p.dead=true;}}
- s.shots=s.shots.filter(p=>!p.dead&&p.x>0&&p.x<2800);
+ if(strike){if((600-a.x)*a.face>=0&&Math.abs(600-a.x)<75&&Math.abs(a.y+20-876)<35)release();}
+
+ for(const p of s.shots){const old=p.prevX;if(!g.catchBroken&&segmentHit(old,p.y,p.x,p.y,{x:588,y:844,w:24,h:44})){release();p.dead=true;}}
+ s.shots=s.shots.filter(p=>!p.dead);
  g.poses=g.poses.map((v,i)=>approach(v,g.targets[i]?1:0,dt/.8));g.draft=g.poses[0]===1;
  const connected=g.poses.every(v=>v===1);g.charge=connected?Math.min(1,g.charge+dt/1.2):0;s.power=g.charge===1;
  const riders=s.heroes.filter(h=>h.support==='refraction-lift');advanceRefractionLift(s,dt);

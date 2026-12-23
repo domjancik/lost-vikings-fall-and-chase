@@ -1,3 +1,4 @@
+import {changeForm} from '../../core/crew.js';
 import {beds,base,contour,gardenLevel,gardens} from './gardens.js';
 import {kingdom,low,high,borders,locks,onClay} from './kingdom.js';
 import {prepareTravellers,echoes,labels} from './travellers.js';
@@ -68,7 +69,6 @@ export function echoStep(s,input,dt){
  s.time+=dt;
  for(const h of s.heroes){
   h.tool=Math.max(0,h.tool-dt);
-  if(h.form>=0){h.shield=h.shieldUp=false;h.bashBuffer=0}
  }
  if(input.item)useItem(s);
  if(input.interact)pickupItem(s);
@@ -83,10 +83,7 @@ export function echoStep(s,input,dt){
  for(const h of s.heroes){
   const row=(i===0?borders:i===1?contour:orchardRows)[Math.round((h.y+22)/2)];
   const form=row&&h.x>=row[1]&&h.x<row[2]?h.id:-1;
-  if(form!==h.form){
-   h.chargeSpin=0;h.airSpin=h.crouch=false;h.form=form;h.changed=s.time;h.roll=h.block=false;
-   h.shield=h.id===2&&form<0;h.shieldUp=false;
-  }
+  changeForm(s,h,form);
  }
  if(m.bashing&&m.cut<1)worker.tool=.56-s.time%.56;
  s.power=m.gate===1;

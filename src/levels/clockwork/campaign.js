@@ -1,5 +1,6 @@
-import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js?v=vikings70';
-import {ladderAtHero} from '../../core/ladder-context.js?v=look58';
+import {prepareCrew} from '../../core/crew.js';
+import {integrateMotion,finishClimb} from '../../core/movement.js?v=vikings70';
+import {planClimbs} from '../../core/ladder-context.js?v=look58';
 import {segmentHit} from '../../core/projectile-collision.js?v=arc46';
 import {damage} from '../../core/health.js?v=arc46';
 import {refractionArt} from '../refraction/art-layout.js?v=refraction62';
@@ -105,15 +106,14 @@ function advanceTrain(s,input,dt){const g=s.machine,c=g.carrier,old={x:c.x,y:c.y
 }
 export function steamPhase(t){const p=((t%5)+5)%5;return p<3.2?'off':p<4?'charge':'live';}
 export function clockworkStep(s,input,dt){
- s.time+=dt;s.cooldown=Math.max(0,s.cooldown-dt);const g=s.machine,b=g.wheel,a=s.heroes[s.active];for(const h of s.heroes)h.swing=Math.max(0,(h.swing||0)-dt);
- const captive=b.occupied&&b.mode!=='released';prepareMotion(s,captive&&s.active===(b.occupant??0)?{}:input,dt);
- if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580});}
- if(a.id===1&&input.sword&&s.cooldown===0){a.swing=.24;s.cooldown=.3;if(g.exitLatched&&!g.pinBroken&&(2830-a.x)*a.face>=0&&Math.abs(a.x-2830)<75&&Math.abs(a.y+20-510)<45){g.pinBroken=true;g.pinAt=s.time;feedback(s,'Retaining stem broken. The ratchet holds the lift.');}}
- for(const p of s.shots){const old=p.x;p.x+=p.v*dt;if(!g.chainCut&&segmentHit(old,p.y,p.x,p.y,{x:1070,y:344,w:20,h:64})){g.chainCut=true;g.half.mode='fall';g.cutAt=s.time;p.dead=true;feedback(s,'Chain severed. The upper half is falling to the service shelf.');}}
- s.shots=s.shots.filter(p=>!p.dead&&p.x>0&&p.x<3300);
+ s.time+=dt;const g=s.machine,b=g.wheel,a=s.heroes[s.active];
+ const captive=b.occupied&&b.mode!=='released';const strike=prepareCrew(s,captive&&s.active===(b.occupant??0)?null:input,dt);
+
+ if(strike){if(g.exitLatched&&!g.pinBroken&&(2830-a.x)*a.face>=0&&Math.abs(a.x-2830)<75&&Math.abs(a.y+20-510)<45){g.pinBroken=true;g.pinAt=s.time;feedback(s,'Retaining stem broken. The ratchet holds the lift.');}}
+ for(const p of s.shots){const old=p.prevX;if(!g.chainCut&&segmentHit(old,p.y,p.x,p.y,{x:1070,y:344,w:20,h:64})){g.chainCut=true;g.half.mode='fall';g.cutAt=s.time;p.dead=true;feedback(s,'Chain severed. The upper half is falling to the service shelf.');}}
+ s.shots=s.shots.filter(p=>!p.dead);
  if(input.interact){const o=clockObjects(s).find(o=>Math.abs(a.x-o.x)<o.radius&&Math.abs(a.y-o.y)<66&&o.ready);if(o)feedback(s,o.run());}
- const climbers=[];for(const h of s.heroes){if(h.id===s.active&&!(h.id===0&&captive)){const l=ladderAtHero(s.level,h);if((input.up||input.down)&&l)h.climbing=true;if(input.left||input.right||input.jump)h.climbing=false;}
-  if(h.climbing){const l=ladderAtHero(s.level,h);if(!l){h.climbing=false;continue;}const dir=h.id===s.active?Number(!!input.down)-Number(!!input.up):0;climbers.push({h,l,y:Math.max(l.top-44,Math.min(l.bottom-44,h.y+dir*150*dt))});h.moveX=0;h.vy=0;}}
+ const climbers=planClimbs(s,captive&&s.active===0?null:input,dt);
  advanceHalf(s,input,dt);advanceWheel(s,input,dt);advanceTrain(s,input,dt);
  const riders=s.heroes.filter(h=>['clock-carriage','clock-counter'].includes(h.support)),cupOpen=['cup','released'].includes(b.mode);
  const cupWalkers=new Set(cupOpen?s.heroes.filter(h=>h.ground&&h.support==='clock-cup'&&!h.climbing):[]);
@@ -122,7 +122,7 @@ export function clockworkStep(s,input,dt){
  integrateMotion(s,clockSurfaces(s),cupWalls,dt);
  if(cupOpen)for(const h of s.heroes){const dx=h.x-b.x,floor=b.y+clockCupFloor(dx);if(Math.abs(dx)<=40.01&&!h.climbing&&(cupWalkers.has(h)||h.vy>=0&&h.prevY+44<=floor+2&&h.y+44>=floor)){if(!h.ground)h.walk=(h.walk||0)+Math.abs(h.x-h.prevX)/9;h.y=floor-44;h.vy=0;h.ground=true;h.support='clock-cup';}}
  if(g.pushContact){const o=s.heroes[2];o.x=Math.max(o.x,g.half.x+122);o.vx=g.half.vx;}
- for(const {h,l,y}of climbers)finishClimb(s,h,l.x,y,input);
+ for(const {h,x,y}of climbers)finishClimb(s,h,x,y,input);
  for(const h of riders){const c=h.support==='clock-counter'?g.counter:g.carrier;if(h.ground&&h.x+14>c.x&&h.x-14<c.x+c.w&&Math.abs(h.y+44-c.y)<3&&!h.climbing)h.support=c.support;}
  if(b.occupied){const e=s.heroes[b.occupant??0],targetY=b.y+clockCupFloor(0)-44;e.x=g.half.mode==='join'?approach(e.x,b.x,120*dt):b.x;e.y=g.half.mode==='join'?approach(e.y,targetY,120*dt):targetY;e.vy=0;e.vx=s.active===e.id?(Number(!!input.right)-Number(!!input.left))*160:0;e.ground=true;e.climbing=false;e.support='clock-wheel';e.walk=(e.walk||0)+Math.abs(e.vx)*dt/9;}
  g.steamClock+=dt;if(b.mode==='docked'&&!g.exitLatched&&steamPhase(g.steamClock)==='live')for(const h of s.heroes)if(h.id!==(b.occupant??0)&&Math.abs(h.x-2140)<38&&h.y+44>800&&h.y<930){const o=s.heroes[2];if(!(o.shieldUp&&Math.abs(o.x-2140)<24&&h.y>=o.y-36&&h.y+44<=o.y+44))damage(s,h,1);}

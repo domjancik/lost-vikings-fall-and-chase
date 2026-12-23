@@ -104,3 +104,7 @@ Build the Fall & Chase reference packet from Ember Freight hardware and routing 
 ## Returning character controls
 
 Start with the defining locomotion, momentum and contacts of the supplied character reference. Preserve those across hosts and rooms. Let the target determine what a tool pulls and highlight that target before activation. Use one familiar action for the same verb. Do not introduce a second button, room-only speed change or invisible position lock to force an intended solution. Verify idle, careful approach, moving activation, reversal, release, an early miss and a retry with both touch and keyboard.
+
+## Mechanics across rooms
+
+Start with the [shared mechanic owners](../../docs/ARCHITECTURE.md#shared-campaign-mechanics). Give rooms targets, forces and geometry. Keep actions, cooldowns, ladder handling, transformation cleanup and shot travel shared. Describe the visible reason and reset condition for any exception and prove both in the [cross-room veto](../../docs/standards/GAMEPLAY-GAUNTLET.md#cross-room-consistency-veto). Show the consequence of a distant action with the shared reveal clock.

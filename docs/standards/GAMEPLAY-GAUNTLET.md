@@ -24,3 +24,10 @@ At each review, draw the visible contact area over the actual input region. Try 
 ## Returning forms
 
 Test signature locomotion before designing a room around it. Apply the same input to each eligible target in every chapter. Indicate the selected target and reject arbitrary alternate bindings for the same interaction. Include stationary versus moving input and transfer between hosts in regression tests.
+
+## Cross-room consistency veto
+
+1. At design time, name the [shared owner](../ARCHITECTURE.md#shared-campaign-mechanics) of each repeated action, traversal mode, effect and feedback cue. Reject a copied update loop or a room-name switch for an existing power.
+2. On the slice, repeat the same input in the new room and a previous room. Compare onset, cooldown, contact, release, direction reversal, switching heroes and re-entry. Verify that a passenger stays planted, a shot crosses each target once, and a form releases its old action without losing momentum.
+3. For an exception record the visible force or equipment, where it starts and stops, and a test proving that the default returns. Puzzle convenience alone fails. Check water at the surface and inside dry gaps, including arrows, refraction and undistorted indicators. Trigger distant changes both on and off camera.
+4. Before release run node --test --test-concurrency=3 tests/*.test.js tests/unit/*.test.js tests/build/*.test.js and verify a completion route for each affected chapter. Build and run node tests/browser/crew-campaign.mjs separately with 1, 1.5 and 2 as zoom arguments. Check the separated actors and actual transitions. A loading capture cannot certify a solution. Record failed attempts and retest after fixes.

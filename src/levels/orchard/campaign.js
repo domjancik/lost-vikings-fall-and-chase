@@ -1,8 +1,8 @@
+import {changeForm} from '../../core/crew.js';
 import {prepareTravellers,orchard,labels} from '../echo/travellers.js';
 import {giveItem,useItem,pickupItem} from '../../core/inventory.js';
 import {integrateMotion,finishClimb} from '../../core/movement.js';
-import {ladderAtHero} from '../../core/ladder-context.js';
-import {startBash} from '../../core/bash.js';
+import {planClimb} from '../../core/ladder-context.js';
 import {snapPixel} from '../../render/pixel-grid.js';
 
 // Camera compensation in world units. Only detached scenery travels.
@@ -29,10 +29,7 @@ export const orchardRows=Array.from({length:471},(_,i)=>{
 function updateForm(s,h){
  const row=orchardRows[Math.round((h.y+22)/2)];
  const form=row&&h.x>=row[1]&&h.x<row[2]?h.id:-1;
- if(h.form!==form){
-  h.form=form;h.changed=s.time;h.swing=h.bash=h.bashBuffer=h.tool=0;
-  h.shieldUp=false;h.shield=h.id===2&&form<0;
- }
+ changeForm(s,h,form);
 }
 export function setupOrchard(s){
  s.level=orchardLevel;s.enemies=[];s.turret=false;s.active=2;
@@ -98,29 +95,22 @@ function tools(s,h,input,dt){
 }
 export function orchardStep(s,input,dt){
  const m=s.machine,a=s.heroes[s.active],egg=s.heroes[0],ride=egg.scoop;
- s.time+=dt;s.cooldown=Math.max(0,s.cooldown-dt);
+ s.time+=dt;
  const riding=Number.isInteger(ride);
  const old=riding?scoop(m,ride):null;
  drive(s,dt);
  for(const h of s.heroes){
-  h.swing=Math.max(0,(h.swing||0)-dt);
+
   if(h.form>=0){h.shield=h.shieldUp=false;h.bashBuffer=0}
  }
  prepareTravellers(s,input,dt,orchard);
  if(input.item)useItem(s);
  if(input.interact)pickupItem(s);
- if(a.form<0)startBash(s,dt);
+
  const climbing=[];
  for(const h of s.heroes){
-  const k=h===a?input:{},rail=ladderAtHero(s.level,h);
-  if(rail&&(k.up||k.down)&&!h.tool)h.climbing=true;
-  if(h.climbing&&(k.left||k.right||!rail))h.climbing=false;
-  if(h.climbing){
-   const dir=Number(!!k.down)-Number(!!k.up);
-   const y=Math.max(108,Math.min(deck-44,h.y+dir*164*dt));
-   h.vx=h.moveX=0;
-   climbing.push([h,rail.x,y]);
-  }
+  const k=h===a?input:{},plan=planClimb(s,h,input,dt,!h.tool);
+  if(plan)climbing.push([h,plan.x,plan.y]);
   tools(s,h,k,dt);
  }
  if(riding){

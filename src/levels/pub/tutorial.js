@@ -1,4 +1,4 @@
-import {startBash,bashImpact} from '../../core/bash.js';
+import {bashImpact} from '../../core/bash.js';
 import {segmentHit,shieldHit} from '../../core/projectile-collision.js';
 import {ALEHALL_DELIVERY_X} from './layout.js?v=pub154';
 
@@ -60,7 +60,7 @@ export function startCupPractice(s,say,emit){
  say(s,'HAKON','Shield towards me, Olaf. Here it comes!',1460,2.5);
 }
 export function bashPractice(s,dt,say,emit){
- const g=s.machine,h=s.heroes[0];startBash(s,dt);
+ const g=s.machine,h=s.heroes[0];
  if(s.active===0&&h.bash>0&&h.face===-1&&h.ground&&segmentHit(h.x-28,h.y+14,h.x-28+h.moveX,h.y+14,{x:144,y:700,w:52,h:50})){
   h.x=Math.max(224,h.x);h.moveX=0;h.vx=0;h.bash=0;g.bashHit=true;g.bashAt=s.time;
   bashImpact(s,190,730);emit(s,'target',164);say(s,'TORSTEN','Still harder than a ship’s prow! Glad that was only straw.',390,4);

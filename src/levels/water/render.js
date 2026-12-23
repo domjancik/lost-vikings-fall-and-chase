@@ -50,4 +50,4 @@ export function drawWaterWorld(c,s,camera,viewport){
  const pose={x:2236,y:412,w:128,h:128},place=exitAtlas.placement(0,pose,[{x:2100,y:540,w:300}]);if(place){drawCycleGateField(c,{...place,active:s.power,glow:.8,frame:Math.floor(s.time*12),aperture:{x:place.x+64,y:place.y+74,w:40,h:80}});exitAtlas.drawGrounded(c,0,pose,[{x:2100,y:540,w:300}]);placements.push({cell:'portal',x:2300,visibleBottom:place.visibleBottom,floorY:540});}
  return {decor,ready:depthReady()&&!!(water92Ready()&&waterTerrainReady()&&waterDecorReady()&&imageReady(scene)&&imageReady(ladder)&&imageReady(exitAtlas.image)&&connectionsReady()),waterY:g.waterY,jet:waterJet(s),sheltered:waterSheltered(s),placements,cradle,crank,sluice,valve,pontoon,nozzle,airPockets:waterAirPockets(s),floatDeck:f.y,gateBottom:bottom,sourceDensity:'generated96px native devices and128px cradle; two world units per source pixel'};
 }
-export function drawWaterOverlay(c,s){drawWaterEffects(c,s);if(s.level.mechanic==='water')drawWater92NozzleLip(c,710,444);}
+export function drawWaterOverlay(c,s){drawWaterEffects(c,s);if(s.level.basin?.intake)drawWater92NozzleLip(c,710,444);}

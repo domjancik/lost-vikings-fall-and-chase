@@ -1,4 +1,7 @@
-import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js';
+import {revealMechanism} from '../../core/mechanism.js';
+import {planClimb} from '../../core/ladder-context.js';
+import {prepareCrew,changeForm} from '../../core/crew.js';
+import {integrateMotion,finishClimb} from '../../core/movement.js';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const approach=(x,y,d)=>x+clamp(y-x,-d,d);
@@ -92,18 +95,8 @@ export function stepRoom(s,input,dt){
  const m=s.machine,[e,b,o]=s.heroes,a=s.heroes[s.active];
  s.time+=dt;
  const old=s.heroes.map(h=>({vx:h.vx,vy:h.vy,x:h.x,y:h.y}));
- prepareMotion(s,a.form<0||a.small?input:{},dt);
- b.swing=Math.max(0,(b.swing||0)-dt);
- b.weaponDelay=Math.max(0,(b.weaponDelay||0)-dt);
- if(a===b&&b.form<0&&!b.weaponDelay){
-  if(input.sword){b.swing=.24;b.weaponDelay=.3}
-  else if(input.action){
-   b.bow=.28;b.weaponDelay=.35;
-   s.shots.push({kind:'arrow',x:b.x+b.face*25,y:b.y+(b.small?22:0),v:b.face*580});
-  }
- }
+ prepareCrew(s,a.form<0||a.small?input:null,dt);
  s.shots=s.shots.filter(p=>{
-  p.prevX=p.x;p.x+=p.v*dt;
   if(p.x<=0||p.x>=level.worldWidth)return false;
   if(p.x>=540&&p.x<=638&&p.y<1300)return false;
   if(p.x>=2468&&p.x<=2580&&p.y<1550-240*m.gate)return false;
@@ -113,15 +106,10 @@ export function stepRoom(s,input,dt){
  const climbs=[];
  for(const h of s.heroes){
   const keys=h===a?input:{},v=old[h.id];
-  const ladder=level.ladders.find(l=>Math.abs(l.x-h.x)<34&&h.y+44>=l.top-3&&h.y+44<=l.bottom+1);
-  // A rock resting on the ladder can always reverse back onto its rungs.
-  if(ladder&&(keys.up||keys.down)&&!h.formLocked&&(h.form<0||h.form===1)&&
-     (!h.small||ladder.x===1650&&h.y>904))h.climbing=true;
-  if(!ladder||keys.left||keys.right||keys.jump||keys.sword)h.climbing=false;
-  if(h.climbing){
-   const y=clamp(h.y+(keys.up?-1:keys.down?1:0)*dt*220,ladder.top-44,1496);
-   climbs.push([h,ladder.x,y,keys]);h.moveX=h.vx=h.vy=0;continue;
-  }
+  // Only bodies that can grip rungs can interrupt free flight here.
+  const grip=!h.formLocked&&(h.form<0||h.form===1)&&(!h.small||h.x>1600&&h.y>904);
+  const plan=planClimb(s,h,input,dt,grip);
+  if(plan){climbs.push([h,plan.x,plan.y,keys]);continue}
   if(h.form===0){
    h.vx=v.vx;h.vy=v.vy;h.ground=false;
    if(keys.left||keys.right)h.angle+=dir*dt*3.4;
@@ -152,7 +140,7 @@ export function stepRoom(s,input,dt){
    h.vx=v.vx+(h===a?dir*dt*310:0);h.moveX=h.vx*dt;
   }
  }
- s.cooldown=Math.max(0,s.cooldown-dt);
+
  integrateMotion(s,floors(s),[
   {x:540,w:98,top:0,bottom:1300,on:true},
   {x:2470,w:110,top:0,bottom:1550-240*m.gate,on:true}
@@ -188,12 +176,12 @@ export function stepRoom(s,input,dt){
     h.drifting=true;
     h.vx=clamp(h.vx,-110,110);
    }
-   h.form=next;h.changed=s.time;
+   changeForm(s,h,next);
   }
  }
- if(b.small&&b.y>=904&&b.y<906&&b.x>=1740)b.form=-1;
+ if(b.small&&b.y>=904&&b.y<906&&b.x>=1740)changeForm(s,b,-1);
  if(!m.released&&b.small&&b.x>1820&&b.x<1860&&b.y===904){
-  m.released=true;m.reveal={kind:'hatch',start:s.time};
+  m.released=true;revealMechanism(s,'hatch',1.8,{x:1226,y:232,width:288,height:148});
  }
  const half=m.fragment;
  if(half&&b.form===1&&Math.abs(b.y-half.y)<2&&
@@ -203,7 +191,7 @@ export function stepRoom(s,input,dt){
   cue(s,'join',b.x,b.y);
  }
  if(!m.struck&&s.heroes.some(h=>h.support==='bell')){
-  m.struck=true;m.reveal={kind:'gate',start:s.time};
+  m.struck=true;revealMechanism(s,'gate',2.2,{x:2470,y:1312,width:286,height:244});
  }
  m.hatch=approach(m.hatch,m.released?1:0,dt*1.1);
  const previousGate=m.gate;

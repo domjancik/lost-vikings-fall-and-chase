@@ -1,3 +1,4 @@
+import {drawMechanismInset} from '../../render/mechanism-inset.js';
 import {scenery} from './scenery.js';
 import {fields,region,gantry,track} from './campaign.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
@@ -186,34 +187,9 @@ function projection(c,m,cx,y){
  const u=X(1650),v=Y(926);
  line(c,[[u-9,v],[u,v-8],[u+9,v],[u,v+8],[u-9,v]]);
 }
-let inset;
 export function drawObservatory(c,s,cam,view){
  const result=drawRoom(c,s,cam,view);
- const event=s.machine.reveal;
- if(!result.ready||!event)return result;
- const gate=event.kind==='gate',age=s.time-event.start;
- const duration=gate?2.2:1.8;
- if(age>=duration)return result;
- // Show the live mechanism from contact through the last part of its travel.
- // Keep the active hero and normal controls in the main view.
- const focus=gate?{x:2470,y:1312}:{x:1226,y:232};
- const width=gate?286:288,height=gate?244:148;
- if(focus.x>=cam.x&&focus.x+width<=cam.x+view.width&&
-    focus.y>=cam.y&&focus.y+height<=cam.y+view.height)return result;
- if(!inset)inset=document.createElement('canvas');
- if(inset.width!==width/2||inset.height!==height/2){
-  inset.width=width/2;inset.height=height/2;
- }
- const g=inset.getContext('2d');
- g.setTransform(.5,0,0,.5,-focus.x/2,-focus.y/2);
- drawRoom(g,s,focus,{width,height});
- const left=q(cam.x+14),top=q(cam.y+Math.min(view.height-height-12,Math.max(78,view.height*.23)));
- c.save();
- c.globalAlpha=Math.min(1,age/.1,(duration-age)/.25);
- rect(c,'#1e1520',left-6,top-6,width+12,height+12);
- rect(c,'#d49b50',left-2,top-2,width+4,height+4);
- c.drawImage(inset,left,top,width,height);
- c.restore();
+ if(result.ready)drawMechanismInset(c,s,cam,view,drawRoom);
  return result;
 }
 function drawRoom(c,s,cam,view){

@@ -1,8 +1,8 @@
-import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js?v=vikings70';
-import {ladderAtHero} from '../../core/ladder-context.js?v=look58';
+import {prepareCrew} from '../../core/crew.js';
+import {integrateMotion,finishClimb} from '../../core/movement.js?v=vikings70';
+import {planClimbs} from '../../core/ladder-context.js?v=look58';
 import {damage} from '../../core/health.js?v=arc46';
 import {shieldHit,segmentHit} from '../../core/projectile-collision.js?v=arc46';
-import {startBash} from '../../core/bash.js?v=arc46';
 import {refractionArt} from '../refraction/art-layout.js?v=refraction62';
 const approach=(a,b,d)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),d);
 export const BALL_RADIUS=56,HIGH_DECK=508;
@@ -73,7 +73,7 @@ function hazards(s,dt){const g=s.machine;if(!g.highReached||g.safety)return;
  }
 }
 function advanceShots(s,dt){const g=s.machine;
- for(const p of s.shots){const px=p.x,py=p.y;p.x+=p.v*dt;p.age=(p.age||0)+dt;
+ for(const p of s.shots){const px=p.kind==='arrow'?p.prevX:p.x,py=p.y;if(p.kind!=='arrow')p.x+=p.v*dt;p.age=(p.age||0)+dt;
   if(p.kind==='arrow'&&segmentHit(px,py,p.x,p.y,{x:958,y:920,w:24,h:24})){p.dead=true;g.guideClink=(g.guideClink||0)+1;}if(p.kind==='fire'){
    const shield=shieldHit(s.heroes[2],p,px,py),body=s.heroes.map(h=>({h,hit:segmentHit(px,py,p.x,p.y,{x:h.x-24,y:h.y-14,w:48,h:72})})).filter(x=>x.hit).sort((a,b)=>a.hit.t-b.hit.t)[0];
    if(shield&&(!body||shield.t<=body.hit.t)){p.dead=true;continue;}if(body){damage(s,body.h,1);p.dead=true;continue;}
@@ -82,21 +82,20 @@ function advanceShots(s,dt){const g=s.machine;
  }s.shots=s.shots.filter(p=>!p.dead&&p.x>0&&p.x<3400&&p.age<12);
 }
 export function momentumStep(s,input,dt){
- s.time+=dt;s.cooldown=Math.max(0,s.cooldown-dt);const g=s.machine,a=s.heroes[s.active];for(const h of s.heroes)h.swing=Math.max(0,(h.swing||0)-dt);
- prepareMotion(s,input,dt);startBash(s,dt);if(g.returnPending&&!s.heroes.some(h=>h.support==='momentum-ball'&&h.ground)){g.returnPending=false;requestReturn(s);}
+ s.time+=dt;const g=s.machine,a=s.heroes[s.active];
+ const strike=prepareCrew(s,input,dt);if(g.returnPending&&!s.heroes.some(h=>h.support==='momentum-ball'&&h.ground)){g.returnPending=false;requestReturn(s);}
  const padFace=2020;
  if(a.id===0&&input.jump&&!a.ground&&a.x>=padFace+14&&a.x<=padFace+24&&a.y+44>440&&a.y<508&&s.time-(a.wallBounceAt??-10)>.25){
   a.vy=-540;a.vx=280;a.moveX=280*dt;a.face=1;a.support=null;a.jumpBuffer=0;a.wallBounceAt=s.time;g.bumperAt=s.time;
  }
  if(input.interact){const obj=momentumObjects(s).find(o=>Math.abs(a.x-o.x)<o.radius&&Math.abs(a.y-o.y)<60);if(obj)s.feedback={message:obj.run(),sequence:(s.feedback?.sequence||0)+1};}
- if(a.id===1&&input.sword&&s.cooldown===0){a.swing=.24;s.cooldown=.3;if((970-a.x)*a.face>=0&&Math.abs(a.x-970)<85&&Math.abs(a.y+20-932)<40){g.guideHold=2;g.steerHit++;}}
+ if(strike){if((970-a.x)*a.face>=0&&Math.abs(a.x-970)<85&&Math.abs(a.y+20-932)<40){g.guideHold=2;g.steerHit++;}}
  if(a.id===0&&a.bash>.12&&(970-a.x)*a.face>=0&&Math.abs(a.x-970)<60&&Math.abs(a.y+20-932)<40){g.guideHold=2;g.steerHit++;}
- if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580});}
+
  g.guideHold=Math.max(0,g.guideHold-dt);g.guide=approach(g.guide,g.guideHold>0?1:0,dt/.25);
  const riders=new Set(s.heroes.filter(h=>h.support==='momentum-ball'&&h.ground));const oldBall=advanceBall(s,input,dt);
  const liftRiders=s.heroes.filter(h=>h.support==='momentum-lift'&&h.ground);advanceLift(s,dt);
- const climbers=[];for(const h of s.heroes){const l=ladderAtHero(s.level,h);if(h===a){if((input.up||input.down)&&l)h.climbing=true;if(input.left||input.right||input.jump)h.climbing=false;}
-  if(h.climbing&&l){climbers.push({h,l,y:Math.max(l.top-44,Math.min(l.bottom-44,h.y+(h===a?Number(!!input.down)-Number(!!input.up):0)*150*dt))});h.moveX=0;h.vy=0;}}
+ const climbers=planClimbs(s,input,dt);
  integrateMotion(s,momentumSurfaces(s),[{x:1964,top:440,bottom:508,w:s.time-g.bumperAt<.1?52:s.time-g.bumperAt<.24?94:56,on:true},{x:2420,top:414,bottom:508,w:80,on:true}],dt);
  const b=g.ball;
  for(const h of s.heroes){if(h.climbing)continue;const crown=sphereCrown(b,h.x),oldCrown=sphereCrown({...b,...oldBall},h.prevX);
@@ -105,7 +104,7 @@ export function momentumStep(s,input,dt){
    if(Math.abs(h.x-b.x)<BALL_RADIUS+reach&&h.y+44>b.y-10&&h.y<b.y+BALL_RADIUS-4){h.x=b.x+side*(BALL_RADIUS+reach);h.vx=0;}}
  }
  for(const h of liftRiders)if(h.ground&&Math.abs(h.y+44-g.carrier.y)<2&&h.x>g.carrier.x-14&&h.x<g.carrier.x+g.carrier.w+14)h.support=g.carrier.support;
- for(const {h,l,y}of climbers)finishClimb(s,h,l.x,y,input);
+ for(const {h,x,y}of climbers)finishClimb(s,h,x,y,input);
  if(!g.highReached&&s.heroes.some(h=>h.ground&&h.x>=1780&&h.x<=2020&&Math.abs(h.y+44-508)<4))g.highReached=true;
  if(g.highReached){g.recovery=approach(g.recovery,1,dt/2);const l={x:1900,top:508,bottom:508+612*g.recovery};s.level.ladders=[...momentumLevel.ladders,l];}
  for(const t of g.tiles){

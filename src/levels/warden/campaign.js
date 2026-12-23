@@ -1,7 +1,8 @@
-import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js?v=warden89';
-import {startBash,bashImpact} from '../../core/bash.js?v=warden89';
+import {prepareCrew} from '../../core/crew.js';
+import {integrateMotion,finishClimb} from '../../core/movement.js?v=warden89';
+import {bashImpact} from '../../core/bash.js?v=warden89';
 import {segmentHit} from '../../core/projectile-collision.js?v=warden89';
-import {ladderAtHero} from '../../core/ladder-context.js?v=warden89';
+import {planClimbs} from '../../core/ladder-context.js?v=warden89';
 import {stepWardenCombat} from './combat.js?v=warden104';
 import {damage} from '../../core/health.js?v=warden89';
 const approach=(a,b,d)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),d);
@@ -85,7 +86,7 @@ export function advanceWarden(s,dt){
 export function wardenArrow(s,p,oldX,newX){
  const g=s.machine,eye=wardenGeometry(s).eye;
  const head={x:1550,y:eye.y-92,w:190,h:184};if(!segmentHit(oldX,p.y,newX,p.y,head))return null;
- if(p.v<0&&Math.abs(p.y-eye.y)<=24){
+ if((p.vx??p.v)<0&&Math.abs(p.y-eye.y)<=24){
   if(g.shutter>.97&&!g.disabled&&segmentHit(oldX,p.y,newX,p.y,{x:1716,y:eye.y-24,w:24,h:48})){
    g.disabled=true;g.disabledAt=s.time;g.lensHit=s.time;g.exposure=0;g.lastShot='lens';feedback(s,'Lens fractured. The cargo clamps are releasing.');return 'lens';
   }
@@ -93,25 +94,24 @@ export function wardenArrow(s,p,oldX,newX){
  g.lastShot='armor';g.impactAt=s.time;return 'armor';
 }
 export function wardenStep(s,input,dt){
- s.time+=dt;s.cooldown=Math.max(0,s.cooldown-dt);const g=s.machine,a=s.heroes[s.active];
- for(const h of s.heroes)h.swing=Math.max(0,(h.swing||0)-dt);
- prepareMotion(s,input,dt);const oldSpine=s.heroes.filter(h=>h.support==='warden-spine'&&h.ground&&!h.climbing).map(h=>({h,y:wardenSpineY(s,h.x)}));
+ s.time+=dt;const g=s.machine,a=s.heroes[s.active];
+
+ const strike=prepareCrew(s,input,dt);const oldSpine=s.heroes.filter(h=>h.support==='warden-spine'&&h.ground&&!h.climbing).map(h=>({h,y:wardenSpineY(s,h.x)}));
  advanceWarden(s,dt);for(const {h,y}of oldSpine)h.y+=wardenSpineY(s,h.x)-y;
- startBash(s,dt);const mechanism=wardenGeometry(s).plunger;
+ const mechanism=wardenGeometry(s).plunger;
  if(a.bash>0&&!g.disabled&&a.face===1&&a.x+26+(a.moveX||0)>=mechanism.x&&a.prevX<mechanism.x&&Math.abs(a.y+20-mechanism.y)<38){
   g.capTimer=.8;g.exposure=8.5;g.impactAt=s.time;a.x=mechanism.x-26;a.vx=0;a.moveX=0;a.bash=0;bashImpact(s,mechanism.x,mechanism.y);feedback(s,'Impact latch held. The shutters are retracting.');
  }
- if(a.id===1&&input.sword&&s.cooldown===0){a.swing=.24;s.cooldown=.3;g.impactAt=s.time;}
- if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580});}
- for(const p of s.shots){const old=p.x;p.x+=p.v*dt;const hit=wardenArrow(s,p,old,p.x);if(hit)p.dead=true;}
- s.shots=s.shots.filter(p=>!p.dead&&p.x>0&&p.x<3000);
+ if(strike){g.impactAt=s.time;}
+
+ for(const p of s.shots){const old=p.prevX;const hit=wardenArrow(s,p,old,p.x);if(hit)p.dead=true;}
+ s.shots=s.shots.filter(p=>!p.dead);
  if(input.interact){const object=wardenObjects(s).find(o=>o.ready&&Math.abs(a.x-o.x)<o.radius&&Math.abs(a.y-o.y)<65);if(object)feedback(s,object.run());}
  s.level={...wardenLevel,ladders:[...wardenLevel.ladders,...(g.release===1&&g.cargo.distance<1?[{x:g.cargo.x+20,top:870,bottom:940}]:[])]};
- const climbers=[];for(const h of s.heroes){if(h.id===s.active){const l=ladderAtHero(s.level,h);if((input.up||input.down)&&l)h.climbing=true;if(input.left||input.right||input.jump)h.climbing=false;}
-  if(h.climbing){const l=ladderAtHero(s.level,h);if(!l){h.climbing=false;continue;}const dir=h.id===s.active?Number(!!input.down)-Number(!!input.up):0;climbers.push({h,l,y:Math.max(l.top-44,Math.min(l.bottom-44,h.y+dir*150*dt))});h.moveX=0;h.vy=0;}}
+ const climbers=planClimbs(s,input,dt);
  const passengers=s.heroes.filter(h=>h.support==='warden-lift'),floor=wardenSurfaces(s);
  integrateMotion(s,floor,[{x:mechanism.x,w:22,top:mechanism.y-34,bottom:mechanism.y+34,on:!g.disabled}],dt);
- for(const {h,l,y}of climbers)finishClimb(s,h,l.x,y,input);
+ for(const {h,x,y}of climbers)finishClimb(s,h,x,y,input);
  // The pitched walking rim is authoritative; preserve smooth carried contact.
  for(const {h}of oldSpine)if(!h.climbing&&h.vy>=0&&h.x>950&&h.x<1510&&Math.abs(h.y+44-wardenSpineY(s,h.x))<7){h.y=wardenSpineY(s,h.x)-44;h.ground=true;h.vy=0;h.support='warden-spine';}
  for(const h of passengers)if(h.ground&&!h.climbing&&h.x+14>g.cargo.x&&h.x-14<g.cargo.x+300&&Math.abs(h.y+44-g.cargo.y)<3)h.support='warden-lift';

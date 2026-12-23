@@ -1,10 +1,10 @@
-import {prepareMotion,integrateMotion,finishClimb} from '../../core/movement.js?v=loom96';
+import {prepareCrew} from '../../core/crew.js';
+import {integrateMotion,finishClimb} from '../../core/movement.js?v=loom96';
 import {shieldHit,segmentHit} from '../../core/projectile-collision.js?v=loom96';
-import {ladderAtHero} from '../../core/ladder-context.js?v=loom96';
+import {planClimbs} from '../../core/ladder-context.js?v=loom96';
 import {damage} from '../../core/health.js?v=loom96';
 import {LOOM_ART} from './art-layout.js?v=loom96';
 import {LOOM_GUIDE} from './guide.js?v=loom98';
-import {startBash} from '../../core/bash.js?v=loom96';
 const approach=(a,b,d)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),d);
 export const loomGuides=[{x:1640,y:720},{x:2210,y:722}];
 export const loomTargets=[{x:1390,y:696},{x:1830,y:696}];
@@ -59,9 +59,9 @@ export function loomBeater(s,n){
 }
 function carry(s,p,old){for(const h of s.heroes)if(h.support===p.support&&h.ground&&!h.climbing){h.x+=p.x-old.x;h.y+=p.y-old.y;}}
 export function loomStep(s,input,dt){
- const g=s.machine,a=s.heroes[s.active];s.time+=dt;s.cooldown=Math.max(0,s.cooldown-dt);
- for(const h of s.heroes){h.swing=Math.max(0,(h.swing||0)-dt);h.bash=Math.max(0,(h.bash||0)-dt);}
- prepareMotion(s,input,dt);startBash(s,dt);const handBefore={...g.bobbin};
+ const g=s.machine,a=s.heroes[s.active];s.time+=dt;
+
+ prepareCrew(s,input,dt);const handBefore={...g.bobbin};
  const exhaust=loomExhaust(s);g.blocked=exhaust.blocked;g.jetEnd=exhaust.end;
  g.pressure=Math.max(0,Math.min(1,g.pressure+dt*(g.blocked*.34-(1-g.blocked)*.065)));
  g.drive=approach(g.drive,g.released&&g.pressure>.18?.62*g.pressure:0,dt*.6);g.phase+=g.drive*dt;
@@ -74,18 +74,13 @@ export function loomStep(s,input,dt){
  const old={...g.shuttle},old2={...g.shuttle2};g.shuttle.x=1260+240*(1-Math.cos(g.phase));
  g.shuttle2.x=1960+175*(1-Math.cos(g.phase+.8));g.shuttle2.y=860+20*Math.sin(g.phase+.8);
  carry(s,g.shuttle,old);carry(s,g.shuttle2,old2);
- if(a.id===1&&input.sword&&s.cooldown===0){a.swing=.24;s.cooldown=.3;}
- if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580});}
- for(const shot of s.shots){const x=shot.x;shot.x+=shot.v*dt;for(const n of [0,1]){const p=loomTargetPose(s,n);if(segmentHit(x,shot.y,shot.x,shot.y,{x:p.x-14,y:p.y-14,w:28,h:28})){
+
+ for(const shot of s.shots){const x=shot.prevX;for(const n of [0,1]){const p=loomTargetPose(s,n);if(segmentHit(x,shot.y,shot.x,shot.y,{x:p.x-14,y:p.y-14,w:28,h:28})){
   shot.dead=true;if(n===0&&!g.released){g.released=true;feedback(s,'The bobbin pawl is withdrawn.');}if(n===1){g.clutchUntil=s.time+12;feedback(s,'The clutch is held open.');}break;
- }}}s.shots=s.shots.filter(p=>!p.dead&&p.x>=0&&p.x<3200);
+ }}}s.shots=s.shots.filter(p=>!p.dead);
  g.latchPose=approach(g.latchPose,g.released?1:0,dt*1.5);g.clutchPose=approach(g.clutchPose,s.time<g.clutchUntil?1:0,dt/.65);
  if(input.interact){const obj=loomObjects(s).find(o=>o.ready&&Math.abs(a.x-o.x)<o.radius&&Math.abs(a.y-o.y)<60);if(obj)feedback(s,obj.run());}
- const climbers=[];
- for(const h of s.heroes){const ladder=ladderAtHero(s.level,h);
-  if(h.id===s.active){if((input.up||input.down)&&ladder)h.climbing=true;if(input.left||input.right||input.jump)h.climbing=false;}
-  if(h.climbing&&ladder){const dir=h.id===s.active?Number(!!input.down)-Number(!!input.up):0;climbers.push({h,x:ladder.x,y:Math.max(ladder.top-44,Math.min(ladder.bottom-44,h.y+dir*150*dt))});h.moveX=0;h.vy=0;}
- }
+ const climbers=planClimbs(s,input,dt);
  const riders=s.heroes.filter(h=>typeof h.support==='string'&&h.support.startsWith('loom-'));
  integrateMotion(s,loomSurfaces(s),[{x:1840,w:120,top:680,bottom:940-g.clutchPose*280,on:g.clutchPose<1},{x:2780,w:168,top:928,bottom:1120-g.exitPose*192,on:g.exitPose<1}],dt);
  for(const h of riders){const p=loomSurfaces(s).find(p=>p.support===h.support);if(p&&h.ground&&Math.abs(h.y+44-p.y)<2&&h.x+15>p.x&&h.x-15<p.x+p.w)h.support=p.support;}

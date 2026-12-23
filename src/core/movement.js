@@ -1,3 +1,4 @@
+import {leaveWater} from './water.js';
 import {onPlunger} from './plunger.js?v=arc46';
 import {damage} from './health.js?v=arc46';
 import {SHIELD} from '../heroes/hero-geometry.js?v=vikings70';
@@ -48,4 +49,5 @@ export function integrateMotion(s,floors,walls,dt,pub=false){
   if(h.ground)h.walk=(h.walk||0)+Math.abs(h.x-h.prevX)/9;
   if(h.y>(s.level.deathY??700))damage(s,h,3,true);
  }
+ leaveWater(s,dt);
 }

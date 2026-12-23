@@ -1,11 +1,11 @@
+import {panToMechanism,revealMechanism} from '../../core/mechanism.js';
+import {sweepToBank,waterDeck} from '../../core/water.js';
 import {integrateMotion} from '../../core/movement.js';
 import {advanceHook} from './travellers.js';
 
 export const width=2180,height=1480,low=1140,mid=780,high=390;
 export const lockBasin={left:680,right:1730,bottom:height-48};
-export function ferryDeck(s){
- return {x:2*Math.round(s.machine.ferry/2)-80,y:2*Math.round(s.machine.surface/2),w:160,h:48};
-}
+export const ferryDeck=s=>waterDeck({machine:s.machine,level:kingdom});
 export const banks=[
  {x:0,y:low,w:680},{x:358,y:mid,w:164},{x:514,y:high,w:166},
  {x:1730,y:mid,w:450},{x:1730,y:high,w:450}
@@ -22,17 +22,14 @@ export function landings(m){
          {x:1730,y:Math.min(mid,m.surface),w:110,support:'east'}];
 }
 export const borders=Array.from({length:height/2+1},(_,i)=>[2*i,164+2*Math.round(5*Math.sin(i*.06)),1990+2*Math.round(5*Math.cos(i*.07))]);
-export const kingdom={worldWidth:width,worldBottom:height,deathY:height+100,
+export const kingdom={basin:{...lockBasin,current:176,surfaceKey:"surface",deck:{center:'ferry',w:160,h:48},caustics:.84},worldWidth:width,worldBottom:height,deathY:height+100,
  floors:banks,platforms:[],exit:{x:2080,y:high,w:180}};
 const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
 const approach=(x,y,d)=>x+clamp(y-x,-d,d);
 export const onClay=h=>h.x>=1750&&h.x<=1840&&h.ground&&h.y===mid-44;
 export function lockFocus(s,focus){
  if(s.level.echo!==0||s.active!==0||!s.heroes[0].hauling)return focus;
- const age=s.time-s.machine.showGate;
- if(!(age<2.45))return focus;
- const mix=Math.sin(Math.min(1,age/.75,(2.45-age)/.75)*Math.PI/2)**2;
- return {...focus,y:focus.y+(950-focus.y)*mix,prevY:undefined,vy:0};
+ return panToMechanism(s,focus);
 }
 export function locks(s,a,input,dt){
  const m=s.machine,[link,runner,digger]=s.heroes;
@@ -42,7 +39,7 @@ export function locks(s,a,input,dt){
   if(target)link.face=Math.sign(target.x-link.x)||1;
   if(atCrank){
    link.hauling=!link.hauling;
-   if(link.hauling)m.showGate=s.time;
+   if(link.hauling)revealMechanism(s,'sluice',2.45,{y:950});
   }
   if(atCrank||!target)link.hook=null;
   else link.hook.target=target;
@@ -80,14 +77,12 @@ export function locks(s,a,input,dt){
   if(h===link&&link.hook){const r=link.hook.target;advanceHook(h,r.x,r.y-44,dt);continue}
   if(h.support==='ferry'&&h.x<680)h.support='west';
   if(h.support==='ferry'&&h.x>1730)h.support='east';
-  if(h.x>=680&&h.x<=1730&&h.y+44>=m.surface){
+  if(h.x>=lockBasin.left&&h.x<=lockBasin.right&&h.y+44>=m.surface){
    if(Math.abs(h.x-m.ferry)<=94){
     h.y=m.surface-44;h.vy=0;h.ground=true;h.support='ferry';
    }else{
     // The current carries swimmers left. A passing deck scoops them up.
-    h.x=Math.max(680,h.prevX-dt*176);h.vx=0;h.vy=0;h.ground=false;
-    h.y=approach(h.y,m.surface-22,dt*220);h.support='current';
-    if(h.x===680){h.x=678;h.y=west.y-44;h.ground=true;h.support='west'}
+    sweepToBank(s,h,west.y,dt);
    }
   }
  }

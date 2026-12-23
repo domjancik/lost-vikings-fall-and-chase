@@ -1,3 +1,4 @@
+import {prepareCrew} from '../../core/crew.js';
 import {speakerAnchor} from './dialogue.js?v=pub151';
 import {createCupFactory,stepCupFactory} from './cup-factory.js?v=pub139';
 import {invitePractice,startCupPractice,bashPractice,cupPracticeStep} from './tutorial.js?v=pub154';
@@ -59,16 +60,16 @@ function cinematic(s,dt){const g=s.machine,velocities=s.heroes.map(h=>h.vx);prep
  integrateMotion(s,alehallSurfaces(s),[],dt);s.won=g.phase==='fall'&&s.heroes.every(h=>h.y+44>1070);
 }
 export function alehallCamera(s,fallback){if(s.level.mechanic!=='alehall'||s.machine.phase==='play')return fallback;return {x:2120,y:s.heroes.reduce((n,h)=>n+h.y,0)/3,vx:0,vy:0};}
-export function alehallStep(s,input,dt){const g=s.machine,a=s.heroes[s.active];s.time+=dt;s.cooldown=Math.max(0,s.cooldown-dt);
+export function alehallStep(s,input,dt){const g=s.machine,a=s.heroes[s.active];s.time+=dt;
  if(stepCupFactory(s,dt))emit(s,'cupLand',2324);
  if(g.phase!=='play'){cinematic(s,dt);return;}
- for(const h of s.heroes)h.swing=Math.max(0,(h.swing||0)-dt);
- prepareMotion(s,input,dt);bashPractice(s,dt,say,emit);g.pushing=false;pushCart(s,dt);
+
+ const strike=prepareCrew(s,input,dt);bashPractice(s,dt,say,emit);g.pushing=false;pushCart(s,dt);
  if(input.item)useItem(s);
  if(input.interact&&!pickupItem(s)){const obj=alehallObjects(s).find(o=>Math.abs(a.x-o.x)<o.radius&&Math.abs(a.y-o.y)<60);if(obj)message(s,obj.run());}
- if(a.id===1&&input.sword&&s.cooldown===0){a.swing=.25;s.cooldown=.32;if(!g.wrapCut&&(ALEHALL_DELIVERY_X-a.x)*a.face>=0&&Math.abs(a.x-ALEHALL_DELIVERY_X)<85&&Math.abs(a.y-716)<20){g.wrapCut=true;emit(s,'cut',ALEHALL_DELIVERY_X);say(s,'ASTRID','Good. The clean cups can dry by the hearth.',ALEHALL_DELIVERY_X);}}
- if(a.id===1&&input.action&&s.cooldown===0){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x+a.face*25,y:a.y,v:a.face*580,life:3});}
- for(const p of s.shots){if(p.kind!=='arrow')continue;const old=p.x;p.x+=p.v*dt;p.life-=dt;if(segmentHit(old,p.y,p.x,p.y,{x:144,y:700,w:40,h:50})){p.dead=true;g.targetHit=true;g.targetPose=1;emit(s,'target',164);say(s,'TORSTEN','A steady hand. Some things have not changed.',390);}if(p.x<120||p.x>1700)p.dead=true;}s.shots=s.shots.filter(p=>!p.dead&&p.life>0);
+ if(strike){if(!g.wrapCut&&(ALEHALL_DELIVERY_X-a.x)*a.face>=0&&Math.abs(a.x-ALEHALL_DELIVERY_X)<85&&Math.abs(a.y-716)<20){g.wrapCut=true;emit(s,'cut',ALEHALL_DELIVERY_X);say(s,'ASTRID','Good. The clean cups can dry by the hearth.',ALEHALL_DELIVERY_X);}}
+
+ for(const p of s.shots){if(p.kind!=='arrow')continue;const old=p.prevX;if(segmentHit(old,p.y,p.x,p.y,{x:144,y:700,w:40,h:50})){p.dead=true;g.targetHit=true;g.targetPose=1;emit(s,'target',164);say(s,'TORSTEN','A steady hand. Some things have not changed.',390);}if(p.x<120||p.x>1700)p.dead=true;}s.shots=s.shots.filter(p=>!p.dead&&p.life>0);
  g.targetPose=Math.max(0,g.targetPose-dt*2);g.wrapPose=approach(g.wrapPose,g.wrapCut?1:0,dt/.8);g.door.pose=approach(g.door.pose,g.door.open?1:0,dt/.9);cups(s);
  const loftBottom=ALEHALL_LOFT.y+ALEHALL_LOFT.h,headClearance=36;
  integrateMotion(s,alehallSurfaces(s),[{x:ALEHALL_LOFT.x,w:ALEHALL_LOFT.w,on:true,top:ALEHALL_LOFT.y,bottom:loftBottom+headClearance},{x:1708,w:72,on:g.door.pose<1,top:662,bottom:760}],dt);

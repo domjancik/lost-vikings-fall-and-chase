@@ -79,3 +79,7 @@ Use the [whole-scene review](../../docs/standards/VISUAL-REVIEW-GATE.md#whole-sc
 ## Puzzle review
 
 Use the [gameplay design veto](../../docs/standards/GAMEPLAY-GAUNTLET.md). Record a vertical section with distinct playable heights, the lower view, the reveal from above and the return path. Empty headroom, painted towers and one isolated upper switch do not establish vertical exploration.
+
+## Reuse effect geometry
+
+Read surface bounds, deck masks and dry pockets from the same basin as the simulation. Reuse the water overlay and refraction bands. Compare two rooms at matching zoom before changing an effect. Check the camera extremes, a moving surface and occlusion by a deck. Keep HUD indicators out of the effect pass.

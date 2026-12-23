@@ -156,3 +156,7 @@ Apply the [whole-scene review](../../docs/standards/VISUAL-REVIEW-GATE.md#whole-
 ## Puzzle review
 
 Before making level assets check the [gameplay design veto](../../docs/standards/GAMEPLAY-GAUNTLET.md). Show the same actor and action next to its previous appearance. A new target must advertise its physical response through recognizable material, moving contacts and a readable silhouette. Reject arbitrary colour keys.
+
+## Match shared actions
+
+Check the same action in two rooms against the [shared mechanic owners](../../docs/ARCHITECTURE.md#shared-campaign-mechanics). Derive projectile origins and contact from the simulation pose, including a rotated sole. Capture separated actors before, during and after a boundary crossing. Reject action-specific art that requires a second movement timer or leaves a previous form visible after release.

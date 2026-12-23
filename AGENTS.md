@@ -57,3 +57,7 @@ Stylized visuals and arcade controls still require natural, believable environme
 ## Campaign reference selection
 
 For The Fall & The Chase, start with src/levels/freight and src/levels/clockwork and the [campaign comparison](docs/standards/VISUAL-REVIEW-GATE.md#campaign-comparison). Use the active campaign order in src/campaigns/machines/cycle-order.js. Exclude archive, Arcade, Return Address and Machine Rooms examples from art direction and agent reference packets. Trace shared engine dependencies as needed. New chapters under review cannot establish the standard for the next room.
+
+## Shared campaign mechanics
+
+Use the [mechanic owners](docs/ARCHITECTURE.md#shared-campaign-mechanics) before writing room logic. Extend the shared implementation when another room needs the same rule. Every exception needs a visible physical reason, an end condition and a regression test. Run the cross-room portion of the gameplay gauntlet for shared changes.

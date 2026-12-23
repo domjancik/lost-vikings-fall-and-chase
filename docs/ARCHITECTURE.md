@@ -71,3 +71,16 @@ Level travel policy and native distortion geometry live in
 The app keeps departure, interstitial wait and arrival separate. Arrival accepts
 the outgoing method while initial/retry entries use the destination's own entry
 construction. Input quarantine lasts until keyup, including across dialog close.
+
+## Shared campaign mechanics
+
+| Behaviour | Source of truth | Room responsibility |
+|---|---|---|
+| Ordinary movement, bash, sword, bow and shield | src/core/crew.js calls movement, bash and shield controls once per simulation tick | Pass input, or null while the selected body is captive or operating a console. Consume the returned strike once. |
+| Arrows | crew.js computes the muzzle from the sole and advances velocity, drag, age and previous position | Sweep the previous and current points against targets. Never advance an arrow again. Enemy fire and thrown cups have their own forces. |
+| Ladder travel | src/core/ladder-context.js plans attachment, bounds and speed. src/core/movement.js commits the pose and carries passengers. | Supply rung geometry and physical eligibility. Plan before integration and call finishClimb after it. |
+| Transformations | crew.js changeForm resets transient action state on an actual crossing. src/levels/echo/travellers.js owns recurring roles. | Supply the field contour, role mapping, interaction targets and any unique flight forces. Preserve incoming velocity. |
+| Water | src/core/water.js uses level.basin for the surface, pockets, deck and body response. src/levels/water/effects.js consumes the same geometry for optics. | Supply bounds and local forces. The Kingdom surface current returns fallen travellers to the bank before they can dive. The Regulator has submerged traversal, bells and an intake. |
+| Remote motion | src/core/mechanism.js owns reveal timing. src/render/mechanism-inset.js redraws a live view only when needed. | Supply the cause, duration and target. Use a pan while anchored at a winch, an inset when movement must remain visible. Sustained remote control ends on release. |
+
+Test the behaviour through createState and step. The campaign order drives tests/unit/crew-contract.test.js. Keep room-specific solutions in route tests so those tests cannot silently redefine what a button does.

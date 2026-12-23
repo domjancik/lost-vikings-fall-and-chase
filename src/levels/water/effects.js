@@ -1,6 +1,6 @@
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js?v=arc46';
-import {lockBasin,ferryDeck} from '../echo/kingdom.js';
+import {waterSurface,airPockets,waterDeck} from '../../core/water.js';
 import {WATER_BASIN,waterAirPockets,waterJet} from './campaign.js?v=orbit116';
 import {waterRefractionBands,waterFlowPhase} from './optics.js?v=orbit116';
 const flora=loadImage('assets/water92/flora-native.png');
@@ -74,7 +74,7 @@ function surface(c,s,y,{left,right}=WATER_BASIN,deck=null){
   const wave=q(Math.sin(x*.018+s.time*1.6)*4+Math.sin(x*.043-s.time*2.2)*2);
   const shine=Math.sin(x*.023+s.time*.9)+Math.sin(x*.051-s.time*1.2);
   rect(c,'#153c4770',x,y+wave,2,16-wave);
-  rect(c,s.level.echo===0?(shine>.7?'#e0ffff':'#8edfe9'):shine>1.1?'#a5c8b9':'#315c6570',x,y+wave,2,2);
+  rect(c,deck?(shine>.7?'#e0ffff':'#8edfe9'):shine>1.1?'#a5c8b9':'#315c6570',x,y+wave,2,2);
   // Independent broken reflection clusters avoid a second parallel ruler line.
   if(shine>.25&&Math.sin(x*.035-s.time*1.9)>.15)rect(c,'#6b9f9b70',x,y+wave+6+q(Math.sin(x*.014+s.time)*2),2,2);
   if(shine<-.75&&Math.sin(x*.077+s.time*.7)>.3)rect(c,'#4b868c55',x,y+wave+14,2,2);
@@ -97,25 +97,26 @@ function flow(c,s){
  }
 }
 export function drawWaterEffects(c,s){
- const lock=s.level.mechanic==='echo'&&s.level.echo===0;
- if(!lock&&s.level.mechanic!=='water')return;
- const basin=lock?lockBasin:WATER_BASIN,{left,right,bottom}=basin,width=right-left;
- const y=q(lock?s.machine.surface:s.machine.waterY),deck=lock?ferryDeck(s):null;
- const pockets=lock?(deck?[deck]:[]):waterAirPockets(s).filter(p=>p.y+p.h>y);
+ const basin=s.level.basin;
+ if(!basin)return;
+ const {left,right,bottom}=basin,width=right-left;
+ const y=q(waterSurface(s)),deck=waterDeck(s);
+ const pockets=airPockets(s).filter(p=>p.y+p.h>y);
+ const exclusions=deck?[...pockets,deck]:pockets;
  // Snapshot the actual world and actors before tinting; displace native strips
  // rather than stretching art or averaging contrasting colors.
  const t=c.getTransform(),view={x:-t.e/t.a,y:-t.f/t.d,width:c.canvas.width/t.a,height:c.canvas.height/t.d};
- if(lock&&(view.x>=right||view.x+view.width<=left||view.y+view.height<y-6))return;
+ if((view.x>=right||view.x+view.width<=left||view.y+view.height<y-6))return;
  let copy=refractedScenes.get(c.canvas);if(!copy){copy=document.createElement('canvas');refractedScenes.set(c.canvas,copy);}
  if(copy.width!==c.canvas.width||copy.height!==c.canvas.height){copy.width=c.canvas.width;copy.height=c.canvas.height;}
  const cc=copy.getContext('2d');cc.imageSmoothingEnabled=false;cc.clearRect(0,0,copy.width,copy.height);cc.drawImage(c.canvas,0,0);
  c.imageSmoothingEnabled=false;
- for(const b of waterRefractionBands(y,pockets,s.time,view,basin)){
+ for(const b of waterRefractionBands(y,exclusions,s.time,view,basin)){
   c.drawImage(copy,(b.sourceX-view.x)*t.a,(b.y-view.y)*t.d,b.w*t.a,b.h*t.d,b.x,b.y,b.w,b.h);
  }
- c.save();c.beginPath();c.rect(left,y,width,Math.max(0,bottom-y));for(const p of pockets){const top=Math.max(y,q(p.y));c.rect(q(p.x),top,q(p.w),q(p.y+p.h)-top);}c.clip('evenodd');
+ c.save();c.beginPath();c.rect(left,y,width,Math.max(0,bottom-y));for(const p of exclusions){const top=Math.max(y,q(p.y));c.rect(q(p.x),top,q(p.w),q(p.y+p.h)-top);}c.clip('evenodd');
  const depth=Math.max(1,bottom-y);for(let yy=y;yy<bottom;yy+=16){const a=.08+.13*(yy-y)/depth;rect(c,`rgba(20,79,89,${a})`,left,yy,width,Math.min(16,bottom-yy));}
- const phase=Math.floor(s.time*4)%12,tile=caustic(phase);c.imageSmoothingEnabled=false;c.globalAlpha=lock?.84:.4;
+ const phase=Math.floor(s.time*4)%12,tile=caustic(phase);c.imageSmoothingEnabled=false;c.globalAlpha=basin.caustics??.4;
  for(let yy=y;yy<bottom;yy+=256)for(let x=left;x<right;x+=256)c.drawImage(tile,x,yy,256,256);
  c.globalAlpha=1;
  for(let k=0;k<4;k++){rect(c,`rgba(6,24,31,${.22-k*.05})`,left+k*2,y,2,bottom-y);rect(c,`rgba(6,24,31,${.22-k*.05})`,right-2-k*2,y,2,bottom-y);}
@@ -128,7 +129,6 @@ export function drawWaterEffects(c,s){
  }
  rect(c,'#47777f70',left+8,bottom-4,width-16,2);
  c.restore();
- if(lock){surface(c,s,y,basin,deck);return;}
  // Clear warm air over dark water; a concave animated meniscus marks the mouth.
  for(const p of pockets){const top=Math.max(y,p.y),height=p.h-(top-p.y);
   rect(c,'#e3d5a143',p.x+2,top+2,p.w-4,height-4);
@@ -145,5 +145,5 @@ export function drawWaterEffects(c,s){
   rect(c,'#bfd5bfaa',p.x,top,2,height-4);rect(c,'#427c89aa',p.x-2,top,2,height);
   rect(c,'#bfd5bfaa',p.x+p.w-2,top,2,height-4);rect(c,'#427c89aa',p.x+p.w,top,2,height);
  }
- surface(c,s,y);drawBubbles(c,s);flow(c,s);
+ surface(c,s,y,basin,deck);if(basin.intake){drawBubbles(c,s);flow(c,s);}
 }

@@ -182,7 +182,7 @@ export function drawNursery(c,s,cam,view){
  line(c,1540,580,1540,m.cut?734:800,'#49242a',12);
  line(c,1540,580,1540,m.cut?734:800,'#ffcf7c',6);
  part(c,11,1540,m.weightY,80,86);
- for(const p of s.shots)crossing(c,p.x-Math.sign(p.v)*16,p.y,36,12,g=>line(g,p.x,p.y,p.x-Math.sign(p.v)*32,p.y,'#ffdf97'));
+ for(const p of s.shots)crossing(c,p.x-Math.sign(p.vx??p.v)*16,p.y,36,12,g=>line(g,p.x,p.y,p.x-Math.sign(p.vx??p.v)*32,p.y,'#ffdf97'));
  if(m.open){
   c.save();c.beginPath();c.rect(1000-q(66*m.open),940,q(132*m.open),140);c.clip();
   part(c,5,1000,1080,130,140);c.restore();

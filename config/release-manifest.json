@@ -273,6 +273,18 @@
       "output": "momentum-render.js"
     },
     {
+      "source": "src/core/water.js", "output": "crew-water.js"
+    },
+    {
+      "source": "src/core/mechanism.js", "output": "mechanism.js"
+    },
+    {
+      "source": "src/render/mechanism-inset.js", "output": "mechanism-inset.js"
+    },
+    {
+      "source": "src/core/crew.js", "output": "crew.js"
+    },
+    {
       "source": "src/core/movement.js",
       "output": "movement.js"
     },

@@ -1,8 +1,8 @@
+import {changeForm} from '../../core/crew.js';
 import {advanceHook,prepareTravellers,nursery,labels} from '../echo/travellers.js';
 import {giveItem,useItem,pickupItem} from '../../core/inventory.js';
 import {integrateMotion,finishClimb} from '../../core/movement.js';
-import {ladderAtHero} from '../../core/ladder-context.js';
-import {startBash} from '../../core/bash.js';
+import {planClimb} from '../../core/ladder-context.js';
 
 export const nurseryLevel={
  name:'THE PATTERN NURSERY',mechanic:'nursery',subtitle:'The cup changes first. Then your hands.',
@@ -75,33 +75,26 @@ function drive(s,dt){
  s.won=s.power&&s.heroes.every(v=>v.ground&&near(v,1000,1080,90));
 }
 export function nurseryStep(s,input,dt){
- const a=s.heroes[s.active],m=s.machine,primary=input.jump||input.sword,alt=input.action;
- s.time+=dt;s.cooldown=Math.max(0,s.cooldown-dt);
+ const a=s.heroes[s.active],m=s.machine,primary=input.jump||input.sword;
+ s.time+=dt;
  const pedal=s.heroes.some(h=>near(h,916,540,45)||near(h,494,540,72)&&h.roll);
  m.press=move(m.press,pedal?1:0,dt*2);
  for(const h of s.heroes){
-  h.swing=Math.max(0,(h.swing||0)-dt);h.tool=Math.max(0,(h.tool||0)-dt);
-  if(h.form>=0){h.shieldUp=false;h.bash=0;h.bashBuffer=0;h.jumpBuffer=0;}
+  h.tool=Math.max(0,(h.tool||0)-dt);
  }
  prepareTravellers(s,input,dt,nursery,{kickPost:1376});
  if(input.item)useItem(s);
  if(input.interact)pickupItem(s);
- if(a.form<0){
-  startBash(s,dt);
-  if(a.id===1&&primary)a.swing=.24;
-  if(a.id===1&&alt&&!s.cooldown){a.bow=.28;s.cooldown=.35;s.shots.push({kind:'arrow',x:a.x,y:a.y,v:a.face*580});}
- }else if(a.form===2){
+ if(a.form===2){
   if(primary&&near(a,1740,390,116)){
    a.hook=null;
    if(!m.loaded)tell(s,'Seat the porcelain core in the carriage first.');
    else if(!m.drop){m.haul=a.id;a.face=-1;}
   }
- }else{
+ }else if(a.form===3){
   if(a.slash===.56&&m.drop<1)tell(s,'There is no carriage beneath the casting.');
   if(a.slash>.12&&a.slash<.4&&a.kick&&m.drop===1&&Math.abs(a.x-1540)<86&&a.y+44<883)m.cut=true;
  }
- for(const p of s.shots)p.x+=p.v*dt;
- s.shots=s.shots.filter(p=>p.x>0&&p.x<2000);
  if(input.interact)for(const o of nurseryObjects(s))if(o.ready&&near(a,o.x,540,o.radius))tell(s,o.run());
  // Stopping a carrier at the feeder diverts its load onto the stair.
  const stop=s.heroes.some(h=>h.block&&near(h,344,1080,76));
@@ -119,15 +112,8 @@ export function nurseryStep(s,input,dt){
  }
  const climbs=[];
  for(const h of s.heroes){
-  const l=ladderAtHero(s.level,h);
-  if(h===a){
-   if(l&&(input.up||input.down))h.climbing=true;
-   if(input.left||input.right||primary)h.climbing=false;
-  }
-  if(h.climbing&&l){
-   const dir=h===a?Number(!!input.down)-Number(!!input.up):0;
-   climbs.push([h,l.x,Math.max(l.top-44,Math.min(l.bottom-44,h.y+dir*164*dt))]);h.moveX=0;
-  }
+  const plan=planClimb(s,h,input,dt);
+  if(plan)climbs.push([h,plan.x,plan.y]);
   // A retracted press leaves clearance for the curled form only. Always let it back out.
   if(near(h,494,540,78)&&h.x>=566&&h.moveX<0&&(!h.roll||m.press<.98)){
    h.moveX=0;h.vx=0;
@@ -150,7 +136,7 @@ export function nurseryStep(s,input,dt){
   h.laying=h.form===1&&m.building&&m.steps<10&&near(h,344,1080,100);
   if(h.ground)h.kick=false;
   const f=patternAt(h.x,h.y+22);
-  if(f!==h.form){h.form=f;h.roll=h.block=h.kick=false;h.chargeSpin=0;h.crouch=h.airSpin=false;h.changed=s.time;}
+  changeForm(s,h,f);
  }
  drive(s,dt);
 }

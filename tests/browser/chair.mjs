@@ -9,7 +9,8 @@ const {chromium}=createRequire(process.env.PLAYWRIGHT_PACKAGE||'C:/Users/magne/.
 const zoom=Number(process.argv[2]||1),phone=zoom===1.5;
 const standDown=process.argv[3]==='stand-down';
 const live=process.argv[3]==='live';
-const endingOnly=live||process.argv[3]==='dawn';
+const scoreOnly=process.argv[3]==='score';
+const endingOnly=scoreOnly||live||process.argv[3]==='dawn';
 const dir='output/chair/'+zoom+'/';
 fs.mkdirSync(dir,{recursive:true});
 const server=await createDevServer({built:true});
@@ -22,6 +23,15 @@ try{
  const skyline=[];
 
  await p.addInitScript(z=>localStorage.setItem('last-call-zoom',String(z)),zoom);
+ if(scoreOnly)await p.addInitScript(()=>{
+  const start=AudioBufferSourceNode.prototype.start;
+  window.scoreStarts=[];
+  AudioBufferSourceNode.prototype.start=function(...args){
+   if(this.buffer?.numberOfChannels===2&&this.buffer.duration>45)
+    window.scoreStarts.push({loop:this.loop,offset:args[1],end:this.loopEnd});
+   return start.apply(this,args);
+  };
+ });
  await traceArtwork(p,'/assets/chair/');
  // Observe the actual lens calls, including orbs outside the current viewport.
  await p.route('**/chair-glass.js*',route=>route.fulfill({contentType:'text/javascript',
@@ -74,6 +84,24 @@ try{
  await reviewNavigate(p,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
  await p.locator('#start-picker .level-card[data-round="20"]').click({timeout:8000});
  await p.waitForFunction(()=>document.querySelector('#game').dataset.transition==='idle'&&JSON.parse(document.querySelector('#game').dataset.cycleArt||'{}').ready,null,{timeout:8000});
+ if(scoreOnly){
+  const playing=theme=>p.waitForFunction(t=>document.querySelector('#game').dataset.music===t,theme,{timeout:10000});
+  await playing('pursuit');
+  let previous=0;
+  for(const [mark,theme] of [['rise','resistance'],['arc','resistance'],['release','homecoming'],['walk','homecoming'],['ascent','homecoming'],['after','homecoming'],['trace','homecoming'],['home','homecoming'],['served','homecoming']]){
+   const {frame}=milestones.find(v=>v.name===mark);
+   const result=await p.evaluate(batch=>window.playFrames(batch),commands.slice(previous,frame));
+   previous=frame;
+   await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+   await playing(theme);
+   console.log(mark,result[2],theme);
+  }
+  const starts=await p.evaluate(()=>window.scoreStarts);
+  assert.deepEqual(starts.map(v=>v.offset),[0,0,0,36.95,60]);
+  assert.equal(starts[3].end,60);
+  assert.equal(starts[4].loop,false);
+  assert.deepEqual(errors,[]);
+ }else{
  // Inspect the native layer before architecture hides the flanks.
  const pile=await p.evaluate(async()=>{
   const {castoffs}=await import('/chair-render.js');
@@ -184,7 +212,7 @@ try{
     const {played,state}=await p.evaluate(()=>JSON.parse(document.querySelector('#game').dataset.audio));
     console.log(state,played.slice(-20));
     assert.equal(played.slice(played.lastIndexOf('wake')).filter(cue=>cue==='portal').length,1);
-    for(const cue of ['wake','lens','portal','hallCreak','embers','farSong','hallCups','homeSong'])assert.ok(played.includes(cue),cue);
+    for(const cue of ['wake','lens','portal','hallCreak','embers','hallCups'])assert.ok(played.includes(cue),cue);
    }
    assert.equal(await p.locator('#game').getAttribute('data-won'),'true');
    assert.equal(await p.locator('#win h2').innerText().then(t=>t.toLowerCase()),'four cups.');
@@ -238,5 +266,6 @@ try{
   if(phone)await p.locator('#next-round').tap();else await p.keyboard.press('Enter');
   await p.waitForFunction(()=>document.querySelector('#game').dataset.round==='11',null,{timeout:6000});
   assert.deepEqual(errors,[]);
+ }
  }
 }finally{await browser.close();server.close()}

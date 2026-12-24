@@ -55,17 +55,18 @@ test('a single loop continues across chapters and resumes at the right position'
  assert.equal(score.playing,'');
 });
 
-test('late loads cannot play in the wrong chapter or over the closing toast',async()=>{
+test('late loads cannot play in the wrong chapter or over the rescue',async()=>{
  const {score,requests,voices,run,complete}=fixture();
  run(11);run(7);
  assert.ok(requests[0].signal.aborted);
  await complete(1);await complete(0);run(7);
  assert.equal(score.playing,'ratchet');
- run(20);await complete(2);run(20,true,{phase:'hoist'});
- assert.equal(score.playing,'pursuit');
+ run(20,true,{phase:'hoist'});
+ run(20,true,{phase:'free'});
+ assert.ok(requests[2].signal.aborted);
+ await complete(3);await complete(2);run(20,true,{phase:'rest'});
+ assert.equal(score.playing,'homecoming');
  assert.ok(voices[0].stopAt);
- run(20,true,{phase:'dawn',age:31});
- assert.equal(voices[1].gain.value,0);
  score.sync('cycle',{round:1},true);
  assert.equal(score.playing,'');
 });
@@ -98,4 +99,31 @@ test('Pursuit gets a two-decibel lift without changing the other acts',async()=>
  }
  assert.equal(levels[0],levels[1]);
  assert.ok(Math.abs(20*Math.log10(levels[2]/levels[1])-2)<.001);
+});
+
+test('the knock starts resistance and the two horizon waits never start the tavern early',async()=>{
+ const {run,complete,audio,voices,requests,score}=fixture();
+ audio.context.decodeAudioData=async()=>({duration:84});
+ const phase=(phase,age=0,playing=true)=>run(20,playing,{phase,age});
+ phase('welcome');await complete(0);phase('welcome');
+ assert.equal(score.playing,'pursuit');
+ phase('rise');await complete(1);phase('rise');phase('hoist');
+ assert.equal(score.playing,'resistance');
+ phase('free');await complete(2);phase('free');phase('rest');phase('walk');
+ assert.equal(score.playing,'homecoming');
+ assert.equal(voices[2].loopEnd,36.95);
+ phase('dawn');phase('dawn',18);
+ assert.equal(voices[3].offset,36.95);
+ assert.equal(voices[3].loopEnd,60);
+ audio.context.currentTime=50;
+ phase('dawn',23.96,false);phase('dawn',23.96);
+ assert.ok(Math.abs(voices[4].offset-40.85)<.001);
+ phase('dawn',24);
+ assert.equal(voices[5].offset,60);
+ assert.equal(voices[5].loop,false);
+ const level=voices[5].gain.value;
+ phase('dawn',41);
+ assert.ok(voices[5].gain.value>0&&voices[5].gain.value<level);
+ assert.equal(requests.length,3);
+ assert.equal(voices.length,6);
 });

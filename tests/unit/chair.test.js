@@ -36,7 +36,7 @@ test('Homecoming leaves time for the answer, the pour and the toast before resta
   assert.equal(m.phase,'dawn');
   assert.ok(s.heroes.every(h=>h.y===summit-44));
  }
- assert.deepEqual(cues.map(([name])=>name),['wake','lens','portal','hallCreak','embers','farSong','hallCups','homeSong']);
+ assert.deepEqual(cues.map(([name])=>name),['wake','lens','portal','hallCreak','embers','hallCups']);
  const clink=cues.find(([name])=>name==='hallCups')[1];
  assert.ok(39.5<serveAt&&serveAt<servedAt&&Math.abs(clink-servedAt)<.01);
  assert.ok(clink<takeAt&&takeAt<toastAt&&toastAt+3<m.age);

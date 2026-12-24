@@ -1,0 +1,13 @@
+{
+  "file": "music-80s-b7f01cf8b80b.wav",
+  "request": {
+    "seconds": 80,
+    "caption": {
+      "description": "Original instrumental music loop for the emotional final boss fight of a Nordic 16-bit adventure. We are fighting to rescue an exhausted friend who compulsively keeps rebuilding the machine around him. A driving syncopated groove at 120 BPM, deep round picked electric bass, tightly damped snare and low toms, rhythmic dark spiccato cellos, and a memorable melancholy motif on muted wooden mallets answered by low bowed strings. Sample-based tracker game score, strong forward motion with a haunted quality. Warm natural mids, clear soft attacks, no sharp synth or piercing high instruments. Immediate groove, a more desperate middle passage, pull back to bass and drums then restore the opening groove for a seamless loop. Leave space for sound effects. No vocals or sound effects in the recording."
+    }
+  },
+  "master": {
+    "filter": "highpass=f=34,volume=4.4dB,afade=t=in:d=0.006,afade=t=out:st=79.82:d=0.06,atrim=end=79.88",
+    "encoder": "libmp3lame -q:a 3"
+  }
+}

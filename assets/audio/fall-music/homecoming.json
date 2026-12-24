@@ -1,0 +1,13 @@
+{
+  "file": "music-84s-08a66ab009da.wav",
+  "request": {
+    "seconds": 84,
+    "caption": {
+      "description": "Original instrumental ending theme for a Nordic 16-bit adventure game. An exhausted friend has finally been rescued. Four friends watch the dawn, grieving the world they knew and quietly hopeful about what comes next. Begin immediately with a tender intimate fingerpicked nylon lute and a soulful low cello melody. Slow lilting pulse around 84 BPM. An understated warm sampled game score with a memorable folk melody, occasional soft pizzicato bass and brushed skin drum. Gradually open into a spacious luminous string arrangement like a vast horizon, then return to the intimate lute and cello as if coming home to the tavern. Soft rounded timbres, natural dynamics, no piercing leads, no shimmering chimes, no sudden brass, no vocals. A calm breath at the end that leads gently into the beginning for a loop."
+    }
+  },
+  "master": {
+    "filter": "highpass=f=32,volume=8dB,alimiter=limit=0.82:level=false:latency=true,afade=t=in:d=0.016,volume='min(1,min(abs(t-36.95)/0.12,abs(t-60)/0.12))':eval=frame",
+    "encoder": "libmp3lame -q:a 3"
+  }
+}

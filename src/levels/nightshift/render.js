@@ -349,7 +349,7 @@ export function drawNight(c,s,cam,view,text=()=>{}){
   text(label,m.spark.x,m.spark.y-82,'#fff3b8',13,0,96);
  }
  fuseText(s,text);
- const speech=(line,x,y)=>text(line,x,y,'#ffe8b5',12,0,100,{kind:'speech',maxWidth:260,insetTop:88});
+ const speech=(line,x,y)=>text(line,x,y,'#ffe8b5',12,0,100,{kind:'speech',speaker:'KNUT',maxWidth:260,insetTop:88});
  const voice=(line,x,y)=>speech(line,Math.max(cam.x+164,Math.min(cam.x+view.width-150,x)),Math.max(cam.y+118,y));
  if(s.time>1&&s.time<5&&!m.fuse&&!m.preview)voice('“The upstairs window. Still too bright.”',636,view.width>=1300?832:1006);
  if(!m.broken&&s.items.length&&Math.abs(s.heroes[s.active].x-442)<55)text('USE',442,1162,'#ffe59e',12,0,95);

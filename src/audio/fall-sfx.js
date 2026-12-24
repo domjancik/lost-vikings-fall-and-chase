@@ -48,10 +48,22 @@ export const clips={
  laser:[35.906,1.188],
  flame:[37.114,0.85],
  embers:[37.984,2.81],
+ lowA:[40.814,0.254],
+ lowB:[41.088,0.225],
+ lowC:[41.333,0.23],
+ midA:[41.583,0.19],
+ midB:[41.793,0.215],
+ midC:[42.028,0.21],
+ highA:[42.258,0.18],
+ highB:[42.458,0.165],
+ highC:[42.643,0.145],
 };
 // Each entry selects a region of the mono bank, a mix gain and an optional playback rate.
 // Spatial attenuation and character pitch from worldSoundOptions apply after these values.
 export const fallCues={
+ talklowA:['lowA',.33],talklowB:['lowB',.33],talklowC:['lowC',.33],
+ talkmidA:['midA',.29],talkmidB:['midB',.29],talkmidC:['midC',.29],
+ talkhighA:['highA',.25],talkhighB:['highB',.25],talkhighC:['highC',.25],
  step:['bootL',.14],ladder:['rung',.22,1.35],jump:['jump',.36,1.28],land:['land',.5,.8],
  sword:['sword',.52],bow:['bow',.65],bash:['rush',.43,1.28],impact:['slam',.47,1.23],
  shieldRaise:['raise',.42,1.5],shieldLower:['strap',.42,.9],shieldHit:['clang',.55],reflect:['ting',.56],

@@ -101,11 +101,13 @@ export function createSoundLayer(){let context,master,compressor,enabled=true,hi
   if(voices.length>=24)return false;
   const output=musicCues.has(name)?buses.music:buses.sfx;
   const sample=fall&&foley.play(context,output,name,options);
+  // Never substitute the default UI click while a voice sample is loading.
+  if(name.startsWith('talk')&&!sample)return false;
   // Preserve the original sound set on other campaigns and when the bank cannot load.
   const voice=sample||renderEffect(context,output,legacyCue[name]||name,options);
   voice.name=name;
   voices.push(voice);
-  history.push(name);history=history.slice(-64);
+  if(!name.startsWith('talk')){history.push(name);history=history.slice(-64);}
   return true;
  }
  function setEnabled(value){enabled=value;if(master){master.gain.cancelScheduledValues(context.currentTime);master.gain.setTargetAtTime(value?.65:0,context.currentTime,.015);}if(!value){voices.forEach(v=>v.nodes.forEach(n=>n.disconnect()));voices=[];}}

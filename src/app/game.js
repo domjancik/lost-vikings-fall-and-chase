@@ -54,6 +54,7 @@ import {storyLevels} from '../campaigns/story/story-campaign.js?v=alehall135';
 import {drawStoryItem} from '../campaigns/story/story-render.js?v=depth146';
 import {createSoundEvents} from '../audio/audio-events.js?v=alehall135';
 import {createWardenSounds} from '../levels/warden/audio.js?v=warden102';
+import {createDialogueRoll} from '../audio/dialogue.js';
 import {createFallMusic} from '../audio/fall-music.js';
 import {createSoundLayer} from '../audio/sound-effects.js?v=alehall135';
 import {hintPreference,worldLabels,itemDescription} from './hint-visibility.js?v=alehall135';
@@ -220,12 +221,20 @@ function draw(){
    for(const l of labelQueue)if(l.kind==='speech')l.rightLimit=crew.left-bounds.left;
   }
  }
- drawLabels(labels,labelQueue,camera,canvas.clientHeight/sceneHeight,window.devicePixelRatio||1,vertical);
+ let talking=false;
+ drawLabels(labels,labelQueue,camera,canvas.clientHeight/sceneHeight,window.devicePixelRatio||1,vertical,label=>{
+  if(!label.speaker||!started||campaign!=='fall'||talking)return label.t.length;
+  talking=true;
+  return rollDialogue(s,label,(name,pitch)=>{
+   if(!paused&&!document.hidden)audio.play(name,{pitch,pan:((label.x-camera)/viewWidth-.5)*.7});
+  });
+ });
+ if(!talking)rollDialogue(s,null);
 }
 function toast(t){document.querySelector('#toast').textContent=t;document.querySelector('#toast').classList.add('show');document.querySelector('#message-label').textContent='MESSAGE';if(hintsVisible)document.querySelector('#clue').classList.add('new-clue');toastUntil=performance.now()+5500;}
 import {createFreightSounds} from '../levels/freight/audio.js?v=orbit113';
 const audio=createSoundLayer(),soundEvents=createSoundEvents(),wardenSounds=createWardenSounds(),freightSounds=createFreightSounds(),orbitSounds=createOrbitSounds(),lodeSounds=createLodeSounds(),sewerSounds=createSewerSounds(),alehallSounds=createAlehallSounds();try{sound=localStorage.getItem('last-call-sound')!=='off';}catch{}audio.setEnabled(sound);audio.setFall(campaign==='fall');soundEvents(s);
-const score=createFallMusic(audio);
+const score=createFallMusic(audio),rollDialogue=createDialogueRoll();
 const mixer=document.querySelector('#sound-dialog'),soundButton=document.querySelector('#sound');
 const muteAll=document.querySelector('#mute-all');
 let mixerWasPaused=false;

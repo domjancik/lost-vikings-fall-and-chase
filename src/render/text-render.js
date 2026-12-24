@@ -18,7 +18,7 @@ export function speechLabelLayout(label,camera,scale,view,measure,cameraY=0){
  const lines=rows.map((t,n)=>({text:t,x:x+padding,y:y+padding+p.fontSize+n*lineHeight,width:measure(t,p.fontSize)}));
  return{x,y,w,h,padding,lineHeight,fontSize:p.fontSize,lines,anchor:{x:p.x,y:p.y},tail:{x:Math.max(x+padding,Math.min(x+w-padding,p.x)),y:p.y<y?y:y+h}};
 }
-export function drawLabels(canvas,labels,camera,scale,dpr=1,cameraY=0){
+export function drawLabels(canvas,labels,camera,scale,dpr=1,cameraY=0,reveal){
  const width=canvas.clientWidth,height=canvas.clientHeight,g=canvas.getContext('2d');
  const w=Math.round(width*dpr),h=Math.round(height*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,width,height);g.textAlign='center';g.lineJoin='round';
@@ -30,8 +30,17 @@ export function drawLabels(canvas,labels,camera,scale,dpr=1,cameraY=0){
    g.save();g.textAlign='left';g.strokeStyle='#b49a73';g.lineWidth=Math.max(1,Math.round(scale));g.beginPath();g.moveTo(panel.tail.x,panel.tail.y);g.lineTo(panel.anchor.x,panel.anchor.y);g.stroke();
    g.fillStyle='#141713ee';g.fillRect(panel.x,panel.y,panel.w,panel.h);g.strokeRect(panel.x,panel.y,panel.w,panel.h);
    g.lineWidth=2;g.strokeStyle='rgba(5,10,16,.95)';g.fillStyle=label.c;
-   for(const line of panel.lines){g.strokeText(line.text,line.x,line.y);g.fillText(line.text,line.x,line.y);}g.restore();
-   visible.push({text:label.t,priority:label.priority||0,kind:'speech',...panel});continue;
+   // Lay out the final text first so a new letter never moves earlier words.
+   const count=reveal?.(label)??label.t.length;
+   let offset=0;
+   for(const line of panel.lines){
+    offset=label.t.indexOf(line.text,offset);
+    const part=line.text.slice(0,Math.max(0,count-offset));
+    offset+=line.text.length;
+    g.strokeText(part,line.x,line.y);g.fillText(part,line.x,line.y);
+   }
+   g.restore();
+   visible.push({text:label.t,shown:label.t.slice(0,count),priority:label.priority||0,kind:'speech',...panel});continue;
   }
   g.font=`700 ${p.fontSize}px ui-monospace, monospace`;const textWidth=g.measureText(label.t).width;const x=textWidth<width-16?Math.max(textWidth/2+8,Math.min(width-textWidth/2-8,p.x)):width/2;
   g.save();g.translate(x,p.y);g.rotate(label.angle||0);g.lineWidth=3;g.strokeStyle='rgba(5,10,16,.95)';g.strokeText(label.t,0,0,width-16);g.fillStyle=label.c;g.fillText(label.t,0,0,width-16);g.restore();visible.push({text:label.t,fontSize:p.fontSize,priority:label.priority||0});

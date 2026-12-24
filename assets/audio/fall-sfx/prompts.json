@@ -325,5 +325,31 @@
       },
       "seconds": 3
     }
+  },
+  "voices": {
+    "file": "music-8s-c646d7f92b3e.wav",
+    "request": {
+      "seconds": 8,
+      "caption": {
+        "description": "Isolated retro 16-bit game text box sound effects bank. Short synthetic vowel-like blips, a warm woody croaky little electronic mouth sound with a bit of grain and pitch inflection. Each blip is very short and distinct, with silence between hits. Like little digitally sampled puppet grunts. Nonverbal game UI effects only. Very dry close mono, no words, no speech, no music or background."
+      },
+      "sections": [
+        {
+          "start": 0,
+          "end": 2.6,
+          "description": "Six separate low burbly, rounded throaty vowel pops, different inflections."
+        },
+        {
+          "start": 2.8,
+          "end": 5.3,
+          "description": "Six separate midrange nasal chirpy mouth blips, short expressive little grunts."
+        },
+        {
+          "start": 5.5,
+          "end": 8,
+          "description": "Six small brighter squeaky digital vowel pops."
+        }
+      ]
+    }
   }
 }

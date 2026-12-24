@@ -4,6 +4,7 @@
     "index.html"
   ],
   "modules": [
+    { "source": "src/audio/dialogue.js", "output": "dialogue-roll.js" },
     { "source": "src/audio/fall-sfx.js", "output": "fall-sfx.js" },
     { "source": "src/audio/fall-music.js", "output": "fall-music.js" },
     { "source": "src/render/spark-optics.js", "output": "spark-optics.js" },

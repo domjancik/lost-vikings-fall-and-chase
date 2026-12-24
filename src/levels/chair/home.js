@@ -179,14 +179,14 @@ export function passage(c,s,cam,v,sky){
 }
 export function homeWords(s,say){
  const {age:t,deck:y}=s.machine;
- for(const [a,b,x,line] of [
+ for(const [a,b,x,line,speaker] of [
   [19,21.3,2500,'One more thing.'],
   [21.5,23.9,2500,'A door. Just a door.'],
-  [26.7,29.7,2398,'You brought the rain back.'],
-  [30,33.6,2560,'I used to know every light out there.'],
-  [34,36.8,2660,'Look. Someone’s home.'],
-  [37,39.3,2398,'Three, as usual?'],
-  [39.5,41.55,2560,'Four.'],
+  [26.7,29.7,2398,'You brought the rain back.','ASTRID'],
+  [30,33.6,2560,'I used to know every light out there.','OLAF'],
+  [34,36.8,2660,'Look. Someone’s home.','ERIK'],
+  [37,39.3,2398,'Three, as usual?','ASTRID'],
+  [39.5,41.55,2560,'Four.','OLAF'],
   [42.25,45.3,2500,'Tomorrow, let’s go say hello.']
- ])if(t>=a&&t<b)say('“'+line+'”',x-(a>homeAt?homeOffset:0),y-90);
+ ])if(t>=a&&t<b)say('“'+line+'”',x-(a>homeAt?homeOffset:0),y-90,speaker);
 }

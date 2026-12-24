@@ -40,3 +40,9 @@ The effect is cosmetic. The same front marks the builder in both circuit rooms a
 Reused native art passes source review. The small print front now leaves gaps between highlights, with fewer sparks and less additive glare. The live glass lens in One More Thing and The Fourth Chair samples only the interior behind the hardware. Its lower edge follows the telescoping walls. The figure stays readable in front of the lens.
 
 Independent runtime and whole-scene verdicts accepted at 1×, 2× and touch emulation against the previous workshop and chamber captures. A short horizontal break in the unfinished helmet at 2× stays local to the advancing print boundary. The browser stripe check verifies displacement inside the glass only, with decreasing area at three opening heights. The separate 36-frame creation test still bounds the distortion. No change to timing or input.
+
+## Fourth Chair discard pile
+
+Native source and composition accepted. The unchanged furniture and hardware now have 67 clear native pixels on the left and 56 on the right. Only the buried base meets the canvas edge. The browser check inspects the cached layer before the foreground covers it and verifies floor contact.
+
+Runtime and independent whole-scene review accepted at 1×, 1.5× touch and 2×. Compared with the previous opening, the right flank now follows the carved wood down to the floor. The ladder, mug and glass chamber stay distinct in the opening and knock views. No change to collision, camera or object placement.

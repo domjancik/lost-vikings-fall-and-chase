@@ -59,6 +59,25 @@ try{
  await reviewNavigate(p,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
  await p.locator('#start-picker .level-card[data-round="20"]').click({timeout:8000});
  await p.waitForFunction(()=>document.querySelector('#game').dataset.transition==='idle'&&JSON.parse(document.querySelector('#game').dataset.cycleArt||'{}').ready,null,{timeout:8000});
+ // Inspect the native layer before architecture hides the flanks.
+ const pile=await p.evaluate(async()=>{
+  const {castoffs}=await import('/chair-render.js');
+  let result;
+  castoffs({drawImage(canvas,x,y,w,h){
+   const {width,height}=canvas;
+   const pixels=canvas.getContext('2d').getImageData(0,0,width,height).data;
+   let left=width,right=-1,top=height,bottom=-1;
+   for(let i=0;i<width*height;i++)if(pixels[i*4+3]){
+    left=Math.min(left,i%width);right=Math.max(right,i%width);
+    top=Math.min(top,Math.floor(i/width));bottom=Math.max(bottom,Math.floor(i/width));
+   }
+   result={png:canvas.toDataURL(),margins:[left,width-1-right,top],base:y+(bottom+1)*h/height};
+  }});
+  return result;
+ });
+ fs.writeFileSync(dir+'castoffs.png',Buffer.from(pile.png.split(',')[1],'base64'));
+ assert.ok(pile.margins.every(v=>v>0),'Cropped workshop pile '+pile.margins);
+ assert.equal(pile.base,1300);
  // A live horizontal color ramp must shift at the print front and
  // stay untouched outside the eight native rows of the effect.
  const displaced=await p.evaluate(async()=>{
@@ -131,7 +150,7 @@ try{
  for(const probe of probes)assert.ok(probe.shifted>0&&!probe.leaked,JSON.stringify(probe));
  let n=0,result;
  for(const {name,frame} of milestones){
-  if(process.argv[3]==='workshop'&&name==='knock')break;
+  if(process.argv[3]==='workshop'&&name==='rise')break;
   if(endingOnly&&!['ascent','passing','world','answer','sleep','after','wake','trace','crossing','home','hill','light','usual','four','served','tomorrow','last','finish'].includes(name))continue;
   if(live&&skyline.length===4&&name!=='finish'){
    // Let the real audio loop observe every step of the two player-driven cues.

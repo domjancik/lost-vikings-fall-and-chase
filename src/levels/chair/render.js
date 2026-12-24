@@ -141,11 +141,13 @@ function revisions(c,s){
 // A cabinet of discarded trials in the fixed workshop plane. Compose
 // once at one pixel per atlas pixel, then recess behind the iron posts.
 let heap;
-function castoffs(c){
+export function castoffs(c){
+ // Leave space for rotated corners on both sides. Only the floor crops the heap.
+ const pad=160;
  if(!heap){
-  heap=document.createElement('canvas');heap.width=424;heap.height=282;
+  heap=document.createElement('canvas');heap.width=424+pad;heap.height=282;
   const g=heap.getContext('2d');g.imageSmoothingEnabled=false;
-  g.scale(.5,.5);
+  g.scale(.5,.5);g.translate(pad,0);
   const place=(n,x,y,angle)=>{
    g.save();g.translate(x,y);g.rotate(angle);
    if(n>=14)discarded(g,n-14);
@@ -182,12 +184,12 @@ function castoffs(c){
   g.globalCompositeOperation='source-atop';
   const shade=g.createLinearGradient(0,0,0,564);
   shade.addColorStop(0,'#14142b69');shade.addColorStop(1,'#0a12289d');
-  g.fillStyle=shade;g.fillRect(0,0,848,564);
+  g.fillStyle=shade;g.fillRect(-pad,0,heap.width*2,564);
   const shadow=g.createLinearGradient(274,0,414,0);
   shadow.addColorStop(0,'#060b1c00');shadow.addColorStop(.5,'#060b1cdb');shadow.addColorStop(1,'#060b1c00');
   g.fillStyle=shadow;g.fillRect(274,214,140,350);
  }
- c.drawImage(heap,494,736,848,564);
+ c.drawImage(heap,494-pad,736,heap.width*2,heap.height*2);
 }
 // Remap the coals' own value ramp. Never recolour stone, grate or trim.
 const flames=[];

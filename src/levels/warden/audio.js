@@ -16,6 +16,6 @@ export function createWardenSounds(){let state=null,previous=null,lastMotion=-10
  if(old.release<1&&current.release===1)add('chain',g.cargo.x);
  if(current.target!==old.target)add('lever',g.cargo.x);
  if(old.distance!==current.distance&&current.distance===current.target)add('bell',g.cargo.x);
- if(s.time-lastMotion>.35&&(Math.abs(current.distance-old.distance)>.01||Math.abs(current.shutter-old.shutter)>.01)){add(current.shutter!==old.shutter?'chain':'cart',g.cargo.x);lastMotion=s.time;}
+ if(s.time-lastMotion>.35&&(Math.abs(current.distance-old.distance)>.01||Math.abs(current.shutter-old.shutter)>.01)){add('cart',g.cargo.x);lastMotion=s.time;}
  previous=current;return events;
  };}

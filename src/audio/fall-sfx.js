@@ -2,83 +2,104 @@
 export const clips={
  rung:[0,0.29],
  wood:[0.31,0.32],
- jump:[0.65,0.49],
- knock:[1.16,0.48],
- rush:[1.66,0.47],
- strap:[2.15,0.4],
- clang:[2.57,1.01],
- raise:[3.6,0.61],
- slam:[4.23,0.74],
- keys:[4.99,0.83],
- tick:[5.84,0.17],
- latch:[6.03,0.58],
- snap:[6.63,0.265],
- chain:[6.915,0.615],
- rolling:[7.55,1.47],
- gear:[9.04,0.39],
- bell:[9.45,1.685],
- ting:[11.155,0.52],
- steam:[11.695,0.52],
- blast:[12.235,1.28],
- portal:[13.535,1.72],
- morph:[15.275,0.83],
- heavy:[16.125,1.97],
- door:[18.115,0.775],
- cups:[18.91,1.37],
- china:[20.3,0.6],
- cut:[20.92,0.377],
- strain:[21.317,1.42],
- collapse:[22.757,1.66],
- drop:[24.437,0.535],
- flow:[24.992,1.69],
- pour:[26.702,1.29],
- clasp:[28.012,0.44],
- build:[28.472,0.82],
- bootL:[29.312,0.271],
- bootR:[29.603,0.35],
- land:[29.973,0.36],
- hit:[30.353,0.426],
- splash:[30.799,1.02],
- bubbles:[31.839,0.86],
- wash:[32.719,1.11],
- sword:[33.849,0.365],
- flap:[34.234,0.32],
- bow:[34.574,0.632],
- shot:[35.226,0.66],
- laser:[35.906,1.188],
- flame:[37.114,0.85],
- embers:[37.984,2.81],
- lowA:[40.814,0.254],
- lowB:[41.088,0.225],
- lowC:[41.333,0.23],
- midA:[41.583,0.19],
- midB:[41.793,0.215],
- midC:[42.028,0.21],
- highA:[42.258,0.18],
- highB:[42.458,0.165],
- highC:[42.643,0.145],
+ knock:[0.65,0.48],
+ rush:[1.15,0.47],
+ strap:[1.64,0.4],
+ clang:[2.06,1.01],
+ raise:[3.09,0.61],
+ slam:[3.72,0.74],
+ keys:[4.48,0.83],
+ tick:[5.33,0.17],
+ latch:[5.52,0.58],
+ snap:[6.12,0.265],
+ chain:[6.405,0.615],
+ rolling:[7.04,1.32],
+ gear:[8.38,0.39],
+ bell:[8.79,1.685],
+ ting:[10.495,0.52],
+ steam:[11.035,0.52],
+ blast:[11.575,1.28],
+ portal:[12.875,1.72],
+ morph:[14.615,0.83],
+ heavy:[15.465,1.97],
+ door:[17.455,0.775],
+ cut:[18.25,0.377],
+ strain:[18.647,1.42],
+ collapse:[20.087,1.66],
+ drop:[21.767,0.535],
+ flow:[22.322,1.69],
+ pour:[24.032,1.29],
+ clasp:[25.342,0.44],
+ build:[25.802,0.82],
+ bootL:[26.642,0.271],
+ bootR:[26.933,0.35],
+ land:[27.303,0.36],
+ hit:[27.683,0.426],
+ splash:[28.129,1.02],
+ bubbles:[29.169,0.86],
+ wash:[30.049,1.11],
+ sword:[31.179,0.365],
+ flap:[31.564,0.32],
+ bow:[31.904,0.632],
+ shot:[32.556,0.66],
+ laser:[33.236,1.188],
+ flame:[34.444,0.85],
+ embers:[35.314,2.81],
+ lowA:[38.144,0.254],
+ lowB:[38.418,0.225],
+ lowC:[38.663,0.23],
+ midA:[38.913,0.19],
+ midB:[39.123,0.215],
+ midC:[39.358,0.21],
+ highA:[39.588,0.18],
+ highB:[39.788,0.165],
+ highC:[39.973,0.145],
+ plankL:[40.138,0.35],
+ plankR:[40.508,0.35],
+ cups:[40.878,1.17],
+ cup:[42.068,0.42],
+ dirtL:[42.508,0.44],
+ dirtR:[42.968,0.5],
+ ironL:[43.488,0.43],
+ ironR:[43.938,0.46],
+ motor:[44.418,7.81],
+ burst:[52.248,1.86],
+ hum:[54.128,2.69],
+ arc:[56.838,0.8],
+ link:[57.658,0.85],
+ sparkTick:[58.528,0.63],
+ print:[59.178,2.51],
+ release:[61.708,2.6],
 };
 // Each entry selects a region of the mono bank, a mix gain and an optional playback rate.
 // Spatial attenuation and character pitch from worldSoundOptions apply after these values.
 export const fallCues={
+ plankL:['plankL',.16,1.26],plankR:['plankR',.16,1.26],
+ ironL:['ironL',.18],ironR:['ironR',.18],dirtL:['dirtL',.13],dirtR:['dirtR',.13],
+ wetL:['wash',.05,1.82],wetR:['splash',.043,2.02],
+ motor:['motor',.14],sparkBurst:['burst',.48],sparkFlow:['hum',.17],
+ sparkArc:['arc',.29],sparkLand:['link',.23,1.25],sparkMiss:['link',.24,.65],
+ sparkTurn:['sparkTick',.085,1.05],sparkLink:['link',.31],sparkOff:['release',.22,1.4],
+ sparkRebuild:['print',.25,1.43],sparkReturn:['release',.37],orbWork:['print',.22],
+ sparkFuse:['sparkTick',.12,.86],floatMove:['rolling',.08,.62],
  talklowA:['lowA',.33],talklowB:['lowB',.33],talklowC:['lowC',.33],
  talkmidA:['midA',.29],talkmidB:['midB',.29],talkmidC:['midC',.29],
  talkhighA:['highA',.25],talkhighB:['highB',.25],talkhighC:['highC',.25],
- step:['bootL',.14],ladder:['rung',.22,1.35],jump:['jump',.36,1.28],land:['land',.5,.8],
+ step:['bootL',.14],ladder:['rung',.22,1.35],jump:['rush',.19,1.04],land:['land',.5,.8],
  sword:['sword',.52],bow:['bow',.65],bash:['rush',.43,1.28],impact:['slam',.47,1.23],
  shieldRaise:['raise',.42,1.5],shieldLower:['strap',.42,.9],shieldHit:['clang',.55],reflect:['ting',.56],
  handoff:['strap',.35,1.18],useItem:['cut',.34,.87],
  hurt:['hit',.68,.72],death:['heavy',.7,.87],pickup:['keys',.42,1.3],heal:['bell',.34,1.6],
  explosion:['blast',.68],switch:['tick',.35],click:['snap',.27,1.6],start:['clasp',.46],
  portal:['portal',.43],arrival:['bell',.36,1.2],form:['morph',.36,1.35],lever:['snap',.5],
- lift:['gear',.13,1.38],bell:['bell',.41],wrong:['knock',.31,.73],chain:['chain',.34,.82],
- pour:['pour',.37],forge:['flame',.46],pump:['steam',.33,.85],cart:['rolling',.17,1.75],lens:['ting',.41,.78],
+ lift:['motor',.15,.89],bell:['bell',.41],wrong:['knock',.31,.73],chain:['chain',.34,.82],
+ pour:['pour',.37],forge:['flame',.46],pump:['steam',.33,.85],cart:['rolling',.14,1.08],lens:['ting',.41,.78],
  unlock:['latch',.49],plunger:['morph',.39,.87],shoot:['shot',.46],arrow:['laser',.47,1.45],
  gateStop:['slam',.43,.74],lowAir:['bubbles',.65,1.26],airPocket:['wash',.38],
  steamCharge:['build',.42,1.025],steamJet:['steam',.54,.53],laserCharge:['build',.52,1.37],
  inspectorAim:['build',.47,1.5],shutterOpen:['strain',.37,1.75],hookMiss:['knock',.36],
- hookRelease:['clasp',.41,.74],debrisWarning:['build',.53],cupThrow:['flap',.39],cupLand:['china',.45],
- hallDoor:['door',.47],hallCups:['cups',.36],hallRope:['cut',.58],hallWood:['wood',.4],
+ hookRelease:['clasp',.41,.74],debrisWarning:['build',.53],cupThrow:['flap',.39],cupLand:['cup',.33,1.22],
+ hallDoor:['door',.47],hallCups:['cups',.24,1.21],hallRope:['cut',.58],hallWood:['wood',.4],
  hallCreak:['strain',.52],hallCollapse:['collapse',.75],hallHearth:['embers',.19],hallGlobe:['tick',.24],
  sewerWood:['strain',.4,1.25],sewerLand:['slam',.64,.75],sewerDrip:['drop',.39],
  sewerClaw:['clang',.68,1.75],sewerCrawl:['chain',.32,.51],sewerWater:['flow',.28],sewerSplash:['splash',.49],
@@ -90,7 +111,17 @@ export const fallCues={
  wardenStomp:['collapse',.74,.9],wake:['wash',.32],embers:['embers',.22],
 };
 
+// Pulses renew the same sample cursor. Fade after the longest expected
+// interval for this source, even if simulation stops without a final event.
+const holds={lift:.28,motor:.28,floatMove:.28,cart:.61,sparkFlow:.28,orbWork:.28};
+export const continuousCue=name=>Object.hasOwn(holds,name);
+
 export function createFallFoley(){
+ const loops=new Map();
+ function stopLoops(){
+  for(const loop of loops.values())loop.fade();
+  loops.clear();
+ }
  let state='idle',bytes,decoding,buffer;
  const sampled=[],rightFoot=new Set();
  function prepare(ctx){
@@ -106,14 +137,26 @@ export function createFallFoley(){
    if(decoded){buffer=decoded;state='ready';}
   }).catch(()=>{state='error';});
  }
- function play(ctx,destination,name,{pan=0,volume=1,pitch=1,id=0}={}){
+ function play(ctx,destination,name,{pan=0,volume=1,pitch=1,id=0,material}={}){
   if(!buffer||!fallCues[name])return null;
   let [key,level,rate=1]=fallCues[name];
-  if(name==='step'){
-   if(rightFoot.delete(id))key='bootR';
-   else rightFoot.add(id);
+  if(name==='step'||name==='land'&&material){
+   const foot=name==='step'&&rightFoot.delete(id)?'R':'L';
+   if(name==='step'&&foot==='L')rightFoot.add(id);
+   const surface=fallCues[(material||'boot')+foot];
+   if(surface){
+    [key,level,rate=1]=surface;
+    if(name==='land'){level*=1.85;rate*=.8;}
+   }else if(name==='step')key='boot'+foot;
   }
+  if(name==='shieldHit'&&material==='plank')[key,level,rate]=['cup',.36,1.48];
   const [offset,duration]=clips[key],now=ctx.currentTime;
+  const sustain=holds[name],handle=name+':'+(name==='orbWork'?id:'machine');
+  const current=loops.get(handle);
+  if(current&&current.end>now+.02){
+   current.update(now,level*volume,rate*pitch,pan);
+   return current;
+  }
   const source=ctx.createBufferSource(),gain=ctx.createGain(),spatial=ctx.createStereoPanner();
   source.buffer=buffer;
   source.playbackRate.value=rate*pitch;
@@ -121,11 +164,37 @@ export function createFallFoley(){
   spatial.pan.value=Math.max(-1,Math.min(1,pan));
   source.connect(gain);gain.connect(spatial);spatial.connect(destination);
   const nodes=[source,gain,spatial];
-  source.onended=()=>nodes.forEach(node=>node.disconnect());
-  source.start(now,offset,duration);
+
   sampled.push(name);
   if(sampled.length>64)sampled.shift();
-  return {nodes,end:now+duration/source.playbackRate.value};
+  if(!sustain){
+   source.onended=()=>nodes.forEach(node=>node.disconnect());
+   source.start(now,offset,duration);
+   return {nodes,end:now+duration/source.playbackRate.value};
+  }
+  source.loop=true;source.loopStart=offset;source.loopEnd=offset+duration;
+  const loop={nodes,end:now,update(at,amplitude,speed,position){
+   gain.gain.cancelScheduledValues(at);
+   gain.gain.setTargetAtTime(amplitude,at,.045);
+   gain.gain.setTargetAtTime(0,at+sustain,.035);
+   source.playbackRate.setTargetAtTime(speed,at,.1);
+   spatial.pan.setTargetAtTime(Math.max(-1,Math.min(1,position)),at,.06);
+   loop.end=at+sustain+.19;
+   source.stop(loop.end);
+  },fade(){
+   gain.gain.cancelScheduledValues(ctx.currentTime);
+   gain.gain.setTargetAtTime(0,ctx.currentTime,.02);
+   source.stop(ctx.currentTime+.12);
+  }};
+  source.onended=()=>{
+   if(loops.get(handle)===loop)loops.delete(handle);
+   nodes.forEach(n=>n.disconnect());
+  };
+  gain.gain.value=0;
+  source.start(now,offset);
+  loop.update(now,level*volume,rate*pitch,pan);
+  loops.set(handle,loop);
+  return loop;
  }
- return {prepare,play,get diagnostics(){return {state,sampled:[...sampled]};}};
+ return {prepare,play,stopLoops,get diagnostics(){return {state,sampled:[...sampled]};}};
 }

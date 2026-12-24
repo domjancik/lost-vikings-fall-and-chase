@@ -1,4 +1,4 @@
-import {createFallFoley} from './fall-sfx.js';
+import {createFallFoley,continuousCue,fallCues} from './fall-sfx.js';
 // Layered synthesized arcade Foley: noise transients, pitched bodies, and resonant tails.
 const tone=(frequency,end,duration,volume=.14,type='triangle',delay=0)=>({frequency,end,duration,volume,type,delay});
 const noise=(frequency,end,duration,volume=.16,delay=0)=>tone(frequency,end,duration,volume,'noise',delay);
@@ -94,15 +94,16 @@ export function createSoundLayer(){let context,master,compressor,enabled=true,hi
    });
    return true;
   }
-  const interval=name==='ambient'?1.5:fall&&name==='cart'?.78:.035;
+  const interval=name==='ambient'?1.5:fall&&continuousCue(name)?.065:.035;
   if(now-(rate.get(key)??-10)<interval)return false;
   rate.set(key,now);
   voices=voices.filter(v=>{if(v.end<now){v.nodes.forEach(n=>n.disconnect());return false;}return true;});
-  if(voices.length>=24)return false;
+  if(voices.length>=24&&!continuousCue(name))return false;
   const output=musicCues.has(name)?buses.music:buses.sfx;
   const sample=fall&&foley.play(context,output,name,options);
   // Never substitute the default UI click while a voice sample is loading.
-  if(name.startsWith('talk')&&!sample)return false;
+  if(sample&&voices.includes(sample))return true;
+  if(!sample&&(name.startsWith('talk')||fall&&fallCues[name]&&!effects[name]&&!legacyCue[name]))return false;
   // Preserve the original sound set on other campaigns and when the bank cannot load.
   const voice=sample||renderEffect(context,output,legacyCue[name]||name,options);
   voice.name=name;
@@ -110,6 +111,6 @@ export function createSoundLayer(){let context,master,compressor,enabled=true,hi
   if(!name.startsWith('talk')){history.push(name);history=history.slice(-64);}
   return true;
  }
- function setEnabled(value){enabled=value;if(master){master.gain.cancelScheduledValues(context.currentTime);master.gain.setTargetAtTime(value?.65:0,context.currentTime,.015);}if(!value){voices.forEach(v=>v.nodes.forEach(n=>n.disconnect()));voices=[];}}
- return {unlock,play,setEnabled,setFall,setVolume,get context(){return context;},get musicOutput(){return buses.music;},get enabled(){return enabled;},get diagnostics(){return {enabled,foley:foley.diagnostics,state:context?.state||'locked',voices:voices.length,played:[...history]};}};
+ function setEnabled(value){enabled=value;if(master){master.gain.cancelScheduledValues(context.currentTime);master.gain.setTargetAtTime(value?.65:0,context.currentTime,.015);}if(!value){foley.stopLoops();voices.forEach(v=>v.nodes.forEach(n=>n.disconnect()));voices=[];}}
+ return {unlock,play,stopLoops:foley.stopLoops,setEnabled,setFall,setVolume,get context(){return context;},get musicOutput(){return buses.music;},get enabled(){return enabled;},get diagnostics(){return {enabled,foley:foley.diagnostics,state:context?.state||'locked',voices:voices.length,played:[...history]};}};
 }

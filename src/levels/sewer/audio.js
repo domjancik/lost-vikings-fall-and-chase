@@ -30,7 +30,7 @@ export function createSewerSounds(){
   if(s.time-lastFlow>1.35){cue('sewerWater',2880,760,'outlet',.55);lastFlow=s.time;}
   if(g.jet.pose>.1&&s.time-lastJet>1.1){cue('sewerHiss',940,716,'spray',g.jet.pose*.42);lastJet=s.time;}
   const movingValve=g.valve.pose>0&&g.valve.pose<1,movingHatch=g.hatch.pose>0&&g.hatch.pose<1&&!g.hatch.blocked,movingGate=g.gates.some(a=>a.pose>0&&a.pose<1);
-  if((movingValve||movingHatch||movingGate)&&s.time-lastMotor>.48){cue(movingValve?'sewerValve':'sewerChain',movingValve?1180:movingHatch?2020:2300,650,'motor',.5);lastMotor=s.time;}
+  if((movingValve||movingHatch||movingGate)&&s.time-lastMotor>.48){cue('cart',movingValve?1180:movingHatch?2020:2300,650,'motor',.5);lastMotor=s.time;}
   for(const e of g.lurkers){
    if(!e.hp)continue;
    if(e.phase==='warning'&&previous.phases[e.id]!=='warning')cue('sewerClaw',e.x,e.y-20,e.id,.7);

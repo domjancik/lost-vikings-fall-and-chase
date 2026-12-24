@@ -43,6 +43,10 @@
       "output": "cinematic-hud.js"
     },
     {
+      "source": "src/audio/materials.js",
+      "output": "materials.js"
+    },
+    {
       "source": "src/audio/audio-events.js",
       "output": "audio-events.js"
     },

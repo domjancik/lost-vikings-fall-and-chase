@@ -1,3 +1,4 @@
+import {printing} from '../../audio/materials.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 
 // Opaque hardware is drawn between sampling the background and glazing it.
@@ -50,6 +51,7 @@ export function glaze(c,x,y,r,t,hardware,inside){
 }
 function pixel(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)}
 export function maker(c,x,y,r,t,work=false){
+ if(work)printing(c,x,y,r*.036);
  x=q(x);y=q(y);
  glaze(c,x,y,r,t);
  c.save();c.translate(x,y);c.scale(2,2);

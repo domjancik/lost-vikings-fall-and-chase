@@ -1,3 +1,4 @@
+import {energyEdges,energySnapshot,workingSounds} from './materials.js';
 import {steamPhase} from '../levels/clockwork/campaign.js';
 import {laserPhase} from '../levels/momentum/campaign.js';
 import {WATER_AIR} from '../core/water.js';
@@ -40,7 +41,7 @@ function machineEdges(s,g,old,add){
    const {name,x}=g.sound;
    const volley=room==='chair'&&name==='reflect'&&g.parry===old.parry;
    const changed=name==='portal'&&s.heroes.some(h=>h.changed===s.time);
-   if(!volley&&!changed)add(({clang:'shieldHit',cut:'hallRope',gate:'gateStop',power:'portal',bash:'impact'})[name]||name,x);
+   if(!volley&&!changed&&!(g.spark&&(name==='reflect'&&room==='nightshift'||name==='bash'&&!old.spark)))add(({clang:'shieldHit',cut:'hallRope',gate:'gateStop',power:'portal',bash:'impact'})[name]||name,x);
   }
   if(Number.isFinite(g.x)&&Math.floor(g.x/116)!==Math.floor(old.x/116))add('chain',g.x);
   if(room==='nightshift'&&g.fuse>0&&!(old.fuse>0))add('sewerIgnite');
@@ -89,13 +90,13 @@ import {departureMethod} from '../render/level-transition.js?v=alehall135';
 import {mechanismSnapshot,mechanismSounds} from '../campaigns/story/story-audio.js?v=arc46';
 // Observe simulation changes, not held inputs: effects occur once at their real trigger.
 export function createSoundEvents(){let previous=null,state=null,lastStep=[0,0,0],lastFuse=0,lastMachine=0,lastAmbient=0;return s=>{
- const heroes=s.heroes.map(h=>({...h,inventory:[...h.inventory]})),g={...s.machine,hazard:hazardPhase(s),carrierV:s.machine.carrier?.v,route:s.machine.carrier?.high,wheelMode:s.machine.wheel?.mode,floatX:s.machine.float?.x,transferMask:s.machine.transferred?.reduce((n,on,i)=>n+(on?1<<i:0),0),draftMask:s.machine.drafts?.reduce((n,on,i)=>n+(on?1<<i:0),0),ingredients:[...(s.machine.ingredients||[])]};
+ const heroes=s.heroes.map(h=>({...h,inventory:[...h.inventory]})),g={...s.machine,at:s.time,fuseX:['chair','nightshift'].includes(s.level.mechanic)?s.heroes[2].x:null,energy:energySnapshot(s.machine),wheelAngle:s.machine.wheel?.angle,hazard:hazardPhase(s),carrierV:s.machine.carrier?.v,route:s.machine.carrier?.high,wheelMode:s.machine.wheel?.mode,floatX:s.machine.float?.x,transferMask:s.machine.transferred?.reduce((n,on,i)=>n+(on?1<<i:0),0),draftMask:s.machine.drafts?.reduce((n,on,i)=>n+(on?1<<i:0),0),ingredients:[...(s.machine.ingredients||[])]};
  const current={mechanisms:mechanismSnapshot(s),time:s.time,heroes,g,shots:s.shots.filter(p=>p.kind!=='hall-cup').map(p=>({ref:p,kind:p.kind})),bombs:s.bombs.length,blast:s.blast?.time,impact:s.impact?.time,fuse:s.fuse,power:s.power,turret:s.turret,crate:s.crate,failed:s.failed,won:s.won,feedback:s.feedback?.sequence};
  if(state!==s){state=s;previous=current;lastStep=[s.time,s.time,s.time];lastFuse=lastMachine=lastAmbient=s.time;return [];}
  const events=[],add=(name,x=s.heroes[s.active].x,id=s.active)=>events.push({name,x,id}),p=previous;
- if(s.campaign==='cycle')machineEdges(s,g,p.g,add);
+ if(s.campaign==='cycle'){machineEdges(s,g,p.g,add);energyEdges(g,p.g,add);}
  for(const h of heroes){const old=p.heroes[h.id];
-  if(h.form!==old.form)add('form',h.x,h.id);
+  if(h.form!==old.form&&!(h.id===2&&(g.energy||p.g.energy)))add('form',h.x,h.id);
   else if(h.hook&&!old.hook||h.hanging&&!old.hanging)add('chain',h.x,h.id);
   if(h.thrust&&!old.thrust)add('pump',h.x,h.id);
   if(h.float&&!old.float||h.roll&&!old.roll)add('bash',h.x,h.id);
@@ -117,7 +118,7 @@ export function createSoundEvents(){let previous=null,state=null,lastStep=[0,0,0
   }else if(s.campaign==='cycle'&&old.inventory.some((item,i)=>item&&!h.inventory[i])&&h.hp===old.hp){
    if(!heroes.some(other=>other.id!==h.id&&other.inventory.some((v,i)=>v&&v!==p.heroes[other.id].inventory[i])))add('useItem',h.x,h.id);
   }
-  if(h.form===old.form&&Math.abs(h.x-old.x)>180)add('portal',h.x,h.id);
+  if(h.form===old.form&&!(h.id===2&&g.energy)&&Math.abs(h.x-old.x)>180)add('portal',h.x,h.id);
  }
  for(const shot of current.shots){const old=p.shots.find(x=>x.ref===shot.ref);if(!old&&shot.kind==='bolt'&&s.level.mechanic==='lode')continue;if(!old)add(shot.kind==='arrow'?'bow':shot.kind==='fire'?'forge':shot.kind==='ghost'?'ambient':shot.kind==='bolt'?'shoot':'lever',shot.ref.x,1);else if(old.kind!==shot.kind)add('reflect',shot.ref.x,2);}
  for(const old of p.shots){if(s.level.mechanic==='lode')continue;if(!current.shots.some(x=>x.ref===old.ref)&&old.ref.dead){const o=heroes[2];if(old.kind!=='arrow'&&Math.abs(old.ref.x-o.x)<65&&Math.abs(old.ref.y-o.y)<65&&!heroes.some(h=>h.hp<p.heroes[h.id].hp))add('shieldHit',o.x,2);else if(old.ref.x>0&&old.ref.x<(s.level.worldWidth??1440)&&old.ref.y<(s.level.deathY??650))add('impact',old.ref.x);}}
@@ -138,7 +139,18 @@ export function createSoundEvents(){let previous=null,state=null,lastStep=[0,0,0
  if(g.ingredients.length>p.g.ingredients.length)add('mix',620);if(g.lastBankHit?.time!==p.g.lastBankHit?.time&&g.lastBankHit)add(g.lastBankHit.correct?'bell':'wrong',890);
  if(g.oreCutAt!==undefined&&s.time-g.oreCutAt>=1.1&&(p.g.oreCutAt===undefined||p.time-g.oreCutAt<1.1))add('pour',1000);
  mechanismSounds(current.mechanisms,p.mechanisms,add,s.time-lastMachine>.22);
- if(s.time-lastMachine>.22){if(s.level.mechanic==='water'){if(Math.abs((g.floatX??0)-(p.g.floatX??0))>.01)add('pump',g.floatX,2);if(g.wound!==p.g.wound)add('chain',1660,1);}if(s.level.mechanic==='orchard'&&Math.abs(g.angle-p.g.angle)>.0001)add('lift',376);if(s.campaign==='cycle'&&g.carrier?.v>0)add('lift',g.carrier.x);if(g.liftOn&&Math.abs(g.liftY-p.g.liftY)>.01)add('lift',590);if(Math.abs(g.cartX-p.g.cartX)>.01)add('cart',g.cartX);lastMachine=s.time;}
+ if(s.time-lastMachine>.22){
+  if(s.campaign==='cycle')workingSounds(s,g,p.g,events);
+  if(s.level.mechanic==='water'){
+   if(Math.abs((g.floatX??0)-(p.g.floatX??0))>.01)add('floatMove',g.floatX,2);
+   if(g.wound!==p.g.wound)add('motor',1660,1);
+  }
+  if(s.level.mechanic==='orchard'&&Math.abs(g.angle-p.g.angle)>.0001)add('lift',376);
+  if(s.campaign==='cycle'&&s.level.mechanic!=='clockwork'&&Math.abs(g.carrier?.v)>0)add('lift',g.carrier.x);
+  if(g.liftOn&&Math.abs(g.liftY-p.g.liftY)>.01)add('lift',590);
+  if(Math.abs(g.cartX-p.g.cartX)>.01)add('cart',g.cartX);
+  lastMachine=s.time;
+ }
  if(s.time-lastAmbient>2.4&&!(s.level.mechanic==='chair'&&g.phase==='dawn')){add('ambient',s.round===5?1250:s.round===7?870:720);lastAmbient=s.time;}
  if(s.combat?.time!==p.combat&&s.combat)add('impact',s.combat.x);current.combat=s.combat?.time;previous=current;return events.filter((e,i)=>events.findIndex(x=>x.name===e.name&&x.id===e.id)===i);
  };}

@@ -1,3 +1,4 @@
+import {printing} from '../../audio/materials.js';
 import {fields,span} from './campaign.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 
@@ -35,6 +36,7 @@ export function tearContour(c,t,rows){
 // twelve-pixel strip so later samples never refract their own output.
 let printBuffer;
 export function printFront(c,x,y,width,t){
+ printing(c,x,y,.62);
  const m=c.getTransform(),left=q(x-width/2),top=q(y)-8;
  const a=Math.round(left*m.a+m.e),b=Math.round(top*m.d+m.f);
  const w=Math.ceil(width/2);

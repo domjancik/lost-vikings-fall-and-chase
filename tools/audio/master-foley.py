@@ -1,7 +1,7 @@
 from pathlib import Path
 import json, numpy as np
 from scipy.io import wavfile
-from scipy.signal import resample_poly
+from scipy.signal import resample_poly, butter, sosfilt
 base=Path("assets/audio/fall-sfx")
 prompts=json.loads((base/'prompts.json').read_text())
 cuts=json.loads((base/'cuts.json').read_text())
@@ -16,9 +16,18 @@ with Path('output/fall-sfx/clips.js').open('w') as js:
   a=resample_poly(y.mean(axis=1),1,2)
   for name,(start,end) in cues.items():
    clip=a[round(start*rate):round(end*rate)].copy()
-   clip[:48]*=np.linspace(0,1,48)
-   n=min(1680,len(clip)//5)
-   clip[-n:]*=np.linspace(1,0,n)
+   if name in ('motor','hum','rolling','print'):
+    # Overlap the tail onto the head before wrapping at a shared sample.
+    n=round(.15*rate)
+    phase=np.linspace(0,np.pi/2,n)
+    clip[:n]=clip[:n]*np.sin(phase)+clip[-n:]*np.cos(phase)
+    clip=clip[:-n]
+   if name in ('motor','arc','link','burst','print','rush','sparkTick'):
+    clip=sosfilt(butter(2,3100,fs=rate,output='sos'),clip)
+   if name not in ('motor','hum','rolling','print'):
+    clip[:48]*=np.linspace(0,1,48)
+    n=min(1680,len(clip)//5)
+    clip[-n:]*=np.linspace(1,0,n)
    clip*=min(.88/np.abs(clip).max(),.14/np.sqrt(np.mean(clip**2)))
    tracks.extend([clip,np.zeros(480)])
    print(f' {name}:[{at/rate:g},{len(clip)/rate:g}],',file=js)

@@ -351,5 +351,100 @@
         }
       ]
     }
+  },
+  "surfaces": {
+    "file": "music-15s-e361c8355619.wav",
+    "request": {
+      "seconds": 15,
+      "caption": {
+        "description": "Dry close-mic game foley sample library, each three second section has four evenly spaced separated impacts with silence between, clearly varied materials, soft low impact, absolutely no background, voices or music."
+      },
+      "sections": [
+        {
+          "description": "Leather boots trudging across hollow wooden floorboards",
+          "start": 0,
+          "end": 3
+        },
+        {
+          "description": "Boots on solid stone paving with a little grit",
+          "start": 3,
+          "end": 6
+        },
+        {
+          "description": "Boots on iron catwalk with short muted metal resonance",
+          "start": 6,
+          "end": 9
+        },
+        {
+          "description": "Boots scuffing through damp leafy soil",
+          "start": 9,
+          "end": 12
+        },
+        {
+          "description": "Thick hollow wooden beer tankards knocked together, woody clunks with a little liquid slosh",
+          "start": 12,
+          "end": 15
+        }
+      ]
+    }
+  },
+  "ironstep": {
+    "file": "music-4s-43d0ef552501.wav",
+    "request": {
+      "seconds": 4,
+      "caption": {
+        "description": "Isolated realistic foley only, four spaced leather boot steps on a hollow steel catwalk. Clear metallic resonant clank beneath the thump of each slow footstep, no room noise, close dry recording."
+      }
+    }
+  },
+  "gearFX": {
+    "file": "music-9s-cc13cf18468a.wav",
+    "request": {
+      "seconds": 9,
+      "caption": {
+        "description": "Close cinematic foley, a wooden and brass medieval mechanical winch running continuously, warm low rolling gears and softly rattling chain moving under tension, smoothly irregular with lots of texture, subdued highs, no squeal. Seamless loop steady from start to end, dry, no music, no speech."
+      }
+    }
+  },
+  "arcFX": {
+    "file": "music-18s-80ca667d7ab8.wav",
+    "request": {
+      "seconds": 18,
+      "caption": {
+        "description": "Premium game sound effects kit, magical electric energy, tactile low-mid sounds, soft edged treble, no piercing whistles, no music or speech. Six distinct isolated consecutive sounds."
+      },
+      "sections": [
+        {
+          "description": "A bassy muffled fantasy explosion implodes into a concentrated electric crackle",
+          "start": 0,
+          "end": 3
+        },
+        {
+          "description": "Floating plasma ball, steady warm softly fluttering electric hum",
+          "start": 3,
+          "end": 6
+        },
+        {
+          "description": "Several quick zipping static arcs leaping between conductors with silence between each",
+          "start": 6,
+          "end": 9
+        },
+        {
+          "description": "Powering a relay, soft electric snap and upward warm gliss then settling.",
+          "start": 9,
+          "end": 12
+        },
+        {
+          "description": "A glass creation orb printing matter in little shivering glittery pulses with tiny servos under a warm magical shimmer",
+          "start": 12,
+          "end": 15
+        },
+        {
+          "description": "Power winding down and resolving with a deep warm airy release",
+          "start": 15,
+          "end": 18
+        }
+      ]
+    }
   }
 }

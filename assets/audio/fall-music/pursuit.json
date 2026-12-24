@@ -1,0 +1,13 @@
+{
+  "file": "music-96s-e2f9fa309c9c.wav",
+  "request": {
+    "seconds": 96,
+    "caption": {
+      "description": "Instrumental soundtrack for extended puzzle play, final act of a 16-bit Norse adventure in an impossible machine. A lilting, hugely groovy but gentle 100 BPM tracker groove. Warm syncopated round electric bass, dry soft kick and snare, subtle brush hats, mellow low wooden marimba and a soft breathy sampled flute trading small phrases, warm analog string pad. Melancholy and wonder with a hint of danger. Begins right on the beat. Builds slowly into a yearning expansive refrain, drops down to spacious bass and hand percussion, circles back to the initial groove to loop. Restrained, warm treble, space between phrases, no shrill leads or buzzing chiptune, no vocals, no big ending, steady tempo all the way."
+    }
+  },
+  "master": {
+    "filter": "highpass=f=38,volume=6.5dB,afade=t=in:d=0.006,afade=t=out:st=95.42:d=0.17,atrim=end=95.59",
+    "encoder": "libmp3lame -q:a 2"
+  }
+}

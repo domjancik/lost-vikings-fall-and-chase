@@ -83,6 +83,28 @@ try{
   return min;
  });
  assert.ok(displaced>48);
+ // The well has a fixed crown and a retractable pane. Its movement
+ // must displace a live stripe without affecting the frame or open air.
+ const lenses=await p.evaluate(async()=>{
+  const {refractWell}=await import('/nightshift-render.js');
+  return [78,62,49].map(pane=>{
+   const a=document.createElement('canvas');a.width=96;a.height=80;
+   const c=a.getContext('2d');c.scale(.5,.5);c.translate(0,-1100);
+   c.fillStyle='black';c.fillRect(0,1100,192,160);
+   c.fillStyle='lime';c.fillRect(114,1100,2,160);
+   refractWell(c,96,pane,.4);
+   const d=c.getImageData(0,0,96,80).data;
+   let moved=0;
+   for(let y=0;y<80;y++)for(let x=0;x<96;x++){
+    const green=d[(y*96+x)*4+1];
+    if(green===(x===57?255:0))continue;
+    if(x<20||x>=76||y<12||y>=12+pane-30)throw Error('well lens escaped glass');
+    if(x>57&&green>200)moved++;
+   }
+   return moved;
+  });
+ });
+ assert.ok(lenses[0]>lenses[1]&&lenses[1]>lenses[2]&&lenses[2]>0,JSON.stringify(lenses));
  // Check real displacement with a synthetic stripe and an identical unmarked control.
  const probes=await p.evaluate(async()=>{
   const {glaze}=await import('/chair-glass.js');

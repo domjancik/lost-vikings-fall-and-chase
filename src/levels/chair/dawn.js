@@ -23,11 +23,11 @@ export function horizon(cam,view){
 function mote(c,x,y,color,n=2){c.fillStyle=color;c.fillRect(q(x),q(y),n,n)}
 function flare(c,x,y,t){
  const g=c.createRadialGradient(x,y,0,x,y,32);
- g.addColorStop(0,'#ffffc6');g.addColorStop(.25,'#ffbd4dba');g.addColorStop(1,'#ff990000');
+ g.addColorStop(0,'#ffffc66e');g.addColorStop(.25,'#ffbd4d40');g.addColorStop(1,'#ff990000');
  c.fillStyle=g;c.fillRect(q(x)-32,q(y)-32,64,64);
- for(let i=0;i<9;i++){
-  const f=(t*1.75+i/9)%1;
-  mote(c,x+(i-4)*9*f,y-62*f+94*f*f,i%2?'#fff8cc':'#ffb635',i%3?2:4);
+ for(let i=0;i<4;i++){
+  const f=(t*1.75+i/4)%1;
+  mote(c,x+(i-1.5)*10*f,y-50*f+70*f*f,i%2?'#fff8cca0':'#ffb63599',2);
  }
 }
 // Lift the original spire and its bedrock. Source rows are sampled 1:1.

@@ -52,9 +52,12 @@ export function printFront(c,x,y,width,t){
    c.drawImage(g.canvas,4+i+(row===2||row===4?d:0),2+row+shift,len,h,u,top+2*row,2*len,2*h);
   }
   const lip=top+8+(seed%5===0?Math.max(-2,Math.min(4,2*d)):0);
-  c.fillStyle='#ffbc505c';c.fillRect(u,lip-2,2*len,6);
-  c.fillStyle=seed%4?'#fff5bd':'#96fff8';c.fillRect(u,lip,2*len,2);
-  if(seed%3===0){c.fillStyle='#64eafe';c.fillRect(u,lip-6,Math.min(8,2*len),2)}
+  // Leave gaps in the reflection so the distorted artwork stays visible.
+  if(seed%4){
+   c.fillStyle=seed%5?'#fff5bd70':'#96fff87a';
+   c.fillRect(u,lip,Math.min(12,2*len),2);
+  }
+  if(seed%7===0){c.fillStyle='#84faff8c';c.fillRect(u,lip-4,Math.min(4,2*len),2)}
   i+=len;
  }
 }

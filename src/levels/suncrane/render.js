@@ -224,7 +224,7 @@ function repair(c,m,t){
   clip(c,source-60,816,120,edge-816);part(c,8,source,928);c.restore();
   printFront(c,source,edge,84,t);
   c.fillStyle='#e55330';c.fillRect(source-4,750,8,76);
-  light(c,source,edge,80,'#70ffff');
+  light(c,source,edge,48,'#70ffff64');
  }
 }
 function tether(c,m,t){
@@ -234,9 +234,9 @@ function tether(c,m,t){
  const x=source+140-68*f,edge=active?printEdge(age):816;
  const orbY=706+f*(edge-742)+(1-f)*10*Math.sin(t*2);
  if(active&&age>.35&&age<1.03){
-  for(let i=0;i<13;i++){
-   const u=(t*4+i/13)%1;
-   c.fillStyle=i%3?'#aaffff':'#ffea81';
+  for(let i=0;i<5;i++){
+   const u=(t*4+i/5)%1;
+   c.fillStyle=i%3?'#aaffffa0':'#ffea8190';
    c.fillRect(q(x-38*u),q(edge+Math.sin(i*17)*5*u),2,2);
   }
  }

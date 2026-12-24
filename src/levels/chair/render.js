@@ -131,8 +131,11 @@ function revisions(c,s){
   maker(c,u,edge-34-16*ease((phase-.32)/.14)*ease((.73-phase)/.14),10,t,working);
   if(!working)continue;
   printFront(c,x,edge,width,t);
-  glow(c,u,edge,35,'#ffd82e88');
-  for(let j=0;j<11;j++)dot(c,x+width*(j-5)/12,edge+Math.sin(t*13+j)*4,2,j%2?'#9fefff':'#ffb32b');
+  glow(c,u,edge,24,'#ffd82e42');
+  for(let j=0;j<3;j++){
+   const a=(t*2+j/3)%1;
+   dot(c,u+(j-1)*16*a,edge-16*a,1,j%2?'#9fefff92':'#ffce65ac');
+  }
  }
 }
 // A cabinet of discarded trials in the fixed workshop plane. Compose
@@ -300,8 +303,8 @@ function powerCircuit(c,s){
  bus(c,chamber,junction+blade,1066-junction-blade,vertical,m.branch===1,t,m.spark);
  contact(c,chamber,junction+blade,m.branch===1,m.spark);
  contact(c,chamber,junction,live,m.spark);
- glassWell(c,m,chamber);
- if(m.branch===1&&m.spark)glow(c,chamber,1176,104,'#00ceff77');
+ glassWell(c,m,chamber,t);
+ if(m.branch===1&&m.spark)glow(c,chamber,1176,84,'#00ceff39');
  // Recessed service aperture behind the walkable quay.
  if(m.broken)bus(c,inlet-84,1210,168,0,!m.branch,t,m.spark);
  station(c,s,pressX,inlet,1298);
@@ -453,9 +456,9 @@ function patrol(c,s){
    c.save();c.beginPath();c.rect(x-42,y+28-h,84,h);c.clip();
    glaze(c,x,y,11,s.time,()=>put(c,orb,[99,101,41,29],x,y+28));c.restore();
    printFront(c,x,y+28-h,78,s.time);
-   for(let j=0;j<14;j++){
+   for(let j=0;j<7;j++){
     const a=j*2.4+charge*4,r=(1-charge)*(34+j%4*9);
-    dot(c,x+Math.cos(a)*r,y+Math.sin(a)*r,2,j%2?'#ffcf4a':'#a9eaff');
+    dot(c,x+Math.cos(a)*r,y+Math.sin(a)*r,1,j%2?'#ffcf4ab0':'#a9eaffb0');
    }
    glow(c,x,y,48+32*charge,'#ff3522');
    dot(c,x,y,4+charge*7,'#fff3a4');

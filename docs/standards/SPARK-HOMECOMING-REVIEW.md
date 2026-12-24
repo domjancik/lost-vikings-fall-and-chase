@@ -34,3 +34,9 @@ Reused the native chair machine, crew and alehall props sheets. The 424 × 282 b
 Source and native placement accepted. Runtime and scene review accepted after removing a lit candle from an overturned table and recessing the pile behind the ladder. Check the opening from 1× and touch for the whole pile. At 2× the initial framing covers the hearth and first throne. The shared print front samples twelve native rows and writes to eight. The browser probe measures actual displacement and guards the bounds over 36 ticks. Run the chair browser test with the workshop argument after zoom for just the opening samples.
 
 The effect is cosmetic. The same front marks the builder in both circuit rooms and the replacement bird in the Kingdom. Hero dependencies, contact surfaces, recovery timing and controls are unchanged.
+
+## Glass and print contrast
+
+Reused native art passes source review. The small print front now leaves gaps between highlights, with fewer sparks and less additive glare. The live glass lens in One More Thing and The Fourth Chair samples only the interior behind the hardware. Its lower edge follows the telescoping walls. The figure stays readable in front of the lens.
+
+Independent runtime and whole-scene verdicts accepted at 1×, 2× and touch emulation against the previous workshop and chamber captures. A short horizontal break in the unfinished helmet at 2× stays local to the advancing print boundary. The browser stripe check verifies displacement inside the glass only, with decreasing area at three opening heights. The separate 36-frame creation test still bounds the distortion. No change to timing or input.

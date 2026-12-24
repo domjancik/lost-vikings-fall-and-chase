@@ -41,11 +41,43 @@ function dropFraction(m){
  const d=Math.max(0,Math.min(1,(m.build-.64)/.36));
  return m.delivered&&!m.spark?1-(m.resetLift||0):d*d*(3-2*d);
 }
-export function glassWell(c,m,x){
+// The arched roof starts 29 pixels below the top of the hardware cell.
+// Use the same live sample for every row, even when part of it is offscreen.
+let wellSample;
+export function refractWell(c,x,pane,t){
+ const h=pane-30;
+ if(h<=0)return;
+ const m=c.getTransform(),a=Math.round(x*m.a+m.e)-28,b=Math.round(1124*m.d+m.f);
+ if(a+56<=0||b+h<=0||a>=c.canvas.width||b>=c.canvas.height)return;
+ if(!wellSample){
+  const layer=document.createElement('canvas');layer.width=56;layer.height=48;
+  wellSample=layer.getContext('2d');wellSample.imageSmoothingEnabled=false;
+ }
+ const g=wellSample;
+ g.clearRect(0,0,56,48);
+ g.drawImage(c.canvas,a,b,56,h,0,0,56,h);
+ const pulse=Math.sin(Math.floor(t*12)/6);
+ c.save();c.resetTransform();c.imageSmoothingEnabled=false;
+ for(let j=0;j<h;j++){
+  const half=Math.min(28,12+Math.round(Math.sqrt(j)*5));
+  const bend=Math.min(1,j/8,(h-j)/4);
+  const sample=half-Math.round(half*.19*bend);
+  const row=j+Math.round(bend*((h/2-j)*.14+pulse));
+  c.drawImage(g.canvas,28-sample,row,2*sample,1,a+28-half,b+j,2*half,1);
+  c.fillStyle='#6ccaff30';
+  c.fillRect(a+28-half,b+j,4,1);c.fillRect(a+24+half,b+j,4,1);
+  if(j<14||j>h-7){
+   c.fillStyle='#d6faff55';c.fillRect(a+30-half,b+j,1,1);
+  }
+ }
+ c.restore();
+}
+export function glassWell(c,m,x,t){
  // Separate the moving base at the native shelf seam, keeping the roof fixed.
  const progress=dropFraction(m),drop=q(74*progress);
  // The side glass telescopes into the roof while the platform descends.
  const pane=78-Math.round(29*progress);
+ refractWell(c,x,pane,t);
  c.drawImage(kit,139,130,106,pane,x-106,1066,212,pane*2);
  for(const u of [151,219]){
   c.drawImage(kit,u,206,14,5,x-106+(u-139)*2,1066+pane*2-4,28,10);
@@ -63,12 +95,12 @@ export function nightHero(c,s,h,normal,chamber=well,boundary=rows){
    clip(c,cx-80,edge,160,110);
    c.translate(q(cx-h.x),q(sole-44-h.y));normal(c);c.restore();
    if(printed<1){
-    glow(c,cx,edge,64,'#ffb33ea0');
+    glow(c,cx,edge,42,'#ffb33e4d');
     printFront(c,cx,edge,88,s.time);
     for(const side of [-1,1]){
-     for(let i=0;i<7;i++){
-      const u=(s.time*2+i/7)%1;
-      dot(c,cx+side*(48+4*Math.sin(i+s.time*5)),1114+(edge-1114)*u,2,'#9ffcff');
+     for(let i=0;i<3;i++){
+      const u=(s.time*2+i/3)%1;
+      dot(c,cx+side*(48+4*Math.sin(i+s.time*5)),1114+(edge-1114)*u,1,'#9ffcff9c');
      }
     }
     c.save();c.globalAlpha*=Math.max(0,1-printed*3);
@@ -296,8 +328,8 @@ function circuit(c,s){
 }
 function home(c,s){
  const m=s.machine;
- glassWell(c,m,well);
- glow(c,well,1176,106,m.feed===1?'#00ceff':'#414fa4');
+ glassWell(c,m,well,s.time);
+ glow(c,well,1176,88,m.feed===1?'#00ceff44':'#414fa42c');
  stamp(c,8,3078,1300);
  if(m.door)glow(c,3078,1190,140*m.door,'#ff9d36');
  stamp(c,4,3078,1300-218*m.door);

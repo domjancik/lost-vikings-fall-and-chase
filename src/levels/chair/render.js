@@ -7,7 +7,7 @@ import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
 import {cool,glassWell,station,fieldBackdrop,fuseArt,fuseText,bus,contact,stamp,fittings,workshopReady,ladder,mid,brick,floor,fitting,glow,dot} from '../nightshift/render.js';
-import {waiting,homeOffset,homeAt,takeAt,toastAt,contour,pressX,inlet,junction,blade,atSwitch,atInlet,brake,seat,ease,near,chamber,selector,gap,line,socket,wireReach,fallTime,fallenFeed,replacementLength,feedStart,span,ground} from './campaign.js';
+import {waiting,homeOffset,homeAt,takeAt,toastAt,contour,pressX,inlet,junction,blade,atSwitch,atInlet,brake,seat,dockY,ease,near,chamber,selector,gap,line,socket,wireReach,fallTime,fallenFeed,replacementLength,feedStart,span,ground} from './campaign.js';
 
 const [sky,kit,actor,orb]=['dawn','machine','crew','orbs'].map(n=>loadImage('assets/chair/'+n+'.png'));
 const parts=[[19,5,90,117],[138,5,110,118],[271,0,99,121],[394,12,109,106],[23,133,82,116],[130,148,124,94],[266,136,108,108],[385,169,125,53],[26,261,77,117],[130,262,124,114],[260,292,120,51],[390,256,116,119]];
@@ -114,9 +114,12 @@ const benches=[
  [2298,1300,7.3,[7,4,8,1]],
  [752,950,4.8,[7,8,5,2]]
 ];
+// The release timestamp survives phase changes. Keep each unfinished piece
+// exactly as Knut left it, even when the party waits before heading out.
 function revisions(c,s){
- const t=s.time;
- if(s.machine.phase==='dawn')return;
+ const t=s.machine.releaseTime??s.time;
+ const released=s.machine.releaseTime!=null;
+ if(s.machine.phase==='dawn'&&!released)return;
  for(const [x,y,period,order] of benches){
   const cycle=t/period,phase=cycle%1;
   const [width,height,paint]=projects[order[Math.floor(cycle)%order.length]];
@@ -126,9 +129,13 @@ function revisions(c,s){
    c.save();c.beginPath();c.rect(x-width/2,edge,width,h);c.clip();
    paint(c,x,y);c.restore();
   }
-  const working=h>0&&h<height;
+  const working=!released&&h>0&&h<height;
   const u=x+Math.min(54,width*.39)*Math.sin(t*3+x);
-  maker(c,u,edge-34-16*ease((phase-.32)/.14)*ease((.73-phase)/.14),10,t,working);
+  const hover=edge-34-16*ease((phase-.32)/.14)*ease((.73-phase)/.14);
+  // Fold the tools, clear the work, then settle on the floor or gallery.
+  const age=s.time-t,slide=ease(age/.55),land=ease((age-.22)/.65);
+  const park=x===752?716:x+90;
+  maker(c,u+(park-u)*slide,hover+(y-24-hover)*land,10,t,working);
   if(!working)continue;
   printFront(c,x,edge,width,t);
   glow(c,u,edge,24,'#ffd82e42');
@@ -423,8 +430,9 @@ function apparatus(c,s){
    const reroute=wire.socket+wire.tip;
    const reach=free?(m.phase==='free'?1-ease(m.age/.65):0):1;
    const handoff=m.phase==='welcome'?0:m.phase==='rise'?ease(m.age/1.4):1;
-   const homeX=seat+d*(140+12*Math.sin(t*3)+(1-handoff)*48);
-   const homeY=glass-76+Math.sin(t*4+d)*30-(1-handoff)*180;
+   const clock=m.releaseTime??t;
+   const homeX=seat+d*(140+reach*12*Math.sin(clock*3)+(1-handoff)*48);
+   const homeY=glass-76+reach*Math.sin(clock*4+d)*30-(1-handoff)*180;
    const place=(home,weld,tip,source=tip)=>q(home+reach*((weld-home)*repair*(1-reroute)+(tip-home)*wire.tip+(source-home)*wire.socket));
    const x=place(homeX,seat+62*d,feedStart+replacementLength(m),selector);
    const y=place(homeY,hub+34-76*m.repair,line-4);
@@ -439,20 +447,29 @@ function apparatus(c,s){
    const cable=[[seat,elbow],[x,elbow]];
    if(Math.abs(y-34-elbow)>=32)cable.push([x,y-34]);
    drawConnection(c,cable,'cable');
-   glaze(c,x,y-42,10,t,()=>put(c,orb,[149,100,37,37],x,y));
+   glaze(c,x,y-42,10,clock,()=>put(c,orb,[149,100,37,37],x,y));
   }
  }
 }
 function patrol(c,s){
  const m=s.machine;
- if(!['welcome','rise','hoist','free'].includes(m.phase))return;
- const away=m.phase==='welcome'?1:m.phase==='rise'?1-ease(m.age/2.7):m.phase==='free'?ease(m.age/.8):0;
- for(const g of sentries(m,m.bottom-314)){
+ const released=m.releaseTime!=null,clock=m.releaseTime??s.time;
+ const away=m.phase==='welcome'?1:m.phase==='rise'?1-ease(m.age/2.7):0;
+ // Use the final patrol positions, independent of the descending chair.
+ for(const g of sentries(m,(released?dockY:m.bottom)-314)){
   const [u,v]=job(g.i,m.phase==='welcome'?s.time:s.time-m.age);
-  const leaving=m.phase==='free';
-  const x=q(g.x+(leaving?-440:u-g.x)*away);
-  const y=q(g.y+(leaving?-1160:v-g.y)*away-130*Math.sin(away*Math.PI));
+  const age=s.time-clock;
+  const slide=ease(age/.86),land=ease((age-.16)/.94);
+  const x=q(g.x+(u-g.x)*away+(1156+g.i*174-g.x)*slide);
+  const y=q(g.y+(v-g.y)*away-130*Math.sin(away*Math.PI)+(1172-g.y)*land);
   const charge=Math.min(1,g.age/forgeTime);
+  if(released){
+   // A half-printed sentry cannot finish itself after power is cut.
+   if(charge<1){c.save();c.beginPath();c.rect(x-42,y+28-q(58*charge),84,q(58*charge));c.clip()}
+   glaze(c,x,y,11,clock,()=>put(c,orb,[99,101,41,29],x,y+28));
+   if(charge<1)c.restore();
+   continue;
+  }
   if(charge<1){
    const h=q(58*charge);
    c.save();c.beginPath();c.rect(x-42,y+28-h,84,h);c.clip();

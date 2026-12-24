@@ -7,6 +7,7 @@ import {traceArtwork} from './art-trace.mjs';
 import {chairRun} from '../routes/chair.js';
 const {chromium}=createRequire(process.env.PLAYWRIGHT_PACKAGE||'C:/Users/magne/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json')('playwright');
 const zoom=Number(process.argv[2]||1),phone=zoom===1.5;
+const standDown=process.argv[3]==='stand-down';
 const live=process.argv[3]==='live';
 const endingOnly=live||process.argv[3]==='dawn';
 const dir='output/chair/'+zoom+'/';
@@ -22,6 +23,11 @@ try{
 
  await p.addInitScript(z=>localStorage.setItem('last-call-zoom',String(z)),zoom);
  await traceArtwork(p,'/assets/chair/');
+ // Observe the actual lens calls, including orbs outside the current viewport.
+ await p.route('**/chair-glass.js*',route=>route.fulfill({contentType:'text/javascript',
+  body:fs.readFileSync('dist/chair-glass.js','utf8').replace('function glaze(c,x,y,r,t,hardware,inside){',
+    'function glaze(c,x,y,r,t,hardware,inside){if(r===10||r===11)window.orbProbe?.push([x,y,r,t]);')
+ }));
  await p.route('**/game.js*',route=>route.fulfill({contentType:'text/javascript',body:fs.readFileSync('dist/game.js','utf8').replace('step(s,consumeGameControls(),SIM_STEP);',"if(s.round!==20||window.liveEnding)step(s,consumeGameControls(),SIM_STEP);")+ `
  // Exercise DOM input bindings while keeping simulation ticks deterministic.
  const pressed=new Set(),keys={left:'ArrowLeft',right:'ArrowRight',up:'ArrowUp',down:'ArrowDown',jump:' ',sword:'z',action:'d',item:'q',interact:'e'};
@@ -37,6 +43,7 @@ try{
   }else window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{key:keys[k]||k,code:keys[k]||k}));
  }
  window.finaleAge=()=>s.machine.age;
+ window.workTime=()=>s.time;
  window.inspectWork=t=>{
   const old=s.time,clock=s.machine.skyTime;
   if(s.machine.phase==='dawn')s.machine.skyTime=t;else s.time=t;
@@ -52,7 +59,7 @@ try{
    }
    for(const k in input)if(!pressed.has(k)){dispatch(k,true);pressed.add(k)}
    step(s,consumeGameControls(),1/120);
-   if(!${endingOnly}&&s.machine.hits&&['hoist','free'].includes(s.machine.phase)&&++frames%10===0)draw();
+   if(!${endingOnly||standDown}&&s.machine.hits&&['hoist','free'].includes(s.machine.phase)&&++frames%10===0)draw();
   }
   return [s.time,s.won,s.machine.phase,s.active];
  };`}));
@@ -150,6 +157,7 @@ try{
  for(const probe of probes)assert.ok(probe.shifted>0&&!probe.leaked,JSON.stringify(probe));
  let n=0,result;
  for(const {name,frame} of milestones){
+  if(standDown&&name!=='rest')continue;
   if(process.argv[3]==='workshop'&&name==='rise')break;
   if(endingOnly&&!['ascent','passing','world','answer','sleep','after','wake','trace','crossing','home','hill','light','usual','four','served','tomorrow','last','finish'].includes(name))continue;
   if(live&&skyline.length===4&&name!=='finish'){
@@ -187,6 +195,16 @@ try{
    assert.ok(x<2460&&x+width>2870&&y< -770&&y+height> -390,JSON.stringify(camera));
    skyline.push(camera);
   }
+  if(name==='rest'){
+   const [now,later]=await p.evaluate(()=>[0,17].map(dt=>{
+    window.orbProbe=[];
+    window.inspectWork(dt+window.workTime());
+    const calls=window.orbProbe;delete window.orbProbe;
+    return calls;
+   }));
+   assert.equal(now.length,7);
+   assert.deepEqual(later,now,'All workshop orbs stay parked with their animation clocks stopped');
+  }
   if(name==='start'||name==='after'){
    const stages=new Set();
    for(const t of name==='start'?[1,2,3.4,5,7,9,13,19,22,25]:[18,25,31,46]){
@@ -199,7 +217,7 @@ try{
   }
   await p.screenshot({path:dir+name+'.png'});console.log(name);
  }
- if(process.argv[3]!=='workshop'){
+ if(!standDown&&process.argv[3]!=='workshop'){
   assert.equal(skyline.length,4);
   assert.equal(result[2],'dawn');assert.deepEqual(errors,[]);
   const draws=await p.evaluate(()=>window.readArtDraws());

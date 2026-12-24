@@ -46,3 +46,9 @@ Independent runtime and whole-scene verdicts accepted at 1×, 2× and touch emul
 Native source and composition accepted. The unchanged furniture and hardware now have 67 clear native pixels on the left and 56 on the right. Only the buried base meets the canvas edge. The browser check inspects the cached layer before the foreground covers it and verifies floor contact.
 
 Runtime and independent whole-scene review accepted at 1×, 1.5× touch and 2×. Compared with the previous opening, the right flank now follows the carved wood down to the floor. The ladder, mug and glass chamber stay distinct in the opening and knock views. No change to collision, camera or object placement.
+
+## Knut's release
+
+Native art accepted unchanged. Workshop makers fold their arms and settle, guards land beside the crooked cup and tethered repair tools retract. Printing stops at the release timestamp, including partial work. The far skyline and homecoming retain independent animation.
+
+Runtime and independent scene accepted at 1×, touch 1.5× and 2× against earlier release, reunion and walk captures. At 2× the raised chamber overlaps the cup rims but all four remain distinct. The browser stand-down route compares all seven lens positions and animation times across a 17-second wait. Full routes passed through the return home at each zoom, along with 27 chapter tests.

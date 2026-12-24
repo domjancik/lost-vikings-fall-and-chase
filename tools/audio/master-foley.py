@@ -16,6 +16,12 @@ with Path('output/fall-sfx/clips.js').open('w') as js:
   a=resample_poly(y.mean(axis=1),1,2)
   for name,(start,end) in cues.items():
    clip=a[round(start*rate):round(end*rate)].copy()
+   if name=='print':
+    # Tuck filtered crackle under the field hum. Both sources are recordings.
+    hz,field=wavfile.read(Path('output/fall-sfx')/prompts['electricOrb']['file'])
+    hum=resample_poly(field.mean(axis=1),rate,hz)[:len(clip)]
+    fizz=sosfilt(butter(2,1650,fs=rate,output='sos'),clip)
+    clip=hum/np.std(hum)+.42*fizz/np.std(fizz)
    if name in ('motor','hum','rolling','print'):
     # Overlap the tail onto the head before wrapping at a shared sample.
     n=round(.15*rate)

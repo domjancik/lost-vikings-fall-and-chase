@@ -88,3 +88,14 @@ test('only warnings duck music, and the envelope ends with the warning or room',
  score.sync('fall',{...state,time:0},true);
  assert.equal(gain.value,normal);
 });
+
+test('Pursuit gets a two-decibel lift without changing the other acts',async()=>{
+ const {run,complete,voices}=fixture();
+ const levels=[];
+ for(const [index,id] of [11,3,19].entries()){
+  run(id);await complete(index);run(id);
+  levels.push(voices[index].gain.value);
+ }
+ assert.equal(levels[0],levels[1]);
+ assert.ok(Math.abs(20*Math.log10(levels[2]/levels[1])-2)<.001);
+});

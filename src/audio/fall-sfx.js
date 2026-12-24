@@ -68,8 +68,8 @@ export const clips={
  arc:[56.838,0.8],
  link:[57.658,0.85],
  sparkTick:[58.528,0.63],
- print:[59.178,2.51],
- release:[61.708,2.6],
+ release:[59.178,2.6],
+ print:[61.798,6.31],
 };
 // Each entry selects a region of the mono bank, a mix gain and an optional playback rate.
 // Spatial attenuation and character pitch from worldSoundOptions apply after these values.
@@ -80,7 +80,7 @@ export const fallCues={
  motor:['motor',.14],sparkBurst:['burst',.48],sparkFlow:['hum',.17],
  sparkArc:['arc',.29],sparkLand:['link',.23,1.25],sparkMiss:['link',.24,.65],
  sparkTurn:['sparkTick',.085,1.05],sparkLink:['link',.31],sparkOff:['release',.22,1.4],
- sparkRebuild:['print',.25,1.43],sparkReturn:['release',.37],orbWork:['print',.22],
+ sparkRebuild:['link',.16,.8],sparkReturn:['release',.37],orbWork:['print',.033,.92],
  sparkFuse:['sparkTick',.12,.86],floatMove:['rolling',.08,.62],
  talklowA:['lowA',.33],talklowB:['lowB',.33],talklowC:['lowC',.33],
  talkmidA:['midA',.29],talkmidB:['midB',.29],talkmidC:['midC',.29],
@@ -100,7 +100,7 @@ export const fallCues={
  inspectorAim:['build',.47,1.5],shutterOpen:['strain',.37,1.75],hookMiss:['knock',.36],
  hookRelease:['clasp',.41,.74],debrisWarning:['build',.53],cupThrow:['flap',.39],cupLand:['cup',.33,1.22],
  hallDoor:['door',.47],hallCups:['cups',.24,1.21],hallRope:['cut',.58],hallWood:['wood',.4],
- hallCreak:['strain',.52],hallCollapse:['collapse',.75],hallHearth:['embers',.19],hallGlobe:['tick',.24],
+ hallCreak:['strain',.52],hallCollapse:['collapse',.75],hallHearth:['embers',.19],hallGlobe:['tick',.1],
  sewerWood:['strain',.4,1.25],sewerLand:['slam',.64,.75],sewerDrip:['drop',.39],
  sewerClaw:['clang',.68,1.75],sewerCrawl:['chain',.32,.51],sewerWater:['flow',.28],sewerSplash:['splash',.49],
  sewerHiss:['steam',.39,.63],sewerValve:['gear',.38,.85],sewerIgnite:['flame',.53],
@@ -151,7 +151,7 @@ export function createFallFoley(){
   }
   if(name==='shieldHit'&&material==='plank')[key,level,rate]=['cup',.36,1.48];
   const [offset,duration]=clips[key],now=ctx.currentTime;
-  const sustain=holds[name],handle=name+':'+(name==='orbWork'?id:'machine');
+  const sustain=holds[name],handle=name;
   const current=loops.get(handle);
   if(current&&current.end>now+.02){
    current.update(now,level*volume,rate*pitch,pan);
@@ -175,7 +175,7 @@ export function createFallFoley(){
   source.loop=true;source.loopStart=offset;source.loopEnd=offset+duration;
   const loop={nodes,end:now,update(at,amplitude,speed,position){
    gain.gain.cancelScheduledValues(at);
-   gain.gain.setTargetAtTime(amplitude,at,.045);
+   gain.gain.setTargetAtTime(amplitude,at,name==='orbWork'?.105:.045);
    gain.gain.setTargetAtTime(0,at+sustain,.035);
    source.playbackRate.setTargetAtTime(speed,at,.1);
    spatial.pan.setTargetAtTime(Math.max(-1,Math.min(1,position)),at,.06);

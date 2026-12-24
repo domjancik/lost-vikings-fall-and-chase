@@ -96,7 +96,10 @@ export function createFallMusic(audio, request = fetch) {
       (state.round === 20 && (m.phase !== 'hoist' || state.time - m.breakAt < 2.35));
     // Leave the existing tavern coda and final toast exposed.
     const coda = state.round === 20 && m.phase === 'dawn' && m.age >= 30;
-    const target = coda ? 0 : quiet ? .12 : .32;
+    // Pursuit measures 3.5 dB below Ratchet. Recover 2 dB, retaining the
+    // quieter final act and the same relative dip for warnings and dialogue.
+    const trim = theme === 'pursuit' ? 10 ** (2 / 20) : 1;
+    const target = coda ? 0 : (quiet ? .12 : .32) * trim;
     if (level !== target) {
       active.gain.gain.setTargetAtTime(target, now, target && target < level ? .08 : level ? .35 : .18);
       level = target;

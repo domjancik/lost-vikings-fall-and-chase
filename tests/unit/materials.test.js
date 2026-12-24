@@ -58,5 +58,7 @@ test('motor pulses extend a single looping voice and expire without a stop event
  }
  ctx.currentTime=source.stopAt+.01;
  assert.notEqual(bank.play(ctx,{},'cart'),v);
+ const bed=bank.play(ctx,{},'orbWork',{id:2120});
+ assert.equal(bank.play(ctx,{},'orbWork',{id:'visible'}),bed);
  bank.stopLoops();
 });

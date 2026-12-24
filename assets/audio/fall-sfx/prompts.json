@@ -446,5 +446,23 @@
         }
       ]
     }
+  },
+  "electricOrb": {
+    "file": "music-7s-ceadb2b3d1ed.wav",
+    "request": {
+      "seconds": 7,
+      "caption": {
+        "description": "Quiet electrical ambience loop for a tiny ball of plasma working behind thick glass several feet away. A soft low midrange transformer purr with faint irregular little static fizzles and delicate flickering arcs inside it. Consistent subtle level and timbre throughout, seamless, muted, dry. No big zaps, no alarm, no high pitched whine, no melody, no music, no speech."
+      }
+    }
+  },
+  "electricTexture": {
+    "file": "music-8s-ff6268a6d575.wav",
+    "request": {
+      "seconds": 8,
+      "caption": {
+        "description": "Sound effect only. Soft detailed irregular electrostatic crackling of a miniature Tesla coil, fine little sparks flowing like sand through a bed of velvety filtered static. Intimate quiet background texture for an electrical device. A continuous dry sizzly rustle with gentle variations and tiny irregular pops. Avoid pitched humming, avoid drones, no beeps, no loud snaps or transients, no music or voices."
+      }
+    }
   }
 }

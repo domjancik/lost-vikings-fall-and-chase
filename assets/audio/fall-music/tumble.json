@@ -1,0 +1,13 @@
+{
+  "file": "music-75s-2a2d36b3556b.wav",
+  "request": {
+    "seconds": 75,
+    "caption": {
+      "description": "Original instrumental background score for long sessions of a 16-bit Nordic puzzle adventure. Warm, nimble and mischievous, our heroes leaving a cozy timber inn to explore an underground mystery. Bouncy syncopated pizzicato upright bass and quiet brushed hand drums, a soft fingerpicked nylon lute with short playful low-register phrases answered by understated mellow cello. Lightly swung, steady 102 BPM tracker-like groove. Spare melodic rhythm leaves air for dialogue. Develop a warm minor-key middle passage then return to the initial playful groove, keep the pulse going right through the loop seam. All acoustic sampled timbres, intimate and gently rounded with very soft treble and restrained dynamics. No synth leads, no bright bells, no shrill winds, no vocals or fanfare."
+    }
+  },
+  "master": {
+    "filter": "highpass=f=38,highshelf=f=3900:g=-1.5,volume=2dB,afade=t=in:d=0.008,afade=t=out:st=70.28:d=0.22,atrim=end=70.50",
+    "encoder": "libmp3lame -q:a 2"
+  }
+}

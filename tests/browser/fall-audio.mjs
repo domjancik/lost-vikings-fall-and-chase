@@ -18,6 +18,14 @@ try {
   });
   await page.addInitScript(()=>{
    const start=AudioBufferSourceNode.prototype.start;
+   const connect=AudioNode.prototype.connect;
+   AudioNode.prototype.connect=function(destination,...args){
+    if(this instanceof GainNode&&destination instanceof GainNode){
+     if(!window.master)window.master=destination;
+     if(destination===window.master)(window.channels??=[]).push(this);
+    }
+    return connect.call(this,destination,...args);
+   };
    window.loops=[];
    AudioBufferSourceNode.prototype.start=function(...args){
     if(this.loop&&this.buffer.duration>5){
@@ -54,8 +62,33 @@ try {
   await press('#pause');await music('');
   await press('#pause');await music('tumble');
   assert.ok(await page.evaluate(()=>window.loops.at(-1).offset>0));
-  await press('#sound');await music('');
+  const gains=(a,b)=>page.waitForFunction(([a,b])=>{
+   const [music,sfx]=window.channels;
+   return Math.abs(music.gain.value-a)<.001&&Math.abs(sfx.gain.value-b)<.001;
+  },[a,b],{timeout:3000});
+  await press('#sound');
+  await page.waitForSelector('#sound-dialog[open]');
+  await page.keyboard.press('Home');
+  await gains(0,1);
+  await page.keyboard.press('ArrowRight');
+  await gains(.01,1);
+  await page.locator('#music-volume').fill('60');
+  const slider=await page.locator('#sfx-volume').boundingBox();
+  const point=[slider.x+slider.width*.32,slider.y+slider.height/2];
+  if(phone)await page.touchscreen.tap(...point);else await page.mouse.click(...point);
+  const sfx=Number(await page.locator('#sfx-volume').inputValue())/100;
+  assert.ok(sfx>.2&&sfx<.4);
+  await gains(.6,sfx);
+  await page.screenshot({path:'output/mixer-'+(phone?'touch':'desktop')+'.png'});
+  await press('#mute-all');await music('');
+  await press('#mute-all');await music('tumble');
+  await gains(.6,sfx);
+  if(phone)await press('#close-sound');else await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>document.querySelector('#game').dataset.paused==='false');
+  await press('#pause');await music('');
   await press('#sound');await music('tumble');
+  await press('#close-sound');await music('');
+  await press('#pause');await music('tumble');
   await chapter(3);await music('ratchet');
   await chapter(20);await music('pursuit');
   await chapter(6,'cycle');await music('');
@@ -63,6 +96,10 @@ try {
   assert.deepEqual(tracks,['tumble.mp3','ratchet.mp3','pursuit.mp3']);
   const loops=await page.evaluate(()=>window.loops);
   assert.ok(loops.length>=5&&loops.every(x=>x.duration>10&&x.peak>.02));
+  await page.reload();
+  await press('#start-picker .level-card[data-round="11"]');
+  await music('tumble');
+  await gains(.6,sfx);
   assert.deepEqual(errors,[]);
   console.log(phone?'touch':'desktop',tracks,loops.map(x=>x.duration.toFixed(2)));
   await page.close();

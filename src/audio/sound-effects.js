@@ -64,12 +64,25 @@ const legacyCue={
  inspectorAim:'pump',debrisWarning:'magnetOn',shutterOpen:'lift',hookRelease:'chain',hookMiss:'lever',
  cupThrow:'sword',cupLand:'hallCups'
 };
+const musicCues=new Set(['hallLyre','farSong','homeSong']);
 export function createSoundLayer(){let context,master,compressor,enabled=true,history=[],voices=[];const rate=new Map();
+ const levels={music:1,sfx:1}, buses={};
+ function setVolume(channel,level){
+  if(!Object.hasOwn(levels,channel)||!Number.isFinite(level))return;
+  levels[channel]=Math.max(0,Math.min(1,level));
+  if(buses[channel])buses[channel].gain.setTargetAtTime(levels[channel],context.currentTime,.015);
+ }
  const foley=createFallFoley();
  let fall=false;
  function setFall(value){fall=value;if(fall&&enabled)foley.prepare(context);}
 
- async function unlock(){try{if(!context){context=new AudioContext();master=context.createGain();master.gain.value=enabled?.65:0;compressor=context.createDynamicsCompressor();compressor.threshold.value=-20;compressor.ratio.value=5;compressor.attack.value=.003;master.connect(compressor);compressor.connect(context.destination);}if(fall&&enabled)foley.prepare(context);if(context.state==='suspended')await context.resume();}catch{} }
+ async function unlock(){try{if(!context){context=new AudioContext();master=context.createGain();master.gain.value=enabled?.65:0;
+  for(const channel of Object.keys(levels)){
+   const bus=buses[channel]=context.createGain();
+   bus.gain.value=levels[channel];
+   bus.connect(master);
+  }
+  compressor=context.createDynamicsCompressor();compressor.threshold.value=-20;compressor.ratio.value=5;compressor.attack.value=.003;master.connect(compressor);compressor.connect(context.destination);}if(fall&&enabled)foley.prepare(context);if(context.state==='suspended')await context.resume();}catch{} }
  function play(name,options={}){
   if(!enabled||!context||context.state!=='running')return false;
   const now=context.currentTime,key=name+':'+(options.id??'');
@@ -86,14 +99,15 @@ export function createSoundLayer(){let context,master,compressor,enabled=true,hi
   rate.set(key,now);
   voices=voices.filter(v=>{if(v.end<now){v.nodes.forEach(n=>n.disconnect());return false;}return true;});
   if(voices.length>=24)return false;
-  const sample=fall&&foley.play(context,master,name,options);
+  const output=musicCues.has(name)?buses.music:buses.sfx;
+  const sample=fall&&foley.play(context,output,name,options);
   // Preserve the original sound set on other campaigns and when the bank cannot load.
-  const voice=sample||renderEffect(context,master,legacyCue[name]||name,options);
+  const voice=sample||renderEffect(context,output,legacyCue[name]||name,options);
   voice.name=name;
   voices.push(voice);
   history.push(name);history=history.slice(-64);
   return true;
  }
  function setEnabled(value){enabled=value;if(master){master.gain.cancelScheduledValues(context.currentTime);master.gain.setTargetAtTime(value?.65:0,context.currentTime,.015);}if(!value){voices.forEach(v=>v.nodes.forEach(n=>n.disconnect()));voices=[];}}
- return {unlock,play,setEnabled,setFall,get context(){return context;},get master(){return master;},get enabled(){return enabled;},get diagnostics(){return {enabled,foley:foley.diagnostics,state:context?.state||'locked',voices:voices.length,played:[...history]};}};
+ return {unlock,play,setEnabled,setFall,setVolume,get context(){return context;},get musicOutput(){return buses.music;},get enabled(){return enabled;},get diagnostics(){return {enabled,foley:foley.diagnostics,state:context?.state||'locked',voices:voices.length,played:[...history]};}};
 }

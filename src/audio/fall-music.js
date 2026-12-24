@@ -84,7 +84,7 @@ export function createFallMusic(audio, request = fetch) {
       source.loop = true;
       gain.gain.value = 0;
       source.connect(gain);
-      gain.connect(audio.master);
+      gain.connect(audio.musicOutput);
       source.onended = () => { source.disconnect(); gain.disconnect(); };
       source.start(now, offset);
       active = {source, gain, started:now};

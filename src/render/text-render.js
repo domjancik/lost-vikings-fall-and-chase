@@ -1,3 +1,4 @@
+import {drawConversation} from './dialogue-panel.js';
 export function labelLayout(label,camera,scale,cameraY=0){return {x:(label.x-camera)*scale,y:(label.y-cameraY)*scale,fontSize:Math.max(11,label.size*scale)};}
 export function speechLabelLayout(label,camera,scale,view,measure,cameraY=0){
  const p=labelLayout(label,camera,scale,cameraY),padding=Math.max(8,Math.round(8*scale));
@@ -25,13 +26,21 @@ export function drawLabels(canvas,labels,camera,scale,dpr=1,cameraY=0,reveal){
  const visible=[];
  for(const label of [...labels].sort((a,b)=>(a.priority||0)-(b.priority||0))){const p=labelLayout(label,camera,scale,cameraY);if(p.x<0||p.x>width||p.y<0||p.y>height)continue;
   if(label.kind==='speech'){
+   const count=reveal?.(label)??label.t.length;
+   if(label.speaker){
+    const bubble=drawConversation(g,label,p,{width:Math.min(width,label.rightLimit??width),height},scale,count,dpr);
+    if(bubble){
+     visible.push({text:label.t,shown:label.t.slice(0,count),speaker:label.speaker,priority:label.priority||0,kind:'speech',...bubble});
+     continue;
+    }
+   }
    g.font=`700 ${p.fontSize}px ui-monospace, monospace`;
    const panel=speechLabelLayout(label,camera,scale,{width:Math.min(width,label.rightLimit??width),height},t=>g.measureText(t).width,cameraY);
    g.save();g.textAlign='left';g.strokeStyle='#b49a73';g.lineWidth=Math.max(1,Math.round(scale));g.beginPath();g.moveTo(panel.tail.x,panel.tail.y);g.lineTo(panel.anchor.x,panel.anchor.y);g.stroke();
    g.fillStyle='#141713ee';g.fillRect(panel.x,panel.y,panel.w,panel.h);g.strokeRect(panel.x,panel.y,panel.w,panel.h);
    g.lineWidth=2;g.strokeStyle='rgba(5,10,16,.95)';g.fillStyle=label.c;
    // Lay out the final text first so a new letter never moves earlier words.
-   const count=reveal?.(label)??label.t.length;
+
    let offset=0;
    for(const line of panel.lines){
     offset=label.t.indexOf(line.text,offset);

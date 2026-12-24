@@ -410,6 +410,10 @@
       "output": "terrain-render.js"
     },
     {
+      "source": "src/render/dialogue-panel.js",
+      "output": "dialogue-panel.js"
+    },
+    {
       "source": "src/render/text-render.js",
       "output": "text-render.js"
     },
@@ -785,6 +789,7 @@
     }
   ],
   "assets": [
+    "assets/dialogue/speakers.png",
     "assets/audio/fall-sfx/foley.wav",
     "assets/audio/fall-music/tumble.mp3",
     "assets/audio/fall-music/ratchet.mp3",

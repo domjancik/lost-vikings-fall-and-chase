@@ -521,7 +521,7 @@ function words(c,s,cam,v,text){
     [25.2,'Now the fire’s too far away.'],
     [27.5,'Let me just…']
    ].find(([until])=>beat<until);
-   if(line)say('“'+line[1]+'”',Math.max(320,h.x+40),1050);
+   if(line)say('“'+line[1]+'”',Math.max(320,h.x+40),1090);
   }
   if(near(h,seat))text('USE · KNOCK',seat,1086,'#ffe6a9',14);
   else if(h.x>980)say('“Wait. The handle’s crooked.”',seat,1086);

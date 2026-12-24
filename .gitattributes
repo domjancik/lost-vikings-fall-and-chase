@@ -13,3 +13,4 @@ assets/concepts/observatory/*.txt text eol=lf
 assets/concepts/suncrane/*.txt text eol=lf
 assets/concepts/nightshift/*.txt text eol=lf
 assets/concepts/chair/*.txt text eol=lf
+assets/concepts/dialogue/*.txt text eol=lf

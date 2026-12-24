@@ -1,0 +1,142 @@
+{
+  "reviewVersion": 3,
+  "kind": "interface",
+  "captureSkin": "imagegen90",
+  "sha256": "6c4335fc2276d78d30cde50347da0fd6b400cf2b78d02843891c0c1013137c30",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/concepts/dialogue/portraits.png",
+    "sha256": "8c55108ce1a24e41b2a39ee512497a80d7cde0f6627fccdbc5a5c19c85160be2"
+  },
+  "prompt": {
+    "path": "assets/concepts/dialogue/portraits.txt",
+    "sha256": "7b19c0a6029b6d179932743b28225463c0394184e6d46403eb3b7721af53aca4"
+  },
+  "comparison": "Gold frame and colored cloth use the dark edges and clear material highlights of the campaign HUD. Check the same scene with and without portraits via node tests/browser/dialogue-roll.mjs --matrix.",
+  "artReviewer": "bubble_review",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Ten distinctive front-facing expressions read in the 40px cells. Native preparation retains the clustered shading and horn silhouettes."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "All ten speakers checked in the gallery. Unfiltered 40x40 draws in the tavern, One More Thing and The Fourth Chair. Fixed wrap during reveal."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Warm lettering, separate name band and gold trim read against timber, snow and the hearth."
+  },
+  "sceneGate": {
+    "verdict": "accepted",
+    "findings": "All nine matched comparisons accepted after moving the opening bubbles clear of the upstairs window and mantel orb. Actors, fire and chair remain readable."
+  },
+  "views": [
+    {
+      "mobile": false,
+      "camera": {
+        "x": 0,
+        "y": 288,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "capture": {
+        "path": "config/art-reviews/assets/dialogue/11.png",
+        "sha256": "968e38396ca0498a26515913746b4ad3413a979df0105e4f6b38e9d5789eaa5e"
+      },
+      "draws": [
+        {
+          "asset": "assets/dialogue/speakers.png",
+          "crop": [
+            160,
+            0,
+            40,
+            40
+          ],
+          "dest": [
+            40,
+            40
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": true,
+      "camera": {
+        "x": 0,
+        "y": 922,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "capture": {
+        "path": "config/art-reviews/assets/dialogue/19.png",
+        "sha256": "1bea8c4c0ce8afd827b519aae41f69c04a7751c51379de60b9bd9f23209888b5"
+      },
+      "draws": [
+        {
+          "asset": "assets/dialogue/speakers.png",
+          "crop": [
+            160,
+            0,
+            40,
+            40
+          ],
+          "dest": [
+            40,
+            40
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/dialogue/speakers.png",
+          "crop": [
+            120,
+            0,
+            40,
+            40
+          ],
+          "dest": [
+            40,
+            40
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": false,
+      "camera": {
+        "x": 0,
+        "y": 1044,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "capture": {
+        "path": "config/art-reviews/assets/dialogue/20.png",
+        "sha256": "51bd92c850b65804ebf887fafe4a6acbb309bb7d5d07a84efd2a98a5ec91f0e0"
+      },
+      "draws": [
+        {
+          "asset": "assets/dialogue/speakers.png",
+          "crop": [
+            120,
+            0,
+            40,
+            40
+          ],
+          "dest": [
+            40,
+            40
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

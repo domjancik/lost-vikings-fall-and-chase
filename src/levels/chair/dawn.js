@@ -33,7 +33,7 @@ function flare(c,x,y,t){
 const tower=[[357,364,479,481],[362,368,474,485],[368,395,474,485],
  [391,395,462,490],[395,400,448,501],[400,405,451,500],[405,410,459,497],
  [410,415,465,492],[415,419,470,490],[419,425,472,481]];
-function citadel(c,sky,x,y,progress=1){
+export function citadel(c,sky,x,y,progress=1){
  for(const [top,end,left,right] of tower){
   const height=Math.min(end-top,Math.round(progress*68)-(425-end));
   if(height<=0)continue;
@@ -71,12 +71,20 @@ function fall(c,x,y,t,height){
  }
  c.restore();
 }
+// A mason cuts back a completed arch to its piers and keys it again.
+// The opposite pier stays up to support the neighbouring span.
+export function revision(t,period,delay=0){
+ if(t<delay)return 0;
+ const phase=wrap(t-delay,period)/period;
+ return ease(phase/.28)-ease((phase-.36)/.42);
+}
 function arch(c,sky,sx,sy,t){
  const y=sy+770,edge=sx+1496;
  // Grow piers from the waterline and lay keyed arches between the columns.
  for(let i=0;i<4;i++){
   const age=t-3.9-i*3.65,right=edge-48*i,left=right-48;
-  const height=q(130*ease(age/1.55)),span=q(24*ease((age-1.35)/1.9));
+  const cut=revision(t,16+i*1.7,18+i*3.6);
+  const height=q(130*ease(age/1.55)),span=q(24*ease((age-1.35)/1.9)*(1-cut));
   if(height){
    for(let v=0;v<height;v+=40){
     const h=Math.min(40,height-v);
@@ -92,6 +100,13 @@ function arch(c,sky,sx,sy,t){
      c.drawImage(sky,748+u/2,385,1,h,left+u,y,2,h*2);
     }
    }
+  }
+  if(t>=18+i*3.6){
+   const phase=wrap(t-18-i*3.6,16+i*1.7)/(16+i*1.7);
+   const arrive=ease(phase/.12)*ease((1-phase)/.22);
+   const u=left+span;
+   maker(c,u+18*(1-arrive),y-24-330*(1-arrive),6,t,true);
+   if(cut>0&&cut<1&&arrive>.95)flare(c,u,y,t+i);
   }
   if(age< -3.7||age>6.4)continue;
   const tipY=y+130-height;
@@ -118,17 +133,19 @@ export function farWorld(c,sky,sx,sy,cam,view,t){
  flotilla(c,cam,view,t,.13,60,3,3,6);
  arch(c,sky,sx,sy,t);
  const x=sx+960,y=sy+794;
+ const renew=revision(t,18,14);
  const rise=ease((t-5)/7),h=q(208*rise);
  if(h){
   // Reveal the distant slope where the tower used to stand.
   c.drawImage(sky,447,356,12,37,x-12,y-82,24,74);
   fall(c,x-6,y-h+40,t,h);
-  citadel(c,sky,x,y-h);
+  citadel(c,sky,x,y-h,1-.56*renew);
  }
  for(const d of [-1,1]){
-  const u=x+44*d,v=y-h-18;
+  const atWork=ease(renew*8);
+  const u=x+(44-34*atWork)*d,v=y-h-18+atWork*(-78+76*renew);
   maker(c,u,v,7,t+d,true);
-  if(t>4&&t<12)flare(c,u,v+24,t);
+  if(t>4&&t<12||renew>0&&renew<1)flare(c,u,v+24,t);
  }
 }
 export function changedWorld(c,sky,cam,view,t){
@@ -137,15 +154,18 @@ export function changedWorld(c,sky,cam,view,t){
  flotilla(c,cam,view,t,.41,16,6,4,16);
  // A second pair prints a suspended island from its lowest stones upwards.
  const x=mx+394+Math.sin(t*.28)*28,y=my-102+12*Math.cos(t*.49);
- const progress=ease((t-3)/8);
+ const renew=revision(t,14,18);
+ const progress=ease((t-3)/8)-.47*renew;
+ const working=progress>0&&progress<1;
  hamlet(c,sky,x,y,progress);
  const tip=y+52-q(Math.min(1,progress*2)*52+Math.max(0,2*progress-1)*76);
  for(const d of [-1,1]){
-  const u=x+d*(22+32*Math.sin(progress*Math.PI)+54*ease((t-11)/3));
-  maker(c,u,tip-30-94*ease((t-11)/4)+6*Math.sin(t+d),10,t+d,true);
-  if(progress>0&&progress<1)flare(c,u,tip,t+d);
+  const away=ease((t-11)/3)*(1-ease(renew*6));
+  const u=x+d*(22+32*Math.sin(progress*Math.PI)+54*away);
+  maker(c,u,tip-30-94*away+6*Math.sin(t+d),10,t+d,working);
+  if(working&&away<.3)flare(c,u,tip,t+d);
  }
- if(progress>.5)fall(c,x-12,y+38,t,100*ease((progress-.5)*2));
+ if(progress>.5)fall(c,x-12,y+38,t,100*ease((t-7)/4));
  flotilla(c,cam,view,t,.78,7,11,6,40);
  // Follow the lifted rock with reflected light on the fjord.
  for(let i=0;i<28;i++){

@@ -3,12 +3,20 @@ import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawAlehallHearth} from '../pub/hearth.js';
 import {maker} from './glass.js';
-import {hamlet} from './dawn.js';
+import {hamlet,revision,citadel} from './dawn.js';
 import {ease,homeOffset,homeAt,serveAt,servedAt,takeAt,toastAt} from './campaign.js';
 
 const hall=n=>'assets/alehall135/'+n+'-native.png';
 const wood=createAtlas(hall('architecture'),4,4),props=createAtlas(hall('props'),4,4);
 const patrons=createAtlas(hall('patrons'),4,4),cup=loadImage(hall('cup'));
+// Extend only the middle plank of the tavern bench. Each leg and
+// end cap keeps its native width.
+export function bench(c,x,y){
+ for(let i=0;i<5;i++){
+  const from=i===0?142:i===4?166:154;
+  c.drawImage(props.image,from,45,12,13,x-60+24*i,y-26,24,26);
+ }
+}
 export const homeReady=()=>[wood.image,props.image,patrons.image,cup].every(imageReady);
 export function homeFocus(m){
  const approach=ease((m.age-18)/7),turn=ease((m.age-29)/6),settle=ease((m.age-35)/5);
@@ -29,7 +37,7 @@ function light(c,x,y,r,color){
  g.addColorStop(0,color);g.addColorStop(1,'#ff901000');
  c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);
 }
-let island;
+
 function valley(c,sky,cam,v,t,y){
  const dx=cam.x+v.width/2-2528,dy=cam.y+v.height/2-y+122;
  const x=q(2510+dx*.88),h=q(y-230+dy*.88);
@@ -38,21 +46,32 @@ function valley(c,sky,cam,v,t,y){
   c.save();c.translate(x-1246+d*1920,0);
   c.drawImage(sky,0,0,960,640,0,h-540,1920,1280);c.restore();
  }
+ // A farther crew keeps revising a spire even after the light
+ // in the nearest house comes on.
+ const distant=1-.54*revision(t,11,26);
+ const tx=q(x-62+9*Math.sin(t*.23)),ty=h+48;
+ citadel(c,sky,tx,ty,distant);
+ const ridge=ty+56-q(136*distant);
+ for(const side of [-1,1]){
+  maker(c,tx+side*14,ridge-18,5,t+side,true);
+  if(distant<1)light(c,tx+side*10,ridge,13,'#f6c463c0');
+ }
  c.fillStyle='#17154591';c.fillRect(cam.x,cam.y,v.width,v.height);
  for(let i=0;i<16;i++){
   maker(c,x-400+i*54+Math.sin(t*.3+i)*34,h+8+Math.sin(i*7.62+t*.27)*52,3+i%3,t+i);
  }
  // The roofline the friends once knew has come adrift.
  const roof=q(2760-(t-homeAt)*3+dx*.5),base=q(y-124+dy*.5+Math.sin(t*.55)*10);
- if(!island){
-  const canvas=document.createElement('canvas');canvas.width=76;canvas.height=66;
-  const g=canvas.getContext('2d');g.imageSmoothingEnabled=false;g.scale(.5,.5);
-  hamlet(g,sky,76,78,1);
-  g.globalCompositeOperation='source-atop';g.fillStyle='#121336c9';g.fillRect(0,0,152,132);
-  island=canvas;
+ // The world keeps changing outside. Finish this particular roof
+ // before the light comes on, so the last beat has somewhere to land.
+ const built=1-.46*revision(t,24,24)*ease((32-t)/3);
+ hamlet(c,sky,roof,base,built);
+ const edge=base-q(76*(2*built-1));
+ for(const side of [-1,1]){
+  const reach=ease((1-built)*8),u=roof+side*(80-50*reach);
+  maker(c,u,edge-26+64*(1-reach)+6*Math.sin(t+side),8,t+side,reach>.4);
+  if(reach>.4)light(c,u,edge,32,'#ffbd36bf');
  }
- c.drawImage(island,roof-76,base-78,152,132);
- for(const side of [-1,1])maker(c,roof+side*80,base-38+6*Math.sin(t+side),8,t+side,true);
  if(t>32.5){
   const f=ease((t-32.5)/.55);
   light(c,roof,base-28,66*f+1,'#ffad38ab');

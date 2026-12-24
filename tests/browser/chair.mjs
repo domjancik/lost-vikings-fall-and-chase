@@ -37,6 +37,11 @@ try{
   }else window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{key:keys[k]||k,code:keys[k]||k}));
  }
  window.finaleAge=()=>s.machine.age;
+ window.inspectWork=t=>{
+  const old=s.time,clock=s.machine.skyTime;
+  if(s.machine.phase==='dawn')s.machine.skyTime=t;else s.time=t;
+  draw();s.time=old;s.machine.skyTime=clock;
+ };
  let frames=0;
  window.playFrames=batch=>{
   for(const {id,...input} of batch){
@@ -115,6 +120,16 @@ try{
    assert.equal(look,0);
    assert.ok(x<2460&&x+width>2870&&y< -770&&y+height> -390,JSON.stringify(camera));
    skyline.push(camera);
+  }
+  if(name==='start'||name==='after'){
+   const stages=new Set();
+   for(const t of name==='start'?[2,5,9,13,19,22,25]:[18,25,31,46]){
+    const data=await p.evaluate(t=>{window.inspectWork(t);return document.querySelector('#game').toDataURL()},t);
+    stages.add(data);
+    fs.writeFileSync(dir+name+'-'+t+'.png',Buffer.from(data.split(',')[1],'base64'));
+   }
+   assert.equal(stages.size,name==='start'?7:4);
+   await p.waitForTimeout(120);
   }
   await p.screenshot({path:dir+name+'.png'});console.log(name);
  }

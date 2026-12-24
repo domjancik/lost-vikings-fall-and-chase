@@ -1,4 +1,4 @@
-import {passage,homeWords,homeReady} from './home.js';
+import {bench,passage,homeWords,homeReady} from './home.js';
 import {glaze,maker} from './glass.js';
 import {horizon,farWorld,changedWorld,passingGlass,lensReady} from './dawn.js';
 import {sentries,forgeTime} from './volley.js';
@@ -74,21 +74,64 @@ function workbench(c,s){
   dot(c,u+(x+20-u)*a,v+30+(y-50+j-v)*a,2,i%2?'#ffc32a':'#fffcc0');
  }
 }
+// All dimensions are native. Cut the long straight courses between
+// the carved crest, armrests and feet to lower the back without scaling it.
+const projects=[
+ [164,232,(c,x,y)=>part(c,4,x,y)],
+ [164,190,(c,x,y)=>{
+  put(c,kit,[23,133,82,28],x,y-134);
+  put(c,kit,[23,182,82,67],x,y);
+ }],
+ [38,56,(c,x,y)=>small(c,4,x,y)],
+ [64,42,(c,x,y)=>small(c,5,x,y)],
+ [248,188,(c,x,y)=>part(c,5,x,y)],
+ [100,56,(c,x,y)=>{for(const d of [-1,1])small(c,4,x+30*d,y)}],
+ [120,26,bench]
+];
+const benches=[
+ [538,1300,5.6,[0,1,2,5,6]],
+ [2298,1300,7.3,[5,4,6,1]],
+ [752,950,4.8,[3,2,5,2]]
+];
 function revisions(c,s){
  const t=s.time;
  if(s.machine.phase==='dawn')return;
- // Different lengths keep these half-finished projects out of step.
- for(const [x,y,period] of [[540,1300,6.3],[2320,1300,8.1],[748,950,5.8]]){
-  const f=(1-Math.cos(t*6.283/period+x))*.5;
-  const h=q(224*f),edge=y-h;
+ for(const [x,y,period,order] of benches){
+  const cycle=t/period,phase=cycle%1;
+  const [width,height,paint]=projects[order[Math.floor(cycle)%order.length]];
+  const f=ease(phase/.32)-ease((phase-.73)/.27);
+  const h=q(height*f),edge=y-h;
   if(h){
-   c.save();c.beginPath();c.rect(x-86,edge,172,h);c.clip();
-   part(c,4,x,y);c.restore();
+   c.save();c.beginPath();c.rect(x-width/2,edge,width,h);c.clip();
+   paint(c,x,y);c.restore();
   }
-  const u=x+54*Math.sin(t*3+x);
-  maker(c,u,edge-34,10,t,true);
+  const working=h>0&&h<height;
+  const u=x+Math.min(54,width*.39)*Math.sin(t*3+x);
+  maker(c,u,edge-34-16*ease((phase-.32)/.14)*ease((.73-phase)/.14),10,t,working);
+  if(!working)continue;
   glow(c,u,edge,35,'#ffd82e88');
-  for(let j=0;j<11;j++)dot(c,x-64+j*12,edge+Math.sin(t*13+j)*4,2,j%2?'#9fefff':'#ffb32b');
+  for(let j=0;j<11;j++)dot(c,x+width*(j-5)/12,edge+Math.sin(t*13+j)*4,2,j%2?'#9fefff':'#ffb32b');
+ }
+}
+function hearth(c,s){
+ const m=s.machine,t=s.time,beat=t%28;
+ const adjust=m.phase==='welcome'?1:m.phase==='rise'?1-ease(m.age):0;
+ const heat=adjust*(ease((beat-3)/2)-ease((beat-6)/2)+.66*ease((beat-23)/2)-.66*ease((beat-26)/2));
+ part(c,9,300,1300);
+ // Keep the original grate and voussoirs still. Only sample inside the
+ // arched opening, mapping each fire row to its native atlas position.
+ const tick=Math.floor(t*14);
+ for(let row=317;row<343;row++){
+  const half=Math.min(21,10+row-317);
+  const draft=(343-row)/26;
+  const shift=Math.round(draft*(Math.sin(row*.39+tick*.65)*1.6+Math.cos(tick*.7)));
+  const lift=Math.round(heat*6*draft+Math.sin(tick+row*.21));
+  c.drawImage(kit,192-half+shift,row+lift,half*2,1,300-half*2,1300+(row-380)*2,half*4,2);
+ }
+ glow(c,300,1220,172+heat*82+9*Math.sin(t*13),heat>.6?'#ffba455e':'#ff6f164a');
+ for(let i=0;i<12;i++){
+  const k=(i/12+t*.62+heat*.15)%1;
+  dot(c,300+22*Math.sin(i*21+k*2),1230-(58+heat*24)*k,2,i%3?'#ffc847':'#fff1a2');
  }
 }
 function room(c,s){
@@ -99,24 +142,12 @@ function room(c,s){
  for(const x of [70,590,738,972])post(c,x,x<650?710:944,1300);
  for(const x of [118,354,590,826,1062,1298,1534,1770,2006])part(c,10,x,310);
  post(c,2090,286,1300);post(c,50,286,928);
- part(c,9,300,1300);
- // Re-colour only the firebox. The stone surround stays fixed.
- const tint=(m.phase==='welcome'?1:m.phase==='rise'?1-ease(m.age):0)*ease(1.5-1.6*Math.cos(t*1.52));
- if(tint){
-  c.save();c.globalAlpha=tint;
-  c.filter='hue-rotate(166deg)';
-  c.drawImage(kit,166,313,52,39,248,1210,104,78);c.restore();
- }
- glow(c,300,1224,214+10*Math.sin(t*13),tint>.55?'#13daff65':'#ff6f1659');
- for(let i=0;i<12;i++){
-  const k=(i/12+t*.62)%1;
-  dot(c,300+30*Math.sin(i*21+k*2),1270-100*k,2,tint>.55?'#92fff9':'#ffc847');
- }
+ hearth(c,s);
  for(const x of [478,1770]){
   rail(c,x,298,738);part(c,11,x,970);glow(c,x,868,160,'#ff94233c');
  }
- for(const x of [500,622,1080])small(c,4,x,1300);
- for(const x of [556,1144])small(c,5,x,1300);
+ small(c,4,1080,1300);
+ small(c,5,1144,1300);
  floor(c,692,950,322);
  revisions(c,s);workbench(c,s);
  for(let y=950;y<1300;y+=26){
@@ -323,11 +354,29 @@ function words(c,s,cam,v,text){
  const m=s.machine,h=s.heroes[s.active],a=m.age;
  const say=(line,x,y)=>text(line,x,Math.max(y,cam.y+108),'#fff1c7',13,0,100,{kind:'speech',maxWidth:248,insetTop:84});
  if(m.phase==='welcome'){
-  if(h.x<650&&s.time<6)say('“There you are. I got the fire right.”',344,1050);
+  if(h.x<940){
+   const beat=s.time%28;
+   const line=[
+    [3,'There you are. I got the fire right.'],
+    [5.9,'Ah, no. A little more draught.'],
+    [8.6,'Too hot. You used to sit closer.'],
+    [11,'Still too high. Who could sit in that?'],
+    [14.2,'There. Try it now.'],
+    [16.7,'Wait. You always sat together.'],
+    [20,'Two chairs. Elbow to elbow.'],
+    [22.6,'A bench! Of course.'],
+    [25.2,'Now the fire’s too far away.'],
+    [27.5,'Let me just…']
+   ].find(([until])=>beat<until);
+   if(line)say('“'+line[1]+'”',Math.max(320,h.x+40),1050);
+  }
   if(near(h,seat))text('USE · KNOCK',seat,1086,'#ffe6a9',14);
   else if(h.x>980)say('“Wait. The handle’s crooked.”',seat,1086);
  }
- if(m.phase==='rise')say('“Just let me finish this one.”',seat+108,1160);
+ if(m.phase==='rise'){
+  if(a<1.15)say('“Knut? It’s us.”',seat-30,1180);
+  else say('“Just let me finish this one.”',seat+108,1160);
+ }
  fuseText(s,text);
  if(m.hits&&m.phase==='hoist'){
   if(s.time-m.breakAt<2.35){
@@ -349,7 +398,7 @@ function words(c,s,cam,v,text){
  }
  if(m.phase==='rest'&&near(h,m.friend))say(s.time-m.greeting>2.35?'USE · OFFER A HAND':'“I never fixed your cup.”',m.friend,1160);
  if(m.phase==='walk'){
-  if(a<4)say('“It fits my hand just fine.”',seat,1140);
+  if(a<4)say('“Knut, it fits my hand just fine.”',seat,1140);
   else if(h.x>2250)say('“We’ll take the lift together.”',2640,1120);
  }
  if(m.phase==='dawn'){
@@ -357,7 +406,7 @@ function words(c,s,cam,v,text){
   if(choice)text((v.mobile?'TAP':'E')+' · '+choice,cam.x+v.width/2,m.deck-134,'#ffefa8',14,0,100,{kind:'speech',maxWidth:260});
   homeWords(s,say);
   if(a>6.7&&a<9.4)say('“That arch… I can still fix it.”',m.friend,m.deck-146);
-  if(a>=9.4&&a<12.5)say('“I’ve got this watch. Sleep.”',s.heroes[2].x,m.deck-148);
+  if(a>=9.4&&a<12.5)say('“Sleep, Knut. I’ve got this watch.”',s.heroes[2].x,m.deck-148);
  }
 }
 export function drawChair(c,s,cam,v,text=()=>{}){

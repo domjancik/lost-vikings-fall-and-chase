@@ -18,3 +18,11 @@ Baseline 51a58af. The three shared owners are sparkInput and flyArc in nightshif
 - Whole scenes accepted by separate reviewers against Clockwork and Freight. Reviewed entry, movement and joint samples in 12–16 and 19, missed and successful catch in 18, the two circuit crossings, and the final approach, lift, doorway and homecoming. The reviewers evaluated stills. Browser replays cover progression and the tap path. These checks do not measure physical phone frame pacing.
 
 Build before capture. Run tests/browser/geometry-views.mjs fields Z 12 13 14 15 16 19, tests/browser/suncrane.mjs Z, tests/browser/spark.mjs Z and tests/browser/chair.mjs Z with Node. Substitute 1, 1.5 or 2 for Z. Evidence directories under output are geometry/fields, suncrane, spark/final and chair.
+
+## Knut's workshop
+
+- Source and native placement accepted. The throne retains its carved ends and loses 21 native rows from the back. The small chair, two chairs and drinking table come from the existing crew and machine sheets. The bench uses the alehall end caps and repeats the center plank. The hearth samples its own flame rows and leaves the grate still.
+- Runtime check uses the shared route plus seven opening samples and four extended sky samples in tests/browser/chair.mjs. Inspect the workshop at 1×, 2× and phone. The lift deliberately locks its cinematic scale across desktop zoom settings.
+- The first review identified mugs on what the dialogue called a bench. Replacing it with a bare tavern bench resolved that mismatch. The furniture is scenery throughout. No new verbs, collision or puzzle shortcuts.
+- The light in the nearest house should remain on a finished wall. Its roof is restored before dusk settles. A more distant spire continues to change. The skyline clock runs while the return choice waits.
+- Independent runtime and scene verdicts accepted for the revised hearth, armrests, bench, illuminated house and distant spire. All three browser routes reached the ending and restarted.

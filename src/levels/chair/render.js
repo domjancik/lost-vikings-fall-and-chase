@@ -357,7 +357,7 @@ function apparatus(c,s){
  drawConnection(c,[[brake,294],[brake,188],[seat,188],[seat,300]],'cable');
  drawConnection(c,[[brake+54,884],[brake+54,590],[seat,590],[seat,400]],'cable');
  for(const x of [brake-54,brake+54])rail(c,x,270,888);
- if(m.tension>0)for(let j=0;j<14;j++)dot(c,1234+q((t*220+j*24)%266),590,3,'#ffd654');
+ if(!free&&m.tension>0)for(let j=0;j<14;j++)dot(c,1234+q((t*220+j*24)%266),590,3,'#ffd654');
  part(c,1,brake,458);
  for(const x of [brake-40,brake+40])fitting(c,4,x,tread+10);
  c.drawImage(kit,385,198,96,6,brake-96,882,192,12);
@@ -365,7 +365,7 @@ function apparatus(c,s){
   const h=(882-tread-16)/2;
   c.drawImage(fittings,60,88-h,25,h,x-24,tread+16,50,h*2);
  }
- if(m.tension===1)glow(c,brake,tread+24,90,'#ffbc36');
+ if(!free&&m.tension===1)glow(c,brake,tread+24,90,'#ffbc36');
  const hub=q(glass-314);
  rail(c,seat,260,hub);rail(c,seat,hub,glass-208);
  part(c,1,seat,420);
@@ -459,9 +459,10 @@ function patrol(c,s){
  for(const g of sentries(m,(released?dockY:m.bottom)-314)){
   const [u,v]=job(g.i,m.phase==='welcome'?s.time:s.time-m.age);
   const age=s.time-clock;
-  const slide=ease(age/.86),land=ease((age-.16)/.94);
-  const x=q(g.x+(u-g.x)*away+(1156+g.i*174-g.x)*slide);
-  const y=q(g.y+(v-g.y)*away-130*Math.sin(away*Math.PI)+(1172-g.y)*land);
+  // Catch the brake cable by the top fittings, leaving the cup alone.
+  const slide=ease(age/.54),land=ease((age-.12)/.94);
+  const x=q(g.x+(u-g.x)*away+(1290+g.i*98-g.x)*slide);
+  const y=q(g.y+(v-g.y)*away-130*Math.sin(away*Math.PI)+(620-g.y)*land);
   const charge=Math.min(1,g.age/forgeTime);
   if(released){
    // A half-printed sentry cannot finish itself after power is cut.

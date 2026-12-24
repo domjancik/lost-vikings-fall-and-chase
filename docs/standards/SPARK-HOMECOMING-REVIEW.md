@@ -49,6 +49,6 @@ Runtime and independent whole-scene review accepted at 1×, 1.5× touch and 2×.
 
 ## Knut's release
 
-Native art accepted unchanged. Workshop makers fold their arms and settle, guards land beside the crooked cup and tethered repair tools retract. Printing stops at the release timestamp, including partial work. The far skyline and homecoming retain independent animation.
+Native art accepted unchanged. Workshop makers fold their arms and settle, guards hook onto the unpowered brake cable and tethered repair tools retract. Printing stops at the release timestamp, including partial work. The far skyline and homecoming retain independent animation.
 
-Runtime and independent scene accepted at 1×, touch 1.5× and 2× against earlier release, reunion and walk captures. At 2× the raised chamber overlaps the cup rims but all four remain distinct. The browser stand-down route compares all seven lens positions and animation times across a 17-second wait. Full routes passed through the return home at each zoom, along with 27 chapter tests.
+Runtime and independent scene accepted at 1×, touch 1.5× and 2× against earlier release, reunion and walk captures. At 2× the raised chamber overlaps the cup rims but all four remain distinct. A second reviewer flagged the first tabletop landing as a possible puzzle cue. The revised overhead placement passed independent review and leaves the lone cup visible. The browser stand-down route compares all seven lens positions and animation times across a 17-second wait. Full routes passed through the return home at each zoom, along with 27 chapter tests.

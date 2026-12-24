@@ -44,6 +44,14 @@ try{
  }
  window.finaleAge=()=>s.machine.age;
  window.workTime=()=>s.time;
+ window.parkedView=async()=>{
+  const {drawChair}=await import('/chair-render.js');
+  const view=document.createElement('canvas');view.width=370;view.height=260;
+  const ctx=view.getContext('2d');ctx.imageSmoothingEnabled=false;
+  ctx.scale(.5,.5);ctx.translate(-1040,-220);
+  drawChair(ctx,s,{x:1040,y:220},{width:740,height:520});
+  return view.toDataURL();
+ };
  window.inspectWork=t=>{
   const old=s.time,clock=s.machine.skyTime;
   if(s.machine.phase==='dawn')s.machine.skyTime=t;else s.time=t;
@@ -202,7 +210,10 @@ try{
     const calls=window.orbProbe;delete window.orbProbe;
     return calls;
    }));
+   const parked=await p.evaluate(()=>window.parkedView());
+   fs.writeFileSync(dir+'parked.png',Buffer.from(parked.split(',')[1],'base64'));
    assert.equal(now.length,7);
+   assert.deepEqual(now.filter(o=>o[2]===11).map(o=>o[1]),[620,620]);
    assert.deepEqual(later,now,'All workshop orbs stay parked with their animation clocks stopped');
   }
   if(name==='start'||name==='after'){

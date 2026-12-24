@@ -1,0 +1,329 @@
+{
+  "crew": {
+    "file": "music-24s-99bf603ef810.wav",
+    "request": {
+      "seconds": 24,
+      "caption": {
+        "description": "Professional game sound effects library demo, a sequence of isolated one-shot fantasy adventure Foley effects. Close microphone, dry studio silence between each effect, punchy and detailed, concise fast attacks, short tails. No music, no speech or ambience."
+      },
+      "sections": [
+        {
+          "start": 0,
+          "end": 1.5,
+          "description": "Two spaced leather boot steps on hard stone. Then silence."
+        },
+        {
+          "start": 1.5,
+          "end": 3,
+          "description": "Two spaced boots on hollow wooden boards. Then silence."
+        },
+        {
+          "start": 3,
+          "end": 4.5,
+          "description": "Ladder rung wooden creak and knock. Then silence."
+        },
+        {
+          "start": 4.5,
+          "end": 6,
+          "description": "Quick upwards jump air swoosh. Then silence."
+        },
+        {
+          "start": 6,
+          "end": 7.5,
+          "description": "Heavy boots landing with a thump and gear rattle. Then silence."
+        },
+        {
+          "start": 7.5,
+          "end": 9,
+          "description": "Sword swings through air with a fast swish. Then silence."
+        },
+        {
+          "start": 9,
+          "end": 10.5,
+          "description": "Wooden bowstring release twang and arrow whistle. Then silence."
+        },
+        {
+          "start": 10.5,
+          "end": 12,
+          "description": "Body rush whoosh with a cloth flap. Then silence."
+        },
+        {
+          "start": 12,
+          "end": 13.5,
+          "description": "Heavy blunt hit crunch against wood. Then silence."
+        },
+        {
+          "start": 13.5,
+          "end": 15,
+          "description": "Sword hits a metal shield with a bright ringing clang. Then silence."
+        },
+        {
+          "start": 15,
+          "end": 16.5,
+          "description": "Shield raised with leather straps rustling and metal jingle. Then silence."
+        },
+        {
+          "start": 16.5,
+          "end": 18,
+          "description": "Shield lowered onto wood with a dull clunk. Then silence."
+        },
+        {
+          "start": 18,
+          "end": 19.5,
+          "description": "Painful body blow, meaty slap with a deep thud. Then silence."
+        },
+        {
+          "start": 19.5,
+          "end": 21,
+          "description": "Heavy armor falling to the ground, metallic clatter. Then silence."
+        },
+        {
+          "start": 21,
+          "end": 22.5,
+          "description": "High bright deflected projectile ricochet zing. Then silence."
+        },
+        {
+          "start": 22.5,
+          "end": 24,
+          "description": "Precise tiny brass click snap. Then silence."
+        }
+      ]
+    }
+  },
+  "works": {
+    "file": "music-32s-0f95ac6c53e2.wav",
+    "request": {
+      "seconds": 32,
+      "caption": {
+        "description": "Professional game sound effects library demo, a sequence of isolated one-shot fantasy adventure Foley effects. Close microphone, dry studio silence between each effect, punchy and detailed, concise fast attacks, short tails. No music, no speech or ambience."
+      },
+      "sections": [
+        {
+          "start": 0,
+          "end": 2,
+          "description": "Heavy iron lever thrown, chunk-click. Then silence."
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "description": "Brief chain links rattling. Then silence."
+        },
+        {
+          "start": 4,
+          "end": 6,
+          "description": "Clockwork gears turning and grinding. Then silence."
+        },
+        {
+          "start": 6,
+          "end": 8,
+          "description": "Small rail cart rolling and rattling on rails. Then silence."
+        },
+        {
+          "start": 8,
+          "end": 10,
+          "description": "Large padlock unlocking with a satisfying ka-chink. Then silence."
+        },
+        {
+          "start": 10,
+          "end": 12,
+          "description": "Small gold coins clinking. Then silence."
+        },
+        {
+          "start": 12,
+          "end": 14,
+          "description": "Bright single bronze handbell ding. Then silence."
+        },
+        {
+          "start": 14,
+          "end": 16,
+          "description": "Steam valve short pressure hiss. Then silence."
+        },
+        {
+          "start": 16,
+          "end": 18,
+          "description": "Air piston releases with a heavy pop and hiss. Then silence."
+        },
+        {
+          "start": 18,
+          "end": 20,
+          "description": "Flame ignites with a fiery whoosh. Then silence."
+        },
+        {
+          "start": 20,
+          "end": 22,
+          "description": "Powerful explosive blast and debris. Then silence."
+        },
+        {
+          "start": 22,
+          "end": 24,
+          "description": "Magical transformation shimmer poof. Then silence."
+        },
+        {
+          "start": 24,
+          "end": 26,
+          "description": "Space portal rushing ascending swirl. Then silence."
+        },
+        {
+          "start": 26,
+          "end": 28,
+          "description": "Electric charge buzz slowly rising in pitch. Then silence."
+        },
+        {
+          "start": 28,
+          "end": 30,
+          "description": "Sci-fi sharp laser zap. Then silence."
+        },
+        {
+          "start": 30,
+          "end": 32,
+          "description": "Giant mechanical foot stamping with bass and metal rattle. Then silence."
+        }
+      ]
+    }
+  },
+  "hall": {
+    "file": "music-32s-f1d72b8e0c37.wav",
+    "request": {
+      "seconds": 32,
+      "caption": {
+        "description": "Professional game sound effects library demo, a sequence of isolated one-shot fantasy adventure Foley effects. Close microphone, dry studio silence between each effect, punchy and detailed, concise fast attacks, short tails. No music, no speech or ambience."
+      },
+      "sections": [
+        {
+          "start": 0,
+          "end": 2,
+          "description": "Tavern wooden door hinge creaking and latch closing. Then silence."
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "description": "Pewter tankards clinking together. Then silence."
+        },
+        {
+          "start": 4,
+          "end": 6,
+          "description": "Beer pouring glugging into mug. Then silence."
+        },
+        {
+          "start": 6,
+          "end": 8,
+          "description": "Tight rope snapping. Then silence."
+        },
+        {
+          "start": 8,
+          "end": 10,
+          "description": "Wooden beam groaning straining. Then silence."
+        },
+        {
+          "start": 10,
+          "end": 12,
+          "description": "Massive wooden floor breaking and collapsing into fragments. Then silence."
+        },
+        {
+          "start": 12,
+          "end": 14,
+          "description": "Large body splashing into water. Then silence."
+        },
+        {
+          "start": 14,
+          "end": 16,
+          "description": "Single echoey water droplet plop. Then silence."
+        },
+        {
+          "start": 16,
+          "end": 18,
+          "description": "Rushing water through pipes. Then silence."
+        },
+        {
+          "start": 18,
+          "end": 20,
+          "description": "Animal claws scraping stone. Then silence."
+        },
+        {
+          "start": 20,
+          "end": 22,
+          "description": "Scuttling crab legs clicking. Then silence."
+        },
+        {
+          "start": 22,
+          "end": 24,
+          "description": "Crackling wood fireplace. Then silence."
+        },
+        {
+          "start": 24,
+          "end": 26,
+          "description": "Broken glass shattering. Then silence."
+        },
+        {
+          "start": 26,
+          "end": 28,
+          "description": "Spring rebounding boing. Then silence."
+        },
+        {
+          "start": 28,
+          "end": 30,
+          "description": "Electric magnet powering up with a hum and clack. Then silence."
+        },
+        {
+          "start": 30,
+          "end": 32,
+          "description": "Large stone door sliding with a grinding rumble and thump. Then silence."
+        }
+      ]
+    }
+  },
+  "water": {
+    "file": "music-4s-0f53361940d0.wav",
+    "request": {
+      "caption": {
+        "description": "Isolated game sound effect. A large splash as a heavy object falls into a pool, followed by bubbles and water sloshing and draining away. No voices or music."
+      },
+      "seconds": 4
+    }
+  },
+  "blade": {
+    "file": "music-3s-773e1c858634.wav",
+    "request": {
+      "caption": {
+        "description": "Isolated game sound effect. Three separated swooshes of a sharp sword slicing through the air in quick isolated swings. Very dry crisp transient close up, no impacts. No voices or music."
+      },
+      "seconds": 3
+    }
+  },
+  "arrow": {
+    "file": "music-3s-6fc068202e3a.wav",
+    "request": {
+      "caption": {
+        "description": "Isolated game sound effect. Wooden archery bow being drawn, then released with a fast bowstring twang and a sharply whistling arrow flying away and hitting a wooden target with a thock. No voices or music."
+      },
+      "seconds": 3
+    }
+  },
+  "charge": {
+    "file": "music-3s-512dbd50a254.wav",
+    "request": {
+      "caption": {
+        "description": "Isolated game sound effect. Sci-fi laser cannon charging with continuous rising electrical buzz over 1.5 seconds, firing a zap, then fading. No voices or music."
+      },
+      "seconds": 3
+    }
+  },
+  "fire": {
+    "file": "music-5s-1835e1707842.wav",
+    "request": {
+      "caption": {
+        "description": "Isolated game sound effect. Flame burst whoosh followed by sustained crackling fireplace embers, dry close microphone. No voices or music."
+      },
+      "seconds": 5
+    }
+  },
+  "feet": {
+    "file": "music-3s-114acc1c1b77.wav",
+    "request": {
+      "caption": {
+        "description": "Isolated game sound effect. Four clear evenly spaced heavy boot footsteps on gritty ground with a little crunch. Very close dry microphone. No voices or music."
+      },
+      "seconds": 3
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import {createFallFoley} from './fall-sfx.js';
 // Layered synthesized arcade Foley: noise transients, pitched bodies, and resonant tails.
 const tone=(frequency,end,duration,volume=.14,type='triangle',delay=0)=>({frequency,end,duration,volume,type,delay});
 const noise=(frequency,end,duration,volume=.16,delay=0)=>tone(frequency,end,duration,volume,'noise',delay);
@@ -57,9 +58,42 @@ export function renderEffect(ctx,destination,name,{pan=0,volume=1,pitch=1}={}){c
  else{source=ctx.createOscillator();source.type=v.type;source.frequency.setValueAtTime(v.frequency*pitch,start);source.frequency.exponentialRampToValueAtTime(Math.max(20,v.end*pitch),finish);source.connect(gain);}
  source.start(start);source.stop(finish);nodes.push(source,gain);source.onended=()=>{source.disconnect();gain.disconnect();};}
  nodes.push(spatial);return {nodes,end};}
+const legacyCue={
+ arrow:'bow',shoot:'bow',form:'portal',ladder:'step',handoff:'pickup',useItem:'lever',gateStop:'impact',
+ airPocket:'sewerWater',lowAir:'sewerDrip',steamCharge:'pump',steamJet:'sewerHiss',laserCharge:'magnetOn',
+ inspectorAim:'pump',debrisWarning:'magnetOn',shutterOpen:'lift',hookRelease:'chain',hookMiss:'lever',
+ cupThrow:'sword',cupLand:'hallCups'
+};
 export function createSoundLayer(){let context,master,compressor,enabled=true,history=[],voices=[];const rate=new Map();
- async function unlock(){try{if(!context){context=new AudioContext();master=context.createGain();master.gain.value=enabled?.65:0;compressor=context.createDynamicsCompressor();compressor.threshold.value=-20;compressor.ratio.value=5;compressor.attack.value=.003;master.connect(compressor);compressor.connect(context.destination);}if(context.state==='suspended')await context.resume();}catch{} }
- function play(name,options={}){if(!enabled||!context||context.state!=='running')return false;const now=context.currentTime,key=name+':'+(options.id??'');if(now-(rate.get(key)??-10)<(name==='ambient'?1.5:.035))return false;rate.set(key,now);voices=voices.filter(v=>{if(v.end<now){v.nodes.forEach(n=>n.disconnect());return false;}return true;});if(voices.length>=24)return false;voices.push(renderEffect(context,master,name,options));history.push(name);history=history.slice(-64);return true;}
+ const foley=createFallFoley();
+ let fall=false;
+ function setFall(value){fall=value;if(fall&&enabled)foley.prepare(context);}
+
+ async function unlock(){try{if(!context){context=new AudioContext();master=context.createGain();master.gain.value=enabled?.65:0;compressor=context.createDynamicsCompressor();compressor.threshold.value=-20;compressor.ratio.value=5;compressor.attack.value=.003;master.connect(compressor);compressor.connect(context.destination);}if(fall&&enabled)foley.prepare(context);if(context.state==='suspended')await context.resume();}catch{} }
+ function play(name,options={}){
+  if(!enabled||!context||context.state!=='running')return false;
+  const now=context.currentTime,key=name+':'+(options.id??'');
+  if(name==='wardenCancel'){
+   voices=voices.filter(voice=>{
+    if(voice.name!=='wardenCharge')return true;
+    voice.nodes.forEach(node=>node.disconnect());
+    return false;
+   });
+   return true;
+  }
+  const interval=name==='ambient'?1.5:fall&&name==='cart'?.78:.035;
+  if(now-(rate.get(key)??-10)<interval)return false;
+  rate.set(key,now);
+  voices=voices.filter(v=>{if(v.end<now){v.nodes.forEach(n=>n.disconnect());return false;}return true;});
+  if(voices.length>=24)return false;
+  const sample=fall&&foley.play(context,master,name,options);
+  // Preserve the original sound set on other campaigns and when the bank cannot load.
+  const voice=sample||renderEffect(context,master,legacyCue[name]||name,options);
+  voice.name=name;
+  voices.push(voice);
+  history.push(name);history=history.slice(-64);
+  return true;
+ }
  function setEnabled(value){enabled=value;if(master){master.gain.cancelScheduledValues(context.currentTime);master.gain.setTargetAtTime(value?.65:0,context.currentTime,.015);}if(!value){voices.forEach(v=>v.nodes.forEach(n=>n.disconnect()));voices=[];}}
- return {unlock,play,setEnabled,get enabled(){return enabled;},get diagnostics(){return {enabled,state:context?.state||'locked',voices:voices.length,played:[...history]};}};
+ return {unlock,play,setEnabled,setFall,get context(){return context;},get master(){return master;},get enabled(){return enabled;},get diagnostics(){return {enabled,foley:foley.diagnostics,state:context?.state||'locked',voices:voices.length,played:[...history]};}};
 }

@@ -4,6 +4,8 @@
     "index.html"
   ],
   "modules": [
+    { "source": "src/audio/fall-sfx.js", "output": "fall-sfx.js" },
+    { "source": "src/audio/fall-music.js", "output": "fall-music.js" },
     { "source": "src/render/spark-optics.js", "output": "spark-optics.js" },
     { "source": "src/levels/chair/home.js", "output": "chair-home.js" },
     { "source": "src/levels/chair/glass.js", "output": "chair-glass.js" },
@@ -782,6 +784,10 @@
     }
   ],
   "assets": [
+    "assets/audio/fall-sfx/foley.wav",
+    "assets/audio/fall-music/tumble.mp3",
+    "assets/audio/fall-music/ratchet.mp3",
+    "assets/audio/fall-music/pursuit.mp3",
     "assets/echo/distance.png",
     "assets/echo/arcades.png",
     "assets/suncrane/stone.png",

@@ -1,56 +1,126 @@
+import {steamPhase} from '../levels/clockwork/campaign.js';
+import {laserPhase} from '../levels/momentum/campaign.js';
+import {WATER_AIR} from '../core/water.js';
+
+// Snapshot the moving parts whose parents are modified in place by the simulation.
+function hazardPhase(s){
+ const g=s.machine;
+ if(s.level.mechanic==='momentum'&&g.highReached&&!g.safety)return laserPhase(g.clock);
+ if(s.level.mechanic==='clockwork'&&g.wheel.mode==='docked'&&!g.exitLatched)return steamPhase(g.steamClock);
+ return 'off';
+}
+function machineEdges(s,g,old,add){
+ const room=s.level.mechanic;
+ if(g.hazard!==old.hazard&&g.hazard!=='off'){
+  if(room==='momentum')add(g.hazard==='charge'?'laserCharge':'wardenLaser',2160);
+  if(room==='clockwork')add(g.hazard==='charge'?'steamCharge':'steamJet',2140);
+ }
+ if(g.carrierV===0&&old.carrierV>0)add('gateStop',g.carrier.x);
+ if(room==='cycle'){
+  if(g.brakePose===1&&g.damper===1&&(old.brakePose<1||old.damper<1))add('steamJet',1360);
+  if(g.route!==old.route)add('lever',g.carrier.x);
+ }
+ if(room==='clockwork'){
+  if(g.winding&&!old.winding)add('chain',450);
+  if(g.catchWound&&!old.catchWound)add('orbitLatch',450);
+  if(g.wheelMode==='opening'&&old.wheelMode!=='opening')add('lever',g.wheel.x);
+ }
+ if(room==='water'&&g.valvePose===1&&old.valvePose<1)add('gateStop',752);
+ if(room==='lode'){
+  if(!g.liftSpeed&&old.liftSpeed)add('gateStop',2760);
+  if(!g.bridgeSpeed&&old.bridgeSpeed)add('gateStop',2100);
+ }
+ // A moving gate has a continuous pose. Only its arrival hits a stop.
+ if(typeof g.gate==='number'&&g.gate!==old.gate&&(g.gate===1||g.gate===0)){
+  const x={orchard:1550,nightshift:1100,observatory:2470,echo:s.level.echo===0?2070:1450};
+  if(x[room])add('gateStop',x[room]);
+ }
+ if(['suncrane','nightshift','chair'].includes(room)){
+  if(g.sound&&g.sound!==old.sound){
+   const {name,x}=g.sound;
+   const volley=room==='chair'&&name==='reflect'&&g.parry===old.parry;
+   const changed=name==='portal'&&s.heroes.some(h=>h.changed===s.time);
+   if(!volley&&!changed)add(({clang:'shieldHit',cut:'hallRope',gate:'gateStop',power:'portal',bash:'impact'})[name]||name,x);
+  }
+  if(Number.isFinite(g.x)&&Math.floor(g.x/116)!==Math.floor(old.x/116))add('chain',g.x);
+  if(room==='nightshift'&&g.fuse>0&&!(old.fuse>0))add('sewerIgnite');
+  if(room==='chair'&&g.greeting&&!old.greeting)add('hallGlobe',g.friend);
+ }
+ if(room==='observatory'){
+  if(g.sound&&g.sound!==old.sound)add(g.sound.name==='break'?'impact':g.sound.name==='join'?'reflect':'arrow',g.sound.x);
+  if(g.seat&&!old.seat||g.released&&!old.released)add('chain');
+  if(g.struck&&!old.struck)add('plunger');
+ }
+ if(room==='echo'){
+  if(g.hook&&!old.hook||g.latch&&!old.latch)add('chain');
+  if(!!g.engaged!==!!old.engaged)add(g.engaged?'cart':'lever',g.ferry);
+  if(g.bashing&&!old.bashing)add('bash');
+  if(g.draining&&!old.draining)add('pump');
+  if(g.drain===1&&old.drain<1||g.cut===1&&old.cut<1)add('impact');
+  if(g.basket&&!old.basket||g.stroke<old.stroke&&old.stroke===1)add('lift');
+  if(g.stroke!==(old.stroke??0)&&(g.stroke===0||g.stroke===1))add('gateStop');
+  if(g.charged&&!old.charged||g.flower&&!old.flower)add('pickup');
+  if(g.shot&&!old.shot)add(g.strong?'arrow':'shoot',g.shot);
+  if(g.severed&&!old.severed)add('hallRope',904);
+  if(g.lower===1&&old.lower<1)add('gateStop',904);
+  if(g.heat&&!old.heat)add('forge',1180);
+ }
+ if(room==='orchard'){
+  if(g.dig!==old.dig)add(g.dig===3?'pump':'impact',350);
+  if(g.bell==='held'&&old.bell!=='held')add('pickup',896);
+  if(g.bell==='shrine'&&old.bell!=='shrine')add('chain',1062);
+  if(g.water&&!old.water)add('sewerSplash',410);
+  if(g.wind>old.wind)add('bell',1062);
+  if(!g.wind&&old.wind)add('lever',1062);
+  if(g.cut&&!old.cut)add('hallRope',1400);
+ }
+ if(room==='nursery'){
+  if(g.steps>old.steps)add('hallWood',360+32*g.steps);
+  if(g.press!==old.press&&(g.press===1||g.press===0))add('gateStop',494);
+  if(g.loaded&&!old.loaded)add('pickup',1100);
+  if(g.cut&&!old.cut)add('hallRope',1540);
+  if(g.open&&!old.open)add('impact',1540);
+  if(g.haul!==null&&old.haul===null)add('chain',1740);
+  if(g.drop&&!old.drop)add('lift',1250);
+  if(g.cartY===1080&&old.cartY<1080)add('gateStop',1250);
+ }
+}
 import {departureMethod} from '../render/level-transition.js?v=alehall135';
 import {mechanismSnapshot,mechanismSounds} from '../campaigns/story/story-audio.js?v=arc46';
 // Observe simulation changes, not held inputs: effects occur once at their real trigger.
 export function createSoundEvents(){let previous=null,state=null,lastStep=[0,0,0],lastFuse=0,lastMachine=0,lastAmbient=0;return s=>{
- const heroes=s.heroes.map(h=>({...h,inventory:[...h.inventory]})),g={...s.machine,floatX:s.machine.float?.x,transferMask:s.machine.transferred?.reduce((n,on,i)=>n+(on?1<<i:0),0),draftMask:s.machine.drafts?.reduce((n,on,i)=>n+(on?1<<i:0),0),ingredients:[...(s.machine.ingredients||[])]};
- const current={mechanisms:mechanismSnapshot(s),time:s.time,heroes,g,shots:s.shots.map(p=>({ref:p,kind:p.kind})),bombs:s.bombs.length,blast:s.blast?.time,impact:s.impact?.time,fuse:s.fuse,power:s.power,turret:s.turret,crate:s.crate,failed:s.failed,won:s.won,feedback:s.feedback?.sequence};
+ const heroes=s.heroes.map(h=>({...h,inventory:[...h.inventory]})),g={...s.machine,hazard:hazardPhase(s),carrierV:s.machine.carrier?.v,route:s.machine.carrier?.high,wheelMode:s.machine.wheel?.mode,floatX:s.machine.float?.x,transferMask:s.machine.transferred?.reduce((n,on,i)=>n+(on?1<<i:0),0),draftMask:s.machine.drafts?.reduce((n,on,i)=>n+(on?1<<i:0),0),ingredients:[...(s.machine.ingredients||[])]};
+ const current={mechanisms:mechanismSnapshot(s),time:s.time,heroes,g,shots:s.shots.filter(p=>p.kind!=='hall-cup').map(p=>({ref:p,kind:p.kind})),bombs:s.bombs.length,blast:s.blast?.time,impact:s.impact?.time,fuse:s.fuse,power:s.power,turret:s.turret,crate:s.crate,failed:s.failed,won:s.won,feedback:s.feedback?.sequence};
  if(state!==s){state=s;previous=current;lastStep=[s.time,s.time,s.time];lastFuse=lastMachine=lastAmbient=s.time;return [];}
  const events=[],add=(name,x=s.heroes[s.active].x,id=s.active)=>events.push({name,x,id}),p=previous;
- if(['suncrane','nightshift','chair'].includes(s.level.mechanic)){
-  if(g.sound&&g.sound!==p.g.sound)add(({lever:'lift',clang:'bash',cut:'chain',gate:'chain',power:'portal'})[g.sound.name]||g.sound.name,g.sound.x);
-  if(Number.isFinite(g.x)&&Math.floor(g.x/116)!==Math.floor(p.g.x/116))add('chain',g.x);
-  for(const h of heroes)if(h.form!==p.heroes[h.id].form)add('reflect',h.x,h.id);
- }
- if(s.level.mechanic==='observatory'){
-  if(g.sound&&g.sound!==p.g.sound)add(g.sound.name==='break'?'bash':g.sound.name==='join'?'reflect':'arrow',g.sound.x);
-  if(g.seat&&!p.g.seat||g.released&&!p.g.released)add('chain');
-  if(g.struck&&!p.g.struck)add('portal');
-  for(const h of heroes)if(h.form!==p.heroes[h.id].form)add('reflect',h.x,h.id);
- }
- if(s.level.mechanic==='echo'){
-  if(g.hook&&!p.g.hook||g.coupled&&!p.g.coupled||g.latch&&!p.g.latch)add('chain');
-  if(Math.floor(g.stairs)!==Math.floor(p.g.stairs)||g.bashing&&!p.g.bashing)add('bash');
-  if(g.draining&&!p.g.draining)add('pump');
-  if(g.wound&&!p.g.wound||g.basket&&!p.g.basket)add('lift');
-  if(g.charged&&!p.g.charged||g.flower&&!p.g.flower)add('pickup');
-  if(g.shot&&!p.g.shot||g.reflected&&!p.g.reflected)add('arrow');
-  if(g.heat&&!p.g.heat||s.power&&!p.power)add('portal');
- }
- if(s.level.mechanic==='orchard'){
-  if(g.dig!==p.g.dig)add(g.dig===3?'pump':'bash',350);
-  if(g.bell==='held'&&p.g.bell!=='held')add('pickup',896);
-  if(g.wind>p.g.wind)add('portal',1062);
-  if(g.cut&&!p.g.cut)add('chain',1400);
-  if(s.power&&!p.power)add('lift',1550);
- }
- if(s.level.mechanic==='nursery'){
-  if(g.steps>p.g.steps)add('land',360+32*g.steps);
-  if(g.loaded&&!p.g.loaded)add('pickup',1100);
-  if(g.cut&&!p.g.cut)add('sword',1540);
-  if(g.open&&!p.g.open)add('bash',1540);
-  if(g.haul!==null&&p.g.haul===null)add('chain',1740);
- }
+ if(s.campaign==='cycle')machineEdges(s,g,p.g,add);
  for(const h of heroes){const old=p.heroes[h.id];
-  if(h.form!==old.form||h.hook&&!old.hook)add(h.hook?'chain':'portal',h.x,h.id);if(h.hp<old.hp)add(h.hp<=0?'death':'hurt',h.x,h.id);if(h.hp>old.hp)add('heal',h.x,h.id);
+  if(h.form!==old.form)add('form',h.x,h.id);
+  else if(h.hook&&!old.hook||h.hanging&&!old.hanging)add('chain',h.x,h.id);
+  if(h.thrust&&!old.thrust)add('pump',h.x,h.id);
+  if(h.float&&!old.float||h.roll&&!old.roll)add('bash',h.x,h.id);
+  if(h.support==='current'&&old.support!=='current'||h.underwater&&!old.underwater)add('sewerSplash',h.x,h.id);
+  if(old.underwater&&!h.underwater)add('airPocket',h.x,h.id);
+  if(h.underwater&&old.air>WATER_AIR/4&&h.air<=WATER_AIR/4)add('lowAir',h.x,h.id);
+  if(h.climbing&&h.climbMoving&&Math.abs(h.y-old.y)>.01&&s.time-lastStep[h.id]>.2){
+   add('ladder',h.x,h.id);lastStep[h.id]=s.time;
+  }
+  if(h.hp<old.hp)add(h.hp<=0?'death':'hurt',h.x,h.id);if(h.hp>old.hp)add('heal',h.x,h.id);
   if(old.ground&&!h.ground&&h.vy<-100)add('jump',h.x,h.id);if(!old.ground&&h.ground&&old.vy>130)add('land',h.x,h.id);
-  if(h.ground&&Math.abs(h.vx)>35&&Math.abs(h.x-old.x)>.01&&s.time-lastStep[h.id]>(h.id===2?.32:.23)){add('step',h.x,h.id);lastStep[h.id]=s.time;}
+  if(!h.climbing&&!h.magnet&&h.ground&&Math.abs(h.vx)>35&&Math.abs(h.x-old.x)>.01&&s.time-lastStep[h.id]>(h.id===2?.32:.23)){add('step',h.x,h.id);lastStep[h.id]=s.time;}
   if(h.swing>0&&!(old.swing>0))add('sword',h.x,h.id);if(h.bash>0&&!(old.bash>0))add('bash',h.x,h.id);
-  if(h.shieldUp!==old.shieldUp)add(h.shieldUp?'shieldRaise':'shieldLower',h.x,h.id);
-  if(h.inventory.some((item,i)=>item&&item!==old.inventory[i]))add('pickup',h.x,h.id);
-  if(Math.abs(h.x-old.x)>180)add('portal',h.x,h.id);
+  if(h.form===old.form&&h.shieldUp!==old.shieldUp)add(h.shieldUp?'shieldRaise':'shieldLower',h.x,h.id);
+  const incoming=h.inventory.find((item,i)=>item&&item!==old.inventory[i]);
+  if(incoming){
+   const handoff=p.heroes.some(other=>other.id!==h.id&&other.inventory.some((v,i)=>v===incoming&&heroes[other.id].inventory[i]!==v));
+   add(handoff?'handoff':'pickup',h.x,h.id);
+  }else if(s.campaign==='cycle'&&old.inventory.some((item,i)=>item&&!h.inventory[i])&&h.hp===old.hp){
+   if(!heroes.some(other=>other.id!==h.id&&other.inventory.some((v,i)=>v&&v!==p.heroes[other.id].inventory[i])))add('useItem',h.x,h.id);
+  }
+  if(h.form===old.form&&Math.abs(h.x-old.x)>180)add('portal',h.x,h.id);
  }
- for(const shot of current.shots){const old=p.shots.find(x=>x.ref===shot.ref);if(!old)add(shot.kind==='arrow'?'bow':shot.kind==='fire'?'forge':shot.kind==='ghost'?'ambient':'lever',shot.ref.x,1);else if(old.kind!==shot.kind)add('reflect',shot.ref.x,2);}
- for(const old of p.shots){if(!current.shots.some(x=>x.ref===old.ref)&&old.ref.dead){const o=heroes[2];if(Math.abs(old.ref.x-o.x)<65&&Math.abs(old.ref.y-o.y)<65&&!heroes.some(h=>h.hp<p.heroes[h.id].hp))add('shieldHit',o.x,2);else if(old.ref.x>0&&old.ref.x<(s.level.worldWidth??1440)&&old.ref.y<(s.level.deathY??650))add('impact',old.ref.x);}}
+ for(const shot of current.shots){const old=p.shots.find(x=>x.ref===shot.ref);if(!old&&shot.kind==='bolt'&&s.level.mechanic==='lode')continue;if(!old)add(shot.kind==='arrow'?'bow':shot.kind==='fire'?'forge':shot.kind==='ghost'?'ambient':shot.kind==='bolt'?'shoot':'lever',shot.ref.x,1);else if(old.kind!==shot.kind)add('reflect',shot.ref.x,2);}
+ for(const old of p.shots){if(s.level.mechanic==='lode')continue;if(!current.shots.some(x=>x.ref===old.ref)&&old.ref.dead){const o=heroes[2];if(old.kind!=='arrow'&&Math.abs(old.ref.x-o.x)<65&&Math.abs(old.ref.y-o.y)<65&&!heroes.some(h=>h.hp<p.heroes[h.id].hp))add('shieldHit',o.x,2);else if(old.ref.x>0&&old.ref.x<(s.level.worldWidth??1440)&&old.ref.y<(s.level.deathY??650))add('impact',old.ref.x);}}
  if(current.impact!==p.impact&&current.impact!==undefined)add('impact',s.impact.x);
  if(current.bombs>p.bombs)add('bombPlace');if(current.blast!==p.blast&&current.blast!==undefined)add('explosion',s.blast.x);
  if(s.bombs.length&&s.time-lastFuse>Math.max(.09,Math.min(...s.bombs.map(b=>b.fuse))*.22)){add('fuse',s.bombs[0].x);lastFuse=s.time;}
@@ -58,12 +128,17 @@ export function createSoundEvents(){let previous=null,state=null,lastStep=[0,0,0
  // The final portal has already sounded on the crossing home.
  if(!p.won&&s.won&&s.level.mechanic!=='chair')add(({fall:'sewerWood',water:'sewerWater',door:'ambient',transfer:'lens',portal:'portal'})[departureMethod(s).kind],s.level.exit?.x||1356);if(!p.failed&&s.failed&&!events.some(e=>e.name==='death'))add('death');
  const changes={valveClosed:'lever',drainStarted:'pour',chainCut:'chain',halfLanded:'impact',halfPushed:'chain',joined:'unlock',launchAt:'plunger',dockAt:'impact',exitLatched:'bell',pinBroken:'impact',returnAt:'lift',guideClink:'impact',catchEvent:'impact',steerHit:'impact',pushStarted:'chain',highReached:'bell',tileEvent:'chain',bumperAt:'reflect',catchBroken:'impact',upperSet:'lever',lowerSet:'lever',released:'chain',damperReleased:'lever',selector:'lever',plungerAt:'plunger',charged:'unlock',liftOn:'lever',hatch:'unlock',bell:'bell',mirror:'unlock',seal:'chain',brake:'impact',parked:'unlock',signal:'lever',ore:'chain',heat:'forge',air:'pump',ovenMode:'lever',oven:'oven',baked:'bell',lamp:'lens',lens:'lens',angle:'lever',sunset:'bell',ocean:'bell',motor:'chain',gate:'explosion',safe:'unlock',lane:'lever',screen:'chain',chime:'bell',aligned:'unlock',reed:'chain',resonance:'bell',bass:'chain',draftMask:'lift',dispatch:'lever',delivery:'unlock',gallery:'lens',archive:'pickup',restraint:'chain',interlock:'lever',transferMask:'portal',cord:'chain',cable:'chain',staff:'unlock'};
- for(const [key,name] of Object.entries(changes))if(g[key]!==p.g[key]&&g[key]!==undefined&&(key!=='air'||g[key]>p.g[key]))add(name,{valveClosed:940,drainStarted:1900,ore:940,heat:1000,air:520,ovenMode:1000,baked:1000,lane:480}[key]);
+ for(const [key,name] of Object.entries(changes)){
+  if(key==='gate'&&typeof g.gate==='number')continue;
+  if(s.level.mechanic==='echo'&&(key==='heat'||key==='charged'))continue;
+  if(s.level.mechanic==='orchard'&&(key==='bell'||key==='angle'))continue;
+  if(g[key]!==p.g[key]&&g[key]!==undefined&&(key!=='air'||g[key]>p.g[key]))add(name,{valveClosed:940,drainStarted:1900,ore:940,heat:1000,air:520,ovenMode:1000,baked:1000,lane:480}[key]);
+ }
  if(current.feedback!==p.feedback&&/no nearby|bag full|already at full|item kept|wrong|move the vikings/i.test(s.feedback?.message||''))add('wrong');
  if(g.ingredients.length>p.g.ingredients.length)add('mix',620);if(g.lastBankHit?.time!==p.g.lastBankHit?.time&&g.lastBankHit)add(g.lastBankHit.correct?'bell':'wrong',890);
  if(g.oreCutAt!==undefined&&s.time-g.oreCutAt>=1.1&&(p.g.oreCutAt===undefined||p.time-g.oreCutAt<1.1))add('pour',1000);
  mechanismSounds(current.mechanisms,p.mechanisms,add,s.time-lastMachine>.22);
- if(s.time-lastMachine>.22){if(s.level.mechanic==='water'){if(Math.abs((g.floatX??0)-(p.g.floatX??0))>.01)add('pump',g.floatX,2);if(g.wound!==p.g.wound)add('chain',1660,1);}if(s.campaign==='cycle'&&g.carrier?.v>0)add('lift',g.carrier.x);if(g.liftOn&&Math.abs(g.liftY-p.g.liftY)>.01)add('lift',590);if(Math.abs(g.cartX-p.g.cartX)>.01)add('cart',g.cartX);lastMachine=s.time;}
- if(s.time-lastAmbient>2.4){add('ambient',s.round===5?1250:s.round===7?870:720);lastAmbient=s.time;}
+ if(s.time-lastMachine>.22){if(s.level.mechanic==='water'){if(Math.abs((g.floatX??0)-(p.g.floatX??0))>.01)add('pump',g.floatX,2);if(g.wound!==p.g.wound)add('chain',1660,1);}if(s.level.mechanic==='orchard'&&Math.abs(g.angle-p.g.angle)>.0001)add('lift',376);if(s.campaign==='cycle'&&g.carrier?.v>0)add('lift',g.carrier.x);if(g.liftOn&&Math.abs(g.liftY-p.g.liftY)>.01)add('lift',590);if(Math.abs(g.cartX-p.g.cartX)>.01)add('cart',g.cartX);lastMachine=s.time;}
+ if(s.time-lastAmbient>2.4&&!(s.level.mechanic==='chair'&&g.phase==='dawn')){add('ambient',s.round===5?1250:s.round===7?870:720);lastAmbient=s.time;}
  if(s.combat?.time!==p.combat&&s.combat)add('impact',s.combat.x);current.combat=s.combat?.time;previous=current;return events.filter((e,i)=>events.findIndex(x=>x.name===e.name&&x.id===e.id)===i);
  };}

@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {repositoryRoot,readManifest,validateManifest} from '../build/manifest.mjs';
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.json':'application/json'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.json':'application/json','.mp3':'audio/mpeg','.wav':'audio/wav'};
 export async function createDevServer({root=repositoryRoot,built=false}={}){
  root=path.resolve(root);const base=built?path.join(root,'dist'):root;
  const manifest=built?JSON.parse(await fs.readFile(path.join(base,'release-manifest.json'),'utf8')):await readManifest(root);

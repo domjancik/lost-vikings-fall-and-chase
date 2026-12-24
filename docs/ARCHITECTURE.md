@@ -12,7 +12,7 @@
 | `src/levels/` | Norse pub, clockwork, sewer, water, Warden, Loom, freight, momentum, refraction, orbit, lode and Pattern Nursery; local mechanics/render/art together |
 | `src/heroes/` | Viking animation, procedural and generated skin registration |
 | `src/render/` | Scene composition, terrain, parallax, camera, text and pixel grid |
-| `src/audio/` | Shared sound event processing and recipes |
+| `src/audio/` | Shared sound events, sample bank, campaign music and audio output |
 
 Current level modules use meaningful names such as `src/levels/loom/render.js`,
 rather than release numbers. Explicit `legacy-*` modules preserve older interfaces
@@ -40,12 +40,21 @@ URLs. No build copies every historical asset or relies on stale output.
 
 `src/campaigns/machines/cycle-order.js` controls campaign membership, menu,
 navigation and continuation order. The Fall & The Chase (`fall`) uses stable IDs
-11,10,4,2,3,7,5,8,9,0,13,12; Machine Rooms (`cycle`) retains IDs 1 and 6.
+11,10,4,2,3,7,5,8,9,0,13,12,14,15,16,17,18,19,20. Machine Rooms (`cycle`) retains IDs 1 and 6.
 `src/app/campaign-progress.js` maps both groups to the existing `cycle` simulation
 family, gives each its own save key, and migrates valid legacy machine saves.
 Clockwork Orchard (13) uses campaign.js and render.js in src/levels/orchard. Its earlier local prototype entrypoints are excluded from builds. The Nursery (12) shares its contour wipe with the orchard.
 Level arrays remain indexed by stable ID; displayed counts use campaign order
 length. Preview rendering must map the selected group to its simulation family.
+
+Use the selected campaign for the [music](audio/music.md) and [sampled effects](audio/sfx-inventory.md).
+Both share the existing master mute and compressor. `src/audio/fall-music.js`
+owns chapter selection, loop offsets and the gain envelope. Update its act
+map and `tests/unit/fall-music.test.js` when adding chapters. Route a warning
+through the sound observer once and reuse that event to duck the music.
+`src/audio/fall-sfx.js` maps cues to regions of a single decoded WAV.
+Run `node tests/browser/fall-audio.mjs` after building to check playback,
+pause, mute and campaign isolation on desktop and emulated touch.
 
 `npm run dev` serves nested source paths; `npm run build` produces deployable flat
 paths. `npm run release:check` checks emitted bytes against the same manifest.

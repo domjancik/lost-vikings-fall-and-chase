@@ -38,6 +38,11 @@ pixel grid. Nearest-neighbor enlargement preserves it. If reducing source scenes
 use their intended native density and avoid averaging across contrasting edges;
 filtering cannot rescue a badly generated grid.
 
+For fractional source ratios, check the original and exported edges at matched
+scale before changing the camera. Test symmetric coverage, high-contrast colour
+separation, keyed edges and gentle sky gradients. See the [One More Thing
+diagnosis and rebuild procedure](../../docs/standards/NIGHTSHIFT-PLANES.md).
+
 Ground surfaces use coherent top, side, corner and quiet infill tiles. Reserve
 strong detail for edges and key features; infill repetition should recede. Avoid
 garish identical motifs, detached platform posts and wall patches resembling

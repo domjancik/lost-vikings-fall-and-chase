@@ -1,9 +1,9 @@
 {
   "reviewVersion": 3,
   "kind": "scenery",
-  "preparation": "prepareScenePixels",
+  "preparation": "native",
   "captureSkin": "imagegen90",
-  "sha256": "38bd37d9fcd5deb2f312a139631cb13bc51b4c09a64cba4e802821b619db22e3",
+  "sha256": "69ab6522326f918cbc028151555c8b811a5a4a019d32170fa1b2a20f7a492978",
   "publicationAllowed": true,
   "raw": {
     "path": "assets/concepts/nightshift/horizon.png",
@@ -13,19 +13,19 @@
     "path": "assets/concepts/nightshift/horizon.txt",
     "sha256": "81abc2425227f4489cfd9f8f2718a93e545601312479d8d9c114226cbbf89204"
   },
-  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. The transformation field darkens the scene behind the discarded model houses while preserving the horizon perspective.",
-  "artReviewer": "blind",
+  "comparison": "Ember Freight and Inside the Clockwork at gameplay scale. Before on left, recovered on right in plane-edges.png. The cooler field matches the sky silhouette and retains broken reflections. The saturated blue edge was present before this change.",
+  "artReviewer": "nightreview",
   "sourceGate": {
     "verdict": "accepted",
-    "findings": "Raw and native sheets checked separately. The transformation field darkens the scene behind the discarded model houses while preserving the horizon perspective."
+    "findings": "Retained source compared with native output at matching scale. The cooler field matches the sky silhouette and retains broken reflections. The saturated blue edge was present before this change."
   },
   "runtimeGate": {
     "verdict": "accepted",
-    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. The transformation field darkens the scene behind the discarded model houses while preserving the horizon perspective."
+    "findings": "Completed One More Thing at 1×, 1.5× touch and 2× with native raster traces. The cooler field matches the sky silhouette and retains broken reflections. The saturated blue edge was present before this change."
   },
   "aestheticGate": {
     "verdict": "accepted",
-    "findings": "The transformation field darkens the scene behind the discarded model houses while preserving the horizon perspective."
+    "findings": "The cooler field matches the sky silhouette and retains broken reflections. The saturated blue edge was present before this change."
   },
   "views": [
     {
@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/nightshift/1-preview.png",
-        "sha256": "2ce65f9fde8f0378b7f043dbd4a934f4b3fc0952ce21d0b9226eab14af5e18ee"
+        "sha256": "0d29d74d4a8aefe35a0972079f657af79baa67d1089683f8585c7cd0a148e3ee"
       },
       "draws": [
         {
@@ -71,7 +71,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/nightshift/1.5-preview.png",
-        "sha256": "a67c78c0ef230c2b31232780afbdb5a7eaf02faa2cf6a86492b3477759dbd110"
+        "sha256": "c3ec5c2fafec42c37091d095dabc62097efc88a291192a1cdd3900626be07085"
       },
       "draws": [
         {
@@ -102,7 +102,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/nightshift/2-preview.png",
-        "sha256": "8660c910b5c76eb9b6cc17a8c14e14a537c6c32c90815f307ec7ad040f590c44"
+        "sha256": "0fab064d4b064bd8cbfb08c11dc72a63d7ef2a735071a04369710ce8aae2178a"
       },
       "draws": [
         {
@@ -121,5 +121,14 @@
         }
       ]
     }
-  ]
+  ],
+  "preparationTrace": "Offline recovery from the original plate via tools/art/nightshift.mjs and tools/art/scene/recover-plane.mjs. See docs/standards/NIGHTSHIFT-PLANES.md.",
+  "edges": {
+    "path": "config/art-reviews/assets/nightshift/plane-edges.png",
+    "sha256": "6b814f69ff81bb576e1f1980014b1c82bf350203345949cc2d099f2103b7bb3a"
+  },
+  "sceneGate": {
+    "verdict": "accepted",
+    "findings": "Independent still review of One More Thing and The Fourth Chair against previous gameplay. The cooler field matches the sky silhouette and retains broken reflections. The saturated blue edge was present before this change."
+  }
 }

@@ -1,9 +1,9 @@
 {
   "reviewVersion": 3,
   "kind": "scenery",
-  "preparation": "prepareScenePixels",
+  "preparation": "native",
   "captureSkin": "imagegen90",
-  "sha256": "17600353690024fa75b2dadb87726a37657887e9e320f0de2dadbb4799cfa06a",
+  "sha256": "8b7c72df42b82648f7ce64432f67e761db962634a84b31b848a6a04ae9b894a4",
   "publicationAllowed": true,
   "raw": {
     "path": "assets/concepts/nightshift/horizon.png",
@@ -13,19 +13,19 @@
     "path": "assets/concepts/nightshift/horizon.txt",
     "sha256": "81abc2425227f4489cfd9f8f2718a93e545601312479d8d9c114226cbbf89204"
   },
-  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. The open roof reveals lake, longboat and aurora in separate bands above the pressure gallery.",
-  "artReviewer": "blind",
+  "comparison": "Ember Freight and Inside the Clockwork at gameplay scale. Before on left, recovered on right in plane-edges.png. Sharper snow ridges and stars. The aurora retains slightly more texture at 2×. The spark and copper circuits remain dominant.",
+  "artReviewer": "nightreview",
   "sourceGate": {
     "verdict": "accepted",
-    "findings": "Raw and native sheets checked separately. The open roof reveals lake, longboat and aurora in separate bands above the pressure gallery."
+    "findings": "Retained source compared with native output at matching scale. Sharper snow ridges and stars. The aurora retains slightly more texture at 2×. The spark and copper circuits remain dominant."
   },
   "runtimeGate": {
     "verdict": "accepted",
-    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. The open roof reveals lake, longboat and aurora in separate bands above the pressure gallery."
+    "findings": "Completed One More Thing at 1×, 1.5× touch and 2× with native raster traces. Sharper snow ridges and stars. The aurora retains slightly more texture at 2×. The spark and copper circuits remain dominant."
   },
   "aestheticGate": {
     "verdict": "accepted",
-    "findings": "The open roof reveals lake, longboat and aurora in separate bands above the pressure gallery."
+    "findings": "Sharper snow ridges and stars. The aurora retains slightly more texture at 2×. The spark and copper circuits remain dominant."
   },
   "views": [
     {
@@ -40,7 +40,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/nightshift/1-roof.png",
-        "sha256": "7fe2dde2ac2ef2bdcc549dbf5c6c961d421d7f3109d79c538163e1fc190b76b1"
+        "sha256": "fbf43dff8c297696b8398d29091055d8c3e5ca38a0ff9268106dea3f5dc24fb1"
       },
       "draws": [
         {
@@ -71,7 +71,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/nightshift/1.5-roof.png",
-        "sha256": "7a2a8d6f206fe9be4312a880f1501df782f35efa512230b89abd82626378a16b"
+        "sha256": "3c1251ba0d2a601fc4c7af5bfa778ee6830c866bd4a670c657092f015cffe9ea"
       },
       "draws": [
         {
@@ -102,7 +102,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/nightshift/2-roof.png",
-        "sha256": "71211307f25cc5806b043c23ab4e58371e92bfb36ec50edb793a543def846a5d"
+        "sha256": "09485a932d0460c17f36b7850ed7fcad2a301f164b6b93c9259db597ee6b05aa"
       },
       "draws": [
         {
@@ -121,5 +121,14 @@
         }
       ]
     }
-  ]
+  ],
+  "preparationTrace": "Offline recovery from the original plate via tools/art/nightshift.mjs and tools/art/scene/recover-plane.mjs. See docs/standards/NIGHTSHIFT-PLANES.md.",
+  "edges": {
+    "path": "config/art-reviews/assets/nightshift/plane-edges.png",
+    "sha256": "6b814f69ff81bb576e1f1980014b1c82bf350203345949cc2d099f2103b7bb3a"
+  },
+  "sceneGate": {
+    "verdict": "accepted",
+    "findings": "Independent still review of One More Thing and The Fourth Chair against previous gameplay. Sharper snow ridges and stars. The aurora retains slightly more texture at 2×. The spark and copper circuits remain dominant."
+  }
 }

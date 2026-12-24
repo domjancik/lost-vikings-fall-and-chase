@@ -1,9 +1,10 @@
+import {recoverPlane} from './scene/recover-plane.mjs';
 import fs from 'node:fs';
 import {PNG} from 'pngjs';
 import {prepareScenePixels} from '../../src/render/scene-resolution.js';
 const read=id=>PNG.sync.read(fs.readFileSync('assets/concepts/nightshift/'+id+'.png'));
 function save(id,p){
- if(id==='hardware'||id==='middle')for(let i=0,d=p.data;i<d.length;i+=4){
+ if(id==='hardware')for(let i=0,d=p.data;i<d.length;i+=4){
   const excess=Math.min(d[i],d[i+2])-d[i+1];
   if(excess>100||excess>22&&d[i+1]<10)d.fill(0,i,i+4);
   else if(excess>22){d[i]-=excess;d[i+2]-=excess}
@@ -21,10 +22,18 @@ function key(p){
  return p;
 }
 
-const sky=resize(read('horizon'),960,640);
+const sky=recoverPlane(read('horizon'),960,640);
 save('sky',sky);
 const village=read('village');
-save('middle',resize(key(crop(village,0,0,1536,432)),960,270));
+// Key and despill before sampling. Low-value purple edge pixels include
+// the dark metal tips of the steeples, not just the bright matte.
+const roofs=crop(village,0,0,1536,432);
+for(let i=0,d=roofs.data;i<d.length;i+=4){
+ const spill=Math.min(d[i],d[i+2])-d[i+1];
+ if(spill>90)d.fill(0,i,i+4);
+ else if(spill>8){d[i]-=spill;d[i+2]-=spill;}
+}
+save('middle',recoverPlane(roofs,960,270));
 save('workshop',resize(key(crop(village,0,512,1536,512)),512,171));
 for(let i=0,d=sky.data;i<d.length;i+=4){
  const light=(d[i]+d[i+1])/510;

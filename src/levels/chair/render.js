@@ -1,4 +1,5 @@
-import {bench,passage,homeWords,homeReady} from './home.js';
+import {printFront} from '../nursery/field-optics.js';
+import {bench,discarded,passage,homeWords,homeReady} from './home.js';
 import {glaze,maker} from './glass.js';
 import {horizon,farWorld,changedWorld,passingGlass,lensReady} from './dawn.js';
 import {sentries,forgeTime} from './volley.js';
@@ -76,6 +77,24 @@ function workbench(c,s){
 }
 // All dimensions are native. Cut the long straight courses between
 // the carved crest, armrests and feet to lower the back without scaling it.
+function impossibleTankard(c,x,y){
+ // A handle for every hand and an extra-deep barrel.
+ for(let j=0;j<5;j++){
+  const top=y-38-j*24;
+  put(c,actor,[102,107,15,12],x,top+24);
+  for(const d of [-1,1]){
+   c.save();c.translate(x,top+24);c.scale(d,1);
+   put(c,actor,[117,107,8,13],22,0);c.restore();
+  }
+ }
+ put(c,actor,[102,103,15,4],x,y-134);
+ put(c,actor,[102,119,15,3],x,y);
+ put(c,actor,[102,112,15,8],x,y-4);
+}
+function springSeat(c,x,y){
+ for(const d of [-1,1])put(c,actor,[72,102,16,20],x+18*d,y);
+ bench(c,x,y-38);small(c,4,x,y-64);
+}
 const projects=[
  [164,232,(c,x,y)=>part(c,4,x,y)],
  [164,190,(c,x,y)=>{
@@ -86,12 +105,14 @@ const projects=[
  [64,42,(c,x,y)=>small(c,5,x,y)],
  [248,188,(c,x,y)=>part(c,5,x,y)],
  [100,56,(c,x,y)=>{for(const d of [-1,1])small(c,4,x+30*d,y)}],
- [120,26,bench]
+ [120,26,bench],
+ [60,142,impossibleTankard],
+ [120,120,springSeat]
 ];
 const benches=[
  [538,1300,5.6,[0,1,2,5,6]],
- [2298,1300,7.3,[5,4,6,1]],
- [752,950,4.8,[3,2,5,2]]
+ [2298,1300,7.3,[7,4,8,1]],
+ [752,950,4.8,[7,8,5,2]]
 ];
 function revisions(c,s){
  const t=s.time;
@@ -109,29 +130,134 @@ function revisions(c,s){
   const u=x+Math.min(54,width*.39)*Math.sin(t*3+x);
   maker(c,u,edge-34-16*ease((phase-.32)/.14)*ease((.73-phase)/.14),10,t,working);
   if(!working)continue;
+  printFront(c,x,edge,width,t);
   glow(c,u,edge,35,'#ffd82e88');
   for(let j=0;j<11;j++)dot(c,x+width*(j-5)/12,edge+Math.sin(t*13+j)*4,2,j%2?'#9fefff':'#ffb32b');
  }
+}
+// A cabinet of discarded trials in the fixed workshop plane. Compose
+// once at one pixel per atlas pixel, then recess behind the iron posts.
+let heap;
+function castoffs(c){
+ if(!heap){
+  heap=document.createElement('canvas');heap.width=424;heap.height=282;
+  const g=heap.getContext('2d');g.imageSmoothingEnabled=false;
+  g.scale(.5,.5);
+  const place=(n,x,y,angle)=>{
+   g.save();g.translate(x,y);g.rotate(angle);
+   if(n>=14)discarded(g,n-14);
+   else if(n<0)small(g,-n,0,0);
+   else if(n===5)put(g,kit,[130,168,124,74],0,0); // unlit rejects
+   else if(n===12)bench(g,0,0);
+   else if(n===13)put(g,actor,[102,103,23,19],0,0);
+   else part(g,n,0,0);
+   g.restore();
+  };
+  // Tall pieces lean into the centre. Bury their feet in the next row.
+  for(const row of [
+   [[4,300,450,-.7],[6,448,369,-.23],[4,524,298,.33],[5,552,360,.91],[3,365,312,-.57]],
+   [[7,178,456,-.28],[4,284,520,.56],[10,404,382,.33],[5,490,495,-.2],[6,618,478,.57],[4,670,502,1.02]],
+   [[3,170,590,-.43],[6,312,598,.2],[7,470,558,-.07],[4,598,604,-.7],[5,662,630,.22],[7,760,552,.26]],
+   [[7,106,580,-.17],[10,302,524,.2],[3,470,646,.42],[7,675,614,-.21]]
+  ])for(const p of row)place(...p);
+  // Small edits accumulate on ledges among larger failures.
+  for(const [x,y,n] of [[64,528,5],[194,442,6],[304,382,8],[410,298,6],[514,394,7],[620,426,6],[746,508,5],[410,522,8]]){
+   for(let j=0;j<n;j++){
+    const a=j*2.4;
+    place([13,-4,-5,12,13][j%5],x+Math.cos(a)*42,y-10*j,Math.sin(a+x)*1.25);
+   }
+  }
+  // Larger recognizable failures interrupt the small brass hardware.
+  for(const p of [
+   [16,422,226,-.54],[14,394,196,-.24],[15,450,176,.33],
+   [-4,365,166,-.3],[17,485,160,-.25],[14,580,280,.64],
+   [18,628,344,-.32],[16,184,404,-.55],[14,244,322,-.44],
+   [17,160,333,-.28],[15,134,384,-.42],[14,364,450,.25],
+   [16,556,490,-.4],[15,506,470,-.37],[14,686,494,.33],
+   [-4,620,426,-.31],[17,754,524,.22],[14,292,560,.02]
+  ])place(...p);
+  g.globalCompositeOperation='source-atop';
+  const shade=g.createLinearGradient(0,0,0,564);
+  shade.addColorStop(0,'#14142b69');shade.addColorStop(1,'#0a12289d');
+  g.fillStyle=shade;g.fillRect(0,0,848,564);
+  const shadow=g.createLinearGradient(274,0,414,0);
+  shadow.addColorStop(0,'#060b1c00');shadow.addColorStop(.5,'#060b1cdb');shadow.addColorStop(1,'#060b1c00');
+  g.fillStyle=shadow;g.fillRect(274,214,140,350);
+ }
+ c.drawImage(heap,494,736,848,564);
+}
+// Remap the coals' own value ramp. Never recolour stone, grate or trim.
+const flames=[];
+function firePalette(index){
+ if(!index)return kit;
+ if(flames[index])return flames[index];
+ const sheet=document.createElement('canvas');sheet.width=60;sheet.height=54;
+ const g=sheet.getContext('2d');g.imageSmoothingEnabled=false;
+ g.drawImage(kit,162,310,60,54,0,0,60,54);
+ const pixels=g.getImageData(0,0,60,54),d=pixels.data;
+ for(let j=0;j<d.length;j+=4){
+  const r=d[j],v=d[j+1],b=d[j+2];
+  // The grate crosses the coals. Only transform hot pixels underneath it.
+  if(j>=32*60*4&&(r<112||r<b*2||r<1.06*v&&b>95))continue;
+  const colors=[[0,0,0],[v+b*.18,b+r*.19,r],[b,r,v],[b+v*.28,v*.6+r*.32,r]];
+  [d[j],d[j+1],d[j+2]]=colors[index];
+ }
+ g.putImageData(pixels,0,0);flames[index]=sheet;
+ return sheet;
+}
+function rime(c,f,t){
+ // Faceted spears grow from behind the grate. Shorter icicles hang
+ // from the lintel. The two fronts meet as the fire freezes solid.
+ for(const [x,h,lean] of [[274,34,-6],[322,42,10],[292,54,-8],[306,48,8],[284,28,-4],[314,22,6]]){
+  const height=q(f*h);
+  for(let j=0;j<height;j+=2){
+   const k=j/height,w=2+q(Math.min(9,(1-k)*17)),u=x+q(lean*k),y=1242-j;
+   c.fillStyle='#0d3771';c.fillRect(u-w,y,w*2,2);
+   c.fillStyle=j<height*.45?'#419eda':'#81edff';c.fillRect(u-w,y,w,2);
+   c.fillStyle='#ffffff';c.fillRect(u-w,y,2,2);
+   if(j>height*.7)c.fillRect(u,y,2,2);
+  }
+ }
+ for(let i=0;i<9;i++){
+  const h=q(f*(10+10*Math.cos(i*7.9)+8)),x=248+i*12;
+  for(let j=0;j<h;j+=2){
+   const w=2+q((1-j/h)*4);
+   c.fillStyle='#4289bf';c.fillRect(x-w,1154+j,w*2,2);
+   c.fillStyle='#c0ffff';c.fillRect(x-w,1154+j,2,2);
+  }
+ }
+ for(let j=0;j<10*f;j++)dot(c,258+9*j,1152+((t*33+j*29)%82),2,'#defaff');
 }
 function hearth(c,s){
  const m=s.machine,t=s.time,beat=t%28;
  const adjust=m.phase==='welcome'?1:m.phase==='rise'?1-ease(m.age):0;
  const heat=adjust*(ease((beat-3)/2)-ease((beat-6)/2)+.66*ease((beat-23)/2)-.66*ease((beat-26)/2));
+ const frost=adjust*(ease((beat-6)/1.5)-ease((beat-10)/1.5));
+ const [at,previous,color]=!adjust?[0,0,0]:beat>=24?[24,2,0]:beat>=20?[20,0,2]:
+  beat>=11?[11,3,0]:beat>=6?[6,1,3]:beat>=3?[3,0,1]:[0,0,0];
+ const line=1268-q(96*ease((beat-at)/.65));
  part(c,9,300,1300);
  // Keep the original grate and voussoirs still. Only sample inside the
  // arched opening, mapping each fire row to its native atlas position.
- const tick=Math.floor(t*14);
+ const tick=frost===1?0:Math.floor(t*14);
+ for(const [index,top,bottom] of [[previous,1224,Math.max(1224,line)],[color,Math.max(1224,line),1268]]){
+  if(index&&bottom>top)c.drawImage(firePalette(index),6,32+(top-1224)/2,48,(bottom-top)/2,252,top,96,bottom-top);
+ }
  for(let row=317;row<343;row++){
-  const half=Math.min(21,10+row-317);
+  const half=Math.min(24,10+row-317);
   const draft=(343-row)/26;
   const shift=Math.round(draft*(Math.sin(row*.39+tick*.65)*1.6+Math.cos(tick*.7)));
-  const lift=Math.round(heat*6*draft+Math.sin(tick+row*.21));
-  c.drawImage(kit,192-half+shift,row+lift,half*2,1,300-half*2,1300+(row-380)*2,half*4,2);
+  const lift=Math.min(342-row,Math.round(heat*6*draft+Math.sin(tick+row*.21)));
+  const y=1300+(row-380)*2,index=y<line?previous:color;
+  c.drawImage(firePalette(index),192-half+shift-(index?162:0),row+lift-(index?310:0),half*2,1,300-half*2,y,half*4,2);
  }
- glow(c,300,1220,172+heat*82+9*Math.sin(t*13),heat>.6?'#ffba455e':'#ff6f164a');
+ if(frost>0)rime(c,frost,t);
+ if(previous!==color&&line>1172&&line<1268)printFront(c,300,line,Math.min(94,40+2*(line-1172)),t);
+ glow(c,300,1220,172+heat*82+9*Math.sin(t*13),['#ff6f164a','#bb49fd75','#45ff9470','#68dfff90'][color]);
+ if(frost>.4)return;
  for(let i=0;i<12;i++){
   const k=(i/12+t*.62+heat*.15)%1;
-  dot(c,300+22*Math.sin(i*21+k*2),1230-(58+heat*24)*k,2,i%3?'#ffc847':'#fff1a2');
+  dot(c,300+22*Math.sin(i*21+k*2),1230-(58+heat*24)*k,2,color?'#dbffff':i%3?'#ffc847':'#fff1a2');
  }
 }
 function room(c,s){
@@ -139,6 +265,7 @@ function room(c,s){
  brick(c,0,1300,2940,160);floor(c,0,1300,2400);
  brick(c,0,0,650,1300);
  for(const x of [108,324,540])part(c,6,x,1018);
+ castoffs(c);
  for(const x of [70,590,738,972])post(c,x,x<650?710:944,1300);
  for(const x of [118,354,590,826,1062,1298,1534,1770,2006])part(c,10,x,310);
  post(c,2090,286,1300);post(c,50,286,928);
@@ -236,6 +363,7 @@ function apparatus(c,s){
   if(h){
    c.save();c.beginPath();c.rect(seat-40,hub+38-h,80,h);c.clip();
    fitting(c,0,seat,hub);c.restore();
+   if(h<76)printFront(c,seat,hub+38-h,70,t);
   }
   if(m.hits&&t-m.breakAt<.55){
    const dt=t-m.breakAt;
@@ -324,6 +452,7 @@ function patrol(c,s){
    const h=q(58*charge);
    c.save();c.beginPath();c.rect(x-42,y+28-h,84,h);c.clip();
    glaze(c,x,y,11,s.time,()=>put(c,orb,[99,101,41,29],x,y+28));c.restore();
+   printFront(c,x,y+28-h,78,s.time);
    for(let j=0;j<14;j++){
     const a=j*2.4+charge*4,r=(1-charge)*(34+j%4*9);
     dot(c,x+Math.cos(a)*r,y+Math.sin(a)*r,2,j%2?'#ffcf4a':'#a9eaff');
@@ -358,13 +487,14 @@ function words(c,s,cam,v,text){
    const beat=s.time%28;
    const line=[
     [3,'There you are. I got the fire right.'],
-    [5.9,'Ah, no. A little more draught.'],
-    [8.6,'Too hot. You used to sit closer.'],
-    [11,'Still too high. Who could sit in that?'],
+    [5.9,'No, wait. How about violet?'],
+    [8.6,'Too hot. I’ll cool it down.'],
+    [9.8,'Oh. That’s ice.'],
+    [12,'And who could climb into that chair?'],
     [14.2,'There. Try it now.'],
     [16.7,'Wait. You always sat together.'],
     [20,'Two chairs. Elbow to elbow.'],
-    [22.6,'A bench! Of course.'],
+    [22.6,'A bench. And green flames?'],
     [25.2,'Now the fire’s too far away.'],
     [27.5,'Let me just…']
    ].find(([until])=>beat<until);

@@ -26,3 +26,11 @@ Build before capture. Run tests/browser/geometry-views.mjs fields Z 12 13 14 15 
 - The first review identified mugs on what the dialogue called a bench. Replacing it with a bare tavern bench resolved that mismatch. The furniture is scenery throughout. No new verbs, collision or puzzle shortcuts.
 - The light in the nearest house should remain on a finished wall. Its roof is restored before dusk settles. A more distant spire continues to change. The skyline clock runs while the return choice waits.
 - Independent runtime and scene verdicts accepted for the revised hearth, armrests, bench, illuminated house and distant spire. All three browser routes reached the ending and restarted.
+
+## Knut's discarded experiments
+
+Reused the native chair machine, crew and alehall props sheets. The 424 × 282 backdrop is assembled once, resting at the workshop floor behind the ladder. The printed mugs and spring seat use whole parts and native pitch. Original flame pixels keep their luminance detail through violet, frost and green trials. The ice crystals grow from the grate and lintel.
+
+Source and native placement accepted. Runtime and scene review accepted after removing a lit candle from an overturned table and recessing the pile behind the ladder. Check the opening from 1× and touch for the whole pile. At 2× the initial framing covers the hearth and first throne. The shared print front samples twelve native rows and writes to eight. The browser probe measures actual displacement and guards the bounds over 36 ticks. Run the chair browser test with the workshop argument after zoom for just the opening samples.
+
+The effect is cosmetic. The same front marks the builder in both circuit rooms and the replacement bird in the Kingdom. Hero dependencies, contact surfaces, recovery timing and controls are unchanged.

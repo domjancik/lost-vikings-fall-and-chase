@@ -59,6 +59,30 @@ try{
  await reviewNavigate(p,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
  await p.locator('#start-picker .level-card[data-round="20"]').click({timeout:8000});
  await p.waitForFunction(()=>document.querySelector('#game').dataset.transition==='idle'&&JSON.parse(document.querySelector('#game').dataset.cycleArt||'{}').ready,null,{timeout:8000});
+ // A live horizontal color ramp must shift at the print front and
+ // stay untouched outside the eight native rows of the effect.
+ const displaced=await p.evaluate(async()=>{
+  const {printFront}=await import('/nursery-field-optics.js');
+  const a=document.createElement('canvas');a.width=112;a.height=48;
+  const c=a.getContext('2d');c.imageSmoothingEnabled=false;
+  c.scale(.5,.5);
+  let min=Infinity;
+  for(let tick=0;tick<36;tick++){
+   for(let i=0;i<48;i++){c.fillStyle='rgb('+i+',0,0)';c.fillRect(0,i*2,224,2)}
+   printFront(c,112,48,96,tick/18);
+   const data=c.getImageData(0,0,112,48).data;
+   let shifted=0;
+   for(let y=0;y<48;y++)for(let x=0;x<112;x++){
+    const red=data[(112*y+x)*4];
+    if(red===y)continue;
+    if(x<32||x>=80||y<20||y>=28)throw Error('print front escaped bounds');
+    if(red<48)shifted++;
+   }
+   min=Math.min(min,shifted);
+  }
+  return min;
+ });
+ assert.ok(displaced>48);
  // Check real displacement with a synthetic stripe and an identical unmarked control.
  const probes=await p.evaluate(async()=>{
   const {glaze}=await import('/chair-glass.js');
@@ -85,6 +109,7 @@ try{
  for(const probe of probes)assert.ok(probe.shifted>0&&!probe.leaked,JSON.stringify(probe));
  let n=0,result;
  for(const {name,frame} of milestones){
+  if(process.argv[3]==='workshop'&&name==='knock')break;
   if(endingOnly&&!['ascent','passing','world','answer','sleep','after','wake','trace','crossing','home','hill','light','usual','four','served','tomorrow','last','finish'].includes(name))continue;
   if(live&&skyline.length===4&&name!=='finish'){
    // Let the real audio loop observe every step of the two player-driven cues.
@@ -123,23 +148,25 @@ try{
   }
   if(name==='start'||name==='after'){
    const stages=new Set();
-   for(const t of name==='start'?[2,5,9,13,19,22,25]:[18,25,31,46]){
+   for(const t of name==='start'?[1,2,3.4,5,7,9,13,19,22,25]:[18,25,31,46]){
     const data=await p.evaluate(t=>{window.inspectWork(t);return document.querySelector('#game').toDataURL()},t);
     stages.add(data);
     fs.writeFileSync(dir+name+'-'+t+'.png',Buffer.from(data.split(',')[1],'base64'));
    }
-   assert.equal(stages.size,name==='start'?7:4);
+   assert.equal(stages.size,name==='start'?10:4);
    await p.waitForTimeout(120);
   }
   await p.screenshot({path:dir+name+'.png'});console.log(name);
  }
- assert.equal(skyline.length,4);
- assert.equal(result[2],'dawn');assert.deepEqual(errors,[]);
- const draws=await p.evaluate(()=>window.readArtDraws());
- assert.ok(draws.length>=20);
- assert.deepEqual(draws.filter(d=>d.smoothing||d.dest.some((v,i)=>v!==d.crop[i+2])),[]);
- fs.writeFileSync(dir+(endingOnly?'dawn-draws.json':'draws.json'),JSON.stringify(draws));
- if(phone)await p.locator('#next-round').tap();else await p.keyboard.press('Enter');
- await p.waitForFunction(()=>document.querySelector('#game').dataset.round==='11',null,{timeout:6000});
- assert.deepEqual(errors,[]);
+ if(process.argv[3]!=='workshop'){
+  assert.equal(skyline.length,4);
+  assert.equal(result[2],'dawn');assert.deepEqual(errors,[]);
+  const draws=await p.evaluate(()=>window.readArtDraws());
+  assert.ok(draws.length>=20);
+  assert.deepEqual(draws.filter(d=>d.smoothing||d.dest.some((v,i)=>v!==d.crop[i+2])),[]);
+  fs.writeFileSync(dir+(endingOnly?'dawn-draws.json':'draws.json'),JSON.stringify(draws));
+  if(phone)await p.locator('#next-round').tap();else await p.keyboard.press('Enter');
+  await p.waitForFunction(()=>document.querySelector('#game').dataset.round==='11',null,{timeout:6000});
+  assert.deepEqual(errors,[]);
+ }
 }finally{await browser.close();server.close()}

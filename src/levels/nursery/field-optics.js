@@ -31,6 +31,34 @@ export function tearContour(c,t,rows){
  }
 }
 
+// A narrow horizontal version of the field tear. Copy just the live
+// twelve-pixel strip so later samples never refract their own output.
+let printBuffer;
+export function printFront(c,x,y,width,t){
+ const m=c.getTransform(),left=q(x-width/2),top=q(y)-8;
+ const a=Math.round(left*m.a+m.e),b=Math.round(top*m.d+m.f);
+ const w=Math.ceil(width/2);
+ if(w<=0||a+w<0||a>=c.canvas.width||b+8<0||b>=c.canvas.height)return;
+ if(!printBuffer||printBuffer.canvas.width<w+8)printBuffer=buffer(Math.max(144,w+8),12);
+ const g=printBuffer;
+ g.clearRect(0,0,w+8,12);
+ g.drawImage(c.canvas,a-4,b-2,w+8,12,0,0,w+8,12);
+ const frame=Math.floor(t*18);
+ for(let i=0;i<w;){
+  const seed=Math.imul(i+frame*193+left,0x45d9f3b)>>>0;
+  const len=Math.min(w-i,3+(seed>>>23)%10),u=left+2*i;
+  const d=fieldShift(seed>>>10,t)*.5;
+  for(const [row,h,shift] of [[0,2,1],[2,2,2],[4,2,-2],[6,2,-1]]){
+   c.drawImage(g.canvas,4+i+(row===2||row===4?d:0),2+row+shift,len,h,u,top+2*row,2*len,2*h);
+  }
+  const lip=top+8+(seed%5===0?Math.max(-2,Math.min(4,2*d)):0);
+  c.fillStyle='#ffbc505c';c.fillRect(u,lip-2,2*len,6);
+  c.fillStyle=seed%4?'#fff5bd':'#96fff8';c.fillRect(u,lip,2*len,2);
+  if(seed%3===0){c.fillStyle='#64eafe';c.fillRect(u,lip-6,Math.min(8,2*len),2)}
+  i+=len;
+ }
+}
+
 // Static world-space contours. The field, its lens and each sprite wipe use
 // the same scanlines, including the shallow curves at the top and bottom.
 export const contours=fields.map(([,cy],i)=>{

@@ -1,3 +1,4 @@
+import {printFront} from '../nursery/field-optics.js';
 import {maker} from '../chair/glass.js';
 import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
@@ -221,7 +222,7 @@ function repair(c,m,t){
  const edge=printEdge(age);
  if(edge>816){
   clip(c,source-60,816,120,edge-816);part(c,8,source,928);c.restore();
-  c.fillStyle='#ffffc4';c.fillRect(source-42,edge,84,2);
+  printFront(c,source,edge,84,t);
   c.fillStyle='#e55330';c.fillRect(source-4,750,8,76);
   light(c,source,edge,80,'#70ffff');
  }

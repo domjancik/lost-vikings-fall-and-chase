@@ -17,6 +17,12 @@ export function bench(c,x,y){
   c.drawImage(props.image,from,45,12,13,x-60+24*i,y-26,24,26);
  }
 }
+// Familiar objects from the tavern, now mixed into the heap of rejects.
+const salvage=[[9,31,47,27],[210,24,29,34],[16,72,32,49],[153,164,18,23],[144,88,33,33]];
+export function discarded(c,n){
+ const [u,v,w,h]=salvage[n];
+ c.drawImage(props.image,u,v,w,h,-w,-2*h,w*2,h*2);
+}
 export const homeReady=()=>[wood.image,props.image,patrons.image,cup].every(imageReady);
 export function homeFocus(m){
  const approach=ease((m.age-18)/7),turn=ease((m.age-29)/6),settle=ease((m.age-35)/5);

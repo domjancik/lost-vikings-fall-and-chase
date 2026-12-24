@@ -1,3 +1,4 @@
+import {printFront} from '../nursery/field-optics.js';
 import {drawCreationGlass} from '../nursery/glass.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 const shell=loadImage('assets/nursery/parent.png'),cup=loadImage('assets/nursery/grid.png');
@@ -159,6 +160,7 @@ export function changedWorld(c,sky,cam,view,t){
  const working=progress>0&&progress<1;
  hamlet(c,sky,x,y,progress);
  const tip=y+52-q(Math.min(1,progress*2)*52+Math.max(0,2*progress-1)*76);
+ if(working)printFront(c,x,tip,progress>.5?60:90,t);
  for(const d of [-1,1]){
   const away=ease((t-11)/3)*(1-ease(renew*6));
   const u=x+d*(22+32*Math.sin(progress*Math.PI)+54*away);

@@ -1,3 +1,4 @@
+import {printFront} from '../nursery/field-optics.js';
 import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
 import {drawSpark as spark,illuminatePipe,lightSocket} from '../../render/spark-optics.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
@@ -63,7 +64,7 @@ export function nightHero(c,s,h,normal,chamber=well,boundary=rows){
    c.translate(q(cx-h.x),q(sole-44-h.y));normal(c);c.restore();
    if(printed<1){
     glow(c,cx,edge,64,'#ffb33ea0');
-    for(let i=-11;i<=11;i++)dot(c,cx+4*i,edge+2*Math.sin(i*4+s.time*20),2,'#fff4ac');
+    printFront(c,cx,edge,88,s.time);
     for(const side of [-1,1]){
      for(let i=0;i<7;i++){
       const u=(s.time*2+i/7)%1;

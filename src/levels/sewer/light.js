@@ -68,7 +68,7 @@ export function sewerLights(s){
  }
  return out;
 }
-export function sewerLightAt(s,x,y){let value=0;const walls=sewerOccluders(s);for(const l of sewerLights(s)){const dx=x-l.x,dy=y-l.y,d=Math.hypot(dx,dy);if(d>=l.radius)continue;if(l.focused&&dx*l.face<0)continue;if(l.focused&&Math.abs(dy-dx*(l.aimSlope||0))>Math.abs(dx)*.36+14)continue;if(walls.some(a=>{const hit=lightWallHit(l.x,l.y,x,y,a);return hit&&hit.t<1-1e-7;}))continue;value=Math.max(value,Math.min(1,(1-d/l.radius)*1.8)*(l.intensity??1));}return value;}
+export function sewerLightAt(s,x,y,lights=sewerLights(s),walls=sewerOccluders(s)){let value=0;for(const l of lights){const dx=x-l.x,dy=y-l.y,d=Math.hypot(dx,dy);if(d>=l.radius)continue;if(l.focused&&dx*l.face<0)continue;if(l.focused&&Math.abs(dy-dx*(l.aimSlope||0))>Math.abs(dx)*.36+14)continue;if(walls.some(a=>{const hit=lightWallHit(l.x,l.y,x,y,a);return hit&&hit.t<1-1e-7;}))continue;value=Math.max(value,Math.min(1,(1-d/l.radius)*1.8)*(l.intensity??1));}return value;}
 
 // Illuminate an opaque device's visible face from the immediately adjacent air.
 // This never removes its shadow or samples light through its solid interior.

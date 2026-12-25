@@ -76,7 +76,7 @@ function machineEdges(s,g,old,add){
   if(g.cut&&!old.cut)add('hallRope',1400);
  }
  if(room==='nursery'){
-  if(g.steps>old.steps)add('hallWood',360+32*g.steps);
+  if(g.steps>old.steps)add('hallWood',344+32*g.steps);
   if(g.press!==old.press&&(g.press===1||g.press===0))add('gateStop',494);
   if(g.loaded&&!old.loaded)add('pickup',1100);
   if(g.cut&&!old.cut)add('hallRope',1540);
@@ -114,14 +114,14 @@ export function createSoundEvents(){let previous=null,state=null,lastStep=[0,0,0
   const incoming=h.inventory.find((item,i)=>item&&item!==old.inventory[i]);
   if(incoming){
    const handoff=p.heroes.some(other=>other.id!==h.id&&other.inventory.some((v,i)=>v===incoming&&heroes[other.id].inventory[i]!==v));
-   add(handoff?'handoff':'pickup',h.x,h.id);
+   add(handoff?'handoff':'pickup',h.x,h.id);events.at(-1).item=incoming;
   }else if(s.campaign==='cycle'&&old.inventory.some((item,i)=>item&&!h.inventory[i])&&h.hp===old.hp){
    if(!heroes.some(other=>other.id!==h.id&&other.inventory.some((v,i)=>v&&v!==p.heroes[other.id].inventory[i])))add('useItem',h.x,h.id);
   }
   if(h.form===old.form&&!(h.id===2&&g.energy)&&Math.abs(h.x-old.x)>180)add('portal',h.x,h.id);
  }
  for(const shot of current.shots){const old=p.shots.find(x=>x.ref===shot.ref);if(!old&&shot.kind==='bolt'&&s.level.mechanic==='lode')continue;if(!old)add(shot.kind==='arrow'?'bow':shot.kind==='fire'?'forge':shot.kind==='ghost'?'ambient':shot.kind==='bolt'?'shoot':'lever',shot.ref.x,1);else if(old.kind!==shot.kind)add('reflect',shot.ref.x,2);}
- for(const old of p.shots){if(s.level.mechanic==='lode')continue;if(!current.shots.some(x=>x.ref===old.ref)&&old.ref.dead){const o=heroes[2];if(old.kind!=='arrow'&&Math.abs(old.ref.x-o.x)<65&&Math.abs(old.ref.y-o.y)<65&&!heroes.some(h=>h.hp<p.heroes[h.id].hp))add('shieldHit',o.x,2);else if(old.ref.x>0&&old.ref.x<(s.level.worldWidth??1440)&&old.ref.y<(s.level.deathY??650))add('impact',old.ref.x);}}
+ for(const old of p.shots){if(s.level.mechanic==='lode')continue;if(!current.shots.some(x=>x.ref===old.ref)&&old.ref.dead){const o=heroes[2];if(old.kind!=='arrow'&&Math.abs(old.ref.x-o.x)<65&&Math.abs(old.ref.y-o.y)<65&&!heroes.some(h=>h.hp<p.heroes[h.id].hp))add('shieldHit',o.x,2);else if(old.ref.x>0&&old.ref.x<(s.level.worldWidth??1440)&&old.ref.y<(s.level.deathY??650)){add('impact',old.ref.x);if(old.kind==='arrow')Object.assign(events.at(-1),{arrow:true,y:old.ref.y});}}}
  if(current.impact!==p.impact&&current.impact!==undefined)add('impact',s.impact.x);
  if(current.bombs>p.bombs)add('bombPlace');if(current.blast!==p.blast&&current.blast!==undefined)add('explosion',s.blast.x);
  if(s.bombs.length&&s.time-lastFuse>Math.max(.09,Math.min(...s.bombs.map(b=>b.fuse))*.22)){add('fuse',s.bombs[0].x);lastFuse=s.time;}
@@ -142,15 +142,14 @@ export function createSoundEvents(){let previous=null,state=null,lastStep=[0,0,0
  if(s.time-lastMachine>.22){
   if(s.campaign==='cycle')workingSounds(s,g,p.g,events);
   if(s.level.mechanic==='water'){
-   if(Math.abs((g.floatX??0)-(p.g.floatX??0))>.01)add('floatMove',g.floatX,2);
    if(g.wound!==p.g.wound)add('motor',1660,1);
   }
   if(s.level.mechanic==='orchard'&&Math.abs(g.angle-p.g.angle)>.0001)add('lift',376);
   if(s.campaign==='cycle'&&s.level.mechanic!=='clockwork'&&Math.abs(g.carrier?.v)>0)add('lift',g.carrier.x);
   if(g.liftOn&&Math.abs(g.liftY-p.g.liftY)>.01)add('lift',590);
-  if(Math.abs(g.cartX-p.g.cartX)>.01)add('cart',g.cartX);
+  if(!['momentum','clockwork'].includes(s.level.mechanic)&&Math.abs(g.cartX-p.g.cartX)>.01)add('cart',g.cartX);
   lastMachine=s.time;
  }
- if(s.time-lastAmbient>2.4&&!(s.level.mechanic==='chair'&&g.phase==='dawn')){add('ambient',s.round===5?1250:s.round===7?870:720);lastAmbient=s.time;}
+ if(s.time-lastAmbient>2.4&&!(s.level.mechanic==='chair'&&g.phase==='dawn')){add('ambient',s.round===5?1250:s.round===7?870:720);events.at(-1).bed=true;lastAmbient=s.time;}
  if(s.combat?.time!==p.combat&&s.combat)add('impact',s.combat.x);current.combat=s.combat?.time;previous=current;return events.filter((e,i)=>events.findIndex(x=>x.name===e.name&&x.id===e.id)===i);
  };}

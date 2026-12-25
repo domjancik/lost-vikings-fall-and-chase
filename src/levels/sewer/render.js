@@ -21,6 +21,68 @@ function pipe(c,x,top,bottom){c.save();c.beginPath();c.rect(x-24,top,48,bottom-t
 function cable(c,points){c.save();c.strokeStyle='#161b1d';c.lineWidth=8;c.beginPath();points.forEach(([x,y],n)=>n?c.lineTo(q(x),q(y)):c.moveTo(q(x),q(y)));c.stroke();c.strokeStyle='#7f6c4a';c.lineWidth=4;c.stroke();for(let n=1;n<points.length;n++){const a=points[n-1],b=points[n],length=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=0;t<length;t+=10){const k=t/length;c.fillStyle='#c6a567';c.fillRect(q(a[0]+(b[0]-a[0])*k)-2,q(a[1]+(b[1]-a[1])*k),4,2);}}c.restore();}
 function item(c,n,x,y){if(ready(items))crop(c,items,n*32,0,32,32,x-32,y-56);}
 function flame(c,x,y,time,lit=true){if(!lit)return;const f=Math.floor(time*10),h=6+(f%3)*2;c.fillStyle='#a65222';c.fillRect(q(x)-4,q(y)-h,8,h+2);c.fillStyle='#efaf50';c.fillRect(q(x)-2,q(y)-h+2,4,h);c.fillStyle='#fff0b7';c.fillRect(q(x),q(y)-4,2,4);}
+// The outlet uses the same registered leaf and deck for the scene and its
+// lamp pass. Tile only the interior, keeping the lip and end fittings intact.
+function outletLeaf(c,y){
+ y=q(y);
+ c.save();c.beginPath();c.rect(2300,580,48,180);c.clip();
+ crop(c,props,20,135,24,29,2300,y);
+ crop(c,props,20,140,24,23,2300,y+58);
+ crop(c,props,20,164,24,28,2300,y+104);
+ c.restore();
+}
+function liftDeck(c,y){
+ y=q(y);
+ crop(c,environment,130,16,60,10,2180,y);
+ crop(c,props,134,117,10,10,2160,y);
+ crop(c,props,175,117,10,10,2300,y);
+}
+function hoistLine(c,x,top,bottom){
+ // Keep the braid registered to the traveller as it enters the overhead guide.
+ for(let y=bottom;y>top;y-=80){
+  const h=Math.min(80,y-top);
+  crop(c,props,155,180-h/2,9,h/2,x-10,y-h);
+ }
+}
+function drawLiftRod(c,x,bottom){
+ for(let y=bottom;y>572;y-=90){
+  const h=Math.min(90,y-572);
+  crop(c,props,11,186-h/2,5,h/2,x-6,y-h);
+ }
+}
+function outletHoist(c,g,contacts){
+ const {rope}=g,gate=g.gates[0],rise=q(SEWER_LANDING_TRAVEL*rope.pose);
+ const deck=q(760-SEWER_LANDING_TRAVEL*rope.pose),weight=472+rise,leaf=q(gate.y-gate.h*gate.pose);
+ // The travelling rods slide into a common enclosed header above the passage.
+ for(const x of [2170,2308])drawLiftRod(c,x,deck+6);
+
+ // The weight moves in a recessed chase. Even at its low stop a full
+ // standing body clears it. Keep the ceiling face in front of the return.
+ c.save();c.beginPath();c.rect(2350,580,102,100);c.clip();
+ c.filter='brightness(.72)';
+ crop(c,props,134,73,51,54,2350,weight);
+ c.restore();
+ contacts.push({kind:'counterweight',x:2400,top:weight,bottom:weight+108,pose:rope.pose});
+ contacts.push({kind:'lift-deck',x:2160,y:deck,w:160,h:20});
+ // A floor-tied brake line feeds into the same housing. After the hit its
+ // long end winds in as the load descends. The stub stays on the floor bolt.
+ const x=rope.x+rope.w/2,hit=q(rope.cutY??736);
+ crop(c,environment,154,76,12,35,x-12,580);
+ crop(c,props,149,130,21,9,x-22,632);
+ hoistLine(c,x,650,(rope.cut?hit:744)-rise);
+ if(rope.cut)hoistLine(c,x,Math.min(744,hit+q(700*(rope.stroke??1)**2)),744);
+ crop(c,props,149,181,21,10,x-22,740);
+ contacts.push({kind:'exposed-rope',x:rope.x,top:rope.y,bottom:744,cut:rope.cut,pose:rope.pose});
+ for(const side of [2290,2348]){
+  for(let y=580;y<760;y+=90)crop(c,props,11,141,5,45,side,y);
+  crop(c,props,8,187,9,5,side-4,750);
+ }
+ liftDeck(c,deck);
+ outletLeaf(c,leaf);
+ contacts.push({kind:'shutter',x:gate.x,top:gate.y,w:gate.w,height:gate.h,leafBottom:leaf+gate.h,pose:gate.pose});
+ for(let u=2108;u<2450;u+=48)crop(c,props,137,78,24,10,u,560);
+ for(const u of [x,2170,2324,2368,2432])crop(c,props,149,130,21,9,u-22,566);
+}
 function shutter(c,x,top,w,height,pose,travel){
  // Native narrow iron strips assemble the actual collision width; no stretched pixels.
  const bottom=top+height,leafY=top-travel*pose;c.save();c.beginPath();c.rect(x,top-200,w,height+200);c.clip();
@@ -44,24 +106,12 @@ export function drawSewerWorld(c,s,camera,view){const g=s.machine,contacts=[],li
  cell(c,environment,8,-28,438);cell(c,environment,9,380,322);item(c,0,230,390);const openingLight=lights.find(l=>l.tavern);if(openingLight)flame(c,openingLight.x,openingLight.y-12,s.time);contacts.push({kind:'entry',opening:[100,380],top:390,land:760,fall:s.heroes.map(h=>({id:h.id,y:h.y,ground:h.ground}))});
  floor(c,0,760,2700,120);floor(c,2700,800,160,80);
  for(const p of s.level.platforms){floor(c,p.x,p.y,p.w,24);for(const x of [p.x+20,p.x+p.w-20])pipe(c,x,p.y+24,760);contacts.push({kind:'service-platform',...p,base:760});}
- const landingY=760-SEWER_LANDING_TRAVEL*g.rope.pose;
- for(const x of [2166,2312])cable(c,[[x,570],[x,landingY+10]]);
- floor(c,2160,landingY,160,20);
  cable(c,[[1050,630],[1050,526],[1196,526],[1196,560-190*g.valve.pose]]);pipe(c,1080,460,640);contacts.push(drawSewerWheel(c,'valve',g.valve.pose));
  const mouth=sewerSprayMount(g.jet);cell(c,environment,13,mouth.x,mouth.y);contacts.push({kind:'spray-mouth',x:g.jet.outletX,y:mouth.y+52,sprite:mouth,jet:{y:g.jet.y,h:g.jet.h},shielded:!!s.heroes[2].sprayBlock,pose:g.jet.pose});
  contacts.push(shutter(c,1180,580,32,180,g.valve.pose,190));
  // Upper winch drives an actual inspection leaf, exposing the physical rope.
  contacts.push(drawSewerWheel(c,'winch',g.hatch.pose));cable(c,[[1840,542],[1840,480],[2040,480],[2040,590-SEWER_HATCH_TRAVEL*g.hatch.pose]]);contacts.push(shutter(c,2020,600,40,160,g.hatch.pose,SEWER_HATCH_TRAVEL));
- // Golden rope is exposed exactly along x2130 y650..744, at arrow height736.
- cable(c,[[2130,636],[2330,636],[2330,580-160*g.gates[0].pose]]);
- // The severed restraint releases a suspended iron counterweight: its descent
- // raises the outlet leaf and the linked service landing through the overhead cable.
- const weightY=550+140*g.rope.pose;
- pipe(c,2400,540,760);cable(c,[[2130,636],[2170,636],[2170,570],[2170,462],[2400,462],[2400,weightY]]);
- for(let row=0;row<3;row++)crop(c,props,9,136,24,12,2376,weightY+row*24);
- contacts.push({kind:'counterweight',x:2400,top:weightY,bottom:weightY+72,pose:g.rope.pose});
- const ropeTop=650,ropeBottom=744;if(!g.rope.cut)cable(c,[[2130,ropeTop],[2130,ropeBottom]]);else{const t=g.rope.pose;cable(c,[[2130,ropeTop],[2130+q(Math.sin(t*5)*8),ropeTop+32]]);cable(c,[[2130-q(t*10),ropeBottom-10+q(t*28)],[2130,ropeBottom+q(t*28)]]);}
- crop(c,props,148,129,22,8,2108,634);crop(c,props,148,129,22,8,2108,744);contacts.push({kind:'exposed-rope',x:2130,top:650,bottom:744,cut:g.rope.cut,pose:g.rope.pose});contacts.push(shutter(c,2300,600,48,160,g.gates[0].pose,160));
+ outletHoist(c,g,contacts);
  // Oil barrel has a grounded native foot; wick refuges have connected reservoirs.
  crop(c,grounded,96,0,96,72,424,628);contacts.push({kind:'oil-supply',x:520,sole:760,sourceSole:66});
  for(const a of g.lamps){crop(c,props,148,129,22,8,a.x-22,a.y+42);item(c,0,a.x,a.y+12);item(c,1,a.x,a.y+60);pipe(c,a.x,a.y+12,a.y+30);const light=lights.find(l=>l.id===a.id);flame(c,light?.x??a.x,light?.y??a.y,s.time,a.lit);if(a.oil&&a.fill<1)for(let n=0;n<4;n++){c.fillStyle='#d5ab64';c.fillRect(q(a.x+14),q(a.y+24+(s.time*40+n*5)%28),2,4);}contacts.push({kind:'wick',...a,reservoirBottom:a.y+60,mount:'rear-masonry-bracket'});}
@@ -124,12 +174,13 @@ export function drawSewerDarkness(c,s,camera,view){if(s.level.mechanic!=='sewer'
    if(yy+16<camera.y||yy>camera.y+view.height)continue;
    const strength=sewerFaceLight(s,leaf,yy+8);if(strength<.02)continue;
    c.save();c.globalAlpha=strength*.82;
-   for(let dx=0;dx<leaf.w;dx+=24)crop(c,props,16,144+(yy-top)%48/2,Math.min(24,leaf.w-dx)/2,Math.min(16,top+leaf.h-yy)/2,leaf.x+dx,yy);
+   if(leaf.x===2300){c.beginPath();c.rect(leaf.x,yy,leaf.w,16);c.clip();outletLeaf(c,top);}
+   else for(let dx=0;dx<leaf.w;dx+=24)crop(c,props,16,144+(yy-top)%48/2,Math.min(24,leaf.w-dx)/2,Math.min(16,top+leaf.h-yy)/2,leaf.x+dx,yy);
    c.restore();
   }
  }
  // The front-facing cap receives the light at its upper edge; the solid slab
  // still occludes everything behind/below it. This is surface lighting, not fill.
- for(const f of sewerOccluders(s).filter(a=>['floor','platform','landing'].includes(a.kind)))for(let x=Math.max(f.x,Math.floor(camera.x/16)*16);x<Math.min(f.x+f.w,camera.x+view.width);x+=16){const strength=Math.max(sewerLightAt(s,x+8,f.y-2),f.kind==='landing'?sewerFaceLight(s,f,f.y+10)*.75:0);if(strength<.02)continue;c.save();c.globalAlpha=strength*.86;c.beginPath();c.rect(x,f.y,Math.min(16,f.x+f.w-x),20);c.clip();floor(c,Math.floor(x/120)*120,f.y,120,20);c.restore();}
+ for(const f of sewerOccluders(s).filter(a=>['floor','platform','landing'].includes(a.kind)))for(let x=Math.max(f.x,Math.floor(camera.x/16)*16);x<Math.min(f.x+f.w,camera.x+view.width);x+=16){const strength=Math.max(sewerLightAt(s,x+8,f.y-2),f.kind==='landing'?sewerFaceLight(s,f,f.y+10)*.75:0);if(strength<.02)continue;c.save();c.globalAlpha=strength*.86;c.beginPath();c.rect(x,f.y,Math.min(16,f.x+f.w-x),20);c.clip();if(f.kind==='landing')liftDeck(c,f.y);else floor(c,Math.floor(x/120)*120,f.y,Math.floor(x/120)===Math.floor((x+15)/120)?120:240,20);c.restore();}
  return{globe:globeArt,globePass:'foreground',ambient:0,lights:visible,occluders:walls.length,native:[width,height],readbacks:0,fog};
 }

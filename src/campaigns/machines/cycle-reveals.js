@@ -14,7 +14,7 @@ const rooms={
  sewer:[
   rule('inlet',m=>m.valveOpened,at(1196,664,240,232)),
   rule('inspection',m=>m.hatch.open,at(2040,668,240,224),2,true),
-  rule('outlet',m=>m.rope.cut,at(2324,668,240,224),2.4)
+  rule('outlet',m=>m.rope.cut,{...at(2368,660,264,240),track:true},2.4)
  ],
  water:[
   rule('bulkhead',m=>m.valveClosed,m=>at(774,waterGateBottom(m)-22,260,228)),

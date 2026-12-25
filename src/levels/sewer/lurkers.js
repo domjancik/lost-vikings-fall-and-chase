@@ -28,9 +28,36 @@ function bite(s,e,walls,emit){
   hit(s,e,h,emit);
  }
 }
-function crawl(s,e,dt){
- const p=e.crawl,wall=sewerOccluders(s).find(a=>a.kind==='shutter'&&a.x===p.wallX);
- if(!wall||Math.abs(wall.y-p.top)>.02){e.crawl=null;e.falling=true;e.vy=0;return;}
+// The narrow gap above the outlet shutter ends against the ceiling. Cling
+// above the running lane until the beam that flushed us out has gone.
+function outletClimb(s,e,p,wall,dt){
+ e.phase='climb';
+ if(p.stage===0||p.stage===6){
+  e.rotation=approach(e.rotation||0,p.stage===0?-Math.PI/2:0,Math.PI*2*dt);
+  e.x=wall.x-25*Math.cos(e.rotation);
+  e.y=760+25*Math.sin(e.rotation);
+  if(e.rotation===-Math.PI/2)p.stage=1;
+  else if(e.rotation===0)e.crawl=null;
+ }else if(p.stage===1){
+  e.y=approach(e.y,wall.y+34,155*dt);
+  if(e.y===wall.y+34)p.stage=2;
+ }else if(p.stage===2){
+  e.phase='cling';
+  p.dark=sewerLightAt(s,p.exposure,735)<.07?(p.dark||0)+dt:0;
+  if(p.dark>.45){p.stage=5;e.dir=-1;}
+ }else{
+  e.y=approach(e.y,735,125*dt);
+  if(e.y===735)p.stage=6;
+ }
+}
+function crawl(s,e,dt,walls){
+ const p=e.crawl,wall=walls.find(a=>a.kind==='shutter'&&a.x===p.wallX);
+ if(!wall||Math.abs(wall.y-p.top)>.02){
+  e.crawl=null;e.falling=true;e.vy=0;e.phase='fall';
+  e.fallVX=Math.sin(e.rotation||0)*100;
+  return;
+ }
+ if(p.outlet)return outletClimb(s,e,p,wall,dt);
  const side=p.dir>0?wall.x:wall.x+wall.w,far=p.dir>0?wall.x+wall.w:wall.x,angle=-p.dir*Math.PI/2;
  const stages=[{x:side,y:760,a:angle},{x:side,y:wall.y,a:angle},{x:side,y:wall.y,a:0},
   {x:far,y:wall.y,a:0},{x:far,y:wall.y,a:-angle},{x:far,y:760,a:-angle},{x:far+p.dir*25,y:760,a:0}];
@@ -53,12 +80,50 @@ function walk(s,e,dx,walls){
   (dir>0?e.x<=a.x-24&&e.x+dx+25>=a.x:e.x>=a.x+a.w+24&&e.x+dx-25<=a.x+a.w));
  if(barrier){
   e.x=dir>0?barrier.x-25:barrier.x+barrier.w+25;
-  e.crawl={wallX:barrier.x,top:barrier.y,dir,stage:0};e.recoil=0;e.warning=0;e.attack=0;
- }else e.x=Math.max(1580,Math.min(2220,e.x+dx));
+  e.riding=false;e.crawl={wallX:barrier.x,top:barrier.y,dir,stage:0};e.recoil=0;e.warning=0;e.attack=0;
+  if(barrier.x===s.machine.gates[0]?.x){
+   Object.assign(e.crawl,{outlet:true,exposure:e.exposure??e.x});
+  }
+  e.exposure=null;
+ }else{
+  const limit=s.machine.rope.cut?Math.max(e.x,2220):2275;
+  e.x=Math.max(1580,Math.min(limit,e.x+dx));
+ }
 }
-export function stepSewerLurkers(s,dt,emit){
- const g=s.machine,walls=sewerOccluders(s);
+function flee(s,e,dt,walls,lights){
+ if(e.exposure==null){
+  // The closest lamp may be behind solid metal. Compare the actual
+  // contribution of each wick through the same occluders as the light mask.
+  let strongest=.12;
+  for(const l of lights){
+   const value=sewerLightAt(s,e.x,e.y-25,[l],walls);
+   if(value>strongest){strongest=value;e.dir=Math.sign(e.x-l.housingX)||e.dir;}
+  }
+  if(strongest===.12)return false;
+  e.exposure=e.x;
+ }
+ const light=sewerLightAt(s,e.x,e.y-25,lights,walls);
+ if(light>.12)e.exposure=e.x;
+ const old=e.x;
+ e.phase='retreat';e.warning=0;
+ walk(s,e,e.dir*160*dt,walls);
+ if(e.x===old&&!e.crawl){
+  e.phase='hide';
+  if(light<.07&&sewerLightAt(s,e.exposure,e.y-25,lights,walls)<.07){
+   e.exposure=null;e.dir*=-1;
+  }
+ }
+ return true;
+}
+export function stepSewerLurkers(s,dt,emit,oldLanding){
+ const g=s.machine,walls=sewerOccluders(s),landing=walls.find(a=>a.kind==='landing');
  for(const e of g.lurkers){
+  const overLift=e.x>=landing.x&&e.x<=landing.x+landing.w;
+  if(!e.crawl&&!e.falling&&overLift&&e.y===(oldLanding??landing.y)){
+   e.y=landing.y;e.riding=true;
+  }else if(e.riding&&!overLift){
+   e.riding=false;e.falling=e.y<760;e.vy=0;e.fallVX=0;
+  }
   if(!e.hp){
    if(e.y<760){
     const before=e.y;e.vy=(e.vy||0)+900*dt;e.x+=(e.deathVX||0)*dt;e.y=Math.min(760,e.y+e.vy*dt);
@@ -67,8 +132,13 @@ export function stepSewerLurkers(s,dt,emit){
    continue;
   }
   const oldX=e.x,oldY=e.y;
-  if(e.crawl)crawl(s,e,dt);
-  else if(e.falling){e.phase='fall';e.vy+=900*dt;e.y=Math.min(760,e.y+e.vy*dt);e.rotation=approach(e.rotation||0,0,Math.PI*2*dt);if(e.y===760){e.falling=false;e.rotation=0;}}
+  if(e.crawl)crawl(s,e,dt,walls);
+  else if(e.falling){
+   e.phase='fall';e.vy+=900*dt;e.x+=(e.fallVX||0)*dt;
+   const floor=overLift&&e.y<=(oldLanding??landing.y)?landing.y:760;
+   e.y=Math.min(floor,e.y+e.vy*dt);e.rotation=approach(e.rotation||0,0,Math.PI*2*dt);
+   if(e.y===floor){e.falling=false;e.rotation=0;e.riding=floor<760;e.vy=0;}
+  }
   else if(e.recoil){e.phase='recoil';walk(s,e,e.recoil*dt,walls);e.recoil=approach(e.recoil,0,900*dt);}
   else if(e.phase==='attack'&&e.attack>0){
    e.attack=Math.max(0,e.attack-dt);bite(s,e,walls,emit);
@@ -76,18 +146,13 @@ export function stepSewerLurkers(s,dt,emit){
   }else if(e.recover>0){e.phase='recover';e.recover=Math.max(0,e.recover-dt);}
   else {
    const target=s.heroes.filter(h=>!h.dead&&!g.captured[h.id]&&h.x>1460&&h.x<2290&&Math.abs(h.y+44-e.y)<65&&clear(walls,e,h)).sort((a,b)=>Math.abs(a.x-e.x)-Math.abs(b.x-e.x))[0];
-   const lit=sewerLightAt(s,e.x,e.y-25)>.12;
    // Commit the windup's direction. Light can prevent a new attack, but a
    // flame's one-pixel flicker cannot erase a bite already being performed.
    if(e.phase==='warning'){
     e.warning+=dt;
-    if(e.warning>=.7){e.phase='attack';e.attack=.2;e.attackCount=(e.attackCount||0)+1;e.attackDir=e.dir;e.warning=0;emit(s,'sewerClaw',e.x);bite(s,e,walls,emit);}
-   }else if(lit){
-    e.phase='retreat';e.warning=0;
-    const source=sewerLights(s).sort((a,b)=>Math.hypot(a.x-e.x,a.y-e.y)-Math.hypot(b.x-e.x,b.y-e.y))[0];
-    if(source&&Math.abs(e.x-source.x)>16)e.dir=e.x>=source.x?1:-1;
-    // At the outer refuge edge, stop instead of flipping against the clamp.
-    walk(s,e,e.dir*100*dt,walls);
+    if(e.warning>=.7){e.phase='attack';e.attack=.2;e.attackCount=(e.attackCount||0)+1;e.attackDir=e.dir;e.warning=0;emit(s,'sewerBite',e.x);bite(s,e,walls,emit);}
+   }else if(flee(s,e,dt,walls,sewerLights(s))){
+    // Finish the escape even after crossing into shadow.
    }else if(target){
     const dx=target.x-e.x;if(Math.abs(dx)>8)e.dir=Math.sign(dx);
     if(Math.abs(dx)<=110){e.phase='warning';e.warning=dt;e.attackDir=e.dir;}

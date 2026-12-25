@@ -65,7 +65,7 @@ export function workingSounds(s,g,old,events){
  }
  if(g.moving&&room==='nightshift')events.push({name:'motor',x:1768});
  if(room==='suncrane'&&(g.x!==old.x||g.y!==old.y))events.push({name:'motor',x:g.x});
- if(room==='clockwork'&&(g.winding||g.wheelMode==='docked'&&g.wheelAngle!==old.wheelAngle))events.push({name:'motor',x:g.wheel.x});
+ if(room==='clockwork'&&(g.winding&&!g.catchWound||g.wheelMode==='docked'&&g.wheelAngle!==old.wheelAngle))events.push({name:'motor',x:g.wheel.x});
 }
 
 // Collect the actual visible fabrication passes, including the moving horizon.

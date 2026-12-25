@@ -1,3 +1,5 @@
+import {cycleLevels} from '../../src/campaigns/machines/cycle-campaign.js';
+import {campaignOrder} from '../../src/campaigns/machines/cycle-order.js';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -34,7 +36,7 @@ await page.exposeBinding('sewerSlot',async(_,slot)=>{
 try{
  await reviewNavigate(page,base+'/?campaign=fall&release=sewer141');
  const cards=page.locator('#start-picker .level-card');
- assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(n=>+n.dataset.round)),[11,10,4,2,3,7,5,8,9,0]);
+ assert.deepEqual(await cards.evaluateAll(nodes=>nodes.map(n=>+n.dataset.round)),campaignOrder('fall',cycleLevels.length));
  const sewerCard=page.locator('#start-picker .level-card[data-round="10"]');
  await sewerCard.locator('canvas[data-ready="true"]').waitFor({timeout:60000});
  await sewerCard.click();await page.waitForFunction(()=>document.querySelector('#game').dataset.round==='10');
@@ -95,14 +97,14 @@ try{
   }
   if(process.argv.includes('--sewer132-focus')){
    body=body.replace("move(0,1840);tick(0,{interact:true});", "move(0,2004);mark('wall-contact');move(0,1840);tick(0,{right:true});tick(0,{interact:true});");
-   body=body.replace("until(1,s=>s.machine.lurkers.every(e=>!e.hp),()=>s.cooldown===0?{action:true}:{},8);", "until(1,s=>s.machine.lurkers.every(e=>!e.hp),()=>s.cooldown===0?{action:true}:{},8);mark('lurker-hit');until(1,s=>s.time-s.machine.lurkers[0].deadAt>=.18,{},1);mark('lurker-fall');move(1,2235);mark('lurker-dead');");
+   body=body.replace("until(1,s=>s.machine.lurkers.every(e=>!e.hp),()=>s.cooldown===0&&!s.shots.length?{action:true}:{},8);", "until(1,s=>s.machine.lurkers.every(e=>!e.hp),()=>s.cooldown===0&&!s.shots.length?{action:true}:{},8);mark('lurker-hit');until(1,s=>s.time-s.machine.lurkers[0].deadAt>=.18,{},1);mark('lurker-fall');move(1,2235);mark('lurker-dead');");
   }
   body=body.replace("move(0,1050);tick(0,{interact:true});", "move(0,990);tick(0,{right:true});mark('valve-before');tick(0,{interact:true});move(0,975);tick(0,{right:true});until(0,s=>s.machine.valve.pose>=.4,{},2);mark('valve-moving');");
   body=body.replace("move(0,1840);tick(0,{interact:true});", "move(0,1880);tick(0,{left:true});mark('winch-before');tick(0,{interact:true});move(0,1930);tick(0,{left:true});");
   if(process.argv.includes('--reverse-only'))body=body.replace("mark('inspection-open');", "mark('inspection-open');move(0,1880);tick(0,{interact:true});move(0,1930);tick(0,{left:true});until(0,s=>s.machine.hatch.pose<=.6,{},2);mark('winch-closing');until(0,s=>s.machine.hatch.pose===0,{},2);mark('winch-reset');move(0,1880);tick(0,{interact:true});move(0,1930);tick(0,{left:true});until(0,s=>s.machine.hatch.pose===1,{},2);mark('winch-reopened');return{reversal:true,hp:s.heroes.map(h=>h.hp)};");
   body=body.replace(/s\.heroes\[(\d)\]\.itemSlot=(\d);/g,'await slot($1,$2);').replace(/\b(tick|until|move|mark)\(/g,'await $1(');
   const helpers=`async function play(){
- const read=()=>{const d=document.querySelector('#game').dataset;return{time:+d.simTime,active:+d.activeHero,cooldown:+d.cooldown,heroes:JSON.parse(d.heroes),machine:JSON.parse(d.puzzle).machine,won:d.won==='true',failed:d.failed==='true'};};
+ const read=()=>{const d=document.querySelector('#game').dataset;return{time:+d.simTime,active:+d.activeHero,cooldown:+d.cooldown,shots:JSON.parse(d.shots),heroes:JSON.parse(d.heroes),machine:JSON.parse(d.puzzle).machine,won:d.won==='true',failed:d.failed==='true'};};
  const milestones=[],commands=[],held=new Set();let s=read(),stage='entrance';
  const key=(k,down)=>window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{key:k,code:k===' '?'Space':k.length===1?'Key'+k.toUpperCase():k,bubbles:true}));
  function release(){for(const k of held)key(k,false);held.clear();}

@@ -60,7 +60,7 @@ const legacyCue={
  arrow:'bow',shoot:'bow',form:'portal',ladder:'step',handoff:'pickup',useItem:'lever',gateStop:'impact',
  airPocket:'sewerWater',lowAir:'sewerDrip',steamCharge:'pump',steamJet:'sewerHiss',laserCharge:'magnetOn',
  inspectorAim:'pump',debrisWarning:'magnetOn',shutterOpen:'lift',hookRelease:'chain',hookMiss:'lever',
- cupThrow:'sword',cupLand:'hallCups'
+ cupThrow:'sword',cupLand:'hallCups',sewerBite:'sewerClaw'
 };
 const musicCues=new Set(['hallLyre']);
 export function createSoundLayer(){let context,master,compressor,enabled=true,history=[],voices=[];const rate=new Map();

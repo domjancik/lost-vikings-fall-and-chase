@@ -75,6 +75,8 @@ export const clips={
 // Each entry selects a region of the mono bank, a mix gain and an optional playback rate.
 // Spatial attenuation and character pitch from worldSoundOptions apply after these values.
 export const fallCues={
+ bubbles:['bubbles',.24,.84],intakeFlow:['flow',.22],glide:['steam',.09,.72],
+ bag:['strap',.18,1.21],focus:['tick',.12,1.4],pause:['clasp',.22,.83],resume:['clasp',.2,1.26],
  plankL:['plankL',.16,1.26],plankR:['plankR',.16,1.26],
  ironL:['ironL',.18],ironR:['ironR',.18],dirtL:['dirtL',.13],dirtR:['dirtR',.13],
  wetL:['wash',.05,1.82],wetR:['splash',.043,2.02],
@@ -103,7 +105,8 @@ export const fallCues={
  hallDoor:['door',.47],hallCups:['cups',.24,1.21],hallRope:['cut',.58],hallWood:['wood',.4],
  hallCreak:['strain',.52],hallCollapse:['collapse',.75],hallHearth:['embers',.19],hallGlobe:['tick',.1],
  sewerWood:['strain',.4,1.25],sewerLand:['slam',.64,.75],sewerDrip:['drop',.39],
- sewerClaw:['clang',.68,1.75],sewerCrawl:['chain',.32,.51],sewerWater:['flow',.28],sewerSplash:['splash',.49],
+ sewerClaw:['clang',.68,1.75],sewerBite:['snap',.47,.82],sewerCrawl:['chain',.32,1.34],
+ sewerWater:['flow',.28],sewerSplash:['splash',.49],
  sewerHiss:['steam',.39,.63],sewerValve:['gear',.38,.85],sewerIgnite:['flame',.53],
  sewerChain:['chain',.43],sewerPour:['pour',.36,1.22],sewerLamp:['tick',.38,1.47],
  orbitLatch:['latch',.53,1.3],orbitReset:['morph',.4,.72],orbitRelease:['heavy',.62],
@@ -114,7 +117,7 @@ export const fallCues={
 
 // Pulses renew the same sample cursor. Fade after the longest expected
 // interval for this source, even if simulation stops without a final event.
-const holds={lift:.28,motor:.28,floatMove:.28,cart:.61,sparkFlow:.28,orbWork:.28};
+const holds={lift:.28,motor:.28,floatMove:.28,cart:.61,sparkFlow:.28,orbWork:.28,intakeFlow:.28,glide:.28};
 export const continuousCue=name=>Object.hasOwn(holds,name);
 
 export function createFallFoley(){
@@ -124,6 +127,25 @@ export function createFallFoley(){
   loops.clear();
  }
  let state='idle',bytes,decoding,buffer;
+ // The jet and draft share one-shot recordings with other actions. Make a
+ // seamless loop in a private buffer without modifying the original attack.
+ const sustainedBeds=new Map();
+ function bed(ctx,key,offset,duration){
+  if(sustainedBeds.has(key))return sustainedBeds.get(key);
+  const hz=buffer.sampleRate,start=Math.round(offset*hz),fade=Math.round(.11*hz);
+  const length=Math.round(duration*hz)-fade;
+  const out=ctx.createBuffer(buffer.numberOfChannels,length,hz);
+  for(let c=0;c<buffer.numberOfChannels;c++){
+   const from=buffer.getChannelData(c),to=out.getChannelData(c);
+   to.set(from.subarray(start+fade,start+fade+length));
+   for(let i=0;i<fade;i++){
+    const a=i/(fade-1)*Math.PI/2,j=length-fade+i;
+    to[j]=to[j]*Math.cos(a)+from[start+i]*Math.sin(a);
+   }
+  }
+  sustainedBeds.set(key,out);
+  return out;
+ }
  const sampled=[],rightFoot=new Set();
  function prepare(ctx){
   if(state==='error'||buffer)return;
@@ -138,7 +160,7 @@ export function createFallFoley(){
    if(decoded){buffer=decoded;state='ready';}
   }).catch(()=>{state='error';});
  }
- function play(ctx,destination,name,{pan=0,volume=1,pitch=1,id=0,material}={}){
+ function play(ctx,destination,name,{pan=0,volume=1,pitch=1,id=0,material,submerged}={}){
   if(!buffer||!fallCues[name])return null;
   if(name==='sparkArc'){
    loops.get('sparkFlow')?.fade();
@@ -155,7 +177,8 @@ export function createFallFoley(){
    }else if(name==='step')key='boot'+foot;
   }
   if(name==='shieldHit'&&material==='plank')[key,level,rate]=['cup',.36,1.48];
-  const [offset,duration]=clips[key],now=ctx.currentTime;
+  let [offset,duration]=clips[key];
+  const now=ctx.currentTime;
   const sustain=holds[name],handle=name;
   const current=loops.get(handle);
   if(current&&current.end>now+.02){
@@ -163,12 +186,20 @@ export function createFallFoley(){
    return current;
   }
   const source=ctx.createBufferSource(),gain=ctx.createGain(),spatial=ctx.createStereoPanner();
-  source.buffer=buffer;
+  if((name==='intakeFlow'||name==='glide')&&buffer.getChannelData){
+   source.buffer=bed(ctx,key,offset,duration);
+   offset=0;duration=source.buffer.duration;
+  }else source.buffer=buffer;
   source.playbackRate.value=rate*pitch;
   gain.gain.value=level*volume;
   spatial.pan.value=Math.max(-1,Math.min(1,pan));
-  source.connect(gain);gain.connect(spatial);spatial.connect(destination);
   const nodes=[source,gain,spatial];
+  if(submerged){
+   const filter=ctx.createBiquadFilter();
+   filter.type='lowpass';filter.frequency.value=820;filter.Q.value=.45;
+   source.connect(filter);filter.connect(gain);nodes.push(filter);
+  }else source.connect(gain);
+  gain.connect(spatial);spatial.connect(destination);
 
   sampled.push(name);
   if(sampled.length>64)sampled.shift();

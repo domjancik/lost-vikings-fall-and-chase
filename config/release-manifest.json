@@ -4,6 +4,10 @@
     "index.html"
   ],
   "modules": [
+    { "source": "src/audio/details.js", "output": "details.js" },
+    { "source": "src/audio/water-details.js", "output": "water-details.js" },
+    { "source": "src/audio/machine-details.js", "output": "machine-details.js" },
+    { "source": "src/audio/late-details.js", "output": "late-details.js" },
     { "source": "src/audio/dialogue.js", "output": "dialogue-roll.js" },
     { "source": "src/audio/fall-sfx.js", "output": "fall-sfx.js" },
     { "source": "src/audio/fall-music.js", "output": "fall-music.js" },

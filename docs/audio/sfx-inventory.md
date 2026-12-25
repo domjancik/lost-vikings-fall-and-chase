@@ -74,3 +74,11 @@ The owner is the folder under `src/levels/` unless indicated otherwise. Use its 
 * In the pub, use the visible [dialogue layout](../../src/levels/pub/dialogue.js) and the inspect, crack and fall sequence. Let the floor noise carry the cut. Keep the legacy lyre clear of an overlapping score.
 * In [The Fourth Chair](../../src/levels/chair/render.js), leave space for welcome, rise, the 2.35 s after a break, the greeting at rest, walk and the dawn exchange at 6.7–12.5 s. Follow [script age](../../src/levels/chair/campaign.js) through holds at 18 and 23.96 s. Avoid restarting cues while the player waits. Protect the crossing at 24, distant song at 32.5, cups at 40.65 and home song at 41 through the end at 46. Keep one musical layer audible at a time.
 * Recheck the idle probe, a held action, an interrupted action, one successful hit, an offscreen activation, a return stroke and a restart. Review the relevant unit tests under `tests/unit/` for audio events, transition audio, Orbit, sewer and Warden. Listen during real play with music on and off. An event log cannot establish mix quality.
+
+## P2 implementation in The Fall & The Chase
+
+The shared observer in src/audio/details.js tracks passenger contact, gliding, slots, materials, field direction and sparse ambience. It calls water-details.js, machine-details.js and late-details.js with per-run history. Existing event and material handlers retain step alternation, form actions and spark travel. Pause, resume and keyboard focus belong to the interface.
+
+These accents reuse the Foley bank with changes in timing, pitch, gain, filtering and placement. They do not require a second download. The shield draft and intake have private crossfaded loops. A warning suppresses new accents for a second while observers keep tracking motion. Test by returning to a room, stopping mid-action and crossing a threshold in both directions.
+
+Olaf can float without submerging his head. Listen for entry at first buoyant contact, a settling lap, wake with travel, wood against the pontoon and changes in pressure as he shelters the intake. In the sewer the splash follows the reflected stream. Submerged hits are filtered independently of air warnings.

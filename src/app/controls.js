@@ -11,10 +11,21 @@ export function createControls(){
  };
 }
 
+export function cycleItem(h,direction=1){
+ const size=h.inventory?.length||0;
+ for(let step=1;step<size;step++){
+  const slot=((h.itemSlot??0)+step*direction+size)%size;
+  if(h.inventory[slot]){
+   h.itemSlot=slot;
+   return;
+  }
+ }
+}
+
 // Re-selecting a Viking cycles their bag, from HUD buttons or number shortcuts.
 export function selectHudHero(s,id){
  if(!Number.isInteger(id)||!s.heroes[id])return false;
- if(s.active===id){const h=s.heroes[id];h.itemSlot=((h.itemSlot||0)+1)%(h.inventory?.length||4);return true;}
+ if(s.active===id){cycleItem(s.heroes[id]);return true;}
  s.active=id;return false;
 }
 

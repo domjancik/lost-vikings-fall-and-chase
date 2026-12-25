@@ -27,6 +27,10 @@ Current prompts and mastering settings are beside the matching MP3s in [fall-mus
 
 ## Resistance orchestral mix
 
+The fight starts on the original groove from commit 7b4efea. The player starts both recordings on the same audio clock at the same offset and blends them over roughly two seconds. Both masters decode to 3,834,240 frames at 48 kHz. Keep their trim, tempo and loop boundaries identical. The groove receives −0.8 dB to match the shared rhythm track.
+
+The first broken pin brings in 32% of the orchestral mix. The jack takes it to 58%, the spark to 80%, and the first power cut to 100%. Rewiring keeps the full arrangement. Release fades both recordings into Homecoming. A missing groove falls back to the orchestral master.
+
 The original performance remains the rhythm track. The second Sound take supplies short brass, cello, drum and swell samples. The arrangement in [resistance.py](../../tools/audio/resistance.py) follows the bass changes and leaves the first eight seconds of the breakdown exposed.
 
 Place both local WAV originals named in [resistance.json](../../assets/audio/fall-music/resistance.json) together. With NumPy, SciPy and FFmpeg installed, run `python tools/audio/resistance.py <source-directory> output/resistance-review.mp3`. Listen through the loop before replacing the campaign MP3. The reviewed mix measures −18.2 LUFS integrated and −1.5 dBTP.

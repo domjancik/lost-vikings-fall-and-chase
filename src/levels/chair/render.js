@@ -1,4 +1,5 @@
 import {printFront} from '../nursery/field-optics.js';
+import {treadY} from './campaign.js';
 import {bench,discarded,passage,homeWords,homeReady} from './home.js';
 import {glaze,maker} from './glass.js';
 import {horizon,farWorld,changedWorld,passingGlass,lensReady} from './dawn.js';
@@ -321,6 +322,16 @@ function powerCircuit(c,s){
  if(m.broken)contact(c,inlet,1210,!m.branch,m.spark);
  fuseArt(c,s);
  bus(c,gap[1],line,chamber-gap[1],0,live,t,m.spark);
+ if(m.insulator){
+  const x=gap[1]+74;
+  const y=q(30*(1-ease(m.insulator)));
+  for(const dx of [-30,30])rail(c,x+dx,line-44,line+44);
+  for(const side of [-1,1]){
+   fitting(c,4,x,line+side*(12+y));
+   printFront(c,x,line+side*y,74,t);
+  }
+  glow(c,x,line,44+36*m.insulator,'#ff4527ad');
+ }
  bus(c,selector,line,gap[0]-selector,0,live,t,m.spark);
  // The broken bar and the one being printed never share a span.
  drawConnection(c,[[feedStart,line],[feedStart,590],[seat,590]],'cable');
@@ -353,7 +364,7 @@ function apparatus(c,s){
  const pull=m.phase==='welcome'?0:m.phase==='rise'?ease(m.age/1.4):1;
  const away=m.phase==='free'?ease(m.age/1.6):free?1:0;
  const glass=q(b-680*away);
- const tread=q(834+18*m.tension);
+ const tread=q(treadY(m));
  drawConnection(c,[[brake,294],[brake,188],[seat,188],[seat,300]],'cable');
  drawConnection(c,[[brake+54,884],[brake+54,590],[seat,590],[seat,400]],'cable');
  for(const x of [brake-54,brake+54])rail(c,x,270,888);
@@ -361,11 +372,20 @@ function apparatus(c,s){
  part(c,1,brake,458);
  for(const x of [brake-40,brake+40])fitting(c,4,x,tread+10);
  c.drawImage(kit,385,198,96,6,brake-96,882,192,12);
- for(const x of [brake-54,brake+54]){
-  const h=(882-tread-16)/2;
-  c.drawImage(fittings,60,88-h,25,h,x-24,tread+16,50,h*2);
+ // Keep both end caps seated. Extend only the coil between them.
+ for(const x of m.jack?[brake-54,brake,brake+54]:[brake-54,brake+54]){
+  const top=tread+14;
+  c.drawImage(fittings,60,53,25,6,x-24,top,50,12);
+  for(let y=top+12;y<874;y+=36){
+   const h=Math.min(36,874-y);
+   c.drawImage(fittings,60,60,25,h/2,x-24,y,50,h);
+  }
+  c.drawImage(fittings,60,82,25,6,x-24,872,50,12);
  }
- if(!free&&m.tension===1)glow(c,brake,tread+24,90,'#ffbc36');
+ if(m.jack){
+  if(!m.divert&&!m.crushed)printFront(c,brake,tread+18,54,t);
+  glow(c,brake,tread+32,58,'#ff351ca0');
+ }else if(!free&&m.tension===1)glow(c,brake,tread+24,90,'#ffbc36');
  const hub=q(glass-314);
  rail(c,seat,260,hub);rail(c,seat,hub,glass-208);
  part(c,1,seat,420);
@@ -391,12 +411,12 @@ function apparatus(c,s){
    c.restore();
   }
  }
- const hatch=q(m.cover*52);
+ const hatch=q(m.cover*52-(m.hits?6*(1-m.cover):0));
  c.drawImage(kit,402,16,92,21,seat-92,hub-42-hatch,184,42);
  c.drawImage(kit,402,92,92,21,seat-92,hub+hatch,184,42);
  // Cap the sheared face of each sliding shutter with the same brass channel as the brake.
  for(const y of [hub-hatch-10,hub+hatch-2])c.drawImage(kit,385,198,96,6,seat-96,y,192,12);
- if(m.docked&&!free&&m.repair===1)glow(c,seat,hub,90+8*Math.sin(t*5),'#ff931455');
+ if(m.docked&&!free&&m.repair===1&&m.cover===1)glow(c,seat,hub,90+8*Math.sin(t*5),'#ff931455');
  const settle=free?m.phase==='free'?ease((m.settle||0)/.72):1:0;
  const foot=q(b-94*(1-settle));
  if(foot<b-34){
@@ -485,6 +505,15 @@ function patrol(c,s){
   }else{
    glaze(c,x,y,11,s.time,()=>put(c,orb,[99,101,41,29],x,y+28));
    glow(c,x,y,34,'#ff92263c');
+   if(g.i===(m.gun||0)&&m.lock>=1){
+    const u=m.lock-1;
+    glow(c,x-16,y,40+40*u,'#ff3522');
+    dot(c,x-16,y,4+8*u,'#fff3a4');
+    for(let i=0;i<8;i++){
+     const a=i*Math.PI/4+s.time*3,r=42-30*u;
+     dot(c,x-16+r*Math.cos(a),y+r*Math.sin(a),2,'#ffaf42');
+    }
+   }
   }
  }
  // Ember tail points back at the maker. The common projectile draws the tip.
@@ -492,7 +521,7 @@ function patrol(c,s){
   glow(c,p.x,p.y,40,'#ff2b23ce');
   for(let i=1;i<8;i++){
    const offset=4*Math.sin(i*2+Math.floor(s.time*24));
-   dot(c,p.x+6*i,p.y+offset,i<4?4:2,i<4?'#ffab4a':'#fa5148');
+   dot(c,p.x+6*i,p.y+offset+6*i*p.vy/p.vx,i<4?4:2,i<4?'#ffab4a':'#fa5148');
   }
  }
  const a=m.parry;
@@ -534,13 +563,15 @@ function words(c,s,cam,v,text){
  if(m.hits&&m.phase==='hoist'){
   if(s.time-m.breakAt<2.35){
    const remote=seat>cam.x+v.width-(v.mobile?330:110)||m.bottom-138>cam.y+v.height-110;
-   say(m.hits===1?'No. I need that. Make another!':'I can put it back.',
+   say(m.hits===1?'Wait. I can make it stronger.':'You’re breaking it faster than I can fix it.',
     remote?cam.x+v.width*.59:seat,remote?cam.y+v.height*.34:m.bottom-138);
   }
   else if(!m.spark&&s.items.some(i=>Math.abs(h.x-i.x)<48&&Math.abs(h.y-i.y)<64))text('USE · BOMBER',h.x,1140,'#ffeda2',14);
   else if(!m.spark&&atInlet(h)&&!m.preview&&!m.fuse&&h.inventory.includes('jobBomber'))text('ITEM · BOMBER',h.x,1140,'#ffeda2',14);
   else if(m.spark&&socket(m.spark)&&h.id===2)text(m.divert?'REWIRING · '+Math.ceil(m.divert):'USE · CUT POWER',selector,line-84,'#ffeda2',14);
-  else if(m.divert&&h.id===1)text('REWIRING · '+Math.ceil(m.divert),h.x,h.y-94,'#ffeda2',14);
+  else if(m.jack&&!m.crushed&&h.id===0&&h.support==='brake')text('JUMP · CRUSH JACK',brake,treadY(m)-128,'#ffeda2',14);
+  else if(m.divert&&s.time-m.cutAt<1.9)say('Please. I was nearly finished.',h.x,h.y-108);
+  else if(m.divert)text('REWIRING · '+Math.ceil(m.divert),h.x+(h.id===1&&v.width<900?82:0),h.y-94,'#ffeda2',14);
   else if(!m.spark&&h.id===2&&near(h,seat))say('That stamp. I know how to get inside.',seat,1114,'OLAF');
  }
  if(m.spark&&h.id===2&&!m.build&&!m.routing){

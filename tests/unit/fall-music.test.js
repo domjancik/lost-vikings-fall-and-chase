@@ -64,7 +64,7 @@ test('late loads cannot play in the wrong chapter or over the rescue',async()=>{
  run(20,true,{phase:'hoist'});
  run(20,true,{phase:'free'});
  assert.ok(requests[2].signal.aborted);
- await complete(3);await complete(2);run(20,true,{phase:'rest'});
+ await complete(4);await complete(3);await complete(2);run(20,true,{phase:'rest'});
  assert.equal(score.playing,'homecoming');
  assert.ok(voices[0].stopAt);
  score.sync('cycle',{round:1},true);
@@ -101,29 +101,47 @@ test('Pursuit gets a two-decibel lift without changing the other acts',async()=>
  assert.ok(Math.abs(20*Math.log10(levels[2]/levels[1])-2)<.001);
 });
 
+test('both Resistance recordings resume in phase after pausing the fight',async()=>{
+ const {run,complete,audio,voices}=fixture();
+ const machine={phase:'hoist',hits:1,jack:1};
+ run(20,true,machine);await complete(0);await complete(1);run(20,true,machine);
+ audio.context.currentTime=26.025;run(20,false,machine);
+ audio.context.currentTime=31;run(20,true,machine);
+ assert.equal(voices[2].offset,voices[3].offset);
+ assert.ok(Math.abs(voices[2].offset-2)<.001);
+ assert.equal(voices[2].gain.value,.58);
+});
 test('the knock starts resistance and the two horizon waits never start the tavern early',async()=>{
  const {run,complete,audio,voices,requests,score}=fixture();
  audio.context.decodeAudioData=async()=>({duration:84});
  const phase=(phase,age=0,playing=true)=>run(20,playing,{phase,age});
  phase('welcome');await complete(0);phase('welcome');
  assert.equal(score.playing,'pursuit');
- phase('rise');await complete(1);phase('rise');phase('hoist');
+ phase('rise');await complete(1);await complete(2);phase('rise');phase('hoist');
  assert.equal(score.playing,'resistance');
- phase('free');await complete(2);phase('free');phase('rest');phase('walk');
+ assert.equal(voices[1].gain.value,0);
+ for(const [props,mix] of [[{hits:1},.32],[{jack:1},.58],[{broken:true},.8],[{cutAt:0},1]]){
+  run(20,true,{phase:'hoist',...props});
+  assert.equal(voices[1].gain.value,mix);
+  assert.equal(voices[2].gain.value,(1-mix)*10**(-.8/20));
+  assert.equal(voices.length,3);
+ }
+ phase('free');await complete(3);phase('free');phase('rest');phase('walk');
+ assert.equal(voices[1].stopAt,voices[2].stopAt);
  assert.equal(score.playing,'homecoming');
- assert.equal(voices[2].loopEnd,36.95);
+ assert.equal(voices[3].loopEnd,36.95);
  phase('dawn');phase('dawn',18);
- assert.equal(voices[3].offset,36.95);
- assert.equal(voices[3].loopEnd,60);
+ assert.equal(voices[4].offset,36.95);
+ assert.equal(voices[4].loopEnd,60);
  audio.context.currentTime=50;
  phase('dawn',23.96,false);phase('dawn',23.96);
- assert.ok(Math.abs(voices[4].offset-40.85)<.001);
+ assert.ok(Math.abs(voices[5].offset-40.85)<.001);
  phase('dawn',24);
- assert.equal(voices[5].offset,60);
- assert.equal(voices[5].loop,false);
- const level=voices[5].gain.value;
+ assert.equal(voices[6].offset,60);
+ assert.equal(voices[6].loop,false);
+ const level=voices[6].gain.value;
  phase('dawn',41);
- assert.ok(voices[5].gain.value>0&&voices[5].gain.value<level);
- assert.equal(requests.length,3);
- assert.equal(voices.length,6);
+ assert.ok(voices[6].gain.value>0&&voices[6].gain.value<level);
+ assert.equal(requests.length,4);
+ assert.equal(voices.length,7);
 });

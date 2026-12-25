@@ -53,22 +53,27 @@ export function createFallMusic(audio, request = fetch) {
 
   function stop(fade) {
     if (!active) return;
-    const {source, gain, started} = active;
+    const {source, gain, started, groove} = active;
     const now = audio.context.currentTime;
     const duration = (passage.end ?? source.buffer.duration) - passage.start;
-    const elapsed = offset + now - started;
+    const elapsed = offset + Math.max(0,now - started);
     offset = passage.once ? Math.min(duration,elapsed) : elapsed % duration;
     gain.gain.setTargetAtTime(0, now, fade / 5);
     source.stop(now + fade);
+    groove?.stop(now + fade);
     active = null;
   }
 
+  async function decode(name, controller) {
+    const response = await request('assets/audio/fall-music/' + name + '.mp3', {signal:controller.signal});
+    if (!response.ok) throw new Error('Music HTTP ' + response.status);
+    return audio.context.decodeAudioData(await response.arrayBuffer());
+  }
   async function load(name, controller) {
     try {
-      const response = await request('assets/audio/fall-music/' + name + '.mp3', {signal:controller.signal});
-      if (!response.ok) throw new Error('Music HTTP ' + response.status);
-      const decoded = await audio.context.decodeAudioData(await response.arrayBuffer());
-      if (pending === controller) buffer = decoded;
+      const [main, groove] = await Promise.all([decode(name,controller),
+        name==='resistance' ? decode('resistance-groove',controller).catch(()=>null) : null]);
+      if (pending === controller) buffer = {main,groove:groove?.duration===main.duration?groove:null};
     } catch (error) {
       if (!controller.signal.aborted) {
         retryAt = audio.context.currentTime + 30;
@@ -111,19 +116,45 @@ export function createFallMusic(audio, request = fetch) {
     const now = ctx.currentTime;
     if (!active) {
       const source = ctx.createBufferSource(), gain = ctx.createGain();
-      source.buffer = buffer;
+      source.buffer = buffer.main;
       source.loop = !passage.once;
       if (passage.end) {
         source.loopStart = passage.start;
         source.loopEnd = passage.end;
       }
       gain.gain.value = 0;
-      source.connect(gain);
       gain.connect(audio.musicOutput);
-      source.onended = () => { source.disconnect(); gain.disconnect(); };
-      source.start(now, passage.start + offset);
-      active = {source, gain, started:now};
+      const started=buffer.groove?now+.025:now;
+      active = {source, gain, started};
+      if(buffer.groove){
+        const groove=ctx.createBufferSource(), dry=ctx.createGain(), fullMix=ctx.createGain();
+        groove.buffer=buffer.groove;
+        groove.loop=true;
+        groove.connect(dry); dry.connect(gain);
+        source.connect(fullMix); fullMix.connect(gain);
+        groove.onended=()=>{groove.disconnect();dry.disconnect()};
+        source.onended=()=>{source.disconnect();fullMix.disconnect();gain.disconnect()};
+        Object.assign(active,{groove,dry,fullMix});
+        groove.start(started,offset);
+      }else{
+        source.connect(gain);
+        source.onended = () => { source.disconnect(); gain.disconnect(); };
+      }
+      source.start(started, passage.start + offset);
       level = 0;
+    }
+    if(active.groove){
+      // Both masters contain the same performance. Complementary linear
+      // gains preserve the shared groove as the orchestration arrives.
+      const mix = m.cutAt!=null ? 1 : m.blastAt!=null||m.broken ? .8 :
+        m.jack!=null ? .58 : m.hits ? .32 : 0;
+      if(mix!==active.mix){
+        for(const [node,value] of [[active.dry,(1-mix)*10**(-.8/20)],[active.fullMix,mix]]){
+          if(active.mix==null)node.gain.value=value;
+          else node.gain.setTargetAtTime(value,now,.55);
+        }
+        active.mix=mix;
+      }
     }
     const quiet = (state.round === 11 && (m.phase !== 'play' || m.dialogue?.until > state.time)) ||
       (warnedState === state && state.time < quietUntil) ||

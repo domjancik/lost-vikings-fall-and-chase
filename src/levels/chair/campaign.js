@@ -1,4 +1,4 @@
-import {volley} from './volley.js';
+import {period,volley} from './volley.js';
 import {orchard,prepareTravellers} from '../echo/travellers.js';
 import {sparkInput,flyArc,launchArc,installBomber,stepBomber,applyForms,press,rebuild} from '../nightshift/campaign.js';
 import {planClimbs} from '../../core/ladder-context.js';
@@ -18,7 +18,7 @@ export function waiting(m){
 export const serveAt=39.85,servedAt=serveAt+.8,takeAt=41.65,toastAt=takeAt+.45;
 const coda=[[19,'wake',2500],[22.2,'lens',2500],[24,'portal',2500],[25.8,'hallCreak',2380],[28,'embers',2310],[servedAt,'hallCups',2420]];
 export const seat=1500,brake=1180,ground=1300,dockY=ground-80;
-export const chamber=2220,selector=1740,line=648,gap=[1900,2060],bypassTime=8;
+export const chamber=2220,selector=1740,line=648,gap=[1900,2060],bypassTime=12;
 export const feedStart=1590,span=selector-feedStart;
 export const fallTime=Math.sqrt((ground-16-line)/600);
 export function fallenFeed(age){
@@ -48,7 +48,7 @@ export const atSwitch=p=>p&&p.x===chamber&&p.y===junction;
 export const level={chamber,contour,
  name:'THE FOURTH CHAIR',mechanic:'chair',worldWidth:2940,worldTop:0,worldBottom:1440,deathY:1600,
  subtitle:'There you are. I’ve been getting this just right.',
- hint:'Use the fourth chair. Jump onto the brake to lower the glass onto its stops. Fire from the ladder gallery as the two orbs part. Knock returned bolts away with the sword. When the claws replace it, take the stamped tile from the press. In the field use Item twice at the crack. Climb the inlet, follow the wire right, climb and arc left. Divert power with Use and shoot before the claws reconnect. Arc back, descend to the fork and use it to connect the glass. Descend to rebuild Olaf.',
+ hint:'Use the fourth chair. Jump onto the brake. Shoot between the orbs from the ladder gallery. Parry red bolts with the sword. Take the stamp from the press. In the field use Item twice at the crack. Climb, follow the wire right, climb and arc left before the clamp shuts. Cut power with Use. Jump on the brake to crush the jack, then fire as the orbs part. Arc back and descend to the fork. Use it to connect the glass and descend to rebuild Olaf.',
  platforms:[],exit:{x:2650,y:1300,w:500},floors:[{x:0,y:ground,w:2400},{x:692,y:950,w:322}],
  ladders:[{x:838,top:950,bottom:ground}]
 };
@@ -58,7 +58,8 @@ export function setup(s){
  installBomber(s,atInlet);
  for(const h of s.heroes)Object.assign(h,{form:-1,x:212-h.id*64,y:ground-44,ground:true});
 }
-export const floors=s=>[...level.floors,{x:brake-82,y:834+18*s.machine.tension,w:164,support:'brake'},
+export const treadY=m=>834+18*m.tension-52*(m.jack||0);
+export const floors=s=>[...level.floors,{x:brake-82,y:treadY(s.machine),w:164,support:'brake'},
  {x:2400,y:s.machine.deck,w:540,support:'quay'}];
 const clamp=x=>Math.max(0,Math.min(1,x));
 export function ease(t){t=clamp(t);return t*t*(3-2*t)}
@@ -69,12 +70,28 @@ function cue(s,name,x=seat){s.machine.sound={name,x}}
 function show(s,kind,x,y,duration=1.9){
  revealMechanism(s,kind,duration,{x:x-124,y:y-112,width:248,height:224,track:true});
 }
-function lift(s,dt){
+function opposeBrake(s,dt,impact){
+ const m=s.machine;
+ if(!m.hits||m.phase!=='hoist')return;
+ if(m.jack==null&&m.repair<1)return;
+ if(impact&&m.jack>0){
+  m.crushed=true;m.stall=8;cue(s,'bash',brake);
+ }
+ if(!m.divert){
+  m.stall=Math.max(0,(m.stall||0)-dt);
+  if(!m.stall)m.crushed=false;
+ }
+ const last=m.jack||0;
+ m.jack=clamp(last+dt*(m.crushed?-5:m.divert?0:.48));
+ if(!last&&m.jack)show(s,'jack',brake,834,2);
+}
+function lift(s,dt,impact){
  const m=s.machine,o=s.heroes[2];
  const held=s.heroes.some(h=>h.support==='brake'&&h.ground);
  const last=m.tension;
  m.tension=clamp(m.tension+(held?1:-1)*dt*2);
- for(const h of s.heroes)if(h.support==='brake')h.y=790+18*m.tension;
+ opposeBrake(s,dt,impact);
+ for(const h of s.heroes)if(h.support==='brake')h.y=treadY(m)-44;
  if(m.tension===1&&last<1){cue(s,'chain',brake);show(s,'lower',seat,m.bottom-108,4)}
  if(m.phase==='rise'){
   m.bottom=ground-632*ease(m.age/2.7);
@@ -82,7 +99,7 @@ function lift(s,dt){
   if(m.age>=2.7){phase(m,'hoist');cue(s,'chain');show(s,'brake',brake,852)}
  }else if(m.phase==='hoist'){
   const down=m.tension===1;
-  const end=down?dockY:668;
+  const end=down?dockY-116*(m.jack||0):668;
   const delta=end-m.bottom;
   m.bottom+=Math.sign(delta)*Math.min(Math.abs(delta),dt*Math.min(206,50+Math.abs(delta)*3));
   if(m.reveal?.kind==='lower')m.reveal.focus.y=m.bottom-220;
@@ -90,8 +107,9 @@ function lift(s,dt){
   if(seated&&!m.docked)cue(s,'chain');
   m.docked=seated;
   const old=m.cover;
-  m.cover=clamp(m.cover+(m.docked?1:-1)*dt*2.4);
-  if(old<1&&m.cover===1){cue(s,'unlock');show(s,'pin',seat,pin(m),3)}
+  const open=m.docked&&(!m.hits||m.repair<1||armourOpen(m));
+  m.cover=clamp(m.cover+(open?1:-1)*dt*3);
+  if(old<1&&m.cover===1&&!m.hits){cue(s,'unlock');show(s,'pin',seat,pin(m),3)}
  }else if(m.phase==='free'){
   if(m.age>.45)m.settle=(m.settle||0)+dt;
   const elapsed=m.settle||0;
@@ -102,6 +120,11 @@ function lift(s,dt){
   }
   if(elapsed>=1.55){phase(m,'rest');m.reveal=null;cue(s,'chain')}
  }
+}
+// Cam on the sentry drive. Allow for the arrow's travel through both guards.
+function armourOpen(m){
+ const phase=m.patrol%period;
+ return phase>=.82&&phase<2.28;
 }
 function arrows(s){
  const m=s.machine;
@@ -122,10 +145,10 @@ function counter(s,dt){
  if(m.cutAt!=null&&s.time-m.cutAt>=fallTime&&s.time-dt-m.cutAt<fallTime)cue(s,'bash',feedStart);
  if(m.divert){
   m.divert=Math.max(0,m.divert-dt);
-  if(!m.divert){m.feed=0;m.rewiredAt=s.time;cue(s,'chain',selector);show(s,'rewired',selector,line)}
+  if(!m.divert){m.stall=0;m.feed=0;m.rewiredAt=s.time;cue(s,'chain',selector);show(s,'rewired',selector,line)}
  }
 
- if(m.feed===1&&m.divert&&m.repair<1&&m.docked){
+ if(m.feed===1&&m.divert&&m.repair<1&&m.docked&&m.crushed){
   m.releaseTime=s.time;phase(m,'free');cue(s,'unlock');show(s,'release',seat,1132,3);return;
  }
  if(m.repair<1&&m.feed<1&&s.time-m.breakAt>.45){
@@ -138,11 +161,32 @@ function counter(s,dt){
 export function socket(p){
  return p&&!p.flight&&p.y===line&&p.x<=selector+38;
 }
+// The insulator closes behind the spark as it approaches the east lip.
+// A trapped spark discharges back along the same wire to the elbow.
+function insulate(s,p,dt){
+ const m=s.machine;
+ if(m.phase!=='hoist'||m.divert||p.flight||p.y!==line||p.x<gap[1]){
+  m.insulator=0;return false;
+ }
+ if(m.discharge){
+  p.x=Math.min(chamber,p.x+dt*570);
+  m.insulator=(chamber-p.x)/(chamber-gap[1]);
+  if(p.x===chamber){m.discharge=false;m.insulator=0}
+  return true;
+ }
+ if(p.x>=chamber-12){m.insulator=0;return false}
+ if(!m.insulator)cue(s,'chain',gap[1]);
+ m.insulator=clamp((m.insulator||0)+dt/1.85);
+ if(m.insulator<1)return false;
+ m.discharge=true;p.speed=0;cue(s,'reflect',p.x);
+ return true;
+}
 function circuit(s,keys,dt){
  const m=s.machine,o=s.heroes[2],p=m.spark;
  if(!p)return;
  const {dx,dy,step}=sparkInput(p,keys,dt);
- if(p.flight)flyArc(s,dx,step,dt,line,selector,...gap,chamber);
+ if(insulate(s,p,dt)){p.speed=0}
+ else if(p.flight)flyArc(s,dx,step,dt,line,selector,...gap,chamber);
  else if(p.y>line||p.x===chamber&&dy>0){
   if(p.y>junction&&p.x!==chamber){
    if(p.y===1210&&p.x!==inlet)p.x+=Math.sign(inlet-p.x)*Math.min(step,Math.abs(inlet-p.x));
@@ -169,7 +213,9 @@ function circuit(s,keys,dt){
   if(keys.jump)launchArc(p,dx,...gap);
   if(keys.interact&&socket(p)&&m.phase==='hoist'&&!m.divert&&m.feed===0){
    m.previousScrap=m.cutAt!=null;m.cutAt=s.time;m.divert=bypassTime;m.feed=1;
-   cue(s,'bash',selector);show(s,'exposed',seat,pin(m),2.2);
+   cue(s,'bash',selector);
+   if(m.jack)show(s,'jack',brake,834,3);
+   else show(s,'exposed',seat,pin(m),2.2);
   }
  }
  Object.assign(o,{x:p.x,y:p.y-10,ground:false,support:null,vx:0,vy:0});
@@ -241,6 +287,7 @@ export function stepRoom(s,input,dt){
  const keys=energy||h.id===2&&m.fuse?{}:input;
  prepareTravellers(s,keys,dt,orchard);
  const climbs=planClimbs(s,keys,dt);
+ const falling=s.heroes.filter(a=>!a.ground&&a.vy>300);
  integrateMotion(s,floors(s),[],dt);
  for(const {h:a,x,y} of climbs)finishClimb(s,a,x,y,a===h?input:{});
  applyForms(s,m.hits&&!m.broken?contour:null);
@@ -249,14 +296,15 @@ export function stepRoom(s,input,dt){
   else if(m.phase==='rest'&&near(h,m.friend)){phase(m,'walk');cue(s,'bell');show(s,'quay',2480,1270)}
  }
  circuit(s,energy?input:{},dt);
- lift(s,dt);
+ lift(s,dt,falling.some(a=>a.support==='brake'));
  // The two floor jacks rise into the cleared space and retract with the load.
  m.stand=clamp((ground-m.bottom)/(ground-dockY));
  if(m.phase==='hoist')volley(s,dt,pin(m));
  arrows(s);counter(s,dt);
+ if(m.reveal?.kind==='jack'&&h.id===0&&Math.abs(h.x-brake)<150)m.reveal=null;
  if(m.phase==='free')s.shots=s.shots.filter(p=>p.kind!=='bolt');
- const aiming=m.phase==='hoist'&&m.cover===1&&m.repair===1&&h.id===1&&h.ground&&h.y===906;
- if(aiming&&(!m.reveal||['pin','exposed'].includes(m.reveal.kind)||s.time>=m.reveal.start+m.reveal.duration||m.reveal.kind==='aim')){
+ const aiming=m.phase==='hoist'&&m.docked&&m.repair===1&&h.id===1&&h.ground&&h.y===906;
+ if(aiming&&(!m.reveal||['pin','exposed','lower','jack'].includes(m.reveal.kind)||s.time>=m.reveal.start+m.reveal.duration||m.reveal.kind==='aim')){
   if(m.reveal?.kind!=='aim'){
    revealMechanism(s,'aim',1,{x:1290,y:pin(m)-114,width:294,height:228,track:true});
    m.reveal.keepRightClear=true;

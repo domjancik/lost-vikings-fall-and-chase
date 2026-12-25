@@ -27,6 +27,18 @@ export function volley(s,dt,y){
  const guards=sentries(m,y);
  const sound=(name,x)=>{m.sound={name,x}};
  const fresh=[];
+ // Track only an exposed archer. The charge remains visible for a full
+ // second and a struck sentry must finish rebuilding before it can aim.
+ const archer=s.heroes[1];
+ const target=m.hits&&m.docked&&m.repair===1&&s.active===1&&archer.ground&&archer.y===906;
+ const gun=guards[m.gun||0];
+ m.lock=target&&gun.age>=forgeTime?(m.lock||0)+dt:0;
+ if(m.lock>=1&&m.lock-dt<1)sound('chain',gun.x);
+ if(m.lock>=2){
+  const x=gun.x-20,vx=-378;
+  fresh.push({kind:'bolt',enemy:true,x,y:gun.y,vx,vy:(archer.y-gun.y)*vx/(archer.x-x)});
+  m.lock=-2;m.gun=1-gun.i;sound('reflect',x);
+ }
  for(const g of guards){
   const hit=m.forges[g.i];
   if(hit&&!hit.fired&&g.age>=forgeTime){
@@ -37,7 +49,7 @@ export function volley(s,dt,y){
  }
  s.shots=s.shots.filter(p=>{
   if(p.kind==='bolt'){
-   p.prevX=p.x;p.prevY=p.y;p.x+=p.vx*dt;
+   p.prevX=p.x;p.prevY=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;
    if(repel(s,p)){
     m.parry={x:p.x,y:p.y,at:s.time};sound('reflect',p.x);return false;
    }

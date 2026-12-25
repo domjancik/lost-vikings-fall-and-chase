@@ -97,9 +97,9 @@ try{
    console.log(mark,result[2],theme);
   }
   const starts=await p.evaluate(()=>window.scoreStarts);
-  assert.deepEqual(starts.map(v=>v.offset),[0,0,0,36.95,60]);
-  assert.equal(starts[3].end,60);
-  assert.equal(starts[4].loop,false);
+  assert.deepEqual(starts.map(v=>v.offset),[0,0,0,0,36.95,60]);
+  assert.equal(starts[4].end,60);
+  assert.equal(starts[5].loop,false);
   assert.deepEqual(errors,[]);
  }else{
  // Inspect the native layer before architecture hides the flanks.
@@ -223,7 +223,7 @@ try{
   if(name==='answer'){await p.keyboard.up('ArrowUp');await p.keyboard.down('ArrowDown')}
   if(name==='sleep')await p.keyboard.up('ArrowDown');
   result=await p.evaluate(batch=>window.playFrames(batch),commands.slice(n,frame));n=frame;
-  await p.waitForTimeout(690);assert.deepEqual(errors,[]);
+  await p.waitForTimeout(160);assert.deepEqual(errors,[]);
   if(['world','answer','sleep','after'].includes(name)){
    const camera=await p.evaluate(()=>JSON.parse(document.querySelector('#game').dataset.camera));
    const {x,y,width,height,look}=camera;

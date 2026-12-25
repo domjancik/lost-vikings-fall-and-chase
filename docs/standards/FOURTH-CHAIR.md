@@ -1,12 +1,18 @@
 # The Fourth Chair
 ## Current rescue
 
+### Resistance review against 7974bb0
+
+The route in tests/routes/chair.js waits out one repair, retries the cut, lands on the jack, parries the aimed bolt and shoots through the moving guards. It clears at 30, 60 and 120 Hz. Removing each operator separately prevents rescue. Stalling on the wire, leaving the tread and returning early to the glass all have tested recovery paths. No new input or shared movement exception is needed. The gallery, upper circuit, reunion and ascent retain their earlier geometry.
+
+Existing fittings only. Native asset reuse passed. Runtime review initially failed on disconnected spring caps and a duplicate landing inset. The corrected captures at 1×, 1.5× touch and 2× passed the rescue and native draw checks. Independent review confirmed spring contact and corrected framing. A distant workshop orb can remain partly visible above the 2× inset. It stays behind the brass border. No physical handset test.
+
 1. Erik loads the suspended brake. The winch pays out until the feet seat on two floor jacks. The covers open as the jacks take the weight.
 2. The spring tread, striped stops and red bullseye explain the sequence. The gallery keeps the remote target visible beyond the initial reveal. The left inset preserves the firing lane.
 3. Fire as the two sentries part. The first clean hit provokes the maker. See [the timed shot review](CHAIR-VOLLEY.md). For a lasting release, Erik holds the brake, Olaf interrupts the repair feed and Baleog shoots. Dropping any operator blocks rescue.
-4. Stepping off early closes the covers. Retry by loading the brake again. The claws replace a broken pin indefinitely with power. The eight-second bypass and interruption during welding both work.
+4. After the first repair, a spring jack lifts the tread. A hard landing depresses it for eight powered seconds or holds it down during a twelve-second cut. Leaving the tread still lifts the chamber. The armoured shutters cycle with the sentry drive. A sentry tracking Baleog on the exposed gallery charges before firing. The sword parries both aimed and retaliatory bolts.
 5. The ladder, jumping gap, overhead circuit, chamber return and rising quay retain their routes. The jacks rise as the chair clears them and retract under the released seat.
-6. The discovery is that a perfect shot cannot beat the maker until someone enters the power line. Olaf can stay away from the base regardless of shield position.
+6. The insulator gives Olaf 1.85 seconds on the east conductor to arc across. A closure sends the spark down the same rail to the elbow. The player can retry immediately. Cut power, jump on the jack, then shoot between sentries. A powered slam followed by a shot and a mid-weld cut also works.
 
 Independent review identified the brake, jacks and repair loop from the first capture sequence. The initial 2× inset obscured the arrow. Revised left placement passed the scene recheck. Native fittings retain their source density. Runtime checks passed at 1× and 2× desktop and 1.5× emulated touch. The route holds aim for four seconds before firing. No physical phone playtest.
 

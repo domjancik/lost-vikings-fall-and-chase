@@ -43,6 +43,16 @@ test('a missed shot forges a real bolt and the sword can save its owner',()=>{
  advance(escape,90,{right:true});advance(escape,200);
  assert.equal(escape.heroes[1].hp,3);
 });
+test('a sentry telegraphs a shot without a provocation and the sword can parry it',()=>{
+ const s=at('seated');s.active=1;
+ advance(s,185);assert.ok(s.machine.lock>1&&!s.shots.length);
+ advance(s,65);assert.equal(s.shots[0].kind,'bolt');
+ for(let i=0;i<160&&s.shots[0]?.x>s.heroes[1].x+100;i++)advance(s,1);
+ const idle=structuredClone({...s,itemAction:undefined});
+ advance(idle,70);assert.equal(idle.heroes[1].hp,2);
+ advance(s,1,{sword:true});advance(s,70);
+ assert.equal(s.heroes[1].hp,3);assert.equal(s.shots.length,0);
+});
 test('release clears return fire and neither guard carries on attacking during the reunion',()=>{
  const s=at('release');
  advance(s,180);assert.equal(s.shots.length,0);

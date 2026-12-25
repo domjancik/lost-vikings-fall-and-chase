@@ -19,6 +19,11 @@ function open(s){
  }
  throw Error('no opening');
 }
+function slam(s){
+ hold(s,0,{jump:true});
+ for(let i=0;i<520&&!s.machine.docked;i++)hold(s,0,{});
+ assert.ok(s.machine.docked&&s.machine.crushed);
+}
 function at(name,skip=-1){
  const s=createState(20,'cycle');
  for(const {id,...input} of route.commands.slice(0,route.milestones.find(m=>m.name===name).frame))
@@ -105,9 +110,26 @@ test('Unopposed claws fabricate a working replacement after every shot',()=>{
  for(let i=1;i<=3;i++){
   hold(s,1,{},320);
   assert.equal(m.phase,'hoist');assert.equal(m.repair,1);assert.equal(m.hits,i);
-  open(s);hold(s,1,{action:true});hold(s,1,{},140);
+  for(let f=0;f<1350&&m.jack!==1;f++)hold(s,0,{});
+  assert.equal(m.jack,1);
+  slam(s);open(s);hold(s,1,{action:true});hold(s,1,{},140);
   assert.equal(m.hits,i+1);assert.ok(m.repair<1);
  }
+});
+test('The insulator sends a stalled spark back along the wire and allows a clean retry',()=>{
+ const s=at('wire'),m=s.machine;
+ hold(s,2,{left:true},110);assert.ok(m.insulator>0);
+ hold(s,2,{},130);assert.ok(m.discharge&&m.spark.x>2060&&m.spark.x<2220);
+ hold(s,2,{},60);assert.equal(m.spark.x,2220);assert.equal(m.insulator,0);
+ hold(s,2,{left:true},78);hold(s,2,{left:true,jump:true});hold(s,2,{left:true},160);
+ assert.equal(m.spark.x,1740);assert.equal(m.insulator,0);
+});
+test('The powered jack beats static weight, then an impact seats the chamber until reconnection',()=>{
+ const s=at('divert'),m=s.machine;
+ assert.equal(m.jack,1);assert.equal(m.tension,1);assert.ok(!m.docked);
+ open(s);hold(s,1,{action:true});hold(s,1,{},140);assert.equal(m.hits,1);
+ slam(s);assert.equal(m.jack,0);
+ hold(s,0,{},1480);assert.equal(m.jack,1);assert.ok(!m.docked);
 });
 test('Missed arc returns to the correct rail and the chamber can restore Olaf early',()=>{
  const s=at('wire'),m=s.machine;
@@ -122,12 +144,13 @@ test('Missed arc returns to the correct rail and the chamber can restore Olaf ea
 test('A bypass renews power and the brake has to remain held through impact',()=>{
  const s=at('bypass'),m=s.machine;
  hold(s,1,{},420);assert.equal(m.feed,0);assert.equal(m.divert,0);
- hold(s,2,{interact:true});hold(s,2,{},110);
+ hold(s,2,{interact:true});hold(s,2,{},110);slam(s);
  open(s);hold(s,1,{action:true});hold(s,0,{right:true},160);
  assert.equal(m.phase,'hoist');assert.equal(m.tension,0);
 });
 test('Cutting the feed during welding also prevents a replacement pin',()=>{
  const s=at('fork'),m=s.machine;
+ slam(s);
  open(s);hold(s,1,{action:true});hold(s,1,{},136);
  assert.equal(m.hits,2);hold(s,2,{interact:true});hold(s,2,{},90);
  assert.equal(m.phase,'free');assert.ok(m.repair<1);
@@ -180,7 +203,7 @@ test('the return socket requires a real turn and the platform delivers the body 
 test('an early rebuild cannot restart the press during the same power cut',()=>{
  const s=at('recut'),m=s.machine;
  const until=(input,end)=>{
-  for(let i=0;i<600&&!end();i++)hold(s,2,input);
+  for(let i=0;i<1440&&!end();i++)hold(s,2,input);
   assert.ok(end());
  };
  until({right:true},()=>m.spark.x===1900);

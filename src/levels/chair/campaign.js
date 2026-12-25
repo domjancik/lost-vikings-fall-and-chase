@@ -7,7 +7,7 @@ import {segmentHit} from '../../core/projectile-collision.js';
 import {revealMechanism} from '../../core/mechanism.js';
 
 export const summit=-420;
-export const homeAt=24,endAt=46;
+export const homeAt=24,endAt=54;
 export const homeOffset=350;
 export function waiting(m){
  if(m.phase!=='dawn')return '';
@@ -15,7 +15,10 @@ export function waiting(m){
  if(m.age>=23.96&&!m.entered)return 'WALK HOME';
  return '';
 }
-export const serveAt=39.85,servedAt=serveAt+.8,takeAt=41.65,toastAt=takeAt+.45;
+export const serveAt=39.85,servedAt=serveAt+.8,takeAt=42.25,toastAt=46.35,setDownAt=48.95;
+export const closeCup=t=>t>=41.7&&t<49.85;
+export const cupImpact=.58;
+
 const coda=[[19,'wake',2500],[22.2,'lens',2500],[24,'portal',2500],[25.8,'hallCreak',2380],[28,'embers',2310],[servedAt,'hallCups',2420]];
 export const seat=1500,brake=1180,ground=1300,dockY=ground-80;
 export const chamber=2220,selector=1740,line=648,gap=[1900,2060],bypassTime=12;
@@ -54,7 +57,7 @@ export const level={chamber,contour,
 };
 export function setup(s){
  s.level=level;s.turret=s.crate=false;s.enemies=[];
- s.machine={phase:'welcome',press:0,fuse:0,branch:0,forges:[],age:0,bottom:ground,tension:0,cover:0,friend:seat,walk:0,deck:ground,repair:1,divert:0,feed:0,stand:0,build:0};
+ s.machine={phase:'welcome',cupClock:0,press:0,fuse:0,branch:0,forges:[],age:0,bottom:ground,tension:0,cover:0,friend:seat,walk:0,deck:ground,repair:1,divert:0,feed:0,stand:0,build:0};
  installBomber(s,atInlet);
  for(const h of s.heroes)Object.assign(h,{form:-1,x:212-h.id*64,y:ground-44,ground:true});
 }
@@ -122,6 +125,10 @@ function lift(s,dt,impact){
   m.cover=clamp(m.cover+(open?1:-1)*dt*3);
   if(old<1&&m.cover===1&&!m.hits){cue(s,'unlock');show(s,'pin',seat,pin(m),3)}
  }else if(m.phase==='free'){
+  if(m.reveal?.kind==='release'){
+   m.reveal.focus.y=1020+74*ease(m.age/.66);
+   m.reveal.focus.x=seat-124-48*ease(m.age/.52);
+  }
   if(m.age>.45)m.settle=(m.settle||0)+dt;
   const elapsed=m.settle||0;
   m.bottom=dockY+(ground-dockY)*ease(elapsed/.72);
@@ -252,6 +259,8 @@ function walkHome(s,dt){
 export function stepRoom(s,input,dt){
  const m=s.machine,h=s.heroes[s.active];
  s.time+=dt;m.age+=dt;
+ // Interrupt the same unfinished revision while he redirects the makers.
+ if(m.phase==='hoist')m.cupClock+=dt*(m.repair<1||m.divert ? .45 : 1+.18*(m.hits||0));
  if(m.phase==='dawn'){
   m.skyTime=(m.skyTime||0)+dt;
   // Hold the script, never the world. A fresh command is needed at each threshold.
@@ -274,7 +283,7 @@ export function stepRoom(s,input,dt){
    const step=Math.sign(dx)*Math.min(Math.abs(dx),dt*(crossing?158:95));
    a.x+=step;a.y=m.deck-44;a.walk=(a.walk||0)+Math.abs(step)/9;a.vx=step/dt||0;
    const glance=m.age-[.22,.58,0][a.id];
-   const watch=glance>30&&glance<36.6||glance>43;
+   const watch=glance>30&&glance<36.6||glance>51.5;
    a.face=step?Math.sign(step):watch?1:m.age>24||a.id===2&&m.age>8.65?-1:1;
    a.shieldUp=false;a.bow=a.swing=a.bash=0;
   }

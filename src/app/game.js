@@ -1,5 +1,6 @@
 import {createDetails} from '../audio/details.js';
 import {footMaterial,beginPrintFrame,printMix} from '../audio/materials.js';
+import {drawKnutDetail} from '../levels/chair/render.js';
 import {homeFocus} from '../levels/chair/home.js';
 import {dawnView} from '../levels/chair/dawn.js';
 import {nightHero,sparkPortrait} from '../levels/nightshift/render.js';
@@ -177,7 +178,7 @@ function draw(){
  const gliding=following&&focus.id===2&&focus.shieldUp&&!focus.ground&&!focus.climbing&&!focus.dead;
  const trackX=gliding||(following&&focus.ground&&Math.abs(focus.vx)>7);
  const followX=trackX?focus.x+((focus.prevX??focus.x)-focus.x)*(1-renderAlpha):focus.x;
- const followY=gliding||focus.climbing||focus.support===2?focus.y+((focus.prevY??focus.y)-focus.y)*(1-renderAlpha):focus.y;const target=cameraTarget({...focus,x:followX,y:followY},viewport,s.level,look);const cameraDt=cameraTime?Math.min((performance.now()-cameraTime)/1000,.05):0;cameraTime=performance.now();const follow=1-Math.exp(-cameraDt*10);cameraX+=(target.x-cameraX)*follow;cameraY+=(target.y-cameraY)*follow;const worldWidth=s.level.worldWidth??W;cameraX=viewWidth>worldWidth?target.x:Math.max(0,Math.min(worldWidth-viewWidth,cameraX));cameraY=Math.max(s.level.worldTop??0,Math.min((s.level.worldBottom??790)-sceneHeight,cameraY));
+ const followY=gliding||focus.climbing||focus.support===2?focus.y+((focus.prevY??focus.y)-focus.y)*(1-renderAlpha):focus.y;const target=cameraTarget({...focus,x:followX,y:followY},viewport,s.level,look);const cameraDt=cameraTime?Math.min((performance.now()-cameraTime)/1000,.05):0;cameraTime=performance.now();const follow=finale?1:1-Math.exp(-cameraDt*10);cameraX+=(target.x-cameraX)*follow;cameraY+=(target.y-cameraY)*follow;const worldWidth=s.level.worldWidth??W;cameraX=viewWidth>worldWidth?target.x:Math.max(0,Math.min(worldWidth-viewWidth,cameraX));cameraY=Math.max(s.level.worldTop??0,Math.min((s.level.worldBottom??790)-sceneHeight,cameraY));
  const right=worldWidth-viewWidth,top=s.level.worldTop??0,bottom=(s.level.worldBottom??790)-sceneHeight;
  const camera=cameraAxis(cameraX,0,right),vertical=cameraAxis(cameraY,top,bottom);
  if(trackX){
@@ -215,6 +216,7 @@ function draw(){
  if(reveal)canvas.dataset.mechanismInset=reveal;
  else delete canvas.dataset.mechanismInset;
 
+ if(!cinematic&&!travel&&started&&s.level.mechanic==='chair')drawKnutDetail(ctx,s,camera,vertical,viewport);
  canvas.dataset.worldResources=JSON.stringify(cinematic?[]:drawWorldResources(ctx,painted,text,viewport.uiScale));
  if(travel)labelQueue=[];
  if(paused&&started&&!s.won&&!cinematic){const split=clockworkView(s,viewport).split,badgeWidth=Math.min(viewWidth-20,split?72:220),badgeY=vertical+(split&&viewport.mobile?clockworkView(s,viewport).inset.y+clockworkView(s,viewport).inset.h+8:split?42:60),badgeX=split?camera+8:camera+(viewWidth-badgeWidth)/2;box('#0e181bee',badgeX,badgeY,badgeWidth,split?18:40);text(split?'PAUSED':'PAUSED · ESC / Ⅱ',badgeX+badgeWidth/2,badgeY+(split?12:25),'#d5ef83',split?8:12);}

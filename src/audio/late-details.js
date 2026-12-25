@@ -1,5 +1,5 @@
 import {scoop} from '../levels/orchard/campaign.js';
-import {toastAt} from '../levels/chair/campaign.js';
+import {cupImpact,setDownAt,homeOffset,seat} from '../levels/chair/campaign.js';
 
 // Keep small accents tied to the moving part. Nightshift's travel texture
 // already follows current speed in materials.js.
@@ -49,8 +49,12 @@ export function lateDetails(s,old,add){
   for(const beat of [.2,.6])if(old.lift<beat&&m.lift>=beat)add('cupThrow',2524,.29,.75);
   old.lift=m.lift;
  }
+ if(room==='chair'&&m.phase==='free'){
+  if(old.drop<cupImpact&&m.age>=cupImpact)add('cupLand',seat-104,.42,.8);
+  old.drop=m.age;
+ }
  if(room==='chair'&&m.phase==='dawn'){
-  if(old.age<toastAt&&m.age>=toastAt)add('cupLand',2482,.23,.92);
+  if(old.age<setDownAt&&m.age>=setDownAt)add('cupLand',2464-homeOffset,.23,.92);
   old.age=m.age;
  }
 }

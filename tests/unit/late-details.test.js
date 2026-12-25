@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createState,step} from '../../src/core/engine.js';
 import {lateDetails} from '../../src/audio/late-details.js';
 import {fallCues} from '../../src/audio/fall-sfx.js';
-import {toastAt,servedAt} from '../../src/levels/chair/campaign.js';
+import {toastAt,servedAt,setDownAt,cupImpact} from '../../src/levels/chair/campaign.js';
 
 function listen(id){
  const s=createState(id,'cycle'),old={},events=[];
@@ -73,10 +73,18 @@ test('hot stone settles after the break and the eagle beats twice on its rise',(
  assert.deepEqual(bird.events.map(e=>e.name),['cupThrow','cupThrow']);
 });
 
-test('toast follows script age once and leaves the earlier serving cue alone',()=>{
+test('the broken cup lands once, on impact',()=>{
+ const {m,events,read}=listen(20);
+ m.phase='free';m.age=0;read();
+ m.age=cupImpact;read();read();
+ assert.deepEqual(events.map(e=>e.name),['cupLand']);
+});
+test('the cup taps the table only after the silent sip',()=>{
  const {m,events,read}=listen(20);
  m.phase='dawn';m.age=servedAt;read();
  assert.deepEqual(events,[]);
- m.age=toastAt;read();read();
+ m.age=toastAt;read();
+ assert.deepEqual(events,[]);
+ m.age=setDownAt;read();read();
  assert.deepEqual(events.map(e=>e.name),['cupLand']);
 });

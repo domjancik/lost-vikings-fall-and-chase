@@ -1,6 +1,7 @@
+import {atChair,dropped,detail} from './cup.js';
 import {printFront} from '../nursery/field-optics.js';
 import {treadY,jackJob,clampJob,clampX} from './campaign.js';
-import {bench,discarded,passage,homeWords,homeReady} from './home.js';
+import {bench,discarded,passage,drink,homeWords,homeReady} from './home.js';
 import {glaze,maker} from './glass.js';
 import {horizon,farWorld,changedWorld,passingGlass,lensReady} from './dawn.js';
 import {sentries,forgeTime} from './volley.js';
@@ -8,7 +9,7 @@ import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
 import {cool,glassWell,station,fieldBackdrop,fuseArt,fuseText,bus,contact,stamp,fittings,workshopReady,ladder,mid,brick,floor,fitting,glow,dot} from '../nightshift/render.js';
-import {waiting,homeOffset,homeAt,takeAt,toastAt,contour,pressX,inlet,junction,blade,atSwitch,atInlet,brake,seat,dockY,ease,near,chamber,selector,gap,line,socket,wireReach,fallTime,fallenFeed,replacementLength,feedStart,span,ground} from './campaign.js';
+import {waiting,homeOffset,homeAt,takeAt,setDownAt,contour,pressX,inlet,junction,blade,atSwitch,atInlet,brake,seat,dockY,ease,near,chamber,selector,gap,line,socket,wireReach,fallTime,fallenFeed,replacementLength,feedStart,span,ground} from './campaign.js';
 
 const [sky,kit,actor,orb]=['dawn','machine','crew','orbs'].map(n=>loadImage('assets/chair/'+n+'.png'));
 const parts=[[19,5,90,117],[138,5,110,118],[271,0,99,121],[394,12,109,106],[23,133,82,116],[130,148,124,94],[266,136,108,108],[385,169,125,53],[26,261,77,117],[130,262,124,114],[260,292,120,51],[390,256,116,119]];
@@ -58,20 +59,19 @@ function job(i,t){
 }
 function workbench(c,s){
  const t=s.time,m=s.machine;
- const work=m.phase==='welcome'?t:m.phase==='rise'?t-m.age:0;
- const f=m.phase==='welcome'?1:m.phase==='rise'?1-ease(m.age/1.5):0;
+ const work=t;
  const x=1242;
  // The cup and handle are separate native pieces on the table.
  c.save();c.beginPath();c.rect(x-126,1198,252,102);c.clip();
  part(c,5,x,1300);c.restore();
+ if(m.phase!=='welcome')return;
  const y=1198;
- const j=q(f*6*Math.sin(work*3.1));
+ const j=q(6*Math.sin(work*3.1));
  put(c,actor,[102,103,15,19],x,y);
  put(c,actor,[117,107,8,13],x+22,y-4+j);
- if(!f)return;
  const [u,v]=job(1,work);
  glow(c,x+18,y-20,38,'#ffb43070');
- if(f===1)for(let i=0;i<9;i++){
+ for(let i=0;i<9;i++){
   const a=(i/9+t*2)%1;
   dot(c,u+(x+20-u)*a,v+30+(y-50+j-v)*a,2,i%2?'#ffc32a':'#fffcc0');
  }
@@ -471,8 +471,8 @@ function apparatus(c,s){
  small(c,4,seat,foot);
  glaze(c,seat,glass-112,41,t);
  if(!free||m.phase==='free'&&settle<1){
-  const working=m.repair<1&&!free||m.divert&&!free;
-  person(c,m.phase==='welcome'?((t%7)>5?1:2):m.phase==='free'||!working&&m.hits?1:2,seat,foot-10);
+  if(m.phase==='rise'||m.phase==='hoist')atChair(c,actor,person,m,seat,foot-10);
+  else person(c,free||t%7>5?1:2,seat,foot-10);
  }else{
   const ending=m.phase==='dawn';
   const frame=ending?(m.age>=19?3:m.age>18.6?8:m.age>13?9:8):m.phase==='rest'?1:m.stride||m.phase==='free'?stride[Math.floor(m.walk/9)%stride.length]:3;
@@ -515,6 +515,9 @@ function apparatus(c,s){
    glaze(c,x,y-42,10,clock,()=>put(c,orb,[149,100,37,37],x,y));
   }
  }
+}
+export function drawKnutDetail(c,s,x,y,v){
+ if(imageReady(actor))detail(c,s,x,y,v,actor,person);
 }
 function patrol(c,s){
  const m=s.machine;
@@ -602,14 +605,14 @@ function words(c,s,cam,v,text){
  }
  if(m.phase==='rise'){
   if(a<1.15)say('Knut? It’s us.',seat-30,1180,'ERIK');
-  else say('Just let me finish this one.',seat+108,1160);
+  else say('One more. Then I’ll come.',seat+108,1160);
  }
  fuseText(s,text);
  if(m.hits&&m.phase==='hoist'){
   if(s.time-m.breakAt<2.35){
    const remote=seat>cam.x+v.width-(v.mobile?330:110)||m.bottom-138>cam.y+v.height-110;
-   say(m.hits===1?'Wait. I can make it stronger.':'You’re breaking it faster than I can fix it.',
-    remote?cam.x+v.width*.59:seat,remote?cam.y+v.height*(v.height<470?.87:.34):m.bottom-138);
+   say(m.hits===1?'I nearly had the handle!':'I’ve lost my place.',
+    remote?cam.x+v.width*(v.mobile&&v.height>=470 ? .445 : .59):seat,remote?cam.y+v.height*(v.height<470?.87:.34):m.bottom-138);
   }
   else if(!m.spark&&s.items.some(i=>Math.abs(h.x-i.x)<48&&Math.abs(h.y-i.y)<64))text('USE · BOMBER',h.x,1140,'#ffeda2',14);
   else if(!m.spark&&atInlet(h)&&!m.preview&&!m.fuse&&h.inventory.includes('jobBomber'))text('ITEM · BOMBER',h.x,1140,'#ffeda2',14);
@@ -627,7 +630,7 @@ function words(c,s,cam,v,text){
  }
  if(m.phase==='rest'&&near(h,m.friend)){
   if(s.time-m.greeting>2.35)say('USE · OFFER A HAND',m.friend,1160,null);
-  else say('I never fixed your cup.',m.friend,1160);
+  else say('I never got the handle right.',m.friend,1160);
  }
  if(m.phase==='walk'){
   if(a<4)say('Knut, it fits my hand just fine.',seat,1140,'OLAF');
@@ -650,8 +653,12 @@ export function drawChair(c,s,cam,v,text=()=>{}){
   const {age,friend,deck}=s.machine;
   if(age>homeAt+1.8)small(c,4,2510-homeOffset,deck);
   c.save();c.translate(friend,deck);
-  if(age>=homeAt&&age<takeAt)c.scale(-1,1);
-  person(c,s.machine.stride?stride[Math.floor(s.machine.walk/9)%stride.length]:age<homeAt?2:age<26.2?3:age<takeAt?8:age<toastAt?2:0,0,age>=26.2?-18:0);
+  if(age>=homeAt&&age<26.2)c.scale(-1,1);
+  if(age>=takeAt-.4&&age<=setDownAt+.35)drink(c,age,actor,person);
+  else{
+   person(c,s.machine.stride?stride[Math.floor(s.machine.walk/9)%stride.length]:age<homeAt?2:age<26.2?3:1,0,age>=26.2?-18:0);
+   drink(c,age);
+  }
   c.restore();
   words(c,s,cam,v,text);
   c.restore();return {ready:true};
@@ -660,6 +667,7 @@ export function drawChair(c,s,cam,v,text=()=>{}){
  if(s.machine.hits&&!s.machine.broken)fieldBackdrop(c,s,contour,inlet);
  const crew=[];
  room(c,s,crew);powerCircuit(c,s);apparatus(c,s);patrol(c,s);defend(c,s,crew);
+ if(s.machine.releaseTime!=null)dropped(c,actor,s.machine,s.time);
  if(s.machine.phase==='dawn')passingGlass(c,cam,v,s.machine.age);
  words(c,s,cam,v,text);
  c.restore();return {ready:true};

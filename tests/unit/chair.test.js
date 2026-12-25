@@ -30,6 +30,19 @@ function at(name,skip=-1){
   hold(s,id,id===skip&&s.machine.phase!=='welcome'?{}:input);
  return s;
 }
+test('Knut revises the cup before the first hit and during repairs, then stops on release',()=>{
+ const early=at('archer'),s=at('printing'),m=s.machine;
+ assert.ok(!early.machine.hits&&early.machine.cupClock>7);
+ assert.ok(m.cupClock>early.machine.cupClock&&m.repair<1);
+ const start=m.cupClock;
+ hold(s,1,{},12);
+ assert.ok(m.cupClock>start&&m.cupClock-start<.06);
+ const free=at('retract'),stopped=free.machine.cupClock;
+ assert.ok(stopped>m.cupClock);
+ hold(free,1,{},240);
+ assert.equal(free.machine.phase,'rest');
+ assert.equal(free.machine.cupClock,stopped);
+});
 test('Homecoming leaves time for the answer, the pour and the toast before restart',()=>{
  const s=at('after'),m=s.machine,cues=[];
  let previous=m.sound;

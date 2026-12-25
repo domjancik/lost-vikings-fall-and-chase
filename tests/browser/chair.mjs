@@ -195,7 +195,7 @@ try{
  for(const {name,frame} of milestones){
   if(standDown&&name!=='rest')continue;
   if(process.argv[3]==='workshop'&&name==='rise')break;
-  if(endingOnly&&!['ascent','passing','world','answer','sleep','after','wake','trace','crossing','home','hill','light','usual','four','served','tomorrow','last','finish'].includes(name))continue;
+  if(endingOnly&&!['ascent','passing','world','answer','sleep','after','wake','trace','crossing','home','hill','light','usual','four','served','inspect','pause','drink','lowerCup','tomorrow','last','finish'].includes(name))continue;
   if(live&&skyline.length===4&&name!=='finish'){
    // Let the real audio loop observe every step of the two player-driven cues.
    if(name==='wake'||name==='crossing'){
@@ -224,6 +224,17 @@ try{
   if(name==='sleep')await p.keyboard.up('ArrowDown');
   result=await p.evaluate(batch=>window.playFrames(batch),commands.slice(n,frame));n=frame;
   await p.waitForTimeout(160);assert.deepEqual(errors,[]);
+  if(['inspect','pause','drink','lowerCup'].includes(name)){
+   const shot=await p.evaluate(async()=>{
+    const {gesture}=await import('/chair-cup.js');
+    return {...gesture(window.finaleAge()),height:JSON.parse(document.querySelector('#game').dataset.camera).height};
+   });
+   assert.equal(shot.height,176);
+   if(name==='inspect')assert.ok(shot.ear>0);
+   if(name==='pause')assert.ok(shot.ear<0&&shot.tilt===0&&shot.y< -38);
+   if(name==='drink')assert.ok(shot.ear<0&&shot.tilt===1&&shot.x>=-10);
+   if(name==='lowerCup')assert.ok(shot.ear<0&&shot.tilt===0&&shot.y===-38);
+  }
   if(['world','answer','sleep','after'].includes(name)){
    const camera=await p.evaluate(()=>JSON.parse(document.querySelector('#game').dataset.camera));
    const {x,y,width,height,look}=camera;

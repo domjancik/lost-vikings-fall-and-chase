@@ -5,14 +5,14 @@ const shell=loadImage('assets/nursery/parent.png'),cup=loadImage('assets/nursery
 export const lensReady=()=>imageReady(shell)&&imageReady(cup);
 import {maker} from './glass.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
-import {ease,summit} from './campaign.js';
+import {ease,summit,closeCup} from './campaign.js';
 
 const wrap=(n,w)=>((n%w)+w)%w;
 export function dawnView(s,view){
  if(s.level.mechanic!=='chair'||s.machine.phase!=='dawn')return view;
  // One panorama framing throughout the lift. Track the party through
  // the doorway without resampling the pixel grid on each frame.
- const h=q(Math.min(760,Math.max(568,1040*view.height/view.width)));
+ const h=closeCup(s.machine.age)?176:q(Math.min(760,Math.max(568,1040*view.height/view.width)));
  return {...view,width:q(h*view.width/view.height),height:h};
 }
 export function horizon(cam,view){

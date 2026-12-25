@@ -1,10 +1,11 @@
+import {woodenCup} from './cup.js';
 import {createAtlas} from '../../render/sprite-atlas.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawAlehallHearth} from '../pub/hearth.js';
 import {maker} from './glass.js';
 import {hamlet,revision,citadel} from './dawn.js';
-import {ease,homeOffset,homeAt,serveAt,servedAt,takeAt,toastAt} from './campaign.js';
+import {ease,homeOffset,homeAt,serveAt,servedAt,closeCup} from './campaign.js';
 
 const hall=n=>'assets/alehall135/'+n+'-native.png';
 const wood=createAtlas(hall('architecture'),4,4),props=createAtlas(hall('props'),4,4);
@@ -23,8 +24,10 @@ export function discarded(c,n){
  const [u,v,w,h]=salvage[n];
  c.drawImage(props.image,u,v,w,h,-w,-2*h,w*2,h*2);
 }
+export const drink=(c,t,crew,person)=>woodenCup(c,cup,t,crew,person);
 export const homeReady=()=>[wood.image,props.image,patrons.image,cup].every(imageReady);
 export function homeFocus(m){
+ if(closeCup(m.age))return {x:m.friend-20,y:m.deck-60};
  const approach=ease((m.age-18)/7),turn=ease((m.age-29)/6),settle=ease((m.age-35)/5);
  return {x:2600-homeOffset*ease((m.age-homeAt)/2.5)-72*approach+84*(turn-settle),y:m.deck-198+76*approach-48*(turn-settle)};
 }
@@ -108,10 +111,7 @@ function taproom(c,s,cam,v,sky){
  const serve=ease((t-serveAt)/(servedAt-serveAt));
  set(c,patrons,serve>0&&serve<1?2:Math.floor(t*.8)%2,2398,y,56);
  set(c,props,1,2440,y);
- for(const x of [2432,2448])c.drawImage(cup,x-cup.width,y-38-2*cup.height,cup.width*2,cup.height*2);
- const take=ease((t-takeAt)/(toastAt-takeAt));
- if(take<1)c.drawImage(cup,q(2464+18*take)-cup.width,q(y-38-10*take)-2*cup.height,cup.width*2,cup.height*2);
- if(t>serveAt)c.drawImage(cup,q(2412+4*serve)-cup.width,q(y-50+12*serve)-2*cup.height,cup.width*2,cup.height*2);
+ for(const x of [2416,2432,2448])c.drawImage(cup,x-cup.width,y-38-2*cup.height,cup.width*2,cup.height*2);
  set(c,patrons,12+Math.floor(t*3)%4,2802,y,56);
  for(let i=0;i<48;i++){
   const x=2370+(i*157+t*52)%460,h=y-280+(i*31+t*298)%272;
@@ -187,6 +187,6 @@ export function homeWords(s,say){
   [34,36.8,2660,'Look. Someone’s home.','ERIK'],
   [37,39.3,2398,'Three, as usual?','ASTRID'],
   [39.5,41.55,2560,'Four.','OLAF'],
-  [42.25,45.3,2500,'Tomorrow, let’s go say hello.']
+  [50.45,53.4,2500,'Tomorrow, let’s go say hello.']
  ])if(t>=a&&t<b)say(line,x-(a>homeAt?homeOffset:0),y-90,speaker);
 }

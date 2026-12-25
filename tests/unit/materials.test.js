@@ -26,6 +26,10 @@ test('shared spark states sound once on each edge in both rooms',()=>{
   tick();
   m.spark={x:500,y:600};assert.deepEqual(tick(),['sparkBurst']);assert.deepEqual(tick(),[]);
   m.spark.flight=1;assert.deepEqual(tick(),['sparkArc']);assert.deepEqual(tick(),[]);
+  for(let i=0;i<60;i++){
+   s.time+=1/120;
+   assert.ok(!read(s).some(e=>e.name==='sparkFlow'));
+  }
   m.spark.flight=0;assert.deepEqual(tick(),['sparkLand']);
   m.spark.flight=-1;tick();m.spark.flight=0;m.sound={name:'reflect'};assert.deepEqual(tick(),['sparkMiss']);
   m.routing=true;assert.deepEqual(tick(),['sparkLink']);

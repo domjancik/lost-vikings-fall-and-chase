@@ -65,11 +65,12 @@ export const clips={
  motor:[44.418,7.81],
  burst:[52.248,1.86],
  hum:[54.128,2.69],
- arc:[56.838,0.8],
- link:[57.658,0.85],
- sparkTick:[58.528,0.63],
- release:[59.178,2.6],
- print:[61.798,6.31],
+ link:[56.838,0.85],
+ sparkTick:[57.708,0.63],
+ release:[58.358,2.6],
+ print:[60.978,6.31],
+ arc:[67.308,0.75],
+ contact:[68.078,0.17],
 };
 // Each entry selects a region of the mono bank, a mix gain and an optional playback rate.
 // Spatial attenuation and character pitch from worldSoundOptions apply after these values.
@@ -78,7 +79,7 @@ export const fallCues={
  ironL:['ironL',.18],ironR:['ironR',.18],dirtL:['dirtL',.13],dirtR:['dirtR',.13],
  wetL:['wash',.05,1.82],wetR:['splash',.043,2.02],
  motor:['motor',.14],sparkBurst:['burst',.48],sparkFlow:['hum',.17],
- sparkArc:['arc',.29],sparkLand:['link',.23,1.25],sparkMiss:['link',.24,.65],
+ sparkArc:['arc',.26],sparkLand:['contact',.31],sparkMiss:['contact',.24,.64],
  sparkTurn:['sparkTick',.085,1.05],sparkLink:['link',.31],sparkOff:['release',.22,1.4],
  sparkRebuild:['link',.16,.8],sparkReturn:['release',.37],orbWork:['print',.033,.92],
  sparkFuse:['sparkTick',.12,.86],floatMove:['rolling',.08,.62],
@@ -139,6 +140,10 @@ export function createFallFoley(){
  }
  function play(ctx,destination,name,{pan=0,volume=1,pitch=1,id=0,material}={}){
   if(!buffer||!fallCues[name])return null;
+  if(name==='sparkArc'){
+   loops.get('sparkFlow')?.fade();
+   loops.delete('sparkFlow');
+  }
   let [key,level,rate=1]=fallCues[name];
   if(name==='step'||name==='land'&&material){
    const foot=name==='step'&&rightFoot.delete(id)?'R':'L';

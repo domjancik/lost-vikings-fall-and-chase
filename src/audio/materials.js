@@ -49,8 +49,11 @@ export function workingSounds(s,g,old,events){
   events.push({name:'orbWork',x,id:x,volume,pitch});
  }
  if(g.energy){
-  const p=g.energy,travel=p.flight?1:Math.min(1,Math.hypot(p.x-old.energy?.x,p.y-old.energy?.y)/(s.time-old.at||1)/310||0);
-  events.push({name:'sparkFlow',x:p.x,id:2,pitch:.87+.48*travel,volume:.5+.5*travel});
+  const p=g.energy;
+  if(!p.flight){
+   const travel=Math.min(1,Math.hypot(p.x-old.energy?.x,p.y-old.energy?.y)/(s.time-old.at||1)/310||0);
+   events.push({name:'sparkFlow',x:p.x,id:2,pitch:.87+.48*travel,volume:.5+.5*travel});
+  }
   if(g.build)work(room==='chair'?2220:2780,.86,1.14);
  }
  if(g.globe?.phase==='make'&&g.globe.phaseTime<.76)work(g.globe.x,.85);

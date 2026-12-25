@@ -28,7 +28,18 @@ with Path('output/fall-sfx/clips.js').open('w') as js:
     phase=np.linspace(0,np.pi/2,n)
     clip[:n]=clip[:n]*np.sin(phase)+clip[-n:]*np.cos(phase)
     clip=clip[:-n]
-   if name in ('motor','arc','link','burst','print','rush','sparkTick'):
+   if name in ('arc','contact'):
+    # Keep the dry static transient. Stretch a lower register of the same
+    # recording underneath it, then let the gap sputter before contact.
+    t=np.arange(len(clip))/rate
+    thick=resample_poly(clip,5,2)[:len(clip)]
+    clip=sosfilt(butter(2,5900,fs=rate,output='sos'),.68*clip+thick)
+    if name=='arc':
+     clip*=np.interp(t,[0,.014,.07,.21,.23,.28,.41,.44,.56,.67,.75],
+                        [2.1,2,.84,.5,.16,.67,.48,.14,.57,1,.24])
+    else:
+     clip*=np.exp(-t*21)
+   if name in ('motor','link','burst','print','rush','sparkTick'):
     clip=sosfilt(butter(2,3100,fs=rate,output='sos'),clip)
    if name not in ('motor','hum','rolling','print'):
     clip[:48]*=np.linspace(0,1,48)

@@ -70,10 +70,21 @@ function cue(s,name,x=seat){s.machine.sound={name,x}}
 function show(s,kind,x,y,duration=1.9){
  revealMechanism(s,kind,duration,{x:x-124,y:y-112,width:248,height:224,track:true});
 }
+// Dispatch each bench maker once. A failed shot or a second trip on the
+// wire reuses the installed mechanism rather than restarting construction.
+export const clampX=gap[1]+74;
+function fabrication(start,t,flight,duration){
+ if(start==null)return {travel:0,built:0};
+ const age=t-start;
+ return {travel:ease(age/flight),built:clamp((age-flight)/duration)};
+}
+export const jackJob=(m,t)=>fabrication(m.jackAt,t,1.46,.76);
+export const clampJob=(m,t)=>fabrication(m.clampAt,t,.96,.78);
+
 function opposeBrake(s,dt,impact){
  const m=s.machine;
  if(!m.hits||m.phase!=='hoist')return;
- if(m.jack==null&&m.repair<1)return;
+ if(m.jack==null&&(m.repair<1||jackJob(m,s.time).built<1))return;
  if(impact&&m.jack>0){
   m.crushed=true;m.stall=8;cue(s,'bash',brake);
  }
@@ -133,6 +144,7 @@ function arrows(s){
   if(!segmentHit(p.prevX,p.prevY,p.x,p.y,{x:seat-36,y:pin(m)-36,w:72,h:72}))return true;
   if(m.docked&&m.cover===1&&m.repair===1){
    m.repair=0;m.breakAt=s.time;m.hits=(m.hits||0)+1;
+   m.jackAt??=s.time;
    cue(s,'bash');show(s,'weld',seat,pin(m),2.6);
   }else{cue(s,'bash');show(s,'guard',seat,pin(m))}
   return false;
@@ -175,7 +187,8 @@ function insulate(s,p,dt){
   return true;
  }
  if(p.x>=chamber-12){m.insulator=0;return false}
- if(!m.insulator)cue(s,'chain',gap[1]);
+ if(clampJob(m,s.time).built<1)return false;
+ if(!m.insulator)cue(s,'chain',clampX);
  m.insulator=clamp((m.insulator||0)+dt/1.85);
  if(m.insulator<1)return false;
  m.discharge=true;p.speed=0;cue(s,'reflect',p.x);
@@ -283,6 +296,9 @@ export function stepRoom(s,input,dt){
   if(m.resetLift===1){m.delivered=false;m.resetLift=null}
  }
  stepBomber(s,input,dt,atInlet,inlet);
+ // Dispatch as the spark reaches the elbow so the wire and the maker
+ // come into view together, even after a long pause in the inlet.
+ if(m.spark?.y<=junction+54)m.clampAt??=s.time;
  const energy=h===s.heroes[2]&&m.spark;
  const keys=energy||h.id===2&&m.fuse?{}:input;
  prepareTravellers(s,keys,dt,orchard);
@@ -296,6 +312,8 @@ export function stepRoom(s,input,dt){
   else if(m.phase==='rest'&&near(h,m.friend)){phase(m,'walk');cue(s,'bell');show(s,'quay',2480,1270)}
  }
  circuit(s,energy?input:{},dt);
+ // The trap disengages immediately on escape, but the jaws need time to slide back.
+ m.jaws=Math.max(m.insulator||0,(m.jaws||0)-dt*3.4);
  lift(s,dt,falling.some(a=>a.support==='brake'));
  // The two floor jacks rise into the cleared space and retract with the load.
  m.stand=clamp((ground-m.bottom)/(ground-dockY));

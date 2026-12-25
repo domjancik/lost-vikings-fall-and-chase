@@ -1,0 +1,9 @@
+# The Fourth Chair — defense continuity
+
+Baseline 3631456. The brake used to gain a center spring as soon as the pin repair completed. The wire trap appeared on approach and vanished on escape. Neither change explained who made it.
+
+**Design pass.** The gallery maker interrupts its project when the pin breaks. Its print reaches the underside of the tread before resistance begins. The other maker responds to the spark approaching the junction and installs jaws on the east conductor. Physical jobs persist across retries. The spark must still cut power, the jumper must defeat the spring and the archer must exploit the opening before reconnection. This preserves the gallery, upper wire and return route and the timed cooperation. No new controls or target conditions.
+
+**Art and runtime pass.** Existing glass, tool arms, print front, sound mix and native hardware are reused. No sheet edits. The first mobile pass put most of the jaw assembly above the view. Delaying dispatch until the climb brought it into view. The independent first read identified the repairing claws and wire maker but missed the brake connection. The longer sequence identified the builder feeding the tread. Reduced the competing glow, increased the lead contrast and moved the remote speech below the assembly at close zoom.
+
+**Scene pass.** Compare dispatch, printing, coil, rebuilt, winding, wire, clamp, arc, impact and release in the chair browser route at 1×, landscape touch 1.5× and 2×. The build line precedes load, the jaws open after escape, and both builders return to rest after release. The right phone picker can obscure distant action as before. The inset shows the offscreen consequence. The independent read covered stills. The simulation tests cover delayed approach, retries, losing each operator, discharge, crushing, rescue and the ending. The browser route checks all seven local lenses stay parked.

@@ -1,5 +1,5 @@
 import {printFront} from '../nursery/field-optics.js';
-import {treadY} from './campaign.js';
+import {treadY,jackJob,clampJob,clampX} from './campaign.js';
 import {bench,discarded,passage,homeWords,homeReady} from './home.js';
 import {glaze,maker} from './glass.js';
 import {horizon,farWorld,changedWorld,passingGlass,lensReady} from './dawn.js';
@@ -117,11 +117,14 @@ const benches=[
 ];
 // The release timestamp survives phase changes. Keep each unfinished piece
 // exactly as Knut left it, even when the party waits before heading out.
-function revisions(c,s){
- const t=s.machine.releaseTime??s.time;
+function revisions(c,s,crew){
+ const m=s.machine,clock=m.releaseTime??s.time;
  const released=s.machine.releaseTime!=null;
  if(s.machine.phase==='dawn'&&!released)return;
  for(const [x,y,period,order] of benches){
+  const start=x===752?m.jackAt:x===2298?m.clampAt:null;
+  // Leave the interrupted project exactly as it stood at dispatch.
+  const t=start??clock;
   const cycle=t/period,phase=cycle%1;
   const [width,height,paint]=projects[order[Math.floor(cycle)%order.length]];
   const f=ease(phase/.32)-ease((phase-.73)/.27);
@@ -133,6 +136,10 @@ function revisions(c,s){
   const working=!released&&h>0&&h<height;
   const u=x+Math.min(54,width*.39)*Math.sin(t*3+x);
   const hover=edge-34-16*ease((phase-.32)/.14)*ease((.73-phase)/.14);
+  if(start!=null){
+   crew.push({jack:x===752,u,hover,park:x===752?716:x+90,deck:y});
+   continue;
+  }
   // Fold the tools, clear the work, then settle on the floor or gallery.
   const age=s.time-t,slide=ease(age/.55),land=ease((age-.22)/.65);
   const park=x===752?716:x+90;
@@ -273,7 +280,40 @@ function hearth(c,s){
   dot(c,300+22*Math.sin(i*21+k*2),1230-(58+heat*24)*k,2,color?'#dbffff':i%3?'#ffc847':'#fff1a2');
  }
 }
-function room(c,s){
+// Draw dispatched makers over their work. Their actual bench pose is the
+// first point of the flight, even if the order interrupted a partial print.
+function defend(c,s,crew){
+ const m=s.machine,t=m.releaseTime??s.time;
+ for(const {jack,u,hover,park,deck} of crew){
+  const {travel,built}=(jack?jackJob:clampJob)(m,t);
+  const extending=jack&&m.jack>0&&m.jack<1&&!m.crushed&&!m.divert;
+  const working=m.releaseTime==null&&travel===1&&(built<1||extending);
+  const edge=jack?jackEdge(m,built):clampEdge(built);
+  const target=jack?brake:clampX;
+  const tx=jack?brake-116:clampX+Math.sin(t*5)*18;
+  const ty=jack?edge-42:edge-34;
+  const x=u+(tx-u)*travel;
+  // Clear the archer's head but stay below the conversation above him.
+  const bend=jack?816-(hover+ty)/2:-30;
+  const y=hover+(ty-hover)*travel+bend*Math.sin(Math.PI*travel);
+  const back=ease((s.time-t)/1.28);
+  maker(c,x+(park-x)*back,y+(deck-24-y)*back-64*Math.sin(back*Math.PI),10,t,working);
+  if(!working)continue;
+  printFront(c,target,edge,jack?52:86,t);
+  glow(c,target,edge,32,'#ffd82e45');
+  const count=jack?16:6;
+  for(let j=0;j<count;j++){
+   const a=(t*2.6+j/count)%1;
+   const px=x+(target-x)*a,py=y+32+(edge-y-32)*a+4*Math.sin(a*6);
+   if(jack)dot(c,px,py,3,'#2d163498');
+   dot(c,px,py,2,j%2?'#ffdc70':'#a2eaff');
+  }
+ }
+}
+const jackEdge=(m,built)=>q(884+(treadY(m)+14-884)*built);
+const clampEdge=built=>line+56-q(112*built);
+
+function room(c,s,crew){
  const m=s.machine,t=s.time;
  brick(c,0,1300,2940,160);floor(c,0,1300,2400);
  brick(c,0,0,650,1300);
@@ -289,7 +329,7 @@ function room(c,s){
  small(c,4,1080,1300);
  small(c,5,1144,1300);
  floor(c,692,950,322);
- revisions(c,s);workbench(c,s);
+ revisions(c,s,crew);workbench(c,s);
  for(let y=950;y<1300;y+=26){
   const h=Math.min(26,1300-y);c.drawImage(ladder,0,0,24,h/2,814,y,48,h);
  }
@@ -322,15 +362,14 @@ function powerCircuit(c,s){
  if(m.broken)contact(c,inlet,1210,!m.branch,m.spark);
  fuseArt(c,s);
  bus(c,gap[1],line,chamber-gap[1],0,live,t,m.spark);
- if(m.insulator){
-  const x=gap[1]+74;
-  const y=q(30*(1-ease(m.insulator)));
-  for(const dx of [-30,30])rail(c,x+dx,line-44,line+44);
-  for(const side of [-1,1]){
-   fitting(c,4,x,line+side*(12+y));
-   printFront(c,x,line+side*y,74,t);
-  }
-  glow(c,x,line,44+36*m.insulator,'#ff4527ad');
+ if(m.clampAt!=null){
+  const {built}=clampJob(m,t),edge=clampEdge(built);
+  const y=q(30*(1-ease(m.jaws||0)));
+  c.save();c.beginPath();c.rect(clampX-44,edge,88,line+56-edge);c.clip();
+  for(const dx of [-30,30])rail(c,clampX+dx,line-50,line+50);
+  for(const side of [-1,1])fitting(c,4,clampX,line+side*(12+y));
+  c.restore();
+  if(m.jaws)glow(c,clampX,line,44+36*m.jaws,'#ff4527ad');
  }
  bus(c,selector,line,gap[0]-selector,0,live,t,m.spark);
  // The broken bar and the one being printed never share a span.
@@ -373,7 +412,13 @@ function apparatus(c,s){
  for(const x of [brake-40,brake+40])fitting(c,4,x,tread+10);
  c.drawImage(kit,385,198,96,6,brake-96,882,192,12);
  // Keep both end caps seated. Extend only the coil between them.
- for(const x of m.jack?[brake-54,brake,brake+54]:[brake-54,brake+54]){
+ const fitted=m.jackAt!=null?jackJob(m,t).built:0;
+ for(const x of [brake-54,brake+54,brake]){
+  if(x===brake){
+   if(!fitted)continue;
+   const edge=jackEdge(m,fitted);
+   c.save();c.beginPath();c.rect(x-26,edge,52,884-edge);c.clip();
+  }
   const top=tread+14;
   c.drawImage(fittings,60,53,25,6,x-24,top,50,12);
   for(let y=top+12;y<874;y+=36){
@@ -381,11 +426,11 @@ function apparatus(c,s){
    c.drawImage(fittings,60,60,25,h/2,x-24,y,50,h);
   }
   c.drawImage(fittings,60,82,25,6,x-24,872,50,12);
+  if(x===brake)c.restore();
  }
  if(m.jack){
-  if(!m.divert&&!m.crushed)printFront(c,brake,tread+18,54,t);
   glow(c,brake,tread+32,58,'#ff351ca0');
- }else if(!free&&m.tension===1)glow(c,brake,tread+24,90,'#ffbc36');
+ }else if(!free&&m.tension===1&&!fitted)glow(c,brake,tread+24,90,'#ffbc36');
  const hub=q(glass-314);
  rail(c,seat,260,hub);rail(c,seat,hub,glass-208);
  part(c,1,seat,420);
@@ -564,7 +609,7 @@ function words(c,s,cam,v,text){
   if(s.time-m.breakAt<2.35){
    const remote=seat>cam.x+v.width-(v.mobile?330:110)||m.bottom-138>cam.y+v.height-110;
    say(m.hits===1?'Wait. I can make it stronger.':'You’re breaking it faster than I can fix it.',
-    remote?cam.x+v.width*.59:seat,remote?cam.y+v.height*.34:m.bottom-138);
+    remote?cam.x+v.width*.59:seat,remote?cam.y+v.height*(v.height<470?.87:.34):m.bottom-138);
   }
   else if(!m.spark&&s.items.some(i=>Math.abs(h.x-i.x)<48&&Math.abs(h.y-i.y)<64))text('USE · BOMBER',h.x,1140,'#ffeda2',14);
   else if(!m.spark&&atInlet(h)&&!m.preview&&!m.fuse&&h.inventory.includes('jobBomber'))text('ITEM · BOMBER',h.x,1140,'#ffeda2',14);
@@ -600,7 +645,7 @@ export function drawChair(c,s,cam,v,text=()=>{}){
  if(!homeReady()||!lensReady()||![sky,kit,actor,orb,cool].every(imageReady)||!workshopReady()||!connectionsReady())return {ready:false};
  c.save();c.imageSmoothingEnabled=false;
  if(s.machine.phase==='dawn'&&s.machine.age>=21){
-  if(s.machine.age<homeAt+2.6){planes(c,s,cam,v);room(c,s)}
+  if(s.machine.age<homeAt+2.6){const crew=[];planes(c,s,cam,v);room(c,s,crew);defend(c,s,crew)}
   passage(c,s,cam,v,sky);
   const {age,friend,deck}=s.machine;
   if(age>homeAt+1.8)small(c,4,2510-homeOffset,deck);
@@ -613,7 +658,8 @@ export function drawChair(c,s,cam,v,text=()=>{}){
  }
  planes(c,s,cam,v);
  if(s.machine.hits&&!s.machine.broken)fieldBackdrop(c,s,contour,inlet);
- room(c,s);powerCircuit(c,s);apparatus(c,s);patrol(c,s);
+ const crew=[];
+ room(c,s,crew);powerCircuit(c,s);apparatus(c,s);patrol(c,s);defend(c,s,crew);
  if(s.machine.phase==='dawn')passingGlass(c,cam,v,s.machine.age);
  words(c,s,cam,v,text);
  c.restore();return {ready:true};

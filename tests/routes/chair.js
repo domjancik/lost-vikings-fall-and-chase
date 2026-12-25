@@ -47,7 +47,10 @@ export function chairRun(hz=120){
  tick(1,{sword:true});until(1,{},()=>m.parry);mark('parry');
  hold(1,{},.42);sight(.92);mark('aim');
  tick(1,{action:true});hold(1,{},.46);mark('arrow');
- until(1,{},()=>m.hits===1);hold(1,{},1.36);mark('printing');
+ until(1,{},()=>m.hits===1);const flight=Math.round(.78*hz);
+ for(let i=0;i<flight;i++)tick(1);mark('dispatch');
+ for(let i=flight;i<Math.round(1.36*hz);i++)tick(1);mark('printing');
+ hold(1,{},.46);mark('coil');
  until(1,{},()=>m.repair===1);hold(1,{},.45);mark('rebuilt');
  right(2,1764);mark('charger');tick(2,{interact:true});
  until(2,{right:true},()=>olaf.x>=1860);mark('boundary');right(2,1970);tick(2,{item:true});mark('intake');
@@ -55,6 +58,7 @@ export function chairRun(hz=120){
  hold(2,{},2.68);mark('energy');hold(2,{},.28);mark('collapse');hold(2,{},.4);mark('ignition');
  until(2,{up:true},()=>m.spark.y===junction);mark('inlet');
  until(2,{right:true},()=>m.spark.x===2220);mark('switch');
+ until(2,{up:true},()=>m.spark.y<780);mark('winding');
  until(2,{up:true},()=>m.spark.y===648);mark('wire');
  until(2,{left:true},()=>m.spark.x===2060);hold(2,{},.62);mark('clamp');
  tick(2,{left:true,jump:true});hold(2,{left:true},.43);mark('arc');

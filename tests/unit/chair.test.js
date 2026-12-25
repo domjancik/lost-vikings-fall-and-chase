@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chairRun} from '../routes/chair.js';
 import {createState,step} from '../../src/core/engine.js';
-import {serveAt,servedAt,takeAt,toastAt,endAt,summit,junction,dockY,fallTime,fallenFeed,ground,line,homeOffset,replacementLength,span} from '../../src/levels/chair/campaign.js';
+import {jackJob,clampJob,serveAt,servedAt,takeAt,toastAt,endAt,summit,junction,dockY,fallTime,fallenFeed,ground,line,homeOffset,replacementLength,span} from '../../src/levels/chair/campaign.js';
 const route=chairRun();
 function hold(s,id,input={},frames=1){
  s.active=id;
@@ -255,4 +255,45 @@ test('The panorama and open door both wait indefinitely while the sky keeps movi
  }
  hold(s,0,{},330);
  assert.ok(s.heroes.every(h=>h.x<2492)&&m.friend<2492);
+});
+
+test('Knut redirects two working makers before either defense can engage',()=>{
+ const s=at('dispatch'),m=s.machine;
+ const start=m.jackAt,trip=jackJob(m,s.time);
+ assert.ok(trip.travel>0&&trip.travel<1);
+ assert.equal(trip.built,0);
+ assert.equal(m.jack,undefined);
+ hold(s,1,{},120);
+ const welding=jackJob(m,s.time);
+ assert.equal(welding.travel,1);
+ assert.ok(welding.built>0&&welding.built<1);
+ assert.equal(m.jack,undefined);
+ hold(s,1,{},90);
+ assert.equal(jackJob(m,s.time).built,1);
+ assert.ok(m.jack>0);
+ assert.equal(m.jackAt,start);
+ assert.equal(m.clampAt,undefined);
+});
+test('The wire maker waits for the climbing spark, then leaves the installed jaws behind',()=>{
+ const s=at('ignition'),m=s.machine;
+ hold(s,2,{},360);
+ assert.equal(m.clampAt,undefined);
+ for(let i=0;i<360&&m.spark.y!==junction;i++)hold(s,2,{up:true});
+ const start=m.clampAt;
+ assert.ok(clampJob(m,s.time).travel>0);
+ assert.equal(clampJob(m,s.time).built,0);
+ hold(s,2,{right:true},110);
+ hold(s,2,{up:true},58);
+ assert.ok(clampJob(m,s.time).built>0&&clampJob(m,s.time).built<1);
+ hold(s,2,{up:true},72);
+ hold(s,2,{left:true},115);
+ assert.equal(clampJob(m,s.time).built,1);
+ const jaws=m.jaws;
+ assert.ok(jaws>0);
+ hold(s,2,{left:true,jump:true},1);
+ hold(s,2,{left:true},2);
+ assert.ok(m.jaws>0&&m.jaws<jaws);
+ hold(s,2,{left:true},150);
+ assert.equal(m.jaws,0);
+ assert.equal(m.clampAt,start);
 });

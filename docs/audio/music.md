@@ -25,6 +25,12 @@ Run the unit suite and the desktop and touch checks in tests/browser/fall-audio.
 
 Current prompts and mastering settings are beside the matching MP3s in [fall-music](../../assets/audio/fall-music). Ratchet retains its original 64-second master.
 
+## Resistance orchestral mix
+
+The original performance remains the rhythm track. The second Sound take supplies short brass, cello, drum and swell samples. The arrangement in [resistance.py](../../tools/audio/resistance.py) follows the bass changes and leaves the first eight seconds of the breakdown exposed.
+
+Place both local WAV originals named in [resistance.json](../../assets/audio/fall-music/resistance.json) together. With NumPy, SciPy and FFmpeg installed, run `python tools/audio/resistance.py <source-directory> output/resistance-review.mp3`. Listen through the loop before replacing the campaign MP3. The reviewed mix measures −18.2 LUFS integrated and −1.5 dBTP.
+
 ## Original audition and first-pass Sound prompts
 
 ### Palette (12 seconds)

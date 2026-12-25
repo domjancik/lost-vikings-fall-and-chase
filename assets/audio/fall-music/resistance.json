@@ -7,7 +7,48 @@
     }
   },
   "master": {
-    "filter": "highpass=f=34,volume=4.4dB,afade=t=in:d=0.006,afade=t=out:st=79.82:d=0.06,atrim=end=79.88",
+    "filter": "highpass=f=34,volume=3.6dB,alimiter=limit=0.83:level=false:latency=true,afade=t=in:d=0.006,afade=t=out:st=79.82:d=0.06,atrim=end=79.88",
     "encoder": "libmp3lame -q:a 3"
+  },
+  "orchestra": {
+    "file": "music-18s-705d7ef27b13.wav",
+    "request": {
+      "seconds": 18,
+      "caption": {
+        "description": "Original orchestral sampler instrument recording for layering inside a 16-bit tracker boss battle. Each 3-second region contains isolated orchestral samples played individually with absolute silence between, fast tight attacks and short natural tails. Dark heroic, punchy rich midrange and low brass, weighty bowed strings. Single note A in octaves, no harmonies. No accompaniment, no background beat or ongoing melody. No vocals, no synths, no piercing trumpets or squealing highs. Close dry studio sound."
+      },
+      "sections": [
+        {
+          "description": "Two short forceful orchestral tutti hits in unison, low horns and cellos, A octaves",
+          "start": 0,
+          "end": 3
+        },
+        {
+          "description": "Two crisp short marcato French horn and viola stabs at different velocities, A octaves",
+          "start": 3,
+          "end": 6
+        },
+        {
+          "description": "Three very short aggressive staccato cello section chops, separate with gaps",
+          "start": 6,
+          "end": 9
+        },
+        {
+          "description": "Two powerful deep symphonic timpani and concert bass drum strikes, separated",
+          "start": 9,
+          "end": 12
+        },
+        {
+          "description": "Short orchestral snare drum build with crescendo ending on one forceful hit",
+          "start": 12,
+          "end": 15
+        },
+        {
+          "description": "One triumphant, medium length, swelling dramatic French horn section blast in A octaves, with low strings and a decisive release",
+          "start": 15,
+          "end": 18
+        }
+      ]
+    }
   }
 }

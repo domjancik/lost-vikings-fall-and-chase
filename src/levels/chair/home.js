@@ -188,5 +188,5 @@ export function homeWords(s,say){
   [37,39.3,2398,'Three, as usual?','ASTRID'],
   [39.5,41.55,2560,'Four.','OLAF'],
   [42.25,45.3,2500,'Tomorrow, let’s go say hello.']
- ])if(t>=a&&t<b)say('“'+line+'”',x-(a>homeAt?homeOffset:0),y-90,speaker);
+ ])if(t>=a&&t<b)say(line,x-(a>homeAt?homeOffset:0),y-90,speaker);
 }

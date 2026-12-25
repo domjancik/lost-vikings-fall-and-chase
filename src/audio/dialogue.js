@@ -23,7 +23,7 @@ function phrase({speaker,t,prefix=0},now){
   }
   if(/[.,?!…—]/.test(ch)){
    at+=ch===','?.085:.13;
-  }else if(ch!=='“')at+=ch===' '?.014:.027;
+  }else at+=ch===' '?.014:.027;
  }
  if(sounds.length)sounds.at(-1).pitch*=t.includes('?')?1.12:.94;
  return {t,speaker,now,letters,sounds,prefix,index:0,beat:0};

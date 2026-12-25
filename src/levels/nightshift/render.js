@@ -351,11 +351,11 @@ export function drawNight(c,s,cam,view,text=()=>{}){
  fuseText(s,text);
  const speech=(line,x,y)=>text(line,x,y,'#ffe8b5',12,0,100,{kind:'speech',speaker:'KNUT',maxWidth:260,insetTop:88});
  const voice=(line,x,y)=>speech(line,Math.max(cam.x+164,Math.min(cam.x+view.width-150,x)),Math.max(cam.y+118,y));
- if(s.time>1&&s.time<5&&!m.fuse&&!m.preview)voice('“The upstairs window. Still too bright.”',view.width>=1300?704:636,view.width>=1300?898:1006);
+ if(s.time>1&&s.time<5&&!m.fuse&&!m.preview)voice('The upstairs window. Still too bright.',view.width>=1300?704:636,view.width>=1300?898:1006);
  if(!m.broken&&s.items.length&&Math.abs(s.heroes[s.active].x-442)<55)text('USE',442,1162,'#ffe59e',12,0,95);
- if(m.fuse>0&&m.fuse<3)voice('“Olaf? Wait. I can fix it.”',564,1030);
- if(m.restored&&s.time-m.returnedAt<4)voice('“You came all this way?”',well,1030);
- if(m.live&&s.time-m.poweredAt<3&&m.spark)voice('“I was going to sleep. Then I saw the roof.”',1190,cam.y+148);
+ if(m.fuse>0&&m.fuse<3)voice('Olaf? Wait. I can fix it.',564,1030);
+ if(m.restored&&s.time-m.returnedAt<4)voice('You came all this way?',well,1030);
+ if(m.live&&s.time-m.poweredAt<3&&m.spark)voice('I was going to sleep. Then I saw the roof.',1190,cam.y+148);
  c.restore();
  return {ready:true,forms:s.heroes.map(h=>h.form)};
 }

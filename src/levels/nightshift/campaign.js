@@ -8,8 +8,8 @@ import {prepareTravellers,labels,orchard} from '../echo/travellers.js';
 export const forms=[...labels(orchard),['ARC','—']];
 export const level={
  name:'ONE MORE THING',mechanic:'nightshift',worldWidth:3320,worldTop:0,worldBottom:1450,deathY:1550,
- subtitle:'“I know it’s late. I just need to get the light in the window right.”',
- story:['“I know it’s late. I just need to get the light in the window right.”'],
+ subtitle:'I know it’s late. I just need to get the light in the window right.',
+ story:['I know it’s late. I just need to get the light in the window right.'],
  hint:'Collect the stamped tile with Use. As the Lemming at the cracked wall use the item twice. Use the shutter terminal and arc the gap. Jump onto the lowered lift. Use its motor and hold Up to dock the loaded spring. Shoot the target, cross, then divert the workshop feed.',
  exit:{x:3170,y:1300,w:180},
  floors:[{x:0,y:1300,w:3320}],

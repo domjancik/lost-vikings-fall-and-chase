@@ -24,7 +24,7 @@ test('refreshing an identical line leaves the name visible and the same beat pla
 
 test('brief scripted lines finish before their next cue and use registered sounds',()=>{
  for(const [speaker,t,seconds] of [
-  ['KNUT','“Oh. That’s ice.”',1.2],['KNUT','“Just let me finish this one.”',1.55],
+  ['KNUT','Oh. That’s ice.',1.2],['KNUT','Just let me finish this one.',1.55],
   ['BALEOG','There is no seam in the glass.',1.6],['ERIK','It made another one.',1.7],
   ['ASTRID','Three, as usual?',2.3],['OLAF','Four.',2.05]
  ]){

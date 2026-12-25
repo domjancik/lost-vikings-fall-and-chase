@@ -47,7 +47,7 @@ export const atInlet=h=>h.form===2&&h.ground&&Math.abs(h.x-inlet)<=84;
 export const atSwitch=p=>p&&p.x===chamber&&p.y===junction;
 export const level={chamber,contour,
  name:'THE FOURTH CHAIR',mechanic:'chair',worldWidth:2940,worldTop:0,worldBottom:1440,deathY:1600,
- subtitle:'“There you are. I’ve been getting this just right.”',
+ subtitle:'There you are. I’ve been getting this just right.',
  hint:'Use the fourth chair. Jump onto the brake to lower the glass onto its stops. Fire from the ladder gallery as the two orbs part. Knock returned bolts away with the sword. When the claws replace it, take the stamped tile from the press. In the field use Item twice at the crack. Climb the inlet, follow the wire right, climb and arc left. Divert power with Use and shoot before the claws reconnect. Arc back, descend to the fork and use it to connect the glass. Descend to rebuild Olaf.',
  platforms:[],exit:{x:2650,y:1300,w:500},floors:[{x:0,y:ground,w:2400},{x:692,y:950,w:322}],
  ladders:[{x:838,top:950,bottom:ground}]

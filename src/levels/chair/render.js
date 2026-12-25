@@ -504,7 +504,7 @@ function patrol(c,s){
 }
 function words(c,s,cam,v,text){
  const m=s.machine,h=s.heroes[s.active],a=m.age;
- const say=(line,x,y,speaker='KNUT')=>text(line,x,Math.max(y,cam.y+108),'#fff1c7',13,0,100,{kind:'speech',speaker:line.startsWith('“')?speaker:null,maxWidth:248,insetTop:84});
+ const say=(line,x,y,speaker='KNUT')=>text(line,x,Math.max(y,cam.y+108),'#fff1c7',13,0,100,{kind:'speech',speaker,maxWidth:248,insetTop:84});
  if(m.phase==='welcome'){
   if(h.x<940){
    const beat=s.time%28;
@@ -521,27 +521,27 @@ function words(c,s,cam,v,text){
     [25.2,'Now the fire’s too far away.'],
     [27.5,'Let me just…']
    ].find(([until])=>beat<until);
-   if(line)say('“'+line[1]+'”',Math.max(320,h.x+40),1090);
+   if(line)say(line[1],Math.max(320,h.x+40),1090);
   }
   if(near(h,seat))text('USE · KNOCK',seat,1086,'#ffe6a9',14);
-  else if(h.x>980)say('“Wait. The handle’s crooked.”',seat,1086);
+  else if(h.x>980)say('Wait. The handle’s crooked.',seat,1086);
  }
  if(m.phase==='rise'){
-  if(a<1.15)say('“Knut? It’s us.”',seat-30,1180,'ERIK');
-  else say('“Just let me finish this one.”',seat+108,1160);
+  if(a<1.15)say('Knut? It’s us.',seat-30,1180,'ERIK');
+  else say('Just let me finish this one.',seat+108,1160);
  }
  fuseText(s,text);
  if(m.hits&&m.phase==='hoist'){
   if(s.time-m.breakAt<2.35){
    const remote=seat>cam.x+v.width-(v.mobile?330:110)||m.bottom-138>cam.y+v.height-110;
-   say(m.hits===1?'“No. I need that. Make another!”':'“I can put it back.”',
+   say(m.hits===1?'No. I need that. Make another!':'I can put it back.',
     remote?cam.x+v.width*.59:seat,remote?cam.y+v.height*.34:m.bottom-138);
   }
   else if(!m.spark&&s.items.some(i=>Math.abs(h.x-i.x)<48&&Math.abs(h.y-i.y)<64))text('USE · BOMBER',h.x,1140,'#ffeda2',14);
   else if(!m.spark&&atInlet(h)&&!m.preview&&!m.fuse&&h.inventory.includes('jobBomber'))text('ITEM · BOMBER',h.x,1140,'#ffeda2',14);
   else if(m.spark&&socket(m.spark)&&h.id===2)text(m.divert?'REWIRING · '+Math.ceil(m.divert):'USE · CUT POWER',selector,line-84,'#ffeda2',14);
   else if(m.divert&&h.id===1)text('REWIRING · '+Math.ceil(m.divert),h.x,h.y-94,'#ffeda2',14);
-  else if(!m.spark&&h.id===2&&near(h,seat))say('“That stamp. I know how to get inside.”',seat,1114,'OLAF');
+  else if(!m.spark&&h.id===2&&near(h,seat))say('That stamp. I know how to get inside.',seat,1114,'OLAF');
  }
  if(m.spark&&h.id===2&&!m.build&&!m.routing){
   const p=m.spark;
@@ -549,17 +549,20 @@ function words(c,s,cam,v,text){
    :m.phase!=='hoist'&&p.y===line?(p.x===chamber?'↓ TO GLASS':'RETURN TO GLASS →'):null;
   if(prompt)text(prompt,p.x,p.y-76,'#ffeda2',13);
  }
- if(m.phase==='rest'&&near(h,m.friend))say(s.time-m.greeting>2.35?'USE · OFFER A HAND':'“I never fixed your cup.”',m.friend,1160);
+ if(m.phase==='rest'&&near(h,m.friend)){
+  if(s.time-m.greeting>2.35)say('USE · OFFER A HAND',m.friend,1160,null);
+  else say('I never fixed your cup.',m.friend,1160);
+ }
  if(m.phase==='walk'){
-  if(a<4)say('“Knut, it fits my hand just fine.”',seat,1140,'OLAF');
-  else if(h.x>2250)say('“We’ll take the lift together.”',2640,1120,'BALEOG');
+  if(a<4)say('Knut, it fits my hand just fine.',seat,1140,'OLAF');
+  else if(h.x>2250)say('We’ll take the lift together.',2640,1120,'BALEOG');
  }
  if(m.phase==='dawn'){
   const choice=waiting(m);
   if(choice)text((v.mobile?'TAP':'E')+' · '+choice,cam.x+v.width/2,m.deck-134,'#ffefa8',14,0,100,{kind:'speech',maxWidth:260});
   homeWords(s,say);
-  if(a>6.7&&a<9.4)say('“That arch… I can still fix it.”',m.friend,m.deck-146);
-  if(a>=9.4&&a<12.5)say('“Sleep, Knut. I’ve got this watch.”',s.heroes[2].x,m.deck-148,'OLAF');
+  if(a>6.7&&a<9.4)say('That arch… I can still fix it.',m.friend,m.deck-146);
+  if(a>=9.4&&a<12.5)say('Sleep, Knut. I’ve got this watch.',s.heroes[2].x,m.deck-148,'OLAF');
  }
 }
 export function drawChair(c,s,cam,v,text=()=>{}){

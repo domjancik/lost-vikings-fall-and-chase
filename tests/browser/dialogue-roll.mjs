@@ -59,6 +59,7 @@ try {
   }
   const draws=await page.evaluate(()=>window.readArtDraws());
   assert.ok(last.speaker&&draws.length);
+  assert.doesNotMatch(last.text,/^[“"]|[”"]$/);
   assert.ok(draws.every(d=>!d.smoothing&&d.dest.every((v,i)=>v===d.crop[i+2])));
   fs.writeFileSync(out+'-draws.json',JSON.stringify(draws));
   if(id===11&&zoom===1){
@@ -68,7 +69,7 @@ try {
     canvas.style.cssText='position:fixed;width:900px;height:740px';
     document.body.append(canvas);
     const labels=['ERIK','BALEOG','OLAF','KNUT','ASTRID','EINAR','HAKON','TORSTEN','RUNA','HALLDOR'].map((speaker,i)=>({
-     speaker,insetTop:0,t:'“The upstairs window. Still too bright.”',kind:'speech',x:225+450*(i%2),y:145+Math.floor(i/2)*145
+     speaker,insetTop:0,t:'The upstairs window. Still too bright.',kind:'speech',x:225+450*(i%2),y:145+Math.floor(i/2)*145
     }));
     drawLabels(canvas,labels,0,1);
     canvas.remove();

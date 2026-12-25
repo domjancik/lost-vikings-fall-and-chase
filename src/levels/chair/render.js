@@ -4,7 +4,8 @@ import {treadY,jackJob,clampJob,clampX} from './campaign.js';
 import {bench,discarded,passage,drink,homeWords,homeReady} from './home.js';
 import {glaze,maker} from './glass.js';
 import {horizon,farWorld,changedWorld,passingGlass,lensReady} from './dawn.js';
-import {sentries,forgeTime} from './volley.js';
+import {drawProjectile} from '../../render/environment-animation.js';
+import {sentries,caughtShot} from './volley.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
@@ -531,36 +532,23 @@ function patrol(c,s){
   const slide=ease(age/.54),land=ease((age-.12)/.94);
   const x=q(g.x+(u-g.x)*away+(1290+g.i*98-g.x)*slide);
   const y=q(g.y+(v-g.y)*away-130*Math.sin(away*Math.PI)+(620-g.y)*land);
-  const charge=Math.min(1,g.age/forgeTime);
-  if(released){
-   // A half-printed sentry cannot finish itself after power is cut.
-   if(charge<1){c.save();c.beginPath();c.rect(x-42,y+28-q(58*charge),84,q(58*charge));c.clip()}
-   glaze(c,x,y,11,clock,()=>put(c,orb,[99,101,41,29],x,y+28));
-   if(charge<1)c.restore();
-   continue;
-  }
-  if(charge<1){
-   const h=q(58*charge);
-   c.save();c.beginPath();c.rect(x-42,y+28-h,84,h);c.clip();
-   glaze(c,x,y,11,s.time,()=>put(c,orb,[99,101,41,29],x,y+28));c.restore();
-   printFront(c,x,y+28-h,78,s.time);
-   for(let j=0;j<7;j++){
-    const a=j*2.4+charge*4,r=(1-charge)*(34+j%4*9);
-    dot(c,x+Math.cos(a)*r,y+Math.sin(a)*r,1,j%2?'#ffcf4ab0':'#a9eaffb0');
-   }
-   glow(c,x,y,48+32*charge,'#ff3522');
-   dot(c,x,y,4+charge*7,'#fff3a4');
-  }else{
-   glaze(c,x,y,11,s.time,()=>put(c,orb,[99,101,41,29],x,y+28));
-   glow(c,x,y,34,'#ff92263c');
-   if(g.i===(m.gun||0)&&m.lock>=1){
-    const u=m.lock-1;
-    glow(c,x-16,y,40+40*u,'#ff3522');
-    dot(c,x-16,y,4+8*u,'#fff3a4');
-    for(let i=0;i<8;i++){
-     const a=i*Math.PI/4+s.time*3,r=42-30*u;
-     dot(c,x-16+r*Math.cos(a),y+r*Math.sin(a),2,'#ffaf42');
-    }
+  const held=!released&&caughtShot(m.catches[g.i],g.age);
+  // Never mask the glass. Only the projectile changes inside it.
+  glaze(c,x,y,11,clock,()=>put(c,orb,[99,101,41,29],x,y+28),held?()=>{
+   const px=x+q(held.x),py=y+q(held.y),arrow=held.kind==='arrow';
+   glow(c,px,py,12+held.heat*14,arrow?'#ffa629ac':'#ff3626ee');
+   drawProjectile(c,{kind:held.kind,x:px,y:py,vx:arrow?1:-1,vy:0},1,clock);
+   if(!arrow)dot(c,px,py,2+2*held.heat,'#fff4bf');
+  }:undefined);
+  if(released)continue;
+  glow(c,x,y,34,'#ff92263c');
+  if(!held&&g.i===(m.gun||0)&&m.lock>=1){
+   const u=m.lock-1;
+   glow(c,x-16,y,40+40*u,'#ff3522');
+   dot(c,x-16,y,4+8*u,'#fff3a4');
+   for(let i=0;i<8;i++){
+    const a=i*Math.PI/4+s.time*3,r=42-30*u;
+    dot(c,x-16+r*Math.cos(a),y+r*Math.sin(a),2,'#ffaf42');
    }
   }
  }

@@ -41,8 +41,9 @@ export function chairRun(hz=120){
  until(2,{},()=>m.cover===1);mark('dock');
  function sight(phase){until(1,{},()=>Math.abs(m.patrol%period-phase)<.022)}
  hold(1,{},3);sight(2.37);mark('closing');
- tick(1,{action:true});until(1,{},()=>m.forges.some(Boolean));mark('blocked');
- hold(1,{},.34);mark('remake');
+ tick(1,{action:true});until(1,{},()=>m.catches.some(Boolean));mark('blocked');
+ hold(1,{},.1);mark('catch');hold(1,{},.24);mark('charged');
+ hold(1,{},.3);mark('reversing');hold(1,{},.1);mark('returned');
  until(1,{},()=>state.shots.some(p=>p.kind==='bolt'&&p.x<baleog.x+108));mark('reply');
  tick(1,{sword:true});until(1,{},()=>m.parry);mark('parry');
  hold(1,{},.42);sight(.92);mark('aim');

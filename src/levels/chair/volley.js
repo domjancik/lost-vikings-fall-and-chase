@@ -1,14 +1,24 @@
 import {segmentHit,segmentEllipseHit,shieldHit} from '../../core/projectile-collision.js';
 import {damage} from '../../core/health.js';
 
-export const period=2.8,forgeTime=.68;
+export const period=2.8,returnDelay=.68;
 const smooth=x=>x*x*(3-2*x);
+const muzzle=-20;
+// Offsets are relative to the glass, including a glancing interception.
+// The bolt leaves at the same port and speed as live counterfire.
+export function caughtShot(hit,age){
+ if(!hit||age<0||age>=returnDelay)return null;
+ const draw=Math.max(0,1-age/.24)**2;
+ const launch=Math.max(0,(age-returnDelay+.16)/.16)**3;
+ return {x:hit.dx*draw+muzzle*launch,y:hit.dy*draw,kind:age<.24?'arrow':'bolt',
+  heat:Math.sin(Math.PI*age/returnDelay)};
+}
 export function sentries(m,y){
  const clock=m.patrol||0;
  return [0,1].map(i=>{
   const cycle=(clock+period-i*.43)%period;
   const lift=smooth((1-Math.cos(cycle*2*Math.PI/period))/2);
-  const hit=m.forges[i],age=hit?clock-hit.at:Infinity;
+  const hit=m.catches[i],age=hit?clock-hit.at:Infinity;
   const join=hit?smooth(Math.max(0,Math.min(1,(clock-hit.heldUntil)/.55))):1;
   const offset=lift*84*(i?-1:1);
   return {i,x:1336+i*84,y:y+(hit?hit.offset*(1-join)+offset*join:offset),age};
@@ -28,22 +38,22 @@ export function volley(s,dt,y){
  const sound=(name,x)=>{m.sound={name,x}};
  const fresh=[];
  // Track only an exposed archer. The charge remains visible for a full
- // second and a struck sentry must finish rebuilding before it can aim.
+ // second. A sentry holding an arrow must return it before it can aim.
  const archer=s.heroes[1];
  const target=m.hits&&m.docked&&m.repair===1&&s.active===1&&archer.ground&&archer.y===906;
  const gun=guards[m.gun||0];
- m.lock=target&&gun.age>=forgeTime?(m.lock||0)+dt:0;
+ m.lock=target&&gun.age>=returnDelay?(m.lock||0)+dt:0;
  if(m.lock>=1&&m.lock-dt<1)sound('chain',gun.x);
  if(m.lock>=2){
-  const x=gun.x-20,vx=-378;
+  const x=gun.x+muzzle,vx=-378;
   fresh.push({kind:'bolt',enemy:true,x,y:gun.y,vx,vy:(archer.y-gun.y)*vx/(archer.x-x)});
   m.lock=-2;m.gun=1-gun.i;sound('reflect',x);
  }
  for(const g of guards){
-  const hit=m.forges[g.i];
-  if(hit&&!hit.fired&&g.age>=forgeTime){
+  const hit=m.catches[g.i];
+  if(hit&&!hit.fired&&g.age>=returnDelay){
    hit.fired=true;
-   fresh.push({kind:'bolt',enemy:true,x:g.x-20,y:g.y,vx:-378,vy:0});
+   fresh.push({kind:'bolt',enemy:true,x:g.x+muzzle,y:g.y,vx:-378,vy:0});
    sound('reflect',g.x);
   }
  }
@@ -61,11 +71,11 @@ export function volley(s,dt,y){
   }
   if(p.kind!=='arrow'||p.vx<0)return true;
   for(const g of guards){
-
-   if(!segmentEllipseHit(p.prevX,p.prevY,p.x,p.y,{x:g.x,y:g.y,rx:23,ry:23,roll:0}))continue;
-   if(g.age>=forgeTime)m.forges[g.i]={at:m.patrol,offset:g.y-y};
+   const contact=segmentEllipseHit(p.prevX,p.prevY,p.x,p.y,{x:g.x,y:g.y,rx:23,ry:23,roll:0});
+   if(!contact)continue;
+   if(g.age>=returnDelay)m.catches[g.i]={at:m.patrol,offset:g.y-y,dx:contact.x-g.x,dy:contact.y-g.y};
    // Feeding it more arrows holds the hot core in the lane without delaying its reply.
-   m.forges[g.i].heldUntil=m.patrol+forgeTime;
+   m.catches[g.i].heldUntil=m.patrol+returnDelay;
    sound('chain',g.x);return false;
   }
   return true;

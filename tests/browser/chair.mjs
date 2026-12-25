@@ -54,6 +54,19 @@ try{
  }
  window.finaleAge=()=>s.machine.age;
  window.workTime=()=>s.time;
+ window.catchRim=async()=>{
+  const {drawChair}=await import('/chair-render.js');
+  const {sentries}=await import('/chair-volley.js');
+  const m=s.machine,i=m.catches.findIndex(Boolean);
+  const g=sentries(m,m.bottom-314)[i];
+  const centerY=Math.round(g.y/2)*2;
+  const view=document.createElement('canvas');view.width=60;view.height=40;
+  const ctx=view.getContext('2d');ctx.imageSmoothingEnabled=false;
+  ctx.scale(.5,.5);ctx.translate(60-g.x,40-centerY);
+  drawChair(ctx,s,{x:g.x-60,y:centerY-40},{width:120,height:80});
+  // Glass rim pixels above and below the arrow's path remain intact.
+  return [9,30].map(y=>Array.from(ctx.getImageData(28,y,4,1).data));
+ };
  window.parkedView=async()=>{
   const {drawChair}=await import('/chair-render.js');
   const view=document.createElement('canvas');view.width=370;view.height=260;
@@ -241,6 +254,15 @@ try{
    assert.equal(look,0);
    assert.ok(x<2460&&x+width>2870&&y< -770&&y+height> -390,JSON.stringify(camera));
    skyline.push(camera);
+  }
+  if(['blocked','catch','charged','reversing'].includes(name)){
+   const pixels=await p.evaluate(()=>window.catchRim());
+   // The additive halo dithers by a channel value or two. Check all
+   // eight texels against the lit gold and copper rim, not the backdrop.
+   const rim=[[255,242,172,255],[212,142,63,255]];
+   for(const [row,values] of pixels.entries()){
+    assert.ok(values.every((v,i)=>Math.abs(v-rim[row][i%4])<=2),'Broken glass rim during '+name);
+   }
   }
   if(name==='rest'){
    const [now,later]=await p.evaluate(()=>[0,17].map(dt=>{

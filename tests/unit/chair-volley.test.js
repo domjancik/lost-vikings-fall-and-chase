@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {chairRun} from '../routes/chair.js';
 import {createState,step} from '../../src/core/engine.js';
 import {wireReach,feedStart,replacementLength,selector} from '../../src/levels/chair/campaign.js';
-import {period} from '../../src/levels/chair/volley.js';
+import {period,returnDelay,caughtShot} from '../../src/levels/chair/volley.js';
 const {commands,milestones}=chairRun();
 function at(name){
  const s=createState(20,'cycle');
@@ -32,7 +32,22 @@ test('release sweep across the gallery gives both a readable opening and a real 
   assert.equal(outcomes[Math.round(.92*30)],'o');
  }
 });
-test('a missed shot forges a real bolt and the sword can save its owner',()=>{
+test('a caught arrow enters at contact and emerges once from the same port',()=>{
+ const s=at('blocked'),m=s.machine,hit=m.catches.find(Boolean);
+ assert.ok(Math.hypot(hit.dx,hit.dy)<=23.001);
+ assert.deepEqual(caughtShot(hit,0),{x:hit.dx,y:hit.dy,kind:'arrow',heat:0});
+ const core=caughtShot(hit,.34);
+ assert.equal(core.kind,'bolt');assert.equal(Math.hypot(core.x,core.y),0);
+ assert.ok(Math.abs(caughtShot(hit,returnDelay-.00001).x+20)<.01);
+ assert.equal(caughtShot(hit,returnDelay),null);
+ advance(s,81);assert.equal(s.shots.length,0);
+ advance(s,1);assert.equal(s.shots.length,1);
+ const bolt=s.shots[0];
+ assert.equal(bolt.kind,'bolt');assert.equal(bolt.vx,-378);
+ assert.equal(bolt.x,1336+m.catches.indexOf(hit)*84-20);
+ advance(s,1);assert.equal(s.shots.length,1);
+});
+test('a missed shot returns as a real bolt and the sword can save its owner',()=>{
  const s=at('blocked'),h=s.heroes[1];
  assert.ok(!s.machine.hits);
  advance(s,250);assert.equal(h.hp,2);

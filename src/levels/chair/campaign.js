@@ -57,7 +57,7 @@ export const level={chamber,contour,
 };
 export function setup(s){
  s.level=level;s.turret=s.crate=false;s.enemies=[];
- s.machine={phase:'welcome',cupClock:0,press:0,fuse:0,branch:0,forges:[],age:0,bottom:ground,tension:0,cover:0,friend:seat,walk:0,deck:ground,repair:1,divert:0,feed:0,stand:0,build:0};
+ s.machine={phase:'welcome',cupClock:0,press:0,fuse:0,branch:0,catches:[],age:0,bottom:ground,tension:0,cover:0,friend:seat,walk:0,deck:ground,repair:1,divert:0,feed:0,stand:0,build:0};
  installBomber(s,atInlet);
  for(const h of s.heroes)Object.assign(h,{form:-1,x:212-h.id*64,y:ground-44,ground:true});
 }

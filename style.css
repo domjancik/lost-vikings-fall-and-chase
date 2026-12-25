@@ -147,6 +147,8 @@ body.cinematic .game-top{visibility:visible;opacity:1;pointer-events:auto;z-inde
 /* Keep the mix audible while the modal holds the game still. */
 #sound-dialog{width:min(380px,calc(100vw - 24px));padding:20px}
 #sound-title{margin:0 0 10px;color:var(--gold);font:900 22px/32px 'Courier New',monospace;letter-spacing:2px}
+#track-name{display:inline-block;vertical-align:middle;font:700 14px/20px 'Courier New',monospace;letter-spacing:0;color:#ffedbc;text-transform:uppercase}
+#track-name:not(:empty)::before{content:'♪ ';color:var(--gold)}
 #sound-dialog .close{margin:-4px -4px 0 0;width:40px;height:40px}
 .mix-row{clear:both;display:grid;grid-template-columns:5ch 1fr 4ch;align-items:center;gap:14px;min-height:50px;font:bold 15px 'Courier New',monospace}
 .mix-row output{color:var(--gold);text-align:right}

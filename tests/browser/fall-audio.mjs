@@ -89,11 +89,20 @@ try {
   await press('#sound');await music('tumble');
   await press('#close-sound');await music('');
   await press('#pause');await music('tumble');
+  const checkTheme=async (id,file,title)=>{
+   await chapter(id);await music(file);
+   await press('#sound');
+   assert.equal(await page.locator('#track-name').innerText(),title.toUpperCase());
+   await press('#close-sound');
+  };
+  await checkTheme(10,'sluice','Sluice Shuffle');
+  await checkTheme(4,'sluice','Sluice Shuffle');
+  await checkTheme(2,'ratchet','Ratchet');
   await chapter(3);await music('ratchet');
   await chapter(20);await music('pursuit');
   await chapter(6,'cycle');await music('');
   await page.waitForTimeout(500);
-  assert.deepEqual(tracks,['tumble.mp3','ratchet.mp3','pursuit.mp3']);
+  assert.deepEqual(tracks,['tumble.mp3','sluice.mp3','ratchet.mp3','pursuit.mp3']);
   const loops=await page.evaluate(()=>window.loops);
   assert.ok(loops.length>=5&&loops.every(x=>x.duration>10&&x.peak>.02));
   await page.reload();

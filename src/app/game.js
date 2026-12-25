@@ -56,7 +56,7 @@ import {drawStoryItem} from '../campaigns/story/story-render.js?v=depth146';
 import {createSoundEvents} from '../audio/audio-events.js?v=alehall135';
 import {createWardenSounds} from '../levels/warden/audio.js?v=warden102';
 import {createDialogueRoll} from '../audio/dialogue.js';
-import {createFallMusic} from '../audio/fall-music.js';
+import {createFallMusic,themeNames} from '../audio/fall-music.js';
 import {createSoundLayer} from '../audio/sound-effects.js?v=alehall135';
 import {hintPreference,worldLabels,itemDescription} from './hint-visibility.js?v=alehall135';
 import {plungerPose} from '../core/plunger.js?v=arc46';
@@ -241,6 +241,7 @@ const audio=createSoundLayer(),soundEvents=createSoundEvents(),wardenSounds=crea
 const score=createFallMusic(audio),rollDialogue=createDialogueRoll();
 const mixer=document.querySelector('#sound-dialog'),soundButton=document.querySelector('#sound');
 const muteAll=document.querySelector('#mute-all');
+const trackName=document.querySelector('#track-name');
 let mixerWasPaused=false;
 function updateSoundButton(){
  soundButton.querySelector('span').textContent=sound?'SOUND ON':'SOUND OFF';
@@ -381,7 +382,10 @@ function consumeGameControls(){if(sewerGlobeIntro(s)){sewerWatching=true;return{
 function loop(now){
  if(paused||s.failed||s.won||document.hidden)audio.stopLoops();
  score.sync(campaign,s,started&&(!paused||mixer.open)&&!s.failed&&!s.won&&!document.hidden);
- if(canvas.dataset.music!==score.playing)canvas.dataset.music=score.playing;
+ if(canvas.dataset.music!==score.playing){
+  canvas.dataset.music=score.playing;
+  trackName.textContent=themeNames[score.playing]||'';
+ }
  const dt=last?Math.min((now-last)/1000,.05):0;last=now;advanceLevelTransitions(dt);if(started&&!paused&&!s.won&&!s.failed&&(!arrival||arrival.method.kind==='fall')){const prev={fuse:s.fuse,power:s.power,latch:s.latch,turret:s.turret,feedback:s.feedback?.sequence||0,bash:s.heroes[0].bash||0,impact:s.impact?.time};accumulator+=dt;while(accumulator>=SIM_STEP&&!s.won&&!s.failed){syncHeroArt();step(s,consumeGameControls(),SIM_STEP);if(sewerWatching&&!sewerGlobeIntro(s)){controls.clear();sewerWatching=false;}if(s.level.mechanic==='sewer'&&s.heroes[s.active].sweptAway){const free=s.heroes.find(h=>!s.machine.captured[h.id]&&!h.dead);if(free)select(free.id);}playWorldSounds();elapsed+=SIM_STEP;accumulator-=SIM_STEP;controls.discard();}renderAlpha=accumulator/SIM_STEP;if(s.feedback?.sequence!==prev.feedback&&s.feedback)toast(s.feedback.message);if(!prev.fuse&&s.fuse){toast('Spare fuse found! Take it to the panel downstairs.');}if(!prev.power&&s.power){toast(objective(s));}if(campaign==='arcade'&&s.round===0&&!prev.latch&&s.latch){toast('Bridge locked open! Everyone can cross now.');}if(campaign==='arcade'&&s.round===0&&prev.turret&&!s.turret){toast('Arcade shut down. Get all three Vikings to the exit!');}if(s.won){const finale=s.level.mechanic==='chair';if(finale){controls.clear();completion={phase:'wait',done:true,method:departureMethod(s)};canvas.dataset.transition='complete';}else beginPortalTransit(now);document.querySelector('#win').hidden=!finale;document.querySelector('#win h2').textContent=finale?'Four cups.':s.level.mechanic==='sewer'?'All three swept into the deep works.':campaignFamily(campaign)==='cycle'?s.level.name+' — crew reunited.':lastRound()?'You escaped the arcade!':campaign==='story'?s.level.subtitle:round===0?'The door becomes a portal…':'Round cleared. Crew intact.';document.querySelector('#win p').textContent=campaignFamily(campaign)==='cycle'?(finale?'By morning, there was a path from their door to the first new light.':lastRound()?'The works are quiet. The crew is together.':`Next: ${nextLevel().name}`):lastRound()?campaign==='story'?'Three brass bodies. An unfinished archive. Real rain.':'Eleven worlds. Three Vikings. Everyone made it home.':`Next: ${nextLevel().name} — ${nextLevel().subtitle}`;document.querySelector('#next-round').textContent=lastRound()?'PLAY THE CAMPAIGN AGAIN ↻':s.level.mechanic==='sewer'?'FOLLOW THE CURRENT →':'ENTER NEXT GAME →';}}
  if(s.failed){document.querySelector('#death').hidden=false;document.querySelector('#death-reason').textContent=s.failure;}if(!started||paused||s.won||s.failed||arrival&&arrival.method.kind!=='fall'){accumulator=0;controls.discard();}document.querySelector('#timer').textContent=`${String(Math.floor(elapsed/60)).padStart(2,'0')}:${String(Math.floor(elapsed%60)).padStart(2,'0')}`;document.querySelector('#mission').textContent=objective(s);updateActionLabels();updateItemAction();const nearby=nearbyInteraction(s),use=document.querySelector('[data-key=interact]');use.innerHTML='USE<small>'+ (nearby?.done?'ACTIVE ✓':'E / S')+'</small>';use.classList.toggle('available',!!nearby);document.querySelector('[data-key=secondary]').classList.toggle('available',s.active===0&&s.heroes[0].ground&&Math.abs(s.heroes[0].vx)>=130);if(now>toastUntil){document.querySelector('#toast').classList.remove('show');document.querySelector('#message-label').textContent='QUEST';}document.querySelectorAll('.hero-card').forEach((el,i)=>{updateHudBag(s.heroes[i],el);updateHeroResource(s,i,el);el.classList.toggle('dead',!!s.heroes[i].dead);el.querySelector('.hud-health').setAttribute('aria-label',s.heroes[i].hp+' health');el.querySelectorAll('.hud-health i').forEach((pip,n)=>pip.classList.toggle('spent',n>=s.heroes[i].hp));});draw();updatePortalTransit(now);requestAnimationFrame(loop);}
 document.querySelector('#rounds').textContent=`${roundPosition()+1}/${campaignOrder(campaign,levels.length).length} · ${levels[round].name}`;

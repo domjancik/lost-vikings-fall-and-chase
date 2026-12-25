@@ -1,9 +1,14 @@
 // Campaign IDs are stable even when chapters move in the picker.
 const acts = new Map([
-  ...[11,10,4,2].map(id => [id,'tumble']),
-  ...[3,7,5,8,9,0,13,12].map(id => [id,'ratchet']),
+  [11,'tumble'],
+  ...[10,4].map(id => [id,'sluice']),
+  ...[2,3,7,5,8,9,0,13,12].map(id => [id,'ratchet']),
   ...[14,15,16,17,18,19,20].map(id => [id,'pursuit'])
 ]);
+export const themeNames = Object.freeze({
+  tumble:'Tavern Tumble', sluice:'Sluice Shuffle', ratchet:'Ratchet',
+  pursuit:'Pursuit', resistance:'Resistance', homecoming:'Homecoming'
+});
 const warnings = new Map(Object.entries({
   wardenDrop:1, wardenCharge:2, inspectorAim:.75, sewerClaw:.8,
   steamCharge:.95, debrisWarning:.65, lowAir:1, laserCharge:1

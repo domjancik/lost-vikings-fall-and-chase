@@ -30,16 +30,16 @@ function fixture(){
 test('music follows the active campaign order only',()=>{
  const order=campaignOrder('fall',21);
  assert.deepEqual(order.map(id=>themeFor('fall',id)),[
-  ...Array(4).fill('tumble'),...Array(8).fill('ratchet'),...Array(7).fill('pursuit')
+  'tumble','sluice','sluice',...Array(9).fill('ratchet'),...Array(7).fill('pursuit')
  ]);
  for(const name of ['cycle','arcade','story'])for(const id of order)assert.equal(themeFor(name,id),undefined);
 });
 
 test('a single loop continues across chapters and resumes at the right position',async()=>{
  const {audio,score,requests,voices,run,complete}=fixture();
- run(11,false);
+ run(10,false);
  assert.equal(requests.length,0);
- run(11);run(11);await complete(0);run(11);
+ run(10);run(10);await complete(0);run(10);
  run(10);run(4);
  assert.equal(requests.length,1);
  assert.equal(voices.length,1);

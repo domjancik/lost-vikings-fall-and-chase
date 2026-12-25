@@ -1,0 +1,14 @@
+{
+  "file": "music-72.5s-1f9b075198c9.wav",
+  "request": {
+    "seconds": 72.5,
+    "caption": {
+      "description": "Compose an original instrumental 16-bit sampler tracker puzzle-platformer loop at 106 BPM in D Dorian, 4/4, 32 bars. Three adventurers chase a runaway creation orb through a flooded pump house beneath a rowdy tavern. Start in motion with a round, springy plucked bass, muted kick and dry brushed snare on two and four. A palm-muted octave mandolin plays a crooked two-bar folk phrase. A warm bass clarinet answers with a lazy upward scoop, then leaves a beat of silence. Give the energetic groove a subtle sixteenth-note swing. In the second half, let low hollow wooden drums and short, damped pump-like thumps take over the mandolin rhythm as the clarinet stretches into longer phrases. A little stone-chamber reverb on the answers only. Mischievous, curious, steady forward motion. Keep the upper register soft and spacious. No bells, piercing ostinatos, ticking, literal water effects, vocals, intro or final sting. Turn the last bar naturally into the first."
+    }
+  },
+  "master": {
+    "inputs": 3,
+    "filter_complex": "[0:a]atrim=start=18.09:end=63.38,asetpts=PTS-STARTPTS[mid];[1:a]atrim=start=63.38:end=72.43,asetpts=PTS-STARTPTS[last];[2:a]atrim=end=18.09,asetpts=PTS-STARTPTS[first];[last][first]acrossfade=d=9.05:c1=qsin:c2=qsin[bridge];[mid][bridge]concat=n=2:v=0:a=1,asetrate=52320,aresample=48000,highpass=f=40,bass=g=1.5:f=110,volume=4.7dB,alimiter=limit=0.84:level=false:latency=true,afade=t=in:d=0.004,afade=t=out:st=58.135:d=0.012",
+    "encoder": "libmp3lame -q:a 2"
+  }
+}

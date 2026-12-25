@@ -1,9 +1,9 @@
 {
   "reviewVersion": 3,
   "kind": "scenery",
-  "preparation": "prepareScenePixels",
   "captureSkin": "imagegen90",
-  "sha256": "213904de2f5c454288ba2c5e0a4ad0896d7beed22d65359a3be8a3805950c5ca",
+  "preparation": "native",
+  "sha256": "8f33c3e6a87f34c4b0731ddf72d47354851ce2bf3e72901608bf52b25fa78936",
   "publicationAllowed": true,
   "raw": {
     "path": "assets/concepts/suncrane/sky.png",
@@ -13,19 +13,19 @@
     "path": "assets/concepts/suncrane/sky.txt",
     "sha256": "db71076b8642f912314de1286be287422c5ddeae74c8b935a79e16c12c242ac9"
   },
-  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. Open scaffolding and cropped spires stay together. The corrected matte removes the remnant sky between crowns.",
-  "artReviewer": "blind",
+  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. Violet scaffold joints resolve separately from foreground timber. Thin hoist cables retain the connection to each load.",
+  "artReviewer": "planes637",
   "sourceGate": {
     "verdict": "accepted",
-    "findings": "Raw and native sheets checked separately. Open scaffolding and cropped spires stay together. The corrected matte removes the remnant sky between crowns."
+    "findings": "Retained plate and processed native crop inspected. Violet scaffold joints resolve separately from foreground timber. Thin hoist cables retain the connection to each load."
   },
   "runtimeGate": {
     "verdict": "accepted",
-    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. Open scaffolding and cropped spires stay together. The corrected matte removes the remnant sky between crowns."
+    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. Violet scaffold joints resolve separately from foreground timber. Thin hoist cables retain the connection to each load."
   },
   "aestheticGate": {
     "verdict": "accepted",
-    "findings": "Open scaffolding and cropped spires stay together. The corrected matte removes the remnant sky between crowns."
+    "findings": "Violet scaffold joints resolve separately from foreground timber. Thin hoist cables retain the connection to each load."
   },
   "views": [
     {
@@ -39,8 +39,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/suncrane/1-start.png",
-        "sha256": "65a769763f33876b0a379de4c8b337e0831fe44bb80d4b240570c760a1f1b4f5"
+        "path": "config/art-reviews/assets/plane-recovery/18-1-entry.png",
+        "sha256": "cf6036a1b43d68f36c9bb80c980af3e3c2113b2560ff34b9d84ce6590801af0c"
       },
       "draws": [
         {
@@ -70,8 +70,8 @@
       },
       "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/suncrane/1.5-start.png",
-        "sha256": "4245862982b8731c63fd161857e605971f3d4e955a8af5e75a732f1d6e61123e"
+        "path": "config/art-reviews/assets/plane-recovery/18-1.5-entry.png",
+        "sha256": "4867d65b9203b084b3280d3d5cdfa22697e8cd5d8e6710841cbe390507e54bea"
       },
       "draws": [
         {
@@ -101,8 +101,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/suncrane/2-start.png",
-        "sha256": "12dfb787e3ec5a524d0d0481978efbc13e1fe05e50c9d4ded3c754f7723dc59f"
+        "path": "config/art-reviews/assets/plane-recovery/18-2-entry.png",
+        "sha256": "a7857ef61bf1d040b9c95bc4c64abc054e29180d46881a226187709e16d31ec4"
       },
       "draws": [
         {

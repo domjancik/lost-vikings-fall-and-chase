@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {PNG} from 'pngjs';
+import {recoverPlane} from '../../tools/art/scene/recover-plane.mjs';
+import {prepareScenePixels} from '../../src/render/scene-resolution.js';
+
+const read=f=>PNG.sync.read(readFileSync('assets/'+f+'.png'));
+
+test('rounded plate sizes allow only sub-row aspect error without enlargement',()=>{
+ const p={width:20,height:11,data:Buffer.alloc(20*11*4,255)};
+ assert.throws(()=>recoverPlane(p,10,6));
+ assert.ok(recoverPlane(p,10,6,{rounded:true}).data.every(v=>v===255));
+ assert.throws(()=>recoverPlane(p,10,7,{rounded:true}));
+ assert.throws(()=>recoverPlane(p,21,11,{rounded:true}));
+});
+
+test('soft mask residue cannot close transparent arches or tint stonework',()=>{
+ const p={width:4,height:4,data:Buffer.from(Array(4).fill([255,0,255,8,255,0,255,75,255,0,255,6,30,48,61,255]).flat())};
+ assert.deepEqual([...recoverPlane(p,2,2).data.slice(0,8)],[0,0,0,0,30,48,61,255]);
+});
+
+test('the nursery keeps the subdued hall and recovers each field independently',()=>{
+ const hall=read('nursery/source/hall'),world=read('nursery/source/world'),grid=read('nursery/grid');
+ const expected=prepareScenePixels(hall.data,hall.width,hall.height,1100,550,{preserveAlpha:true});
+ assert.ok(grid.data.subarray(0,expected.length).equals(Buffer.from(expected)));
+ for(let i=0;i<4;i++){
+  const raw=new PNG({width:760,height:504}),actual=new PNG({width:420,height:278});
+  PNG.bitblt(world,raw,(i>>1)*768+4,i%2*512+4,760,504,0,0);
+  PNG.bitblt(grid,actual,(i>>1)*420,550+i%2*278,420,278,0,0);
+  assert.ok(actual.data.equals(recoverPlane(raw,420,278,{rounded:true}).data));
+ }
+});
+
+test('both distant crane lines remain visible from boom to suspended cargo',()=>{
+ const {width,data}=read('suncrane/middle');
+ for(const [x,top,bottom] of [[221,83,131],[772,113,163]]){
+  for(let y=top;y<bottom;y++){
+   assert.ok([-3,-2,-1,0,1,2,3].some(dx=>data[(y*width+x+dx)*4+3]),[x,y].join(','));
+  }
+ }
+});

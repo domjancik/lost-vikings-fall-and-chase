@@ -1,9 +1,9 @@
 {
   "reviewVersion": 3,
   "kind": "scenery",
-  "preparation": "prepareScenePixels",
   "captureSkin": "imagegen90",
-  "sha256": "875f783573d5a530ec1b23ec56737f5a9b113c5a5c1672062c30c428c15f2953",
+  "preparation": "native",
+  "sha256": "55a3f3b8d9b4dd4d8d82f6d7951dd7bbd86f4656de87717f129905235139b6d0",
   "publicationAllowed": true,
   "raw": {
     "path": "assets/concepts/orchard/valley.png",
@@ -13,19 +13,19 @@
     "path": "assets/concepts/orchard/valley.txt",
     "sha256": "c47d79355b0a51d6f5fc723f8f7c927d40190222ac5e53f89886209085bb3ccb"
   },
-  "comparison": "Compared to the earlier Orchard stage at matching pitch. Separate mountain and mill planes retain the waterfall detail through open masonry.",
-  "artReviewer": "campaign_art",
+  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. The orchard mist retains gradual changes in value and a clearer tree line. The skyline still recedes behind the submerged city.",
+  "artReviewer": "scene637b",
   "sourceGate": {
     "verdict": "accepted",
-    "findings": "Peaks and waterfall highlights remain distinct on the opaque far plane."
+    "findings": "Retained plate and processed native crop inspected. The orchard mist retains gradual changes in value and a clearer tree line. The skyline still recedes behind the submerged city."
   },
   "runtimeGate": {
     "verdict": "accepted",
-    "findings": "Entry, dig1 and restored checked at all three scales. Fixed feet and both vault boundaries meet the walkway. Differential X and Y displacement verified in play."
+    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. The orchard mist retains gradual changes in value and a clearer tree line. The skyline still recedes behind the submerged city."
   },
   "aestheticGate": {
     "verdict": "accepted",
-    "findings": "The pale stone walkway and hanging fruit preserve the warm garden against the cool vault. Mill and valley stay distinct behind the wheel."
+    "findings": "The orchard mist retains gradual changes in value and a clearer tree line. The skyline still recedes behind the submerged city."
   },
   "views": [
     {
@@ -39,70 +39,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/orchard/layers-entry-1.png",
-        "sha256": "478cd82f91891eeddf126f2a6484cefdc5a4191a89f9715acae299da9bd2438b"
-      },
-      "draws": [
-        {
-          "asset": "assets/orchard/valley.png",
-          "crop": [
-            0,
-            0,
-            836,
-            470
-          ],
-          "dest": [
-            836,
-            470
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 0,
-        "y": 0,
-        "width": 1404,
-        "height": 790,
-        "zoom": 1,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/orchard/layers-dig1-1.png",
-        "sha256": "00feccb6db784efe543fdeff9b325fe7946bf92a33a1ccb3efa6fb0f8c2d94f9"
-      },
-      "draws": [
-        {
-          "asset": "assets/orchard/valley.png",
-          "crop": [
-            0,
-            0,
-            836,
-            470
-          ],
-          "dest": [
-            836,
-            470
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 268,
-        "y": 150,
-        "width": 1404,
-        "height": 790,
-        "zoom": 1,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/orchard/layers-restored-1.png",
-        "sha256": "5c29983c96c890ec7b5c314ce827e795f2fc089db9bbe65f563bb07bf20b7711"
+        "path": "config/art-reviews/assets/plane-recovery/13-1-entry.png",
+        "sha256": "ff10d0e0c5573d0d4b5c96f5858b096c55a5cda290cf2f0c1571405cc3edc265"
       },
       "draws": [
         {
@@ -132,70 +70,8 @@
       },
       "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/orchard/layers-entry-1.5.png",
-        "sha256": "1d7633987af050321b2c9a32d0b5fdd51d5b1d2432a154382fe0344ea1cabac5"
-      },
-      "draws": [
-        {
-          "asset": "assets/orchard/valley.png",
-          "crop": [
-            0,
-            0,
-            836,
-            470
-          ],
-          "dest": [
-            836,
-            470
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 0,
-        "y": 0,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
-        "look": 0
-      },
-      "mobile": true,
-      "capture": {
-        "path": "config/art-reviews/assets/orchard/layers-dig1-1.5.png",
-        "sha256": "9649683e64ecced6a0ad0d8d0f2edeb15c97236110082221a044a9bed88c36a3"
-      },
-      "draws": [
-        {
-          "asset": "assets/orchard/valley.png",
-          "crop": [
-            0,
-            0,
-            836,
-            470
-          ],
-          "dest": [
-            836,
-            470
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 532,
-        "y": 412,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
-        "look": 0
-      },
-      "mobile": true,
-      "capture": {
-        "path": "config/art-reviews/assets/orchard/layers-restored-1.5.png",
-        "sha256": "8086e3df8ce8618a605e788a1a37bf92b1243eee06e91e27aae42772b0fca385"
+        "path": "config/art-reviews/assets/plane-recovery/13-1.5-entry.png",
+        "sha256": "6b9ef6a5fed13263c4cc5e7a73ad8daea59a93b6883c78c95a85d4b322aabc06"
       },
       "draws": [
         {
@@ -225,8 +101,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/orchard/layers-entry-2.png",
-        "sha256": "ac4d860b4249a0c133c07bbcc5d09da7196f83e2dd9408189ebe6add8de0de68"
+        "path": "config/art-reviews/assets/plane-recovery/13-2-entry.png",
+        "sha256": "a5e6457f61c273654281e4670eac02432025ffc964194b3728258cd0f2a4cdf4"
       },
       "draws": [
         {
@@ -248,16 +124,16 @@
     {
       "camera": {
         "x": 0,
-        "y": 0,
-        "width": 702,
-        "height": 395,
-        "zoom": 2,
+        "y": 668,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
         "look": 0
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/orchard/layers-dig1-2.png",
-        "sha256": "e2b1d85cf6f9682a15818f9cecb3e6c2d95759666d34a3b873f672203ef87bd5"
+        "path": "config/art-reviews/assets/plane-recovery/14-1-entry.png",
+        "sha256": "d53a2c229f7113b8d853895b108975f6b3fb10d53baa9475885b75a58fb1a43b"
       },
       "draws": [
         {
@@ -266,11 +142,11 @@
             0,
             0,
             836,
-            470
+            222
           ],
           "dest": [
             836,
-            470
+            222
           ],
           "smoothing": false
         }
@@ -278,17 +154,17 @@
     },
     {
       "camera": {
-        "x": 970,
-        "y": 544,
-        "width": 702,
-        "height": 395,
-        "zoom": 2,
+        "x": 0,
+        "y": 818,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
         "look": 0
       },
-      "mobile": false,
+      "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/orchard/layers-restored-2.png",
-        "sha256": "562537639935e1684bbd57324b567f0014eaa7fa0408eecd9b2b4195cd3fe517"
+        "path": "config/art-reviews/assets/plane-recovery/14-1.5-entry.png",
+        "sha256": "dd9a4307d5b318aa629e706d7f02b89e74d00c1a68f9cda183b90443a922c196"
       },
       "draws": [
         {
@@ -297,11 +173,42 @@
             0,
             0,
             836,
-            470
+            222
           ],
           "dest": [
             836,
-            470
+            222
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 892,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/plane-recovery/14-2-entry.png",
+        "sha256": "ff3a5ea9c72d2175d6792662b3455aecf47961bd3edcb13fd5b7b1f95ab694bc"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/valley.png",
+          "crop": [
+            0,
+            0,
+            836,
+            222
+          ],
+          "dest": [
+            836,
+            222
           ],
           "smoothing": false
         }

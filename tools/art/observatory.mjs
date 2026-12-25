@@ -1,3 +1,4 @@
+import {recoverPlane} from './scene/recover-plane.mjs';
 import fs from 'node:fs';
 import {PNG} from 'pngjs';
 import {prepareScenePixels} from '../../src/render/scene-resolution.js';
@@ -21,9 +22,9 @@ function key(p){
  return p;
 }
 const bg=read('back');
-save('sky',resize(crop(bg,0,20,1360,764),836,470));
+save('sky',recoverPlane(crop(bg,0,20,1360,764),836,470,{rounded:true}));
 const mid=new PNG({width:836,height:240});
-PNG.bitblt(resize(key(crop(bg,0,798,1360,359)),836,221),mid,0,0,836,221,0,19);
+PNG.bitblt(recoverPlane(key(crop(bg,0,798,1360,359)),836,221,{rounded:true}),mid,0,0,836,221,0,19);
 save('arcade',mid);
 save('hardware',resize(key(read('kit')),300,201));
 save('station',resize(key(read('station')),340,220));

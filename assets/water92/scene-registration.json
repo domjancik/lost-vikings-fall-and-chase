@@ -12,7 +12,7 @@
     1920,
     1280
   ],
-  "normalization": "once from raw, nearest neighbor, uniform1.6sourcepixels pernativepixel",
+  "normalization": "once from raw via tools/art/scene/early-planes.mjs, exact coverage and edge recovery, uniform1.6sourcepixels pernativepixel",
   "pixelWorld": 2,
   "nativeScaleNeverVariesWithCamera": true
 }

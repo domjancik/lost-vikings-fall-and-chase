@@ -1,9 +1,9 @@
 {
   "reviewVersion": 3,
   "kind": "scenery",
-  "preparation": "prepareScenePixels",
   "captureSkin": "imagegen90",
-  "sha256": "9de76feba45ba2471f41db1fe0292f04c48c385672006ce7ec0d0179962e4ea8",
+  "preparation": "native",
+  "sha256": "816cd0ac988aea410dca8b7d605414cdd53d0f3e017997bcdf5908bb81d792c1",
   "publicationAllowed": true,
   "raw": {
     "path": "assets/concepts/echo/arcades.png",
@@ -13,25 +13,25 @@
     "path": "assets/concepts/echo/arcades.txt",
     "sha256": "5528e9028cd740422fad9022b34e48696e8d2f692fa3e34c47700fc3a2a87b0e"
   },
-  "comparison": "Compared with the Orchard at native pitch and the three source studies. Dark outlines separate interactive pieces from the open arcade and distant skyline.",
-  "artReviewer": "echo_art",
+  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. More distinct kelp, blue mosaic and stone edges without filling the openings behind the bronze drive, basket or red cord.",
+  "artReviewer": "planes637",
   "sourceGate": {
     "verdict": "accepted",
-    "findings": "Architectural openings stay clear with buried footings. Native crops register with terrain."
+    "findings": "Retained plate and processed native crop inspected. More distinct kelp, blue mosaic and stone edges without filling the openings behind the bronze drive, basket or red cord."
   },
   "runtimeGate": {
     "verdict": "accepted",
-    "findings": "Checked across all three chapters and three scales including phone. All traced crops match native destinations."
+    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. More distinct kelp, blue mosaic and stone edges without filling the openings behind the bronze drive, basket or red cord."
   },
   "aestheticGate": {
     "verdict": "accepted",
-    "findings": "Architectural openings stay clear with buried footings. Native crops register with terrain."
+    "findings": "More distinct kelp, blue mosaic and stone edges without filling the openings behind the bronze drive, basket or red cord."
   },
   "views": [
     {
       "camera": {
         "x": 0,
-        "y": 142,
+        "y": 668,
         "width": 1404,
         "height": 790,
         "zoom": 1,
@@ -39,8 +39,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/echo/14-1-hook.png",
-        "sha256": "7c92f36495af21e3ae1a84be0b515151e44b793741bb3ae3ecdffee9fcac3043"
+        "path": "config/art-reviews/assets/plane-recovery/14-1-entry.png",
+        "sha256": "d53a2c229f7113b8d853895b108975f6b3fb10d53baa9475885b75a58fb1a43b"
       },
       "draws": [
         {
@@ -54,65 +54,6 @@
           "dest": [
             836,
             146
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            77,
-            836,
-            69
-          ],
-          "dest": [
-            836,
-            69
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 256,
-        "y": 150,
-        "width": 1404,
-        "height": 790,
-        "zoom": 1,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/echo/14-1-tow.png",
-        "sha256": "cd6ed803e4b630f0f3bc5b047e15b653221bbb919c05c132520b8cfbdd1aa02f"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            0,
-            836,
-            146
-          ],
-          "dest": [
-            836,
-            146
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            77,
-            836,
-            69
-          ],
-          "dest": [
-            836,
-            69
           ],
           "smoothing": false
         }
@@ -121,7 +62,69 @@
     {
       "camera": {
         "x": 0,
-        "y": 0,
+        "y": 818,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/plane-recovery/14-1.5-entry.png",
+        "sha256": "dd9a4307d5b318aa629e706d7f02b89e74d00c1a68f9cda183b90443a922c196"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/arcades.png",
+          "crop": [
+            0,
+            0,
+            836,
+            146
+          ],
+          "dest": [
+            836,
+            146
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 892,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/plane-recovery/14-2-entry.png",
+        "sha256": "ff3a5ea9c72d2175d6792662b3455aecf47961bd3edcb13fd5b7b1f95ab694bc"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/arcades.png",
+          "crop": [
+            0,
+            0,
+            836,
+            146
+          ],
+          "dest": [
+            836,
+            146
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 684,
         "width": 1404,
         "height": 790,
         "zoom": 1,
@@ -129,8 +132,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/echo/15-1-leap.png",
-        "sha256": "c4eae1797879102ce6688a17de682da38520aaa2c0c639a38ee144d538231c8d"
+        "path": "config/art-reviews/assets/plane-recovery/15-1-entry.png",
+        "sha256": "0a5992d436ef9c7624f8c8525219d18631ebd6204eedda540e618fc16f27e5d6"
       },
       "draws": [
         {
@@ -146,36 +149,22 @@
             159
           ],
           "smoothing": false
-        },
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            239,
-            836,
-            69
-          ],
-          "dest": [
-            836,
-            69
-          ],
-          "smoothing": false
         }
       ]
     },
     {
       "camera": {
-        "x": 268,
-        "y": 0,
-        "width": 1404,
-        "height": 790,
-        "zoom": 1,
+        "x": 0,
+        "y": 834,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
         "look": 0
       },
-      "mobile": false,
+      "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/echo/15-1-float.png",
-        "sha256": "2db58f8d8872bd3a5af0bdf01052a0e80ee48dbf6e6a573b3773bc6203ec92bd"
+        "path": "config/art-reviews/assets/plane-recovery/15-1.5-entry.png",
+        "sha256": "449d7aa11d62f56107c122f63a732103e5a3187920d2a9aa144e381e62713ac2"
       },
       "draws": [
         {
@@ -191,63 +180,35 @@
             159
           ],
           "smoothing": false
-        },
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            239,
-            836,
-            69
-          ],
-          "dest": [
-            836,
-            69
-          ],
-          "smoothing": false
         }
       ]
     },
     {
       "camera": {
-        "x": 212,
-        "y": 150,
-        "width": 1404,
-        "height": 790,
-        "zoom": 1,
+        "x": 0,
+        "y": 908,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
         "look": 0
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/echo/16-1-strike.png",
-        "sha256": "a98f8513ccde45041ca044299ede0725dae60bc880a0426faff0a8f6414c82d4"
+        "path": "config/art-reviews/assets/plane-recovery/15-2-entry.png",
+        "sha256": "a16ce265a522ad1a9f693ca604be0ff7d533dec38c515e78e88286d77ed5d7e2"
       },
       "draws": [
         {
           "asset": "assets/echo/arcades.png",
           "crop": [
             0,
-            310,
+            149,
             836,
-            160
+            159
           ],
           "dest": [
             836,
-            160
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            401,
-            836,
-            69
-          ],
-          "dest": [
-            836,
-            69
+            159
           ],
           "smoothing": false
         }
@@ -264,233 +225,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/echo/16-1-charge.png",
-        "sha256": "86814641d63a31c327864f155275205d25f75943ca1ce2c9f2457f7b15f473a7"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            310,
-            836,
-            160
-          ],
-          "dest": [
-            836,
-            160
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            401,
-            836,
-            69
-          ],
-          "dest": [
-            836,
-            69
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 90,
-        "y": 292,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
-        "look": 0
-      },
-      "mobile": true,
-      "capture": {
-        "path": "config/art-reviews/assets/echo/14-1.5-hook.png",
-        "sha256": "752e0c115468f57e89b23e6a74c6b8202df4309193a32bc2fccc8029aa22313a"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            0,
-            836,
-            146
-          ],
-          "dest": [
-            836,
-            146
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            77,
-            836,
-            69
-          ],
-          "dest": [
-            836,
-            69
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 394,
-        "y": 412,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
-        "look": 0
-      },
-      "mobile": true,
-      "capture": {
-        "path": "config/art-reviews/assets/echo/14-1.5-tow.png",
-        "sha256": "880dec971f86b404c8126224b645f5074e3d7d8f035c5f08568b823a72c9b559"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            0,
-            836,
-            146
-          ],
-          "dest": [
-            836,
-            146
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            77,
-            836,
-            69
-          ],
-          "dest": [
-            836,
-            69
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 110,
-        "y": 152,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
-        "look": 0
-      },
-      "mobile": true,
-      "capture": {
-        "path": "config/art-reviews/assets/echo/15-1.5-leap.png",
-        "sha256": "541f6d5a759323a81f426ebbe2c2e59e09a69cee1c33882afefd42d2c04d16ec"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            149,
-            836,
-            159
-          ],
-          "dest": [
-            836,
-            159
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            239,
-            836,
-            69
-          ],
-          "dest": [
-            836,
-            69
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 450,
-        "y": 100,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
-        "look": 0
-      },
-      "mobile": true,
-      "capture": {
-        "path": "config/art-reviews/assets/echo/15-1.5-float.png",
-        "sha256": "ec2d931281a8006771bfb9f98778c2c54955e160233c93eab323993cb89556be"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            149,
-            836,
-            159
-          ],
-          "dest": [
-            836,
-            159
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            239,
-            836,
-            69
-          ],
-          "dest": [
-            836,
-            69
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 344,
-        "y": 412,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
-        "look": 0
-      },
-      "mobile": true,
-      "capture": {
-        "path": "config/art-reviews/assets/echo/16-1.5-strike.png",
-        "sha256": "8483bbc677e0f6d8b0f4c33c2083333e54dfb2b21e1c4891f04b60b6c5d82a01"
+        "path": "config/art-reviews/assets/plane-recovery/16-1-entry.png",
+        "sha256": "9f64a1be777e9468f0fe47af3393eac473fd18b60a05303fe1f75a4ff88d2cd2"
       },
       "draws": [
         {
@@ -534,8 +270,8 @@
       },
       "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/echo/16-1.5-charge.png",
-        "sha256": "2877f44286f3ea7bf08d0621ee134eb64d480923f4c62bbc10a5a539b50f675f"
+        "path": "config/art-reviews/assets/plane-recovery/16-1.5-entry.png",
+        "sha256": "0ccd4f3fda5121dc25f2dea71557e957f45f1387e9c38a3fcb5564b660f34862"
       },
       "draws": [
         {
@@ -570,52 +306,7 @@
     },
     {
       "camera": {
-        "x": 306,
-        "y": 368,
-        "width": 702,
-        "height": 395,
-        "zoom": 2,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/echo/14-2-hook.png",
-        "sha256": "6389bb4485a76400474190791b3c968823eba982e9f324cfab942b5168be3f2c"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            0,
-            836,
-            146
-          ],
-          "dest": [
-            836,
-            146
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            77,
-            836,
-            69
-          ],
-          "dest": [
-            836,
-            69
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 604,
+        "x": 0,
         "y": 544,
         "width": 702,
         "height": 395,
@@ -624,188 +315,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/echo/14-2-tow.png",
-        "sha256": "6654e6923bd781950f4a643956b0df3e6dc5519bb2c43d0d6a005542ccc7ff34"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            0,
-            836,
-            146
-          ],
-          "dest": [
-            836,
-            146
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            77,
-            836,
-            69
-          ],
-          "dest": [
-            836,
-            69
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 320,
-        "y": 224,
-        "width": 702,
-        "height": 395,
-        "zoom": 2,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/echo/15-2-leap.png",
-        "sha256": "eeef49d15d1c264f47eaaa0c56037849d7578ed3da645c2e3d2163d595c050ad"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            149,
-            836,
-            159
-          ],
-          "dest": [
-            836,
-            159
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            239,
-            836,
-            69
-          ],
-          "dest": [
-            836,
-            69
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 658,
-        "y": 170,
-        "width": 702,
-        "height": 395,
-        "zoom": 2,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/echo/15-2-float.png",
-        "sha256": "520b42ee23fc3195704c6f07cfaddf88afede7e1fa32c7b0aa4e305c94c4d19c"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            149,
-            836,
-            159
-          ],
-          "dest": [
-            836,
-            159
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            239,
-            836,
-            69
-          ],
-          "dest": [
-            836,
-            69
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 554,
-        "y": 544,
-        "width": 702,
-        "height": 395,
-        "zoom": 2,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/echo/16-2-strike.png",
-        "sha256": "18879de54a81be9846e437d73c6a951f15f7cf706d355c84d3f8b3704615a9b9"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            310,
-            836,
-            160
-          ],
-          "dest": [
-            836,
-            160
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/echo/arcades.png",
-          "crop": [
-            0,
-            401,
-            836,
-            69
-          ],
-          "dest": [
-            836,
-            69
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 160,
-        "y": 544,
-        "width": 702,
-        "height": 395,
-        "zoom": 2,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/echo/16-2-charge.png",
-        "sha256": "5d3f58aeb00dffc26e46c236867281f7f82e1033e9926dae59f8d2e7df901e48"
+        "path": "config/art-reviews/assets/plane-recovery/16-2-entry.png",
+        "sha256": "9e9c4e66b21fefd14247278bf82d883a3695a513aa180b16ef7da830bf8612e7"
       },
       "draws": [
         {

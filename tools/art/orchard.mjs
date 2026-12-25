@@ -1,3 +1,4 @@
+import {recoverPlane} from './scene/recover-plane.mjs';
 // One scale per source. All crops and pivots are on the destination grid.
 import {orchardRows} from '../../src/levels/orchard/campaign.js';
 import fs from 'node:fs';
@@ -6,7 +7,8 @@ import {prepareScenePixels} from '../../src/render/scene-resolution.js';
 fs.mkdirSync('assets/orchard',{recursive:true});
 for(const [id,w,h] of [['climb',176,88],['valley',836,470],['aqueduct',836,470],['masonry',836,470],['native-wheel',512,512],['native-poses',324,243],['native-parts',320,213]]){
  const raw=PNG.sync.read(fs.readFileSync('assets/concepts/orchard/'+id+'.png'));
- const data=Buffer.from(prepareScenePixels(raw.data,raw.width,raw.height,w,h,{preserveAlpha:id!=='valley'}));
+ const data=['valley','aqueduct'].includes(id)?recoverPlane(raw,w,h,{rounded:true}).data:
+  Buffer.from(prepareScenePixels(raw.data,raw.width,raw.height,w,h,{preserveAlpha:id!=='valley'}));
  // Register the egg separately. Its shell spans fewer source blocks
  // than the swordsman's silhouette on the same sheet.
  if(id==='climb'){

@@ -1,9 +1,9 @@
 {
   "reviewVersion": 3,
   "kind": "scenery",
-  "preparation": "prepareScenePixels",
   "captureSkin": "imagegen90",
-  "sha256": "e93d5db34646a48ff10a8fcd36c9935ea4d3c20240bc2f1fffbaf2666db35eea",
+  "preparation": "native",
+  "sha256": "9137b980b59ffa28054a94f11bb32556366ab6db17f44047bc336d3918c594af",
   "publicationAllowed": true,
   "raw": {
     "path": "assets/concepts/chair/dawn.png",
@@ -13,34 +13,34 @@
     "path": "assets/concepts/chair/dawn.txt",
     "sha256": "415e966aee1c6d3aedf855f9db823c4fe1a7f1d7c1269f0695c8141d4d61b628"
   },
-  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. The rising quay reveals workers lifting the tower and assembling the viaduct and floating longhouse while the maker sleeps.",
-  "artReviewer": "blind",
+  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. The broken viaduct and snowy peaks resolve against the sky. The foreground hearth and suspended pads still dominate.",
+  "artReviewer": "planes637",
   "sourceGate": {
     "verdict": "accepted",
-    "findings": "Raw and native sheets checked separately. The rising quay reveals workers lifting the tower and assembling the viaduct and floating longhouse while the maker sleeps."
+    "findings": "Retained plate and processed native crop inspected. The broken viaduct and snowy peaks resolve against the sky. The foreground hearth and suspended pads still dominate."
   },
   "runtimeGate": {
     "verdict": "accepted",
-    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. The rising quay reveals workers lifting the tower and assembling the viaduct and floating longhouse while the maker sleeps."
+    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. The broken viaduct and snowy peaks resolve against the sky. The foreground hearth and suspended pads still dominate."
   },
   "aestheticGate": {
     "verdict": "accepted",
-    "findings": "The rising quay reveals workers lifting the tower and assembling the viaduct and floating longhouse while the maker sleeps."
+    "findings": "The broken viaduct and snowy peaks resolve against the sky. The foreground hearth and suspended pads still dominate."
   },
   "views": [
     {
       "camera": {
-        "x": 2014,
-        "y": -972,
-        "width": 1172,
-        "height": 660,
+        "x": 2078,
+        "y": -930,
+        "width": 1042,
+        "height": 586,
         "zoom": 1,
         "look": 0
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/chair/1-sleep.png",
-        "sha256": "0e5a5020f76b38b3d3956a3010656125bdd426a4fd14a07a0e5339e79823a5ab"
+        "path": "config/art-reviews/assets/plane-recovery/20-1-sleep.png",
+        "sha256": "4b3e3161f82027bba3b722442817a7d7641994a806e58e7944b4dc13247b1e52"
       },
       "draws": [
         {
@@ -1624,22 +1624,218 @@
             1
           ],
           "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            392,
+            11,
+            3
+          ],
+          "dest": [
+            11,
+            3
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            462,
+            392,
+            28,
+            3
+          ],
+          "dest": [
+            28,
+            3
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            391,
+            11,
+            4
+          ],
+          "dest": [
+            11,
+            4
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            371,
+            11,
+            24
+          ],
+          "dest": [
+            11,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            373,
+            11,
+            22
+          ],
+          "dest": [
+            11,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            479,
+            363,
+            2,
+            1
+          ],
+          "dest": [
+            2,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            363,
+            11,
+            5
+          ],
+          "dest": [
+            11,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            394,
+            11,
+            1
+          ],
+          "dest": [
+            11,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            462,
+            394,
+            28,
+            1
+          ],
+          "dest": [
+            28,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            367,
+            11,
+            1
+          ],
+          "dest": [
+            11,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            383,
+            11,
+            12
+          ],
+          "dest": [
+            11,
+            12
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            387,
+            11,
+            8
+          ],
+          "dest": [
+            11,
+            8
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            479,
+            359,
+            2,
+            5
+          ],
+          "dest": [
+            2,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            479,
+            358,
+            2,
+            6
+          ],
+          "dest": [
+            2,
+            6
+          ],
+          "smoothing": false
         }
       ]
     },
     {
       "camera": {
-        "x": 1886,
-        "y": -972,
-        "width": 1428,
-        "height": 660,
+        "x": 1986,
+        "y": -920,
+        "width": 1228,
+        "height": 568,
         "zoom": 1.5,
         "look": 0
       },
       "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/chair/1.5-sleep.png",
-        "sha256": "7a21453ec85581a22e4ec011be5a5a2d577079bf0ebf0c994f9b85704b90c702"
+        "path": "config/art-reviews/assets/plane-recovery/20-1.5-sleep.png",
+        "sha256": "43667d9f2e908fca188ee87641973c95f754463600b90ac10048b1f5932cebe1"
       },
       "draws": [
         {
@@ -3221,6 +3417,202 @@
           "dest": [
             8,
             1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            392,
+            11,
+            3
+          ],
+          "dest": [
+            11,
+            3
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            462,
+            392,
+            28,
+            3
+          ],
+          "dest": [
+            28,
+            3
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            391,
+            11,
+            4
+          ],
+          "dest": [
+            11,
+            4
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            371,
+            11,
+            24
+          ],
+          "dest": [
+            11,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            373,
+            11,
+            22
+          ],
+          "dest": [
+            11,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            479,
+            363,
+            2,
+            1
+          ],
+          "dest": [
+            2,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            363,
+            11,
+            5
+          ],
+          "dest": [
+            11,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            394,
+            11,
+            1
+          ],
+          "dest": [
+            11,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            462,
+            394,
+            28,
+            1
+          ],
+          "dest": [
+            28,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            367,
+            11,
+            1
+          ],
+          "dest": [
+            11,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            383,
+            11,
+            12
+          ],
+          "dest": [
+            11,
+            12
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            387,
+            11,
+            8
+          ],
+          "dest": [
+            11,
+            8
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            479,
+            359,
+            2,
+            5
+          ],
+          "dest": [
+            2,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            479,
+            358,
+            2,
+            6
+          ],
+          "dest": [
+            2,
+            6
           ],
           "smoothing": false
         }
@@ -3228,17 +3620,17 @@
     },
     {
       "camera": {
-        "x": 2014,
-        "y": -972,
-        "width": 1172,
-        "height": 660,
+        "x": 2078,
+        "y": -930,
+        "width": 1042,
+        "height": 586,
         "zoom": 2,
         "look": 0
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/chair/2-sleep.png",
-        "sha256": "59c90eb73ce3af93ce2b46ee3bbb35865f3fb179f0533fe66ca6b5a17deb667a"
+        "path": "config/art-reviews/assets/plane-recovery/20-2-sleep.png",
+        "sha256": "f7f1ad6b574cbbe7c43cdfc874b6f060391f0f72a82cc512ae41421c8f623858"
       },
       "draws": [
         {
@@ -4820,6 +5212,202 @@
           "dest": [
             8,
             1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            392,
+            11,
+            3
+          ],
+          "dest": [
+            11,
+            3
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            462,
+            392,
+            28,
+            3
+          ],
+          "dest": [
+            28,
+            3
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            391,
+            11,
+            4
+          ],
+          "dest": [
+            11,
+            4
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            371,
+            11,
+            24
+          ],
+          "dest": [
+            11,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            373,
+            11,
+            22
+          ],
+          "dest": [
+            11,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            479,
+            363,
+            2,
+            1
+          ],
+          "dest": [
+            2,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            363,
+            11,
+            5
+          ],
+          "dest": [
+            11,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            394,
+            11,
+            1
+          ],
+          "dest": [
+            11,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            462,
+            394,
+            28,
+            1
+          ],
+          "dest": [
+            28,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            367,
+            11,
+            1
+          ],
+          "dest": [
+            11,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            383,
+            11,
+            12
+          ],
+          "dest": [
+            11,
+            12
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            387,
+            11,
+            8
+          ],
+          "dest": [
+            11,
+            8
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            479,
+            359,
+            2,
+            5
+          ],
+          "dest": [
+            2,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            479,
+            358,
+            2,
+            6
+          ],
+          "dest": [
+            2,
+            6
           ],
           "smoothing": false
         }

@@ -1,3 +1,4 @@
+import {recoverPlane} from './scene/recover-plane.mjs';
 import {PNG} from 'pngjs';
 import fs from 'node:fs';
 import {prepareScenePixels} from '../../src/render/scene-resolution.js';
@@ -6,7 +7,9 @@ const load=name=>PNG.sync.read(fs.readFileSync('assets/nursery/'+name+'.png'));
 function put(dst,img,x,y,w,h,u,v,a,b){
  const region=new PNG({width:w,height:h});
  PNG.bitblt(img,region,x,y,w,h,0,0);
- const bytes=prepareScenePixels(region.data,w,h,a,b,{preserveAlpha:true});
+ // Preserve the softer hall behind the gold drive gears. Only the four
+ // field landscapes in the middle rows need edge recovery.
+ const bytes=v>=550&&v<1106?recoverPlane(region,a,b,{rounded:true}).data:prepareScenePixels(region.data,w,h,a,b,{preserveAlpha:true});
  for(let i=3;i<bytes.length;i+=4)bytes[i]=bytes[i]<125?0:255;
  PNG.bitblt({width:a,height:b,data:Buffer.from(bytes)},dst,0,0,a,b,u,v);
 }

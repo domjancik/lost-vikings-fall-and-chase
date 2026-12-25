@@ -1,0 +1,125 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "captureSkin": "imagegen90",
+  "preparation": "native",
+  "sha256": "749b153a560cc3f0d73c801e9c0a1ee73c9701b54cac0b141ff698bb2e8d3af9",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/cycle52/source-scene.png",
+    "sha256": "c292f4efab7d85af2e347ea23e927013daa8db2363d879e4b40989be377077c3"
+  },
+  "prompt": {
+    "path": "assets/cycle52/PROMPTS.md",
+    "sha256": "288ebc0be95cea3e2cb0044b886586869e106e40d5daee5faa571f20af487d51"
+  },
+  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. Fine gallery railings and vertical shafts separate in the bright falls. The distant lights remain the busiest part of the view.",
+  "artReviewer": "scene637b",
+  "sourceGate": {
+    "verdict": "accepted",
+    "findings": "Retained plate and processed native crop inspected. Fine gallery railings and vertical shafts separate in the bright falls. The distant lights remain the busiest part of the view."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. Fine gallery railings and vertical shafts separate in the bright falls. The distant lights remain the busiest part of the view."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "findings": "Fine gallery railings and vertical shafts separate in the bright falls. The distant lights remain the busiest part of the view."
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 410,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/plane-recovery/0-1-entry.png",
+        "sha256": "f1717337c95051e4b8d3b29374015ac5144d26e31e275bbdff720eae17268544"
+      },
+      "draws": [
+        {
+          "asset": "assets/cycle52/scene.png",
+          "crop": [
+            0,
+            0,
+            1066,
+            600
+          ],
+          "dest": [
+            1066,
+            600
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 618,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/plane-recovery/0-1.5-entry.png",
+        "sha256": "eff8e7d0a687886b89eedf4146fe32c5fe0213aaa281b152a0fc8afe1bfd6261"
+      },
+      "draws": [
+        {
+          "asset": "assets/cycle52/scene.png",
+          "crop": [
+            0,
+            0,
+            1066,
+            600
+          ],
+          "dest": [
+            1066,
+            600
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 692,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/plane-recovery/0-2-entry.png",
+        "sha256": "24875633447901227bdeb01f478c402f31d1ee0a43bdc9a58aa72f37e587b5f5"
+      },
+      "draws": [
+        {
+          "asset": "assets/cycle52/scene.png",
+          "crop": [
+            0,
+            0,
+            1066,
+            600
+          ],
+          "dest": [
+            1066,
+            600
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

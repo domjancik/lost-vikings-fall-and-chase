@@ -1,5 +1,6 @@
 """Pack original generated plates once at intended scene and mechanism sizes."""
 from pathlib import Path
+import subprocess
 import sys,shutil
 import numpy as np
 from PIL import Image
@@ -29,6 +30,5 @@ for n in range(4):fan.paste(pack(cell(n),64,64),(n*64,0))
 fan.save(root/'fan.png')
 ladder=cell(9);ladder=ladder.crop(ladder.getbbox());pack(ladder,16,40).save(root/'ladder.png')
 carrier=cell(8).crop((0,ch//2,cw,ch));carrier=carrier.crop(carrier.getbbox());pack(carrier,80,32).save(root/'carrier.png')
-scene=Image.open(root/'source-scene.png').convert('RGBA')
-pack(scene,round(scene.width*600/scene.height),600).convert('RGB').save(root/'scene.png')
+subprocess.run(['node',str(Path(__file__).resolve().parents[1]/'scene/early-planes.mjs'),'cycle52'],cwd=Path(__file__).resolve().parents[3],check=True)
 print('Prepared fixed cells, 80x32 carrier, 16x40 ladder, and scene at intended 600 native pixels high.')

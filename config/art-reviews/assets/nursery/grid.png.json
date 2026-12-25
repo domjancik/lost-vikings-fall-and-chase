@@ -1,56 +1,46 @@
 {
   "reviewVersion": 3,
   "kind": "scenery",
-  "preparation": "prepareScenePixels",
   "captureSkin": "imagegen90",
-  "sha256": "0be1777ceacb687a9fbd0e7045362646b13464367ae1c141f93ddc7dfaa987d9",
+  "preparation": "native",
+  "sha256": "62f317ece4bab10fc3ae9c6a7ed9ea86f52451f2c1d0590e1522144ae5753743",
   "publicationAllowed": true,
   "raw": {
-    "path": "assets/nursery/source/kit.png",
-    "sha256": "0a6dc5e4916c2c5c7c3e09169fe42e1c2305a9cb2a36c7dc6c9ff69b414f3543"
+    "path": "assets/nursery/source/world.png",
+    "sha256": "6df16966a2fd4a9f6d02240a04f187e440fb7f327e0146f56488d82739eb492b"
   },
   "prompt": {
-    "path": "assets/nursery/source/kit.txt",
-    "sha256": "2d1706fecb529909248d35c8dc785fb4c4c04c49eafb3f21718fb5162dcfaca3"
+    "path": "assets/nursery/source/world.txt",
+    "sha256": "ebf5f9865829a68b6b3fc5abd44beac24a47d1cf94728f5114fa28592f7cdf81"
   },
-  "comparison": "Original hall, four distinct windows and native mechanisms. Gear teeth come from the original master.",
-  "artReviewer": "echo_art",
+  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. Only the four field landscapes changed. The central hall was reverted after review so its gold arcs stay quiet behind the drive.",
+  "artReviewer": "scene637b",
   "sourceGate": {
     "verdict": "accepted",
-    "findings": "Original hall, four distinct windows and native mechanisms. Gear teeth come from the original master."
+    "findings": "Retained plate and processed native crop inspected. Only the four field landscapes changed. The central hall was reverted after review so its gold arcs stay quiet behind the drive."
   },
   "runtimeGate": {
     "verdict": "accepted",
-    "findings": "Checked mechanical edges, lifted press, carrier and door aperture against native draws across desktop and mobile."
+    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. Only the four field landscapes changed. The central hall was reverted after review so its gold arcs stay quiet behind the drive."
   },
   "aestheticGate": {
     "verdict": "accepted",
-    "findings": "Original hall, four distinct windows and native mechanisms. Gear teeth come from the original master."
+    "findings": "Only the four field landscapes changed. The central hall was reverted after review so its gold arcs stay quiet behind the drive."
   },
-  "secondary": [
-    {
-      "path": "assets/nursery/source/world.png",
-      "sha256": "6df16966a2fd4a9f6d02240a04f187e440fb7f327e0146f56488d82739eb492b"
-    },
-    {
-      "path": "assets/nursery/source/hall.png",
-      "sha256": "ba2acf28f98296d1156f1cfcd9d4d26ed5213cc54418797c71157ee836cf3275"
-    }
-  ],
   "views": [
     {
       "camera": {
-        "x": 228,
-        "y": 428,
+        "x": 366,
+        "y": 470,
         "width": 1404,
         "height": 790,
         "zoom": 1,
-        "look": -1
+        "look": 0
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/nursery/grid-grid-1.png",
-        "sha256": "5feddf81a66dafb84d3d68478b54a2f6ffcf1120b55ea74de9e26b69925bbe89"
+        "path": "config/art-reviews/assets/plane-recovery/12-1-entry.png",
+        "sha256": "4f1a1334c8dcdc9c2e470bb72502b7484c8e6ef9c723a4b6e38cfb8341ba35dc"
       },
       "draws": [
         {
@@ -421,17 +411,17 @@
     },
     {
       "camera": {
-        "x": 360,
-        "y": 578,
+        "x": 502,
+        "y": 732,
         "width": 1140,
         "height": 527,
         "zoom": 1.5,
-        "look": -1
+        "look": 0
       },
       "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/nursery/grid-grid-1.5.png",
-        "sha256": "c1d115e26a94eaf03901f54acfbdb317ae7070a3559fc49c9c7d48e7a180f32a"
+        "path": "config/art-reviews/assets/plane-recovery/12-1.5-entry.png",
+        "sha256": "c7f5d2385431cb074d598a97a49501c8b06bea42c8fc4a8553c211484c276833"
       },
       "draws": [
         {
@@ -508,6 +498,20 @@
           "asset": "assets/nursery/grid.png",
           "crop": [
             0,
+            1106,
+            20,
+            18
+          ],
+          "dest": [
+            20,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
             1314,
             38,
             38
@@ -753,48 +757,6 @@
           "dest": [
             40,
             43
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            0,
-            550,
-            420,
-            278
-          ],
-          "dest": [
-            420,
-            278
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            420,
-            550,
-            420,
-            278
-          ],
-          "dest": [
-            420,
-            278
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            0,
-            1106,
-            20,
-            18
-          ],
-          "dest": [
-            20,
-            18
           ],
           "smoothing": false
         }
@@ -802,17 +764,17 @@
     },
     {
       "camera": {
-        "x": 580,
-        "y": 656,
+        "x": 720,
+        "y": 832,
         "width": 702,
         "height": 395,
         "zoom": 2,
-        "look": -1
+        "look": 0
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/nursery/grid-grid-2.png",
-        "sha256": "24018ea881fa5e361ae8694e97b63dc5331f6ec9591e0a3da202b04d40be1ce5"
+        "path": "config/art-reviews/assets/plane-recovery/12-2-entry.png",
+        "sha256": "faf6ea5b7b7a0d9bfe427e2eb9ee4ae6fd53cbb7373962b0fca9793ea3b34ef4"
       },
       "draws": [
         {
@@ -1148,34 +1110,6 @@
           "dest": [
             40,
             43
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            0,
-            550,
-            420,
-            278
-          ],
-          "dest": [
-            420,
-            278
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            420,
-            550,
-            420,
-            278
-          ],
-          "dest": [
-            420,
-            278
           ],
           "smoothing": false
         }

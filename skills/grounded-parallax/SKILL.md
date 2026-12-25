@@ -88,3 +88,5 @@ Use the [gameplay design veto](../../docs/standards/GAMEPLAY-GAUNTLET.md). Recor
 ## Reuse effect geometry
 
 Read surface bounds, deck masks and dry pockets from the same basin as the simulation. Reuse the water overlay and refraction bands. Compare two rooms at matching zoom before changing an effect. Check the camera extremes, a moving surface and occlusion by a deck. Keep HUD indicators out of the effect pass.
+
+For older mixed-density backgrounds use [campaign recovery](../../docs/standards/CAMPAIGN-PLANES.md). Compare the same frame with the original textures. Check soft masks, small openings, cables and distant highlights against the playable layer. Keep quieter planes where stronger edges confuse the controls.

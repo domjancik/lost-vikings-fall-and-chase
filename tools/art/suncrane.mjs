@@ -1,3 +1,4 @@
+import {recoverPlane} from './scene/recover-plane.mjs';
 import fs from 'node:fs';
 import {PNG} from 'pngjs';
 import {prepareScenePixels} from '../../src/render/scene-resolution.js';
@@ -32,9 +33,23 @@ for(let y=0;y<104;y++)for(let x=0;x<1536;x++){
   (y>=69&&Math.abs(x-1462)<=(y<92?2:5))||(y>=92&&Math.abs(x-1417)<3);
  if(!tower)middle.data.fill(0,i,i+4);
 }
-const sky=resize(read('horizon'),960,640);
+const sky=recoverPlane(read('horizon'),960,640);
 save('sky',sky);
-save('middle',resize(key(middle),960,300));
+// A cable can be thinner than half an output texel. Recover the dark
+// strands from the magenta plate before the general matte removes them.
+const skyline=recoverPlane(key({width:middle.width,height:middle.height,data:Buffer.from(middle.data)}),960,300);
+for(const [l,t,r,b] of [[209,109,364,231],[1223,163,1373,286]]){
+ for(let y=t;y<b;y++)for(let x=l;x<r;x++){
+  const i=(y*1536+x)*4,d=middle.data;
+  const sling=(x>=344&&x<=362&&y>=194&&y<210)||(x>=1226&&x<=1244&&y>=248&&y<264);
+  if(sling?d[i+1]<50:Math.max(d[i],d[i+2])>225||d[i+1]<16)continue;
+  const k=(Math.floor((y+.5)/1.6)*960+Math.floor((x+.5)/1.6))*4;
+  if(skyline.data[k+3])continue;
+  const spill=Math.max(0,Math.min(d[i],d[i+2])-d[i+1]-14);
+  skyline.data.set([d[i]-spill,d[i+1],d[i+2]-spill,255],k);
+ }
+}
+save('middle',skyline);
 for(let i=0,d=sky.data;i<d.length;i+=4){
  const light=(d[i]+d[i+1])/510;
  d[i]=d[i]*light*.46;d[i+1]=d[i+1]*light*.78;d[i+2]=Math.min(255,d[i+2]*.79+30);

@@ -1,3 +1,4 @@
+import {recoverPlane} from './scene/recover-plane.mjs';
 import fs from 'node:fs';
 import {PNG} from 'pngjs';
 import {prepareScenePixels} from '../../src/render/scene-resolution.js';
@@ -18,7 +19,7 @@ function key(p){
  return p;
 }
 
-save('dawn',resize(read('dawn'),960,640));
+save('dawn',recoverPlane(read('dawn'),960,640));
 for(const [name,size] of [['machine',128],['crew',32],['orbs',48]]){
  const p=resize(key(read(name==='orbs'?'maker':name)),4*size,(name==='crew'?4:3)*size);
  save(name,p);

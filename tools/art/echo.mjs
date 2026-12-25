@@ -1,3 +1,4 @@
+import {recoverPlane} from './scene/recover-plane.mjs';
 import fs from 'node:fs';
 import {PNG} from 'pngjs';
 import {prepareScenePixels} from '../../src/render/scene-resolution.js';
@@ -12,9 +13,9 @@ function crop(p,x,y,width,height){
 }
 // Sample each panorama separately, keeping aspect and discarding only side bleed.
 const far=read('distance'),sky=new PNG({width:836,height:1410});
-for(let i=0;i<3;i++)PNG.bitblt(resize(crop(far,102,[2,492,983][i],864,486),836,470),sky,0,0,836,470,0,i*470);
+for(let i=0;i<3;i++)PNG.bitblt(recoverPlane(crop(far,102,[2,492,983][i],864,486),836,470,{rounded:true}),sky,0,0,836,470,0,i*470);
 save('distance',sky);
-save('arcades',resize(read('arcades'),836,470));
+save('arcades',recoverPlane(read('arcades'),836,470,{rounded:true}));
 const kit=read('kit'),props=new PNG({width:192,height:258});
 const cuts=[0,318,636,952,1269],lines=[0,316,636,938,1240];
 for(let i=0;i<16;i++){

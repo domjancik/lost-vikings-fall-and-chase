@@ -1,9 +1,9 @@
 {
   "reviewVersion": 3,
   "kind": "scenery",
-  "preparation": "prepareScenePixels",
   "captureSkin": "imagegen90",
-  "sha256": "40e0df76cd316688f33fe39ee0dcc5ce4711d5b697063ba0869145361a51f499",
+  "preparation": "native",
+  "sha256": "4d79a785e911e5a55ed9d060c2affcfce83a6910bc0a2d84d989385a584e2f88",
   "publicationAllowed": true,
   "raw": {
     "path": "assets/concepts/suncrane/horizon.png",
@@ -13,19 +13,19 @@
     "path": "assets/concepts/suncrane/horizon.txt",
     "sha256": "48311d9ae21eeb45d51fe85c7a403003ffefc2b9447e6b708367650678aca880"
   },
-  "comparison": "Ember Freight skyline separation and Inside the Clockwork support and load paths. The pulley field preserves the castle at the same pitch while the darker sky delineates the running surface.",
-  "artReviewer": "blind",
+  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. The cooler field uses the same recovered cloud contours and stays registered with the daylight horizon.",
+  "artReviewer": "planes637",
   "sourceGate": {
     "verdict": "accepted",
-    "findings": "Raw and native sheets checked separately. The pulley field preserves the castle at the same pitch while the darker sky delineates the running surface."
+    "findings": "Retained plate and processed native crop inspected. The cooler field uses the same recovered cloud contours and stays registered with the daylight horizon."
   },
   "runtimeGate": {
     "verdict": "accepted",
-    "findings": "Desktop 1x and 2x and 1.5x landscape touch, normal controls. The pulley field preserves the castle at the same pitch while the darker sky delineates the running surface."
+    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. The cooler field uses the same recovered cloud contours and stays registered with the daylight horizon."
   },
   "aestheticGate": {
     "verdict": "accepted",
-    "findings": "The pulley field preserves the castle at the same pitch while the darker sky delineates the running surface."
+    "findings": "The cooler field uses the same recovered cloud contours and stays registered with the daylight horizon."
   },
   "views": [
     {
@@ -39,8 +39,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/suncrane/1-high.png",
-        "sha256": "2ead89d0be5a87ab124c54be2645b7e743aa919c95546be615b72b4be1f73845"
+        "path": "config/art-reviews/assets/plane-recovery/18-1-high.png",
+        "sha256": "4d1802a5d4ecc83b8717112b90e32ad04979d2b7e010a9ded94f5cdb0c311bdb"
       },
       "draws": [
         {
@@ -70,8 +70,8 @@
       },
       "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/suncrane/1.5-high.png",
-        "sha256": "9f9ff323353e3ef2c21127d0002449a08ce985d633d3b618549400a65ec7b4c8"
+        "path": "config/art-reviews/assets/plane-recovery/18-1.5-high.png",
+        "sha256": "d1fe34b76b1950a731fb19c68a99318500c9e833cedcc4365e7b43488c87f584"
       },
       "draws": [
         {
@@ -101,8 +101,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/suncrane/2-high.png",
-        "sha256": "caed3e1c055d0704ad0fcf098bd81f12cc30627eda0b5a1e3a81b91baf475ab0"
+        "path": "config/art-reviews/assets/plane-recovery/18-2-high.png",
+        "sha256": "8cf71e5564ab5753b1191f32ad8302ba1fec494aa63c6383b0b660e3e5563527"
       },
       "draws": [
         {

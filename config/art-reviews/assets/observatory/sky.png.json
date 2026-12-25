@@ -1,9 +1,9 @@
 {
   "reviewVersion": 3,
   "kind": "scenery",
-  "preparation": "prepareScenePixels",
   "captureSkin": "imagegen90",
-  "sha256": "fecfc3c8f72be835a2c4d689016ac264fa86bd156c0cc0c8921b359ea4d00f9c",
+  "preparation": "native",
+  "sha256": "1b61ae8becf5921a2a8409331f40f022362dfe90d8d4a57fe1f0abadd4c7da6d",
   "publicationAllowed": true,
   "raw": {
     "path": "assets/concepts/observatory/back.png",
@@ -13,25 +13,25 @@
     "path": "assets/concepts/observatory/back.txt",
     "sha256": "36c99b939812d1c3cb56c5d447108e76018e7b475fd65790311044049f1e28db"
   },
-  "comparison": "Ember Freight sky reveal and Inside the Clockwork mechanical contacts at matched zoom. Ringed planets, bands of cloud and warm horizon remain distinct up the shaft.",
-  "artReviewer": "blind",
+  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. Sunset cloud rims stay distinct without breaking up slow gradients near the fields.",
+  "artReviewer": "planes637",
   "sourceGate": {
     "verdict": "accepted",
-    "findings": "Native art and retained source reviewed separately. Ringed planets, bands of cloud and warm horizon remain distinct up the shaft."
+    "findings": "Retained plate and processed native crop inspected. Sunset cloud rims stay distinct without breaking up slow gradients near the fields."
   },
   "runtimeGate": {
     "verdict": "accepted",
-    "findings": "1x and 2x desktop and 1.5x landscape phone gameplay. Ringed planets, bands of cloud and warm horizon remain distinct up the shaft."
+    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. Sunset cloud rims stay distinct without breaking up slow gradients near the fields."
   },
   "aestheticGate": {
     "verdict": "accepted",
-    "findings": "Ringed planets, bands of cloud and warm horizon remain distinct up the shaft."
+    "findings": "Sunset cloud rims stay distinct without breaking up slow gradients near the fields."
   },
   "views": [
     {
       "camera": {
-        "x": 638,
-        "y": 0,
+        "x": 0,
+        "y": 970,
         "width": 1404,
         "height": 790,
         "zoom": 1,
@@ -39,8 +39,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/observatory/1-launch.png",
-        "sha256": "73dc756c2310fe78961576fcb063088582a68b18870756284c3e07c21b8f247e"
+        "path": "config/art-reviews/assets/plane-recovery/17-1-entry.png",
+        "sha256": "934f2815e2f6c1c45ade2196ac104281411f70af9ccae053ab717a748844e555"
       },
       "draws": [
         {
@@ -61,39 +61,8 @@
     },
     {
       "camera": {
-        "x": 990,
-        "y": 0,
-        "width": 702,
-        "height": 395,
-        "zoom": 2,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/observatory/2-launch.png",
-        "sha256": "a50b5352c20fe28d40b60a598837c5a6f25394df423bd21ab153760aa9945626"
-      },
-      "draws": [
-        {
-          "asset": "assets/observatory/sky.png",
-          "crop": [
-            0,
-            0,
-            836,
-            470
-          ],
-          "dest": [
-            836,
-            470
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 770,
-        "y": 0,
+        "x": 0,
+        "y": 1218,
         "width": 1140,
         "height": 527,
         "zoom": 1.5,
@@ -101,8 +70,39 @@
       },
       "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/observatory/1.5-launch.png",
-        "sha256": "40fbfa473618d9a5d4a0d661c234e366fd8e223ffc15d453437d382a55cd6cfc"
+        "path": "config/art-reviews/assets/plane-recovery/17-1.5-entry.png",
+        "sha256": "d84abb88831051a754ce929c462de4ac439305b0499299b07d9994359aaf5243"
+      },
+      "draws": [
+        {
+          "asset": "assets/observatory/sky.png",
+          "crop": [
+            0,
+            0,
+            836,
+            470
+          ],
+          "dest": [
+            836,
+            470
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 1292,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/plane-recovery/17-2-entry.png",
+        "sha256": "276df42727ec83e7adb0216eaad47271bf88abedc5b9f1c0da50349188e6c572"
       },
       "draws": [
         {

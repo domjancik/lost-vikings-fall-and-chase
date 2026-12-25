@@ -1,6 +1,7 @@
 import {atChair,dropped,detail} from './cup.js';
 import {printFront} from '../nursery/field-optics.js';
-import {treadY,jackJob,clampJob,clampX} from './campaign.js';
+import {filament} from '../../render/spark-optics.js';
+import {east,lowerGap,upperGap,pressY,coilX,relayPhase,treadY,jackJob,clampJob,clampX} from './campaign.js';
 import {bench,discarded,passage,drink,homeWords,homeReady} from './home.js';
 import {glaze,maker} from './glass.js';
 import {horizon,farWorld,changedWorld,passingGlass,lensReady} from './dawn.js';
@@ -338,14 +339,63 @@ function room(c,s,crew){
  for(const x of [2420,2920]){
   rail(c,x,m.phase==='dawn'?-1400:0,m.deck+28);fitting(c,7,x,m.deck+28);
  }
+ // The lift passes in front of the fixed feeder, including the crew's feet.
+ switchback(c,s,!!m.hits&&(m.releaseTime==null||!!m.spark));
  floor(c,2400,q(m.deck),540);
  for(const x of [2520,2758,2870])part(c,10,x,q(m.deck)+116);
 }
+// Both clamps slide on fixed guide rails. The moving brass shoes close
+// onto the conductor and the outer lamps warn before contact.
+function jaws(c,x,y,angle,closed,warning){
+ c.save();c.translate(x,y);c.rotate(angle);
+ for(const dx of [-30,30])rail(c,dx,-50,50);
+ for(const side of [-1,1]){
+  const v=side*(12+q(30*(1-closed)));
+  fitting(c,4,0,v);
+  if(warning){
+   glow(c,0,v,48,'rgba(255,47,17,'+warning*.78+')');
+   for(const dx of [-26,26])dot(c,dx,v,4,warning>.75?'#fff6aa':'#fa592c');
+  }
+ }
+ c.restore();
+}
+function switchback(c,s,live){
+ const m=s.machine,t=s.time,p=m.spark;
+ const phase=relayPhase(m,t);
+ // Bolt the isolated U to the lift guide at both elbows.
+ for(const y of [line,junction])drawConnection(c,[[east,y],[2920,y]],'rail');
+ for(const [y,[a,b]] of [[junction,lowerGap],[line,upperGap]]){
+  bus(c,chamber,y,a-chamber,0,live,t,p);
+  bus(c,b,y,east-b,0,live,t,p);
+  for(const x of [a,b])contact(c,x,y,live,p);
+ }
+ bus(c,east,line,junction-line,Math.PI/2,live,t,p);
+ for(const y of [line,junction])contact(c,east,y,live,p);
+ jaws(c,east,pressY,Math.PI/2,phase.jaws,Math.max(phase.warning,phase.jaws));
+ // The lower coil stands on the receiving terminal. Its opposite number
+ // hangs from the overhead girder, leaving the whole arc in the open.
+ const top=line-184,bottom=junction-82;
+ drawConnection(c,[[2420,352],[coilX,352]],'rail');
+ rail(c,coilX,352,top-58);
+ for(const [y,side] of [[top,-1],[bottom,1]]){
+  c.save();c.translate(coilX,y);c.scale(1,side);fitting(c,7,0,36);c.restore();
+  if(phase.charge){
+   const u=phase.charge;
+   glow(c,coilX,y,28+u*54,'rgba(255,38,38,'+u*.92+')');
+   dot(c,coilX,y,4+u*4,'#ffea81');
+   if(!phase.hot)filament(c,coilX,y,coilX,y-side*u*48,t,side,false,true);
+  }
+ }
+ if(phase.hot){
+  for(let y=top;y<bottom;y+=26)glow(c,coilX,y,42,'#ff292d88');
+  filament(c,coilX,top,coilX,bottom,t,3,false,true);
+  filament(c,coilX,bottom,coilX,top,t,7,false,true);
+ }
+}
 function powerCircuit(c,s){
- const m=s.machine,t=s.time,live=!!m.hits;
+ const m=s.machine,t=s.time,live=!!m.hits&&(m.releaseTime==null||!!m.spark);
 
  const vertical=Math.PI/2;
- bus(c,chamber,line,junction-line,vertical,live,t,m.spark);
  bus(c,inlet,junction,1210-junction,vertical,m.broken&&!m.branch,t,m.spark);
  bus(c,inlet,junction,chamber-inlet-blade,0,m.broken&&!m.branch,t,m.spark);
  bus(c,chamber,junction,blade,Math.PI-ease(m.branch)*vertical,m.broken&&!m.routing&&!m.rearm,t,m.spark);
@@ -365,12 +415,9 @@ function powerCircuit(c,s){
  bus(c,gap[1],line,chamber-gap[1],0,live,t,m.spark);
  if(m.clampAt!=null){
   const {built}=clampJob(m,t),edge=clampEdge(built);
-  const y=q(30*(1-ease(m.jaws||0)));
   c.save();c.beginPath();c.rect(clampX-44,edge,88,line+56-edge);c.clip();
-  for(const dx of [-30,30])rail(c,clampX+dx,line-50,line+50);
-  for(const side of [-1,1])fitting(c,4,clampX,line+side*(12+y));
+  jaws(c,clampX,line,0,ease(m.jaws||0),m.jaws||0);
   c.restore();
-  if(m.jaws)glow(c,clampX,line,44+36*m.jaws,'#ff4527ad');
  }
  bus(c,selector,line,gap[0]-selector,0,live,t,m.spark);
  // The broken bar and the one being printed never share a span.
@@ -612,9 +659,12 @@ function words(c,s,cam,v,text){
  }
  if(m.spark&&h.id===2&&!m.build&&!m.routing){
   const p=m.spark;
-  const prompt=atSwitch(p)?(m.branch?'↑ CIRCUIT   ↓ REBUILD':m.phase==='hoist'?'↑ CIRCUIT   USE · CONNECT GLASS':'USE · CONNECT GLASS')
-   :m.phase!=='hoist'&&p.y===line?(p.x===chamber?'↓ TO GLASS':'RETURN TO GLASS →'):null;
-  if(prompt)text(prompt,p.x,p.y-76,'#ffeda2',13);
+  const prompt=atSwitch(p)?(m.branch?'→ CIRCUIT   ↓ REBUILD':m.phase==='hoist'?'→ CIRCUIT   USE · CONNECT GLASS':'USE · CONNECT GLASS')
+   :m.phase!=='hoist'&&p.y===line?(p.x===east?'↓ TO GLASS':'RETURN TO GLASS →'):null;
+  if(prompt){
+   const edge=cam.x+v.width-(v.mobile?224:90)/(v.uiScale||1);
+   text(prompt,Math.min(p.x,edge),p.y-76,'#ffeda2',13);
+  }
  }
  if(m.phase==='rest'&&near(h,m.friend)){
   if(s.time-m.greeting>2.35)say('USE · OFFER A HAND',m.friend,1160,null);

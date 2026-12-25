@@ -1,7 +1,7 @@
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {printFront} from '../nursery/field-optics.js';
 import {glow,dot} from '../nightshift/render.js';
-import {ease,seat,ground,dockY,cupImpact,serveAt,servedAt,takeAt,toastAt,setDownAt} from './campaign.js';
+import {ease,chamber,seat,ground,dockY,cupImpact,serveAt,servedAt,takeAt,toastAt,setDownAt} from './campaign.js';
 
 // The same staves, bands and cast ear as the workbench. Extend the straight
 // course between the hoops, never the rim. The last design is the first again.
@@ -122,7 +122,8 @@ export function detail(c,s,left,top,v,crew,person){
  // At high zoom the brake operator's head can reach the top corner.
  const right=q(left+v.width-w-reserve/v.uiScale),middle=q(left+(v.width-w)/2);
  const clear=x=>!s.heroes.some(p=>p.x+32>x&&p.x-32<x+w&&p.y+44>y&&p.y-32<y+h);
- const x=clear(right)||!clear(middle)?right:middle;
+ const watchingRelay=v.mobile&&s.active===2&&m.spark?.x>chamber;
+ const x=watchingRelay?q(left+10/v.uiScale):clear(right)||!clear(middle)?right:middle;
  c.drawImage(g.canvas,x,y,w,h);
 }
 

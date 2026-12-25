@@ -1,4 +1,4 @@
-import {junction} from '../../src/levels/chair/campaign.js';
+import {junction,east,upperGap,lowerGap,relayPhase} from '../../src/levels/chair/campaign.js';
 import {period} from '../../src/levels/chair/volley.js';
 import {createState,step} from '../../src/core/engine.js';
 
@@ -59,9 +59,26 @@ export function chairRun(hz=120){
  hold(2,{},2.68);mark('energy');hold(2,{},.28);mark('collapse');hold(2,{},.4);mark('ignition');
  until(2,{up:true},()=>m.spark.y===junction);mark('inlet');
  until(2,{right:true},()=>m.spark.x===2220);mark('switch');
+ until(2,{right:true},()=>m.spark.x===lowerGap[0]);mark('lowerLip');
+ tick(2,{right:true,jump:true});hold(2,{right:true},.35);mark('lowerArc');
+ until(2,{right:true},()=>m.spark.x===east);mark('foot');
+ const phase=()=>relayPhase(m,state.time);
+ until(2,{},()=>phase().crush);mark('pressShut');
+ until(2,{up:true},()=>m.pistonReturn);mark('recoil');
+ until(2,{},()=>!m.pistonReturn);mark('grounded');
+ until(2,{right:true},()=>m.spark.x===east);
+ until(2,{},()=>!phase().warning&&!phase().jaws);
  until(2,{up:true},()=>m.spark.y<780);mark('winding');
- until(2,{up:true},()=>m.spark.y===648);mark('wire');
- until(2,{left:true},()=>m.spark.x===2060);hold(2,{},.62);mark('clamp');
+ until(2,{up:true},()=>m.spark.y===648);mark('summit');
+ until(2,{left:true},()=>m.spark.x===upperGap[1]);mark('highLip');
+ until(2,{},()=>phase().hot);mark('pulse');
+ tick(2,{left:true,jump:true});until(2,{left:true},()=>m.spark.repelled);mark('short');
+ until(2,{},()=>!m.spark.flight);mark('repelledArc');
+ until(2,{left:true},()=>m.spark.x===upperGap[1]);
+ until(2,{},()=>!phase().charge);
+ tick(2,{left:true,jump:true});hold(2,{left:true},.38);mark('highArc');
+ until(2,{left:true},()=>m.spark.x===2220);mark('wire');
+ until(2,{left:true},()=>m.spark.x===2060);hold(2,{},.16);mark('clamp');
  tick(2,{left:true,jump:true});hold(2,{left:true},.43);mark('arc');
  until(2,{left:true},()=>m.spark.x===1740);mark('fork');
  tick(2,{interact:true});hold(2,{},.3);mark('falling');hold(2,{},.5);mark('divert');
@@ -78,7 +95,11 @@ export function chairRun(hz=120){
  until(1,{},()=>m.phase==='free');hold(1,{},.28);mark('retract');hold(1,{},.32);mark('release');
  until(2,{right:true},()=>m.spark.x===1900);
  tick(2,{right:true,jump:true});until(2,{right:true},()=>m.spark.x===2220);
- until(2,{down:true},()=>m.spark.y===junction);mark('return');tick(2,{interact:true});hold(2,{},.34);mark('turn');
+ until(2,{right:true},()=>m.spark.x===upperGap[0]);tick(2,{right:true,jump:true});
+ until(2,{right:true},()=>m.spark.x===east);mark('quiet');
+ until(2,{down:true},()=>m.spark.y===junction);
+ until(2,{left:true},()=>m.spark.x===lowerGap[1]);tick(2,{left:true,jump:true});
+ until(2,{left:true},()=>m.spark.x===2220);mark('return');tick(2,{interact:true});hold(2,{},.34);mark('turn');
  until(2,{down:true},()=>m.build>.45);mark('body');until(2,{},()=>m.build>.84);mark('lowering');
  until(2,{},()=>!m.spark);mark('back');
  until(2,{left:true},()=>olaf.x<=1512);hold(2,{},.25);mark('question');hold(2,{},1.4);mark('rest');

@@ -147,7 +147,7 @@ function wake(c,p){
  }
 }
 // A hot snapped filament and colder secondary forks share fixed electrodes.
-function filament(c,x,y,u,v,t,seed,branch=false){
+export function filament(c,x,y,u,v,t,seed,branch=false,hot=false){
  const n=Math.ceil(Math.hypot(u-x,v-y)/3),tick=Math.floor(t*24);
  const a=Math.atan2(v-y,u-x);
  let px=x,py=y;
@@ -158,10 +158,10 @@ function filament(c,x,y,u,v,t,seed,branch=false){
   const count=Math.ceil(Math.hypot(X-px,Y-py)/2);
   for(let j=1;j<=count;j++){
    const h=px+(X-px)*j/count,k=py+(Y-py)*j/count;
-   if(!branch)pixel(c,h-2,k-2,'#318dff55',3);
-   pixel(c,h,k,branch?'#81deffb0':'#fffbc6');
+   if(!branch)pixel(c,h-2,k-2,hot?'#ff254b99':'#318dff55',3);
+   pixel(c,h,k,branch?(hot?'#ff9955da':'#81deffb0'):'#fffbc6');
   }
-  if(!branch&&i===Math.floor(n*.42))filament(c,X,Y,X+24*Math.sin(tick),Y-22,t,seed+1,true);
+  if(!branch&&i===Math.floor(n*.42))filament(c,X,Y,X+24*Math.sin(tick),Y-22,t,seed+1,true,hot);
   px=X;py=Y;
  }
 }

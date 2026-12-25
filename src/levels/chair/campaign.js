@@ -47,11 +47,11 @@ export const contour=Array.from({length:164},(_,i)=>{
  return [1038+i*2,inlet-r,inlet+r];
 });
 export const atInlet=h=>h.form===2&&h.ground&&Math.abs(h.x-inlet)<=84;
-export const atSwitch=p=>p&&p.x===chamber&&p.y===junction;
+export const atSwitch=p=>p&&!p.flight&&Math.abs(p.x-chamber)<=36&&p.y===junction;
 export const level={chamber,contour,
  name:'THE FOURTH CHAIR',mechanic:'chair',worldWidth:2940,worldTop:0,worldBottom:1440,deathY:1600,
  subtitle:'There you are. I’ve been getting this just right.',
- hint:'Use the fourth chair. Jump onto the brake. Shoot between the orbs from the ladder gallery. Parry red bolts with the sword. Take the stamp from the press. In the field use Item twice at the crack. Climb, follow the wire right, climb and arc left before the clamp shuts. Cut power with Use. Jump on the brake to crush the jack, then fire as the orbs part. Arc back and descend to the fork. Use it to connect the glass and descend to rebuild Olaf.',
+ hint:'Use the fourth chair. Jump onto the brake. Shoot between the orbs from the ladder gallery. Parry red bolts with the sword. Take the stamp from the press. In the field use Item twice at the crack. Climb to the fork. Arc right, climb past the jaws as they open, then arc left when the red current stops. Beat the last clamp to the cut. Cut power with Use. Jump on the brake to crush the jack, then fire as the orbs part. Retrace the quiet circuit to the fork. Use it to connect the glass and descend to rebuild Olaf.',
  platforms:[],exit:{x:2650,y:1300,w:500},floors:[{x:0,y:ground,w:2400},{x:692,y:950,w:322}],
  ladders:[{x:838,top:950,bottom:ground}]
 };
@@ -180,6 +180,61 @@ function counter(s,dt){
 export function socket(p){
  return p&&!p.flight&&p.y===line&&p.x<=selector+38;
 }
+// Feed around the lift. The lower rail ends at the foot of the press.
+// The overhead return crosses its discharge before reaching the old clamp.
+export const east=2720,lowerGap=[2320,2480],upperGap=[2450,2610];
+export const pressY=(junction+line)/2,coilX=(upperGap[0]+upperGap[1])/2;
+export const clampSeconds=.95,relayPeriod=2.9;
+export function relayPhase(m,t){
+ const live=m.phase==='hoist'&&m.hits&&!m.divert;
+ const age=t-(m.clampAt??t);
+ // The same cam closes the jaws, then dumps its charge between the coils.
+ const a=live?Math.max(0,age)%relayPeriod:0;
+ const jaws=ease((a-1.12)/.38)*(1-ease((a-2.13)/.32));
+ return {jaws,crush:jaws>.54,warning:ease((a-.72)/.4)*(1-ease((a-2.13)/.32)),
+  charge:ease((a-1.03)/.65)*(1-ease((a-2.78)/.12)),hot:a>=1.68&&a<2.82};
+}
+function crossRelay(s,dx,step,dt,phase){
+ const m=s.machine,p=m.spark;
+ const lower=p.arc.y===junction;
+ const across=p.arc.left===upperGap[0];
+ const fromRight=p.flight<0;
+ if(across&&phase.hot&&!p.repelled&&Math.abs(p.x-coilX)<=24){
+  // An energized curtain pushes the spark back toward its launch lip.
+  p.repelled=true;p.vy=Math.min(p.vy,-244);cue(s,'reflect',p.x);
+ }
+ if(p.repelled){
+  dx=fromRight?1:-1;
+  step=Math.min(dt*310,Math.abs(p.x-(fromRight?east:chamber)));
+ }
+ const [left,right]=lower||across?[chamber,east]:[selector,chamber];
+ flyArc(s,dx,step,dt,p.arc.y,left,p.arc.left,p.arc.right,right);
+ if(!p.flight&&p.repelled){p.repelled=false;p.speed=0}
+}
+function relay(s,dx,dy,step,dt,phase,jump){
+ const m=s.machine,p=m.spark;
+ if(m.pistonReturn){
+  // Expel along the conductor to the last safe terminal. Holding Up
+  // cannot carry the spark through a closing press on the next cycle.
+  const y=m.pistonReturn,lip=y===junction?lowerGap[1]:upperGap[1];
+  p.speed=0;
+  if(p.y!==y)p.y+=Math.sign(y-p.y)*Math.min(Math.abs(y-p.y),dt*570);
+  else p.x=Math.max(lip,p.x-dt*570);
+  if(p.x===lip)m.pistonReturn=0;
+  return;
+ }
+ if(p.x===east&&(p.y>line&&p.y<junction||p.y===junction&&dy<0||p.y===line&&dy>0)){
+  if(p.y===line||p.y===junction)p.enteredAt=p.y;
+  p.y=Math.max(line,Math.min(junction,p.y+dy*step));
+  if(phase.crush&&Math.abs(p.y-pressY)<=44){
+   m.pistonReturn=p.enteredAt;p.speed=0;cue(s,'reflect',p.x);
+  }
+  return;
+ }
+ const [a,b]=p.y===junction?lowerGap:upperGap;
+ p.x=p.x<=a?Math.max(chamber,Math.min(a,p.x+dx*step)):Math.max(b,Math.min(east,p.x+dx*step));
+ if(jump)launchArc(p,dx,a,b);
+}
 // The insulator closes behind the spark as it approaches the east lip.
 // A trapped spark discharges back along the same wire to the elbow.
 function insulate(s,p,dt){
@@ -196,7 +251,7 @@ function insulate(s,p,dt){
  if(p.x>=chamber-12){m.insulator=0;return false}
  if(clampJob(m,s.time).built<1)return false;
  if(!m.insulator)cue(s,'chain',clampX);
- m.insulator=clamp((m.insulator||0)+dt/1.85);
+ m.insulator=clamp((m.insulator||0)+dt/clampSeconds);
  if(m.insulator<1)return false;
  m.discharge=true;p.speed=0;cue(s,'reflect',p.x);
  return true;
@@ -205,27 +260,30 @@ function circuit(s,keys,dt){
  const m=s.machine,o=s.heroes[2],p=m.spark;
  if(!p)return;
  const {dx,dy,step}=sparkInput(p,keys,dt);
+ const phase=relayPhase(m,s.time);
  if(insulate(s,p,dt)){p.speed=0}
- else if(p.flight)flyArc(s,dx,step,dt,line,selector,...gap,chamber);
- else if(p.y>line||p.x===chamber&&dy>0){
+ else if(p.flight)crossRelay(s,dx,step,dt,phase);
+ else if(m.routing||atSwitch(p)&&keys.interact&&!m.branch){
+  if(!m.routing){m.routing=true;cue(s,'lever',chamber)}
+  p.speed=0;
+  // The full brass socket is usable. Draw the charge into its pivot
+  // before disconnecting the approach wire.
+  p.x+=Math.sign(chamber-p.x)*Math.min(310*dt,Math.abs(chamber-p.x));
+  if(p.x===chamber)m.branch=clamp(m.branch+dt*1.45);
+  if(m.branch===1){m.routing=false;cue(s,'chain',chamber)}
+ }else if(p.x>chamber||p.x===chamber&&dx>0&&(p.y===line||atSwitch(p))){
+  relay(s,dx,dy,step,dt,phase,keys.jump);
+ }else if(p.y>line){
   if(p.y>junction&&p.x!==chamber){
    if(p.y===1210&&p.x!==inlet)p.x+=Math.sign(inlet-p.x)*Math.min(step,Math.abs(inlet-p.x));
    else p.y=Math.max(junction,Math.min(1210,p.y+dy*step));
   }else if(p.y===junction&&p.x!==chamber){
    if(p.x===inlet&&dy>0)p.y+=step;
    else p.x=Math.min(chamber,Math.max(inlet,p.x+dx*step));
-  }else if(atSwitch(p)&&keys.interact&&!m.routing&&!m.branch){
-   m.routing=true;cue(s,'lever',chamber);
-  }else if(!m.routing){
+  }else{
    if(atSwitch(p)&&dx<0&&!m.branch)p.x-=step;
-   else if(p.y<junction)p.y=Math.max(line,Math.min(junction,p.y+dy*step));
-   else if(atSwitch(p)&&dy<0)p.y-=step;
    else if(m.branch===1&&!m.build)p.y=Math.max(junction,Math.min(1204,p.y+dy*step));
    if(p.y===1204&&(dy>0||m.build))m.build=clamp(m.build+dt/1.65);
-  }
-  if(m.routing){
-   m.branch=clamp(m.branch+dt*1.45);
-   if(m.branch===1){m.routing=false;cue(s,'chain',chamber)}
   }
  }else{
   const west=p.x<=gap[0];
@@ -308,6 +366,11 @@ export function stepRoom(s,input,dt){
  // Dispatch as the spark reaches the elbow so the wire and the maker
  // come into view together, even after a long pause in the inlet.
  if(m.spark?.y<=junction+54)m.clampAt??=s.time;
+ if(m.spark?.x>chamber&&h.id===2){
+  const phase=relayPhase(m,s.time),prev=relayPhase(m,s.time-dt);
+  if(phase.crush&&!prev.crush)cue(s,'chain',east);
+  if(phase.hot&&!prev.hot)cue(s,'sparkArc',coilX);
+ }
  const energy=h===s.heroes[2]&&m.spark;
  const keys=energy||h.id===2&&m.fuse?{}:input;
  prepareTravellers(s,keys,dt,orchard);

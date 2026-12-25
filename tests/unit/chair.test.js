@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {chairRun} from '../routes/chair.js';
 import {createState,step} from '../../src/core/engine.js';
-import {jackJob,clampJob,serveAt,servedAt,takeAt,toastAt,endAt,summit,junction,dockY,fallTime,fallenFeed,ground,line,homeOffset,replacementLength,span} from '../../src/levels/chair/campaign.js';
+import {east,lowerGap,upperGap,relayPhase,relayPeriod,clampSeconds,chamber,jackJob,clampJob,serveAt,servedAt,takeAt,toastAt,endAt,summit,junction,dockY,fallTime,fallenFeed,ground,line,homeOffset,replacementLength,span} from '../../src/levels/chair/campaign.js';
 const route=chairRun();
 function hold(s,id,input={},frames=1){
  s.active=id;
@@ -132,7 +132,7 @@ test('Unopposed claws fabricate a working replacement after every shot',()=>{
 test('The insulator sends a stalled spark back along the wire and allows a clean retry',()=>{
  const s=at('wire'),m=s.machine;
  hold(s,2,{left:true},110);assert.ok(m.insulator>0);
- hold(s,2,{},130);assert.ok(m.discharge&&m.spark.x>2060&&m.spark.x<2220);
+ hold(s,2,{},22);assert.ok(m.discharge&&m.spark.x>2060&&m.spark.x<2220);
  hold(s,2,{},60);assert.equal(m.spark.x,2220);assert.equal(m.insulator,0);
  hold(s,2,{left:true},78);hold(s,2,{left:true,jump:true});hold(s,2,{left:true},160);
  assert.equal(m.spark.x,1740);assert.equal(m.insulator,0);
@@ -144,11 +144,28 @@ test('The powered jack beats static weight, then an impact seats the chamber unt
  slam(s);assert.equal(m.jack,0);
  hold(s,0,{},1480);assert.equal(m.jack,1);assert.ok(!m.docked);
 });
+function moveSpark(s,input,end){
+ for(let i=0;i<1440&&!end();i++)hold(s,2,input);
+ assert.ok(end(),JSON.stringify(s.machine.spark));
+}
+function backToFork(s){
+ const m=s.machine,p=m.spark;
+ const go=(input,end)=>moveSpark(s,input,end);
+ go({right:true},()=>p.x===upperGap[0]);
+ go({},()=>!relayPhase(m,s.time).charge);
+ hold(s,2,{right:true,jump:true});
+ go({right:true},()=>p.x===east);
+ go({},()=>!relayPhase(m,s.time).warning&&!relayPhase(m,s.time).jaws);
+ go({down:true},()=>p.y===junction);
+ go({left:true},()=>p.x===lowerGap[1]);
+ hold(s,2,{left:true,jump:true});
+ go({left:true},()=>p.x===chamber);
+}
 test('Missed arc returns to the correct rail and the chamber can restore Olaf early',()=>{
  const s=at('wire'),m=s.machine;
  hold(s,2,{left:true},72);hold(s,2,{left:true,jump:true});hold(s,2,{left:true},28);hold(s,2,{},100);
  assert.equal(m.spark.x,2080);assert.equal(m.spark.y,648);
- hold(s,2,{right:true},100);hold(s,2,{down:true},180);
+ backToFork(s);
  assert.equal(m.build,0);hold(s,2,{interact:true});hold(s,2,{down:true},450);
  assert.equal(m.spark,null);assert.equal(s.heroes[2].form,-1);
  hold(s,2,{interact:true});assert.equal(s.heroes[2].form,-1);assert.equal(m.spark,null);
@@ -221,8 +238,7 @@ test('an early rebuild cannot restart the press during the same power cut',()=>{
  };
  until({right:true},()=>m.spark.x===1900);
  hold(s,2,{right:true,jump:true});
- until({right:true},()=>m.spark.x===2220);
- until({down:true},()=>m.spark.y===junction);
+ backToFork(s);
  hold(s,2,{interact:true});
  until({down:true},()=>!m.spark);
  assert.ok(m.divert>0&&m.rearm&&m.broken);
@@ -233,7 +249,7 @@ test('an early rebuild cannot restart the press during the same power cut',()=>{
  assert.equal(s.items[0].type,'jobBomber');
 });
 test('both spark crossings share the same jump rules on either lip',()=>{
- for(const [left,right] of [[1390,1550],[1900,2060]]){
+ for(const [left,right] of [[1390,1550],[1900,2060],lowerGap,upperGap]){
   for(const side of [-1,1]){
    const x=side===1?left:right;
    for(const dx of [-1,0,1]){
@@ -295,12 +311,19 @@ test('The wire maker waits for the climbing spark, then leaves the installed jaw
  const start=m.clampAt;
  assert.ok(clampJob(m,s.time).travel>0);
  assert.equal(clampJob(m,s.time).built,0);
- hold(s,2,{right:true},110);
+ moveSpark(s,{right:true},()=>m.spark.x===chamber);
  hold(s,2,{up:true},58);
  assert.ok(clampJob(m,s.time).built>0&&clampJob(m,s.time).built<1);
  hold(s,2,{up:true},72);
- hold(s,2,{left:true},115);
+ // The old vertical shortcut is physically gone.
+ assert.equal(m.spark.y,junction);
+ assert.equal(m.spark.x,chamber);
  assert.equal(clampJob(m,s.time).built,1);
+ assert.equal(m.clampAt,start);
+});
+test('The final jaws close on the shorter clock and slide back on takeoff',()=>{
+ const s=at('clamp'),m=s.machine,start=m.clampAt;
+ assert.ok(clampSeconds<1);
  const jaws=m.jaws;
  assert.ok(jaws>0);
  hold(s,2,{left:true,jump:true},1);
@@ -309,4 +332,55 @@ test('The wire maker waits for the climbing spark, then leaves the installed jaw
  hold(s,2,{left:true},150);
  assert.equal(m.jaws,0);
  assert.equal(m.clampAt,start);
+});
+
+test('both timed obstacles reject a bad approach and allow a local retry after switching away',()=>{
+ const s=at('recoil'),m=s.machine;
+ assert.equal(m.pistonReturn,junction);
+ hold(s,0,{},100);
+ assert.equal(m.spark.x,lowerGap[1]);assert.equal(m.spark.y,junction);
+ assert.equal(m.pistonReturn,0);
+ hold(s,2,{up:true},240);assert.equal(m.spark.y,junction);
+ const arc=at('short'),p=arc.machine.spark;
+ assert.ok(p.repelled);
+ hold(arc,1,{},120);
+ assert.ok(p.x>=upperGap[1]&&p.x<=east);
+ assert.ok(!p.flight&&!p.repelled);assert.equal(p.y,line);
+ assert.equal(at('fork').machine.spark.x,1740);
+});
+test('the lift relay offers distinct danger and safe windows across a full cam cycle',()=>{
+ for(const [name,keys,success] of [
+  ['foot',{up:true},p=>p.y===line],
+  ['highLip',{left:true},p=>p.x<=upperGap[0]]
+ ]){
+  const s=at(name),n=Math.round(relayPeriod*30);
+  const results=[];
+  for(let i=0;i<n;i++){
+   const trial=structuredClone({...s,itemAction:undefined});
+   hold(trial,2,{},4*i);
+   hold(trial,2,{...keys,jump:name==='highLip'});
+   hold(trial,2,keys,127);
+   results.push(success(trial.machine.spark)?'o':'x');
+  }
+  const window=char=>Math.max(...results.join('').repeat(2).split(char).map(s=>s.length))/30;
+  console.log(name,'safe',window('x'),'unsafe',window('o'));
+  assert.ok(window('x')>1&&window('o')>.85);
+ }
+});
+test('no live jaws or current remain on the way back and the fork accepts its whole contact',()=>{
+ const s=at('quiet'),m=s.machine;
+ for(let i=0;i<360;i++){
+  const r=relayPhase(m,s.time);
+  assert.ok(!r.hot&&!r.crush&&!r.charge&&!r.jaws);
+  hold(s,2,{});
+ }
+ for(const dx of [-36,0,36,38]){
+  const home=at('return'),p=home.machine.spark;
+  p.x=chamber+dx;
+  hold(home,2,{interact:true});
+  assert.ok(Math.abs(p.x-(chamber+dx))<3);
+  hold(home,0,{},112);
+  assert.equal(home.machine.branch,dx===38?0:1);
+  if(dx!==38)assert.equal(p.x,chamber);
+ }
 });

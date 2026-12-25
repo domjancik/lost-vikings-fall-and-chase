@@ -1,3 +1,4 @@
+import {drawHeat} from './heat.js';
 import {coverRect} from './background-render.js?v=zoom127';
 import {snapPixel} from './pixel-grid.js?v=arc46';
 const effect=(kind,x,y,width,height,phase=0,layer='near')=>({kind,x,y,width,height,phase,layer});
@@ -33,6 +34,9 @@ export function drawBackgroundEffects(ctx,round,layer,time,layout,atlas){const p
   else if(e.kind==='light'){pixel(p.x,p.y,2,p.frame<4?2:4,p.frame<4?(e.color||'#f1d7a1'):'#bc915a');}
   else if(e.kind==='cascade'){for(let n=0;n<12;n++)pixel(x+(n%3)*p.width/4,y+((n*p.height/12+p.frame*5)%Math.max(2,p.height-8)),2,6,n%3?'#88e0e8':'#ddf8ff');}
   else if(e.kind==='water'){for(let n=0;n<20;n++){const px=x+((n*47+p.frame*3)%Math.max(2,p.width)),py=y+(n*19)%Math.max(2,p.height);pixel(px,py,4+(n%4)*2,2,round===2?'#ffc973':round===4||round===6?'#dc7f9d':'#6277c2');}}
+  // Use the same layer projection as the animated sprite, including far crop.
+  if(e.kind==='fire'||e.kind==='magic')drawHeat(ctx,time,p.x,p.y,p.width+4,p.height+Math.min(48,p.height*1.5),e.phase);
+  if(e.kind==='lava')drawHeat(ctx,time,p.x,y+6,p.width+10,40,e.phase);
  }
  ctx.restore();return poses;
 }

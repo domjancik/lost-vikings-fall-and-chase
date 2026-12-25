@@ -1,3 +1,4 @@
+import {drawHeat} from '../../render/heat.js';
 import {printFront} from '../nursery/field-optics.js';
 import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
 import {drawSpark as spark,illuminatePipe,lightSocket} from '../../render/spark-optics.js';
@@ -158,7 +159,7 @@ function column(c,x,start,end){
  c.restore();
 }
 function lamp(c,x,y,t){
- drawConnection(c,[[x,0],[x,y-74]],'cable');fitting(c,10,x,y-44);glow(c,x,y-32,118+8*Math.sin(7*t+x),'#ff812074');
+ drawConnection(c,[[x,0],[x,y-74]],'cable');fitting(c,10,x,y-44);drawHeat(c,t,x,y-12,14,30,x);glow(c,x,y-32,118+8*Math.sin(7*t+x),'#ff812074');
 }
 function stone(c,s){
  brick(c,0,1300,3320,160);floor(c,0,1300,3320);

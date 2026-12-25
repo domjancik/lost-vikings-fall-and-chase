@@ -1,3 +1,4 @@
+import {drawHeat} from './heat.js';
 import {loadImage} from './image-loader.js';
 import {machinePose} from './machine-animation.js?v=arc46';
 import {snapPixel,animationTime} from './pixel-grid.js?v=arc46';
@@ -16,10 +17,12 @@ export function drawMachine(ctx,s,kind,x,bottom,w,h){
   ctx.save();ctx.beginPath();ctx.rect(snapPixel(x-w*.14),snapPixel(bottom-h*.47),snapPixel(w*.28),snapPixel(h*.27));ctx.clip();
   if(flames.complete&&flames.naturalWidth)ctx.drawImage(flames,p.flameFrame*flames.width/8,0,flames.width/8,flames.height/4,snapPixel(x-w*.17),snapPixel(bottom-h*.53),snapPixel(w*.34),snapPixel(h*.38));
   ctx.restore();
+  drawHeat(ctx,s.time,x,bottom-h*.25,w*.22,h*.42);
  }
  if(kind==='dragon'&&p.dragonFrame===2&&flames.complete&&flames.naturalWidth){
   ctx.save();ctx.translate(snapPixel(x-w*.3),snapPixel(bottom-h*.48));ctx.rotate(-Math.PI/2);
   ctx.drawImage(flames,p.flameFrame*flames.width/8,0,flames.width/8,flames.height/4,-20,-24,40,62);ctx.restore();
+  drawHeat(ctx,s.time,x-w*.3,bottom-h*.44,64,74);
  }
  ctx.restore();return true;
 }

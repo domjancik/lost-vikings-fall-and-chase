@@ -1,3 +1,4 @@
+import {drawHeat} from '../../render/heat.js';
 import {loadImage} from '../../render/image-loader.js';
 import {drawDepthMidground,drawDepthWallFaces,depthReady} from '../../render/depth-render94.js?v=depth146';
 import {railPoint,BALL_RADIUS,laserPhase,momentumLiftPlacement} from './campaign.js?v=momentum72';
@@ -49,14 +50,16 @@ export function drawMomentumWorld(ctx,s,camera,viewport){
  drawConnection(ctx,[[2100,176],[2240,176],[2240,1120]],'rail');hazards.draw(ctx,emitterFrame,2088,176,128,128);
  if(phase==='live'||phase==='charge')for(let y=242;y<508;y+=2){ctx.fillStyle=phase==='live'?(Math.floor((y+s.time*120)/10)%2?'#fff3bd':'#f55b4d'):'#a97437';ctx.fillRect(phase==='live'?2156:2158,y,phase==='live'?8:4,2);}
  const fireTime=g.fireClock%2.8,dragonFrame=g.safety||!g.highReached||g.fireClock<2.2?4:fireTime>2.2?5:fireTime<.15?7:fireTime<.4?6:4;
- furnace.draw(ctx,dragonFrame-4,2392,364,144,144);contacts.push({name:'furnace',bottom:508,surface:508,mouth:[2428,454]});
+ if(dragonFrame>=6)drawHeat(ctx,s.time,2416,462,42,60);
+ furnace.draw(ctx,dragonFrame-4,2392,364,144,144);
+ contacts.push({name:'furnace',bottom:508,surface:508,mouth:[2428,454]});
  const bumperFrame=s.time-g.bumperAt<.1?1:s.time-g.bumperAt<.24?2:0;bumper.draw(ctx,bumperFrame,1928,380,160,128);
  for(const [end,floor,branch]of [[1500,1120,'lower'],[1800,720,'upper']]){
   const active=b.branch===branch&&b.mode==='caught',age=s.time-(b.caughtAt??-10),frame=active&&age<.12?1:active&&age<.26?2:0;
   ctx.save();ctx.translate(end+BALL_RADIUS+92,floor-128);ctx.scale(-1,1);bumper.draw(ctx,frame,0,0,160,128);ctx.restore();
   if(floor<1120)drawConnection(ctx,[[end+BALL_RADIUS+56,floor],[end+BALL_RADIUS+56,1120]],'rail');
  }
- for(const p of s.shots)if(p.kind==='fire'){const n=Math.floor(s.time*12)%4;ctx.save();if(p.v>0){ctx.translate(snapPixel(p.x),snapPixel(p.y));ctx.scale(-1,1);hazards.draw(ctx,n,-44,-70,128,128);}else hazards.draw(ctx,n,p.x-44,p.y-70,128,128);ctx.restore();}
+ for(const p of s.shots)if(p.kind==='fire'){drawHeat(ctx,s.time,p.x,p.y+8,44,52);const n=Math.floor(s.time*12)%4;ctx.save();if(p.v>0){ctx.translate(snapPixel(p.x),snapPixel(p.y));ctx.scale(-1,1);hazards.draw(ctx,n,-44,-70,128,128);}else hazards.draw(ctx,n,p.x-44,p.y-70,128,128);ctx.restore();}
  if(lift.complete&&lift.naturalWidth){const c=g.carrier,p=momentumLiftPlacement(c),y=snapPixel(p.y);for(const [sx,sw,dx,dw]of [[0,16,0,32],[16,32,32,64],[16,26,96,52],[48,16,148,32]])ctx.drawImage(lift,sx,0,sw,64,c.x+dx,y,dw,128);}
  drawConnection(ctx,[[2940,1120],[2940,220],[3060,220],[3060,1120]],'rail');
  const portal={x:3196,y:380,w:128,h:128,active:g.safety,glow:g.safety?.8:0,frame:Math.floor(s.time*12),aperture:{x:3260,y:454,w:40,h:80}};drawCycleGateField(ctx,portal);gate.drawGrounded(ctx,0,portal,surfaces);

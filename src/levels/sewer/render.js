@@ -1,3 +1,4 @@
+import {drawHeat} from '../../render/heat.js';
 import {loadImage} from '../../render/image-loader.js';
 import {drawSewerSpray} from './stream-render.js?v=sewer136';
 import {drawSewerGlobe,sewerGlobeArtState} from './globe-art.js?v=pub139';
@@ -20,7 +21,7 @@ function floor(c,x,y,w,h=64){c.save();c.beginPath();c.rect(q(x),q(y),q(w),q(h));
 function pipe(c,x,top,bottom){c.save();c.beginPath();c.rect(x-24,top,48,bottom-top);c.clip();for(let y=top;y<bottom;y+=112)crop(c,environment,148,67,26,56,x-26,y);c.restore();}
 function cable(c,points){c.save();c.strokeStyle='#161b1d';c.lineWidth=8;c.beginPath();points.forEach(([x,y],n)=>n?c.lineTo(q(x),q(y)):c.moveTo(q(x),q(y)));c.stroke();c.strokeStyle='#7f6c4a';c.lineWidth=4;c.stroke();for(let n=1;n<points.length;n++){const a=points[n-1],b=points[n],length=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=0;t<length;t+=10){const k=t/length;c.fillStyle='#c6a567';c.fillRect(q(a[0]+(b[0]-a[0])*k)-2,q(a[1]+(b[1]-a[1])*k),4,2);}}c.restore();}
 function item(c,n,x,y){if(ready(items))crop(c,items,n*32,0,32,32,x-32,y-56);}
-function flame(c,x,y,time,lit=true){if(!lit)return;const f=Math.floor(time*10),h=6+(f%3)*2;c.fillStyle='#a65222';c.fillRect(q(x)-4,q(y)-h,8,h+2);c.fillStyle='#efaf50';c.fillRect(q(x)-2,q(y)-h+2,4,h);c.fillStyle='#fff0b7';c.fillRect(q(x),q(y)-4,2,4);}
+function flame(c,x,y,time,lit=true){if(!lit)return;const f=Math.floor(time*10),h=6+(f%3)*2;c.fillStyle='#a65222';c.fillRect(q(x)-4,q(y)-h,8,h+2);c.fillStyle='#efaf50';c.fillRect(q(x)-2,q(y)-h+2,4,h);c.fillStyle='#fff0b7';c.fillRect(q(x),q(y)-4,2,4);drawHeat(c,time,x,y,14,32);}
 // The outlet uses the same registered leaf and deck for the scene and its
 // lamp pass. Tile only the interior, keeping the lip and end fittings intact.
 function outletLeaf(c,y){
@@ -140,7 +141,12 @@ export function drawSewerWorld(c,s,camera,view){const g=s.machine,contacts=[],li
 }
 let mask;
 export function drawSewerDarkness(c,s,camera,view){if(s.level.mechanic!=='sewer')return null;
- const globeArt=drawSewerGlobe(c,s,item);
+ const globeArt=drawSewerGlobe(c,s,(ctx,n,x,bottom)=>{
+  item(ctx,n,x,bottom);
+  // Same wick and foot offset as the landed lamp. The outlet clip hides
+  // it until the glass clears the sphere.
+  if(n===0)flame(ctx,x,bottom-12,s.time,s.machine.lamp.lit);
+ });
  // Small wakes travel with the submerged actor. They never act as an opaque
  // cover: position, rotation and recession carry the Viking into the throat.
  for(const h of s.heroes)if(s.machine.captured[h.id]&&!h.sweptAway){

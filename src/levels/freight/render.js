@@ -105,7 +105,7 @@ export function drawFreightWorld(ctx,s,camera,view){const g=s.machine,contacts=[
  }
  const burnerFeed=drawConnection(ctx,freightBurnerFeedRoute(),'pipe',{time:s.time,phase:g.purge*6});
  for(const [n,x]of [2440,2530].entries()){
-  const phase=(g.heatClock+n*1.2)%5.8,hot=g.cellInstalled&&g.purge<.95,warn=hot&&phase<.55,fire=hot&&phase>=.55&&phase<1.1;
+  const phase=(g.heatClock+n*1.2)%5.8,hot=g.cellInstalled&&!g.safety&&g.purge<=.95,warn=hot&&phase<.55,fire=hot&&phase>=.55&&phase<1.1;
   contacts.push(drawFreightBurner(ctx,s,x,360,warn,fire));
  }
  if(g.exhaustOpen&&g.purge<1)for(let n=0;n<12;n++){ctx.fillStyle=n%3?'#647d87':'#aac1bf';ctx.fillRect(q(2300+Math.sin(n*3)*18),q(160-((s.time*80+n*10)%100)),6,8);}

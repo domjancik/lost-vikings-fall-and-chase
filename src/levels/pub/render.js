@@ -1,3 +1,4 @@
+import {drawHeat} from '../../render/heat.js';
 import {loadImage} from '../../render/image-loader.js';
 import {PUB_PEOPLE,dialogueLayout} from './dialogue.js?v=pub151';
 import {drawAlehallHearth} from './hearth.js?v=pub139';
@@ -122,7 +123,7 @@ export function drawAlehallOverlay(c,s,camera,view,text=()=>{}){if(s.level.mecha
  drawPracticeCups(c,s);
  darkness??=document.createElement('canvas');const w=Math.ceil(view.width/2),h=Math.ceil(view.height/2);if(darkness.width!==w||darkness.height!==h){darkness.width=w;darkness.height=h;}const d=darkness.getContext('2d');d.clearRect(0,0,w,h);d.globalCompositeOperation='source-over';d.imageSmoothingEnabled=false;const shade=alehallRoomPartition().shadow;d.drawImage(roomShadeMask(),(shade.x-camera.x)/2,(shade.y-camera.y)/2);d.globalCompositeOperation='destination-out';
  for(const light of alehallRoomLights(globeBottom(s)-28)){const x=(light.x-camera.x)/2,y=(light.y-camera.y)/2,r=light.r/2,a=d.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,`rgba(0,0,0,${light.light})`);a.addColorStop(1,'rgba(0,0,0,0)');d.fillStyle=a;d.fillRect(x-r,y-r,r*2,r*2);}
- c.drawImage(darkness,camera.x,camera.y,w*2,h*2);fire(c,s.time,1850,704,.35);
+ c.drawImage(darkness,camera.x,camera.y,w*2,h*2);fire(c,s.time,1850,704,.35);drawHeat(c,s.time,1850,704,18,40);
  const speech=dialogueLayout(s,camera,view);
  if(speech)text(speech.text,speech.anchor.x,speech.anchor.y,'#e4d7b7',speech.size,0,100,{kind:'speech',speaker:g.dialogue.speaker,prefix:g.dialogue.speaker.length+2,maxWidth:speech.maxWidth,insetTop:speech.insetTop});
  return {phase:g.phase,cups:mode,darkRoom:true,readbacks:0,speech};

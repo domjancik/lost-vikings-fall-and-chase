@@ -1,3 +1,4 @@
+import {drawHeat} from './heat.js';
 import {loadImage} from './image-loader.js';
 import {drawTerrain} from './terrain-render.js?v=depth146';
 import {drawMachine} from './machine-render.js?v=arc46';
@@ -75,7 +76,7 @@ export function drawWorld(ctx,s,platforms,text,box){
   if(m==='forge'){
    if(!drawMachine(ctx,s,'dragon',1300,720,280,280))prop(9,1160,366,280,244);
    
-   prop(8,930,453,140,157);for(let i=0;i<5;i++){const y=492-((time*30+i*15)%65);halo(1000+Math.sin(i*2+time)*14,y,2,'#ffbe64',.25+pulse*.35);}meter(1000,420,g.heat,3,'FORGE '+g.heat+'/3');drawForgeMaterial(ctx,s,(n,u,v,uw,vh,x,y,w,h)=>puzzles.part(ctx,Math.floor(n/5),n%5,u,v,uw,vh,x,y,w,h),box,text);
+   prop(8,930,453,140,157);drawHeat(ctx,s.time,1000,504,66,96,1,1.3);for(let i=0;i<5;i++){const y=492-((time*30+i*15)%65);halo(1000+Math.sin(i*2+time)*14,y,2,'#ffbe64',.25+pulse*.35);}meter(1000,420,g.heat,3,'FORGE '+g.heat+'/3');drawForgeMaterial(ctx,s,(n,u,v,uw,vh,x,y,w,h)=>puzzles.part(ctx,Math.floor(n/5),n%5,u,v,uw,vh,x,y,w,h),box,text);
    const compression=machinePose(s).bellowsCompression;tile(3,495,553+compression,50,57-compression);tile(6,500,547+compression,40,14);for(let k=0;k<4;k++)box('#a77143',498,566+compression+k*(8-compression/4),44,2);text('RUN → BASH · BELLOWS',520,533,c,10);meter(520,510,g.air,3,'PRESSURE '+g.air+'/3');
    mark(940,'SHIELD → · CREW STAY LEFT',s.heroes[2].shield&&s.heroes[2].face===1);
    text('BORROW THE DRAGON’S FIRE',1020,205,c,15);

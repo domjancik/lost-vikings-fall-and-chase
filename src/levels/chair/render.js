@@ -1,3 +1,4 @@
+import {drawHeat} from '../../render/heat.js';
 import {atChair,dropped,detail} from './cup.js';
 import {printFront} from '../nursery/field-optics.js';
 import {filament} from '../../render/spark-optics.js';
@@ -128,12 +129,15 @@ function revisions(c,s,crew){
   // Leave the interrupted project exactly as it stood at dispatch.
   const t=start??clock;
   const cycle=t/period,phase=cycle%1;
-  const [width,height,paint]=projects[order[Math.floor(cycle)%order.length]];
+  const project=order[Math.floor(cycle)%order.length];
+  const [width,height,paint]=projects[project];
   const f=ease(phase/.32)-ease((phase-.73)/.27);
   const h=q(height*f),edge=y-h;
   if(h){
    c.save();c.beginPath();c.rect(x-width/2,edge,width,h);c.clip();
    paint(c,x,y);c.restore();
+   // Only the fully printed table has an exposed candle.
+   if(project===4&&h===height)drawHeat(c,s.time,x,y-154,16,48);
   }
   const working=!released&&h>0&&h<height;
   const u=x+Math.min(54,width*.39)*Math.sin(t*3+x);
@@ -273,6 +277,7 @@ function hearth(c,s){
   const y=1300+(row-380)*2,index=y<line?previous:color;
   c.drawImage(firePalette(index),192-half+shift-(index?162:0),row+lift-(index?310:0),half*2,1,300-half*2,y,half*4,2);
  }
+ if(frost<1)drawHeat(c,t,300,1206,60,92,0,(1-frost)*(1.15+heat*.45));
  if(frost>0)rime(c,frost,t);
  if(previous!==color&&line>1172&&line<1268)printFront(c,300,line,Math.min(94,40+2*(line-1172)),t);
  glow(c,300,1220,172+heat*82+9*Math.sin(t*13),['#ff6f164a','#bb49fd75','#45ff9470','#68dfff90'][color]);
@@ -326,7 +331,15 @@ function room(c,s,crew){
  post(c,2090,286,1300);post(c,50,286,928);
  hearth(c,s);
  for(const x of [478,1770]){
-  rail(c,x,298,738);part(c,11,x,970);glow(c,x,868,160,'#ff94233c');
+  rail(c,x,298,738);
+  // Atlas-local wick X, base, width and flame height. The air bends
+  // behind the chain. On the fixture itself only the tongues move.
+  const wicks=[[8,311,7,13],[26,303,7,13],[43,314,4,8],[58,301,4,5],
+               [72,315,4,8],[89,303,7,13],[108,311,7,13]];
+  for(const [u,v,w] of wicks)drawHeat(c,t,x+(u-58)*2,970+(v-375)*2,w*2+4,46,x+u);
+  part(c,11,x,970);
+  for(const [u,v,w,h] of wicks)drawHeat(c,t,x+(u-58)*2,970+(v-375)*2,w*2,h*2,x+u);
+  glow(c,x,868,160+5*Math.sin(t*7+x),'#ff94233c');
  }
  small(c,4,1080,1300);
  small(c,5,1144,1300);

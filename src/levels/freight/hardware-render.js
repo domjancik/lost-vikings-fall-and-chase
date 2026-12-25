@@ -1,3 +1,4 @@
+import {drawHeat} from '../../render/heat.js';
 import {loadImage} from '../../render/image-loader.js';
 import {rotateNativeRaster,rotorFrameIndex} from './rotor.js?v=orbit113';
 import {FREIGHT_HARDWARE as ART,fanPlacement,burnerPlacement} from './hardware-layout.js?v=orbit113';
@@ -23,6 +24,7 @@ export function drawFreightFan(ctx,s,x,floor,power){
 export function drawFreightBurner(ctx,s,x,floor,warning,firing){
  ctx.imageSmoothingEnabled=false;
  const p=burnerPlacement(x,floor),a=ART.burner;
+ if(firing)drawHeat(ctx,s.time,p.port[0]-12,p.port[1]+4,24,48,x);
  if(burner.complete&&burner.naturalWidth)ctx.drawImage(burner,p.x,p.y,p.w,p.h);
  if((warning||firing)&&mouth.complete&&mouth.naturalWidth){const [rx,ry,rw,rh]=a.hotRect;ctx.save();ctx.globalAlpha*=firing?1:.35+.25*Math.sin(s.time*10)**2;ctx.drawImage(mouth,p.x+rx*2,p.y+ry*2,rw*2,rh*2);ctx.restore();}
  return{kind:'burner',x,port:p.port,feed:p.feed,bottom:p.base,mount:x+52,floor,warning,firing,native:a.native};

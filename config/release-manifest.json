@@ -60,6 +60,10 @@
       "output": "background-depth.js"
     },
     {
+      "source": "src/render/heat.js",
+      "output": "heat.js"
+    },
+    {
       "source": "src/render/background-effects.js",
       "output": "background-effects.js"
     },

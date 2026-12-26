@@ -1,4 +1,5 @@
-import {trial,ready as lightReady,lightingEnabled,setLighting,withLights,litSprite} from '../levels/nightshift/relief.js';
+import {installLighting} from '../levels/nightshift/light-controls.js';
+import {trial,withLights,litSprite} from '../levels/nightshift/relief.js';
 import {createDetails} from '../audio/details.js';
 import {footMaterial,beginPrintFrame,printMix} from '../audio/materials.js';
 import {drawKnutDetail} from '../levels/chair/render.js';
@@ -145,13 +146,9 @@ function paintPortraits(){for(let i=0;i<3;i++){const portrait=document.querySele
  hero(g,{id:i,face:1,shield:i===2,shieldUp:false,ground:true},32,25,.7);}}
 whenHeroesReady().then(paintPortraits).catch(console.error);
 function platform(p){box('#101621',p.x,p.y,p.w,18);box('#896751',p.x,p.y,p.w,5);box('#c39366',p.x,p.y,p.w,2);for(let i=p.x+8;i<p.x+p.w;i+=28)box('#44382f',i,p.y+7,3,10);}
-const lightToggle=trial?document.createElement('button'):null;
+const lightControls=trial?installLighting(draw):null;
 function draw(){
- if(trial){
-  const here=s.level.mechanic==='nightshift';
-  lightToggle.hidden=!here;
-  document.querySelector('#timer').hidden=here;
- }
+ lightControls?.(s.level.mechanic==='nightshift');
  const cinematic=cinematicHudHidden(s,arrival,completion);
  if(document.body.classList.contains('cinematic')!==cinematic){controls.clear();syncCinematicHud(document.body,cinematic);}
  canvas.dataset.cinematic=String(cinematic);
@@ -419,24 +416,4 @@ const roundMenu=campaignMenu(document.querySelector('#round-picker'),{campaign,o
 document.querySelector('#start-picker [aria-pressed="true"]').focus({preventScroll:true});
 document.body.classList.toggle('has-ladders',campaignFamily(campaign)==='cycle');
 
-if(trial){
- const toggle=lightToggle;
- toggle.id='light-trial';
- toggle.title='Compare directional sprite lighting (L)';
- toggle.disabled=true;
- toggle.textContent='…';
- const sync=()=>{
-  toggle.textContent='L';
-  toggle.style.color=lightingEnabled()?'#ffda92':'#87909a';
-  toggle.style.boxShadow=lightingEnabled()?'inset 0 -3px #ffad46':'none';
-  toggle.setAttribute('aria-pressed',String(lightingEnabled()));
-  toggle.setAttribute('aria-label','Directional sprite lighting');
- };
- toggle.onclick=()=>{setLighting(!lightingEnabled());sync();draw();toggle.blur()};
- document.querySelector('#timer').after(toggle);
- window.addEventListener('keydown',event=>{
-  if(event.code==='KeyL'&&!event.repeat&&!toggle.hidden&&!event.ctrlKey&&!event.altKey&&!event.metaKey)toggle.click();
- });
- lightReady.then(ok=>{if(ok){toggle.disabled=false;sync()}else toggle.textContent='!'});
- loadLevel('fall',19);
-}
+if(trial)loadLevel('fall',19);

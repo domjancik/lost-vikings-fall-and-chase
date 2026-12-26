@@ -157,3 +157,13 @@ body.cinematic .game-top{visibility:visible;opacity:1;pointer-events:auto;z-inde
 .mix-row input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:28px;background:#ffd884;border:2px solid #181421;box-shadow:inset 2px 2px #fff1bd,inset -3px -3px #af693b}
 .mix-row input::-moz-range-thumb{width:14px;height:24px;border-radius:0;background:#ffd884;border:2px solid #181421;box-shadow:inset 2px 2px #fff1bd,inset -3px -3px #af693b}
 #mute-all{width:100%;min-height:42px;margin-top:12px;color:var(--cream)}
+
+/* One More Thing lighting trial */
+#light-adjust{font: bold 21px/1 monospace;color:#ffda92}
+#light-panel{position:fixed;z-index:90;top:calc(44px + var(--safe-top));left:50%;transform:translateX(-50%);width:min(312px,95vw);padding:8px 12px;background:#101420ed;color:#ffedc7;border:2px solid #9e7551;box-shadow:0 0 0 2px #100d15;font:bold 13px monospace;touch-action:none}
+#light-panel header,#light-panel footer{display:flex;align-items:center;justify-content:space-between;color:#ffda92}
+#light-panel label{display:grid;grid-template-columns:68px 1fr 42px;gap:4px;align-items:center}
+#light-panel output{text-align:right}
+#light-panel input{width:100%;height:32px;accent-color:#ffb653;touch-action:none;margin:0;cursor:pointer}
+#light-panel button{font:inherit;color:#ffe1aa;background:#352c35;border:1px solid #90694f;padding:4px 9px;cursor:pointer}
+#light-panel footer{font-size:12px}

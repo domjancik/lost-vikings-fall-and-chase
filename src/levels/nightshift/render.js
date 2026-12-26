@@ -1,4 +1,4 @@
-import {lamps,litSprite,withLights} from './relief.js';
+import {lamps,litSprite,withLights,pulseStart,circuitPaths,windows,liftDots} from './relief.js';
 import {drawHeat} from '../../render/heat.js';
 import {printFront} from '../nursery/field-optics.js';
 import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
@@ -193,9 +193,8 @@ function workshop(c,s){
   dot(c,wx+Math.sin(i*5)*18*f,wy-32*f+15*f*f,2,'#ffefa3');
  }
  drawConnection(c,[[704,748],[704,842]],'cable');
- for(const [i,x] of [660,690,726].entries()){
-  const lit=((m.inspection??t)+i*.78)%4.8;
-  glow(c,x,978,22+9*Math.sin((m.inspection??t)*3+i),m.feed===1||lit<2.8?'#ff9f38':'#099bff');
+ for(const [i,{x,lit,warm}] of windows(m,t).entries()){
+  glow(c,x,978,22+9*Math.sin((m.inspection??t)*3+i),warm?'#ff9f38':'#099bff');
   if(m.feed<1&&lit<.55)dot(c,x,974-42*lit,4,'#fff9a9');
  }
  if(m.feed){
@@ -264,7 +263,7 @@ function bus(c,x,y,length,angle,on,t,p){
  clip(c,0,-18,length,36);
  for(let u=0;u<length;u+=224)stamp(c,14,u+114,18);
  if(!on){c.fillStyle='#100b26b0';c.fillRect(0,-18,length,36)}
- else for(let u=t*152%62;u<length;u+=62)dot(c,u,0,4,'#fff');
+ else for(let u=pulseStart(t);u<length;u+=62)dot(c,u,0,4,'#fff');
  c.restore();
  if(on)illuminatePipe(c,p,x,y,length,angle,t);
  c.restore();
@@ -275,22 +274,9 @@ function contact(c,x,y,on,p){
 }
 function circuit(c,s){
  const m=s.machine,t=s.time,{x,y,r}=pivot;
- bus(c,754,1210,436,0,m.broken,t,m.spark);
- bus(c,1190,1210,1210-roof,-Math.PI/2,m.live,t,m.spark);
- bus(c,1190,roof,200,0,m.live,t,m.spark);
- bus(c,1550,roof,218,0,m.live,t,m.spark);
- bus(c,1768,roof,650-roof,Math.PI/2,m.live,t,m.spark);
- bus(c,1768,650,196,0,m.live,t,m.spark);
- bus(c,2476,650,304,0,m.turn===1||m.east,t,m.spark);
- // The brass knife connects either the overhead workshop supply or the chamber.
- const routed=m.turn===1||m.east;
- bus(c,well,790,420,Math.PI/2,routed&&m.feed===1,t,m.spark);
- bus(c,2920,650,650,-Math.PI/2,m.feed===0,t,m.spark);
- const swing=m.feed*m.feed*(3-2*m.feed);
- bus(c,well,650,140,swing*Math.PI/2,m.feed===0||m.feed===1,t,m.spark);
- contact(c,2920,650,m.feed===0,m.spark);contact(c,well,790,routed&&m.feed===1,m.spark);
- for(const [u,v] of [[1190,roof],[1390,roof],[1550,roof],[1768,roof],[1768,650],[1964,650],[2476,650],[well,650]])
-  contact(c,u,v,u<2000?m.live:m.turn===1||m.east,m.spark);
+ const {lines,contacts,arms,angle}=circuitPaths(m);
+ for(const path of lines)bus(c,...path,t,m.spark);
+ for(const socket of contacts)contact(c,...socket,m.spark);
  // A pressure contact closes the latch circuit. The target hangs on the lower arm.
  drawConnection(c,[[1854,778],[1854,740],[2220,740],[2220,650]],'cable');
  fitting(c,11,1854,740);fitting(c,7,2220,740);
@@ -301,7 +287,7 @@ function circuit(c,s){
   glow(c,plate,650,104,'#ffbf42');
   for(const dx of [-86,86]){
    glow(c,plate+dx,650,56,'#ff992f');
-   for(let v=690+q(offset%32);v<792+offset;v+=32)dot(c,plate+dx,v,4,'#ffdb75');
+   for(const v of liftDots(m))dot(c,plate+dx,v,4,'#ffdb75');
   }
  }
  c.save();c.translate(0,offset-70);
@@ -319,9 +305,7 @@ function circuit(c,s){
   glow(c,plate,806,92,'#ffb433');
  }
  drawConnection(c,[[2220,0],[2220,650]],'rail');
- const f=m.turn*m.turn*(3-2*m.turn),angle=Math.PI/2*(1-f)-Math.sin(m.kick*Math.PI/.36)*.24;
- bus(c,x,y,r,angle,m.turn===1,t,m.spark);
- bus(c,x,y,r,angle+Math.PI,m.turn===1,t,m.spark);
+ for(const path of arms)bus(c,...path,t,m.spark);
  stamp(c,6,x,y+96);
  if(docked(m))glow(c,x,y,104,'#64ffff');
  const u=q(x+r*Math.cos(angle)),v=q(y+r*Math.sin(angle));

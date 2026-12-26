@@ -41,7 +41,7 @@ try{
    `}));
   await reviewNavigate(p,origin+'?relief=1');
   await p.waitForFunction(()=>document.querySelector('#light-trial')?.disabled===false,null,{timeout:7000});
-  for(const [name,x,y] of [['press',422,1200],['fuse',780,1210],['motor',1190,1190],['lifting',1640,770],['break',1390,330],['arc',1490,330],['bridge',2220,650],['return',2780,1160]]){
+  for(const [name,x,y] of [['start',228,1200],['press',422,1200],['fuse',780,1210],['motor',1190,1190],['lifting',1640,770],['break',1390,330],['arc',1490,330],['bridge',2220,650],['return',2780,1160]]){
    const frame=milestones.find(m=>m.name===name).frame;
    await p.evaluate(([batch,x,y])=>window.scene(batch,x,y),[commands.slice(0,frame),x,y]);
    await p.waitForFunction(()=>{window.redraw();const d=document.querySelector('#game').dataset;return JSON.parse(d.heroArt).ready&&JSON.parse(d.cycleArt).ready});
@@ -59,13 +59,44 @@ try{
    let pixels=0;
    for(let j=0;j<a.data.length;j+=4)if(a.data.readUInt32BE(j)!==b.data.readUInt32BE(j))pixels++;
    console.log(zoom,name,pixels,'of',a.width*a.height);
-   assert.ok(pixels>0&&pixels<a.width*a.height*.15);
+   assert.ok(pixels>0&&pixels<a.width*a.height*.4);
+   if(name==='start'){
+    const adjust=p.locator('#light-adjust');
+    if(zoom===1.5)await adjust.tap();else await adjust.click();
+    await p.screenshot({path:dir+zoom+'-panel.png'});
+    const slider=async(id,value)=>{
+     await p.locator('#light-'+id).fill(String(value));
+     return PNG.sync.read(Buffer.from((await p.evaluate(()=>window.capture())).split(',')[1],'base64'));
+    };
+    const environment=await slider('heroes',0);
+    const counts=await p.evaluate(()=>{
+     const {heroes,camera}=document.querySelector('#game').dataset;
+     const cam=JSON.parse(camera);
+     return JSON.parse(heroes).map(h=>[Math.round((h.x-cam.x)/2),Math.round((h.y-cam.y)/2)]);
+    });
+    const changed=counts.map(([x,y])=>{
+     let total=0;
+     for(let v=y-20;v<y+21;v++)for(let u=x-12;u<x+12;u++){
+      const i=(v*b.width+u)*4;
+      if(environment.data.readUInt32BE(i)!==b.data.readUInt32BE(i))total++;
+     }
+     return total;
+    });
+    console.log('Viking highlights',changed);
+    assert.ok(changed.every(n=>n>0));
+    assert.ok((await slider('strength',0)).data.equals(a.data));
+    await slider('strength',200);
+    assert.ok(!(await slider('fill',0)).data.equals(environment.data));
+    await p.locator('#light-panel footer button').click();
+    await adjust.click();
+   }
    if(name==='motor'){
     for(const on of [false,true]){
      await p.keyboard.press('l');
      await p.evaluate(batch=>window.scene(batch,1190,1040),commands.slice(0,frame));
      for(let i=0;i<6;i++){
-      await p.evaluate(batch=>window.walkTrial(batch),commands.slice(frame+i*19,frame+(i+1)*19));
+      const ms=await p.evaluate(batch=>window.walkTrial(batch),commands.slice(frame+i*19,frame+(i+1)*19));
+      if(i===4)console.log('motor ms',on,ms);
       const snap=await p.evaluate(()=>window.capture());
       fs.writeFileSync(dir+zoom+'-motion-'+Number(on)+'-'+i+'.png',Buffer.from(snap.split(',')[1],'base64'));
      }

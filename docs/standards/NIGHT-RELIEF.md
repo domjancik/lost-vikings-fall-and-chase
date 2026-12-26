@@ -3,6 +3,18 @@
 Open the built game with `?relief=1` or `?relief=0` for an initially unlit comparison.
 Both routes open the workshop without writing the campaign checkpoint. Toggle
 with **L** or the toolbar button. The amber underline indicates lighting is on.
+Open the sun button beside L to adjust the live effect. Drag the panel by
+its header. Values persist locally. Reset restores the following defaults.
+
+| Control | Default | Range | Purpose |
+| --- | --- | --- | --- |
+| Strength | 200% | 0–500% | Gain for all new directional lighting |
+| Interior | 55% | 0–100% | Start at contours only, then bring out bevels and lit faces |
+| Vikings | 150% | 0–300% | Extra multiplier on the current Viking sheets |
+
+Changing a slider enables lighting. Setting Strength to zero restores the
+original scene with its existing glows. Viking gain does not affect other
+skins, guest forms or the spark itself.
 Ordinary visits skip the data request. The effect runs only in One More Thing,
 even when another room calls the same furniture and hero drawing functions.
 
@@ -35,9 +47,10 @@ The checked-in compressed lookup table is sufficient for deployment.
 
 Generate DirectX normals (positive Y downward) at native size. Isolate the
 80×80 character cells, hardware cells and fittings. The irregular furniture
-sheet uses its transparent gutters. Keep transparent pixels, Viking interiors
-and near-black outlines untouched. Sample normals along visible contours and
-raised mechanical details. Store two warm and two cool indices into the actual
+sheet uses its transparent gutters. Keep transparent pixels and near-black
+outlines untouched. Classify the opaque pixels as contour, bevel or interior.
+Store three normal components and an index into deduplicated highlight ramps.
+Each ramp contains four warm and four cool indices into the actual
 128-color G room palette, using 255 for no highlight. Each choice must increase
 luminance. No shadows or ambient multiply. Existing spark effects and lamp glows
 still composite independently.
@@ -47,6 +60,10 @@ including mirrored poses, rotated conductors, the moving lift and inset cameras.
 Use the strongest incident light per pixel. The overlay shares the crop, mask,
 rotation and native grid of the base sprite. The effect does not sample the
 framebuffer. It falls back to the ordinary draw until data is ready.
+The circuit artwork and pulse emitters share the same routing, cadence,
+orientation and live states. The lift rail lights move with the deck. Miniature
+windows, the fissure, field, fuse and reassembly beam light nearby sprites.
+Cull lights against 16-pixel sprite tiles before evaluating the normals.
 
 Review the press, fuse, motor, lift, contact gap, arc, pivot and chamber at
 desktop 1× and 2× and touch 1.5×. Inspect the six-step motor sequence with and
@@ -62,3 +79,7 @@ without illumination. Compare with Ember Freight and Inside the Clockwork.
   shot and the return beam covers the head in both versions.
 
 - Motion gate passed on six paired shutter samples at each scale. The warm edge follows the spark and the fixed columns remain stable. The existing inset also displays the spark. Samples are 19 simulation steps apart.
+- Slider revision passed independent scene and motion review. The rider is
+  easier to see on the lift. The shield bearer still reads against the press.
+  Isolated Viking gain comparisons at spawn changed pixels on all three heroes
+  at every scale. Tested strength zero, contour-only, reset and touch controls.

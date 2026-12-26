@@ -18,27 +18,32 @@ const sources={
  ...Object.fromEntries(['erik','baleog','olaf'].map(n=>['vikings172/'+n+'-climb','80x80']))
 };
 const luma=([r,g,b])=>.26*r+.61*g+.13*b;
-const cache=new Map();
+const cache=new Map(),colors=[],indices=new Map();
 function ramps(rgb){
  const key=rgb.join();
  if(cache.has(key))return cache.get(key);
  const result=[];
  for(const tint of [[1.55,.86,.31],[.29,1.14,1.55]]){
   let low=4;
-  for(const step of [18,40]){
+  for(const step of [18,38,64,96]){
    let best=Infinity,index=255;
    palette.forEach((p,i)=>{
     const lift=luma(p)-luma(rgb);
     if(lift<low||lift>step+15)return;
-    const err=p.reduce((a,v,k)=>a+(v-rgb[k]-tint[k]*step)**2,0);
+    const err=p.reduce((a,v,k)=>a+(v-Math.min(255,rgb[k]+tint[k]*step))**2,0);
     if(err<best&&err<1500+step*24){best=err;index=i}
    });
    if(index!==255)low=luma(palette[index])-luma(rgb);
-   result.push(index===255&&step===40?result.at(-1):index);
+   result.push(index===255&&step>18?result.at(-1):index);
   }
  }
- cache.set(key,result);
- return result;
+ const code=result.join();
+ if(!indices.has(code)){
+  if(colors.length>=65536)throw Error('Too many ramps');
+  indices.set(code,colors.length);colors.push(result);
+ }
+ cache.set(key,indices.get(code));
+ return indices.get(code);
 }
 
 const blobs=[],sheets={};
@@ -56,9 +61,7 @@ for(const [name,cell] of Object.entries(sources)){
   if(data[j+3]!==map.data[j+3])throw Error('Alpha drift in '+name);
   if(data[j+3]!==255)continue;
   const nx=map.data[j],ny=map.data[j+1];
-  if(Math.hypot(nx-127.5,ny-127.5)<56)continue;
-  // Protect faces, flat paint and the dark silhouette. Keep two pixels at
-  // cut edges and directional creases in the metalwork.
+  // Classify intact opaque pixels for variable rim / bevel / fill weighting.
   let edge=false,crease=false;
   const rgb=[...data.subarray(j,j+3)],light=luma(rgb);
   for(const d of [-2,-1,1,2])for(const a of [1,width]){
@@ -66,13 +69,14 @@ for(const [name,cell] of Object.entries(sources)){
    if(v+d<0||v+d>=(a===1?cw:ch)||data[k+3]<180)edge=true;
    else if(Math.abs(d)===1&&light-luma(data.subarray(k,k+3))>40)crease=true;
   }
-  if(!edge&&(hero||!crease)||light<13||light>232)continue;
-  bytes.set([nx,ny,...ramps(rgb)],6*i);
+  if(light<13||light>232)continue;
+  bytes.set([nx,ny,map.data[j+2],edge?1:crease?2:3],6*i);
+  bytes.writeUInt16LE(ramps(rgb),6*i+4);
  }
  sheets[name+'.png']={width,height};
  blobs.push(bytes);
 }
-const header=Buffer.from(JSON.stringify({palette,sheets})+'\n');
+const header=Buffer.from(JSON.stringify({palette,sheets,colors})+'\n');
 const binary=gzipSync(Buffer.concat([header,...blobs]),{level:9});
 fs.writeFileSync('assets/nightshift/relief.bin',binary);
 console.log('SpriteFusion',blobs.length,'atlases,',binary.length,'compressed bytes');

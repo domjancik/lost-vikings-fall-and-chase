@@ -110,3 +110,17 @@ for(const [room,id] of Object.entries(lightRooms))test(room+' ramps use G, brigh
   if(file.startsWith('vikings'))assert.ok(interior>0,file);
  }
 });
+
+import {roomLights} from '../../src/render/room-lights.js';
+test('painted fixtures cannot light the playfield, but live projectiles and gates can',()=>{
+ const s={level:{mechanic:'freight'},machine:{inspectors:[]},shots:[]};
+ assert.deepEqual(roomLights(s,1),[]);
+ s.shots.push({kind:'fire',prevX:280,x:320,y:440});
+ assert.deepEqual(roomLights(s,.5),[[300,440,246,1.85,0]]);
+ s.shots[0].dead=true;
+ assert.deepEqual(roomLights(s,1),[]);
+ s.level.mechanic='clockwork';
+ assert.deepEqual(roomLights(s,1),[]);
+ s.machine.exitLatched=true;
+ assert.deepEqual(roomLights(s,1),[[3090,476,236,1.2,2]]);
+});

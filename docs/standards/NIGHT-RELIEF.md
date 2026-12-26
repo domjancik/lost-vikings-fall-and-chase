@@ -96,7 +96,7 @@ without illumination. Compare with Ember Freight and Inside the Clockwork.
 - Runtime gate passed for matched native frames at 1×, 2× and touch 1.5×.
   Ember Freight uses the projectile renderer’s interpolated position. The test checks the
   exposed deck and each hero, then verifies exact restoration after the shot disappears.
-  Sewer flames use the lamp positions and cone. Clockwork sconces follow both parallax axes.
+  Sewer flames use the lamp positions and cone. Painted sconces and background furnaces stay on their own planes. Only gameplay emitters may light foreground sprites. Keep camera and viewport inputs out of roomLights.
 - Independent scene review passed the sampled views after revision. A moving pattern on
   Freight’s recessed girder was distracting. Only the tread now catches direct light.
   All four automated input replays reached the exit with lighting on at 1.5× in mobile Chrome emulation.
@@ -126,3 +126,5 @@ Run `node --test tests/unit/night-relief.test.js` to catch new direct canvas dra
 Source verdict — pass. Native drawings unchanged, four generated maps checked against G and opaque source pixels.
 Runtime verdict — pass. Opposite lights change the spool, ramp, catch, chassis and articulated leg samples. Zero silhouette drift and exact restoration under a distant light. Matched 1×, 1.5× and 2× room captures passed.
 Scene verdict — independent review passed Freight, Clockwork and Lamplighter. One More Thing passed after confining the dotted lamp glow to the wick. All four routes cleared with the current hero sheets.
+
+Plane separation review — source art unchanged. Runtime passed at all three zooms with zero pixel changes in the inactive test views. The active gate and travelling shots still light the scene. Independent scene review passed both rooms at 1× and 2×.

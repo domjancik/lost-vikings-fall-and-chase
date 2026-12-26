@@ -65,7 +65,7 @@ try{
    withLights(c,'sewer',()=>{
     drawSewerWorld(c,s,camera,view);
     drawSprite(c,s.heroes[0],2050,716);
-   },on?roomLights(s,1,camera,view):[]);
+   },on?roomLights(s,1):[]);
    drawSewerDarkness(c,s,camera,view);
    shots[mode+on]=canvas.toDataURL();
    const enlarged=document.createElement('canvas');enlarged.width=720;enlarged.height=360;

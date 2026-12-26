@@ -14,7 +14,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:
 // Reproduce the production hostname prefix without sending requests off the machine.
 const origin='http://vikings.localhost:'+server.address().port+'/';
 try{
- for(const [room,x,y] of [['nightshift',1502,480],['freight',2270,360],['sewer',280,725],['clockwork',250,765]])
+ for(const [room,x,y] of [['nightshift',1502,480],['freight',2270,360],['sewer',280,725],['clockwork',250,765],['clockwork',3090,476]])
  for(const zoom of [2,1,1.5]){
   const errors=[];
   const p=await browser.newPage(zoom===1.5?{viewport:{width:844,height:390},isMobile:true,hasTouch:true}:{viewport:{width:1404,height:790}});
@@ -26,6 +26,7 @@ try{
    'const camera=cameraAxis(window.focusX-viewWidth/2,0,right),vertical=cameraAxis(window.focusY-sceneHeight/2,top,bottom);cameraX=camera;cameraY=vertical;')
    +`
     window.frozen=true;
+    if(s.level.mechanic==='clockwork')s.machine.exitLatched=${x===3090};
     window.focusX=${x};window.focusY=${y};
     advanceLevelTransitions(ENTRY_DURATION);
     if(s.level.mechanic==='sewer'){
@@ -55,7 +56,7 @@ try{
     await p.keyboard.press('l');
     assert.equal(await p.locator('#light-trial').getAttribute('aria-pressed'),String(on));
     const data=Buffer.from((await p.evaluate(n=>window.capture(n),shot)).split(',')[1],'base64');
-    fs.writeFileSync(dir+[room,zoom,shot,+on].join('-')+'.png',data);
+    fs.writeFileSync(dir+[x===3090?'clock-gate':room,zoom,shot,+on].join('-')+'.png',data);
     pair.push(PNG.sync.read(data));
    }
    const [a,b]=pair;
@@ -71,7 +72,8 @@ try{
    const actors=[2110,2260,2410].map(cx=>pixels(cx-20,292,cx+20,360));
    const floor=pixels(shot-96,360,shot+96,420);
    console.log(room,zoom,shot,changed,actors,floor);
-   if(room!=='freight'||shot)assert.ok(changed>0,room);
+   if(room==='clockwork'&&x===250||room==='freight'&&!shot)assert.equal(changed,0,room+' scenery spill');
+   else assert.ok(changed>0,room);
    if(shot)assert.ok(floor>0);
    frames.push({actors,b});
   }

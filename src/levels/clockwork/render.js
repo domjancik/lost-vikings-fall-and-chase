@@ -101,6 +101,6 @@ export function drawClockworkWorld(ctx,s,camera,viewport){const g=s.machine,b=g.
 const inset=document.createElement('canvas');inset.width=120;inset.height=110;
 export function drawClockworkInset(ctx,s,view){if(!view.split)return;const g=inset.getContext('2d');g.imageSmoothingEnabled=false;g.setTransform(.5,0,0,.5,-view.runner.x*.5,-view.runner.y*.5);withLights(g,'clockwork',()=>{
  drawClockworkWorld(g,s,view.runner,view.runner);const e=s.heroes[0];drawSprite(g,e,e.x,e.y);
-},lightingEnabled()?clockLights(s,view.runner,view.runner):null);
+},lightingEnabled()?clockLights(s):null);
  const r=view.inset;ctx.fillStyle='#d0a559';ctx.fillRect(snapPixel(r.x-2),snapPixel(r.y-2),snapPixel(r.w+4),snapPixel(r.h+4));ctx.drawImage(inset,snapPixel(r.x),snapPixel(r.y),snapPixel(r.w),snapPixel(r.h));
 }

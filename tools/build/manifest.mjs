@@ -13,6 +13,7 @@ export function safeRelative(file) {
 }
 
 export function validateManifest(manifest) {
+  if(manifest?.fallPalette!==undefined&&!['C','G'].includes(manifest.fallPalette))throw Error('Unknown Fall palette');
   if (manifest?.version !== 1 || !['entrypoints','modules','files','assets'].every(key => Array.isArray(manifest[key]))) throw new Error('Invalid release manifest schema');
   const outputs = new Set(['release-manifest.json']);
   const sources = new Set();
@@ -177,6 +178,10 @@ export async function build({root=repositoryRoot,outDir} = {}) {
     else if(/\.html$/i.test(item.source))bytes=Buffer.from(rewriteHTML(bytes.toString('utf8'),item.source,mapping));
     prepared.push({...item,bytes,sourceSha256});
   }
+  if(manifest.fallPalette==='G'){
+    const {finishCampaign}=await import('../art/hybrid-palette.mjs');
+    await finishCampaign(prepared,source=>inputBytes(root,source));
+  }
   try {
     if((await fs.lstat(dist)).isSymbolicLink())throw new Error('Output dist must not be a symbolic link');
   } catch(error) { if(error.code!=='ENOENT')throw error; }
@@ -184,6 +189,7 @@ export async function build({root=repositoryRoot,outDir} = {}) {
   await fs.rm(dist,{recursive:true,force:true});
   await fs.mkdir(dist,{recursive:true});
   const result={version:1,entrypoints:manifest.entrypoints.map(source=>mapping.get(source)),files:[]};
+  if(manifest.fallPalette)result.fallPalette=manifest.fallPalette;
   for(const item of prepared) {
     const target=path.join(dist,item.output);
     await fs.mkdir(path.dirname(target),{recursive:true});

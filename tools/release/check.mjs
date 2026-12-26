@@ -7,7 +7,9 @@ import {repositoryRoot,readManifest,validateManifest} from '../build/manifest.mj
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 export async function checkRelease(root=repositoryRoot){
  root=path.resolve(root);
- const declared=validateManifest(await readManifest(root)),stamp=JSON.parse(await fs.readFile(path.join(root,'dist/release-manifest.json'),'utf8'));
+ const manifest=await readManifest(root);
+ const declared=validateManifest(manifest),stamp=JSON.parse(await fs.readFile(path.join(root,'dist/release-manifest.json'),'utf8'));
+ if(manifest.fallPalette!==stamp.fallPalette)throw Error('Palette changed; rebuild');
  if(stamp.version!==1||stamp.files.length!==declared.length)throw Error('Release manifest changed; rebuild');
  const emitted=new Map(stamp.files.map(f=>[f.path,f]));
  if(emitted.size!==declared.length)throw Error('Duplicate emitted file');
@@ -17,6 +19,10 @@ export async function checkRelease(root=repositoryRoot){
   if(sha(await fs.readFile(path.join(root,'dist',file.output)))!==record.sha256)throw Error('Output changed; rebuild '+file.output);
  }
  await checkArt(root,declared.map(f=>emitted.get(f.output)));
+ if(manifest.fallPalette==='G'){
+  const {checkPalette}=await import('./palette-check.mjs');
+  await checkPalette(root,stamp.files);
+ }
  return{files:stamp.files.length,manifest:stamp};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){const result=await checkRelease();console.log(`Release verified: ${result.files} files match current source and build hashes`);}

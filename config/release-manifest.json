@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "fallPalette": "G",
   "entrypoints": [
     "index.html"
   ],

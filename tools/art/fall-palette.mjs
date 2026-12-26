@@ -19,7 +19,10 @@ const regions={
  'echo/arcades':[[0,0,836,146],[0,149,836,159],[0,310,836,160]]
 };
 const matrix=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
-export function paletteC(src,w,h){
+export function paletteC(src,w,h){return quantize(src,w,h,64);}
+export function trainColors(samples,n){return quantize(samples,samples.length/4,1,n,null,true);}
+export function applyColors(src,w,h,colors){return quantize(src,w,h,colors.length,colors);}
+function quantize(src,w,h,n,fixed,training=false){
   const map=new Map(),ids=new Int32Array(w*h);
   for(let i=0;i<w*h;i++){
    const j=4*i;if(!src[j+3])continue;
@@ -29,9 +32,10 @@ export function paletteC(src,w,h){
   }
   const pts=[...map.values()],wt=[.28,.53,.19];
 
-  if(pts.length<=64)return Buffer.from(src);
+  if(!fixed&&pts.length<=n)return training?pts.map(p=>p.slice(0,3)):Buffer.from(src);
   // Weighted variance split, then four rounds of frequency-weighted refinement.
-  const n=64;
+  let pal=fixed,mean;
+  if(!fixed){
    let boxes=[pts.slice()];
    while(boxes.length<n){
     let top=-1,k,axis;
@@ -49,10 +53,12 @@ export function paletteC(src,w,h){
     do{half-=b[i++][3]}while(half>0&&i<b.length-1);
     boxes[k]=b.slice(0,i);boxes.push(b.slice(i));
    }
-   const mean=b=>{const v=[0,0,0];let size=0;for(const p of b){size+=p[3];for(let i=0;i<3;i++)v[i]+=p[i]*p[3]}return v.map(x=>Math.round(x/size))};
-   let pal=boxes.map(mean);
+   mean=b=>{const v=[0,0,0];let size=0;for(const p of b){size+=p[3];for(let i=0;i<3;i++)v[i]+=p[i]*p[3]}return v.map(x=>Math.round(x/size))};
+   pal=boxes.map(mean);
+  }
    const lut=[];
-   for(let it=0;it<5;it++){
+   for(let it=fixed?4:0;it<5;it++){
+    if(training&&it===4)return pal;
     const next=pal.map(()=>[]);
     for(const p of pts){
      let best=Infinity,second=Infinity,a,b;
@@ -60,7 +66,7 @@ export function paletteC(src,w,h){
       const q=pal[k],d=.28*(p[0]-q[0])**2+.53*(p[1]-q[1])**2+.19*(p[2]-q[2])**2;
       if(d<best){b=a;second=best;a=k;best=d}else if(d<second){second=d;b=k}
      }
-     next[a].push(p);
+     if(it<4)next[a].push(p);
      if(it===4){
       const A=pal[a],B=pal[b];let len=0,dot=0;
       for(let j=0;j<3;j++){let d=B[j]-A[j];len+=wt[j]*d*d;dot+=wt[j]*d*(p[j]-A[j])}
@@ -70,13 +76,13 @@ export function paletteC(src,w,h){
     if(it<4)pal=next.map((b,i)=>b.length?mean(b):pal[i]);
    }
 
-  // C uses the two nearest palette entries only in low-contrast neighborhoods.
+  // Both treatments use the two nearest palette entries only in low-contrast neighborhoods.
   const factor=.76,d=Buffer.from(src);
     for(let i=0;i<w*h;i++){
      let j=i*4;if(!src[j+3])continue;
      const [a,b,frac]=lut[ids[i]],x=i%w,y=i/w|0;
      let color=a;
-     if(frac*factor>(matrix[(x%4)+(y%4)*4]+.5)/16){
+     if((!fixed||src[j+1]<240)&&frac*factor>(matrix[(x%4)+(y%4)*4]+.5)/16){
       let edge=x===0||x===w-1;
       for(let z of [j-4,j+4,j-w*4,j+w*4])if(!src[z+3]||Math.abs(src[z+1]-src[j+1])>16||Math.abs(src[z]-src[j])>22||Math.abs(src[z+2]-src[j+2])>22){edge=true;break}
       if(!edge)color=b;

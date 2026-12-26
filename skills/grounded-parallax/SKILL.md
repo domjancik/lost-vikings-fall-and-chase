@@ -91,4 +91,4 @@ Read surface bounds, deck masks and dry pockets from the same basin as the simul
 
 For older mixed-density backgrounds use [campaign recovery](../../docs/standards/CAMPAIGN-PLANES.md). Compare the same frame with the original textures. Check soft masks, small openings, cables and distant highlights against the playable layer. Keep quieter planes where stronger edges confuse the controls.
 
-For The Fall & The Chase, finish native far and middle planes with [palette C](../../docs/standards/FALL-PALETTE.md). Retain the untreated native source and register separate crops for shared sheets. Keep the 64-color palette and light, edge-protected ordered dithering anchored to source pixels. Check the final processed scene in gameplay.
+For The Fall & The Chase, use [hybrid palette G](../../docs/standards/HYBRID-PALETTE.md) for native environment planes and materials. Retain untreated sources and register mixed regions. Review the built game at all three scales. Check the 96 shared colors and 32 local slots for loss of small accents, especially fruit, moss, rungs and highlights. Keep dithering on the native source grid.

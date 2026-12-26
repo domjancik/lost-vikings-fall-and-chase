@@ -39,6 +39,7 @@ npm run release:check
 node --test tests/unit/night-relief.test.js
 node tests/browser/night-relief.mjs
 node tests/browser/room-relief.mjs
+node tests/browser/relief-routes.mjs
 npm run dev -- --dist
 ```
 
@@ -98,4 +99,6 @@ without illumination. Compare with Ember Freight and Inside the Clockwork.
   Sewer flames use the lamp positions and cone. Clockwork sconces follow both parallax axes.
 - Independent scene review passed the sampled views after revision. A moving pattern on
   Freight’s recessed girder was distracting. Only the tread now catches direct light.
-  These are sampled comparisons for an opt-in trial. Full playthrough and HUD approval remain open.
+  All four automated input replays reached the exit with lighting on at 1.5× in mobile Chrome emulation.
+  The replay runs every simulation tick, renders every 24 ticks and captures three HUD views per room.
+  Midpoint views retained readable controls. This test does not measure real-device frame rate.

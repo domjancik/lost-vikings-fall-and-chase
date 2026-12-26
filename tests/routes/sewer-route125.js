@@ -1,7 +1,7 @@
 import {createState,step} from '../../src/core/engine.js';
-export function simulateSewerRoute(hz=120){
+export function simulateSewerRoute(hz=120,onInput=()=>{}){
  const s=createState(10,'cycle'),milestones=[],commands=[];let stage='entrance';
- function tick(id,input={}){s.active=id;step(s,input,1/hz);commands.push({id,...input});if(s.failed)throw Error('Crew lost '+stage+' '+JSON.stringify(s.heroes));}
+ function tick(id,input={}){s.active=id;onInput(s,input);step(s,input,1/hz);commands.push({id,...input});if(s.failed)throw Error('Crew lost '+stage+' '+JSON.stringify(s.heroes));}
  function until(id,predicate,input={},seconds=20){const end=s.time+seconds;while(!predicate(s)){if(s.won)return;if(s.time>end)throw Error('Timeout '+stage+' '+JSON.stringify({heroes:s.heroes,machine:s.machine,time:s.time}));tick(id,typeof input==='function'?input(s):input);}}
  function move(id,x){until(id,s=>Math.abs(s.heroes[id].x-x)<3&&Math.abs(s.heroes[id].vx)<16,()=>{const h=s.heroes[id],error=x-h.x,stop=h.vx*h.vx/(2*(h.ground?[2600,2300,2100][id]:1875));return Math.abs(error)>stop+2?{[error>0?'right':'left']:true}:{};});}
  function mark(name){stage=name;milestones.push({name,time:s.time,commandCount:commands.length,heroes:s.heroes.map(h=>({x:h.x,y:h.y,hp:h.hp,inventory:[...h.inventory]})),machine:JSON.parse(JSON.stringify(s.machine))});if(globalThis.process?.env.SEWER_TRACE)console.log(name,s.time,s.heroes.map(h=>[Math.round(h.x),Math.round(h.y+44),h.hp]),s.machine.lurkers);}

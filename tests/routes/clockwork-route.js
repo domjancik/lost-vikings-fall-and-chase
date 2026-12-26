@@ -1,7 +1,7 @@
 import {createState,step} from '../../src/core/engine.js';
 export function runClockworkRoute(hz=120,onState=()=>{},options={}){
  const s=createState(3,'cycle'),dt=1/hz,stages=[];
- const tick=(input={})=>{step(s,input,dt);onState(s);if(s.failed)throw Error('Death '+JSON.stringify(s.heroes));};
+ const tick=(input={})=>{step(s,input,dt);onState(s,input);if(s.failed)throw Error('Death '+JSON.stringify(s.heroes));};
  const wait=(condition,input={},limit=30,label='')=>{for(let n=0;n<limit*hz;n++){if(condition())return;tick(typeof input==='function'?input():input);}throw Error('Timeout '+label+' '+JSON.stringify({heroes:s.heroes,machine:s.machine,time:s.time}));};
  const move=(id,x)=>{s.active=id;wait(()=>s.won||Math.abs(s.heroes[id].x-x)<3,()=>s.heroes[id].x<x?{right:true}:{left:true},30,'move'+id+':'+x);for(let n=0;n<20;n++)tick();};
  const climb=(id,x,feet)=>{move(id,x);wait(()=>Math.abs(s.heroes[id].y+44-feet)<2,()=>({up:s.heroes[id].y+44>feet,down:s.heroes[id].y+44<feet}),30,'climb'+id+':'+feet);};

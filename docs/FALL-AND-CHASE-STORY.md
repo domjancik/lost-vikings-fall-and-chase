@@ -2,6 +2,8 @@
 
 **Ending spoilers.** Chapters 1–19 are playable. See [the earlier chapter proposals](FOURTH-CHAIR.md) for the story pass. See [the finale review](standards/FOURTH-CHAIR.md) for the playable rescue. The remaining jobs are proposals. Chapter numbers follow the picker. Preserve stable level IDs when extending the campaign. The guest lineups are provisional.
 
+> **Next campaign pass.** Use the [16-room route and internal map](FALL-AND-CHASE-ROUTE.md) for proposed cuts, physical connections and ability progression. The tables below preserve the earlier 19-room outline. Several ideas here were superseded, including the extra sewer lamp, the rejected-storm backstory and the ending at the quay. Keep the playable sewer fabrication and the return to the changed tavern.
+
 ## The person inside
 
 The Creation Orb is controlled by an old friend of the three Vikings. He is locked inside, burnt out, and still desperate to keep creating. He resists when his friends come to get him out. The trio ultimately rescue him.

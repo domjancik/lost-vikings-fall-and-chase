@@ -1,3 +1,4 @@
+import {trial,ready as lightReady,lightingEnabled,setLighting,withLights,litSprite} from '../levels/nightshift/relief.js';
 import {createDetails} from '../audio/details.js';
 import {footMaterial,beginPrintFrame,printMix} from '../audio/materials.js';
 import {drawKnutDetail} from '../levels/chair/render.js';
@@ -116,7 +117,7 @@ function hero(g,h,x,y,scale=1){
   const m=s.machine;
   const boundary=s.level.mechanic==='chair'?(m.hits&&!m.broken?s.level.contour:null):undefined;
   const pose=h.id===2&&m.spark&&m.build?{...h,ground:true,shield:true,shieldPose:.4,shieldUp:false,vx:0,vy:0}:h;
-  return nightHero(g,s,h,layer=>drawSprite(layer,{...pose,skin:selectedSkin},x,y,1),s.level.chamber,boundary);
+  return nightHero(g,s,h,layer=>withLights(layer,s,()=>drawSprite(layer,{...pose,skin:selectedSkin,spriteLight:trial?litSprite:null},x,y,1)),s.level.chamber,boundary);
  }
  if(scale===1&&s.level.mechanic==='suncrane')return sunHero(g,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,1));
  if(scale===1&&s.level.mechanic==='observatory')return vectorHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,1));
@@ -144,7 +145,13 @@ function paintPortraits(){for(let i=0;i<3;i++){const portrait=document.querySele
  hero(g,{id:i,face:1,shield:i===2,shieldUp:false,ground:true},32,25,.7);}}
 whenHeroesReady().then(paintPortraits).catch(console.error);
 function platform(p){box('#101621',p.x,p.y,p.w,18);box('#896751',p.x,p.y,p.w,5);box('#c39366',p.x,p.y,p.w,2);for(let i=p.x+8;i<p.x+p.w;i+=28)box('#44382f',i,p.y+7,3,10);}
+const lightToggle=trial?document.createElement('button'):null;
 function draw(){
+ if(trial){
+  const here=s.level.mechanic==='nightshift';
+  lightToggle.hidden=!here;
+  document.querySelector('#timer').hidden=here;
+ }
  const cinematic=cinematicHudHidden(s,arrival,completion);
  if(document.body.classList.contains('cinematic')!==cinematic){controls.clear();syncCinematicHud(document.body,cinematic);}
  canvas.dataset.cinematic=String(cinematic);
@@ -311,7 +318,7 @@ for(const event of ['pointerdown','keydown'])document.addEventListener(event,()=
 document.addEventListener('click',e=>{if(!sound||!e.target.closest('button')||e.target.closest('#sound,#mute-all,#bag,#pause'))return;audio.unlock().then(()=>audio.play(e.target.closest('#play,#restart,#retry-death,#next-round')?'start':'click'));});
 document.addEventListener('visibilitychange',()=>{audio.setEnabled(sound&&!document.hidden);});
 function select(i){s.active=i;document.querySelector('[data-key=primary]').innerHTML='ACTION<small>'+['JUMP','SWORD','SHIELD ↑'][i]+' · SPACE/F</small>';document.querySelector('[data-key=secondary]').innerHTML='ALT<small>'+['BASH','BOW','SHIELD →'][i]+' · D</small>';document.querySelectorAll('.hero-card').forEach((el,n)=>el.classList.toggle('active',n===i));audio.play('switch',{pitch:1+i*.15});canvas.focus({preventScroll:true});}
-function reset(incoming=null){audio.stopLoops();incoming=incoming?.kind?incoming:null;travelKeys.beginEntry();arrival=null;document.body.classList.remove('level-arrival');document.body.classList.toggle('has-ladders',campaignFamily(campaign)==='cycle');completion=null;canvas.dataset.transition='idle';transit.hidden=true;document.body.classList.remove('portal-travel');controls.clear();sewerWatching=false;s=createState(round,campaignFamily(campaign));syncHeroArt();applyArchiveCheckpoint(s,carry);soundEvents(s);accumulator=0;cameraX=0;cameraY=cameraTarget(s.heroes[s.active],viewportSize(canvas.clientWidth,canvas.clientHeight,zoom),s.level).y;renderAlpha=1;document.querySelector('#rounds').textContent=`${roundPosition()+1}/${campaignOrder(campaign,levels.length).length} · ${levels[round].name}`;elapsed=0;paused=false;document.querySelector('#win').hidden=true;document.querySelector('#death').hidden=true;select(0);toast(campaign!=='arcade'?s.level.subtitle:round===0?'Baleog clears the crates. Erik can jump onto the shelves.':s.level.hint);try{localStorage.setItem(roundKey(campaign),String(round));}catch{}const entryMethod=arrivalMethod(s,incoming);const spawns=arrivalSpawns(s,entryMethod.kind);for(const h of spawns)Object.assign(s.heroes[h.id],h);const target=cameraTarget(s.heroes[0],orbitViewport(s,viewportSize(canvas.clientWidth,canvas.clientHeight,zoom)),s.level);cameraX=target.x;cameraY=target.y;cameraTime=0;arrival={method:entryMethod,phase:'entry',elapsed:0,heroes:s.heroes.map(h=>({...h})),anchor:{x:s.heroes.reduce((a,h)=>a+h.x,0)/3,y:s.heroes.reduce((a,h)=>a+h.y,0)/3}};transit.hidden=false;document.body.classList.add('level-arrival');canvas.dataset.transition='arriving';if(campaign==='story'&&localStorage.getItem('last-call-story-cards')!=='off')showChapter();}
+function reset(incoming=null){audio.stopLoops();incoming=incoming?.kind?incoming:null;travelKeys.beginEntry();arrival=null;document.body.classList.remove('level-arrival');document.body.classList.toggle('has-ladders',campaignFamily(campaign)==='cycle');completion=null;canvas.dataset.transition='idle';transit.hidden=true;document.body.classList.remove('portal-travel');controls.clear();sewerWatching=false;s=createState(round,campaignFamily(campaign));syncHeroArt();applyArchiveCheckpoint(s,carry);soundEvents(s);accumulator=0;cameraX=0;cameraY=cameraTarget(s.heroes[s.active],viewportSize(canvas.clientWidth,canvas.clientHeight,zoom),s.level).y;renderAlpha=1;document.querySelector('#rounds').textContent=`${roundPosition()+1}/${campaignOrder(campaign,levels.length).length} · ${levels[round].name}`;elapsed=0;paused=false;document.querySelector('#win').hidden=true;document.querySelector('#death').hidden=true;select(0);toast(campaign!=='arcade'?s.level.subtitle:round===0?'Baleog clears the crates. Erik can jump onto the shelves.':s.level.hint);try{if(!trial)localStorage.setItem(roundKey(campaign),String(round));}catch{}const entryMethod=arrivalMethod(s,incoming);const spawns=arrivalSpawns(s,entryMethod.kind);for(const h of spawns)Object.assign(s.heroes[h.id],h);const target=cameraTarget(s.heroes[0],orbitViewport(s,viewportSize(canvas.clientWidth,canvas.clientHeight,zoom)),s.level);cameraX=target.x;cameraY=target.y;cameraTime=0;arrival={method:entryMethod,phase:'entry',elapsed:0,heroes:s.heroes.map(h=>({...h})),anchor:{x:s.heroes.reduce((a,h)=>a+h.x,0)/3,y:s.heroes.reduce((a,h)=>a+h.y,0)/3}};transit.hidden=false;document.body.classList.add('level-arrival');canvas.dataset.transition='arriving';if(campaign==='story'&&localStorage.getItem('last-call-story-cards')!=='off')showChapter();}
 function play(){if(fullscreenMode(document,window)==='browser')void toggleGameFullscreen(document,window).then(updateFullscreenButton);started=true;document.body.classList.remove('at-title');document.querySelector('#start').style.display='none';reset();}
 document.querySelector('#retry-death').onclick=reset;document.querySelector('#restart').onclick=()=>{if(started)reset();else play();};document.querySelector('#again').onclick=reset;function continueRound(){if(!s.won||!canAdvance(completion))return;const incoming=completion.method;if(campaign==='story'){carry=archiveCheckpoint(s);try{localStorage.setItem('last-call-story46-custody',JSON.stringify(carry));}catch{}}round=campaignNext(campaign,round,levels.length);reset(incoming);}document.querySelector('#next-round').onclick=continueRound;
 const roundDialog=document.querySelector('#round-dialog');let menuWasPaused=false;
@@ -411,3 +418,25 @@ const startMenu=campaignMenu(document.querySelector('#start-picker'),{campaign,o
 const roundMenu=campaignMenu(document.querySelector('#round-picker'),{campaign,onLevel:loadLevel});
 document.querySelector('#start-picker [aria-pressed="true"]').focus({preventScroll:true});
 document.body.classList.toggle('has-ladders',campaignFamily(campaign)==='cycle');
+
+if(trial){
+ const toggle=lightToggle;
+ toggle.id='light-trial';
+ toggle.title='Compare directional sprite lighting (L)';
+ toggle.disabled=true;
+ toggle.textContent='…';
+ const sync=()=>{
+  toggle.textContent='L';
+  toggle.style.color=lightingEnabled()?'#ffda92':'#87909a';
+  toggle.style.boxShadow=lightingEnabled()?'inset 0 -3px #ffad46':'none';
+  toggle.setAttribute('aria-pressed',String(lightingEnabled()));
+  toggle.setAttribute('aria-label','Directional sprite lighting');
+ };
+ toggle.onclick=()=>{setLighting(!lightingEnabled());sync();draw();toggle.blur()};
+ document.querySelector('#timer').after(toggle);
+ window.addEventListener('keydown',event=>{
+  if(event.code==='KeyL'&&!event.repeat&&!toggle.hidden&&!event.ctrlKey&&!event.altKey&&!event.metaKey)toggle.click();
+ });
+ lightReady.then(ok=>{if(ok){toggle.disabled=false;sync()}else toggle.textContent='!'});
+ loadLevel('fall',19);
+}

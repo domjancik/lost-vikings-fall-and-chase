@@ -74,6 +74,16 @@ function paint(image,colors,rect){
  part.data=applyColors(part.data,part.width,part.height,colors);
  if(rect)PNG.bitblt(part,image,0,0,part.width,part.height,rect[0],rect[1]);
 }
+export function roomColors(id,plates){
+ const [,sky]=rooms.find(([room])=>room===id);
+ const samples=sky.flatMap(name=>{
+  const regions=planes.get(name)??[null];
+  return (sky===echo?[regions[id-14]]:regions).map(rect=>sample(crop(plates.get(name),rect)));
+ });
+ const reserved=accents[id]?.split(' ').map(s=>Array.from(Buffer.from(s,'hex')))??[];
+ return materials.concat(reserved,trainColors(Buffer.concat(samples),32-reserved.length));
+}
+
 export async function finishCampaign(prepared,read){
  const entries=new Map(prepared.map(item=>[item.source,item]));
  const file=name=>'assets/'+name+'.png';
@@ -88,14 +98,7 @@ export async function finishCampaign(prepared,read){
   plates.set(name,PNG.sync.read(await read('assets/palette-source/'+name+'.png')));
  }
  // Finish training every palette before mutating shared source planes.
- for(const [id,sky] of rooms){
-  const samples=sky.flatMap(name=>{
-   const regions=planes.get(name)??[null];
-   return (sky===echo?[regions[id-14]]:regions).map(rect=>sample(crop(plates.get(name),rect)));
-  });
-  const reserved=accents[id]?.split(' ').map(s=>Array.from(Buffer.from(s,'hex')))??[];
-  palettes.set(id,materials.concat(reserved,trainColors(Buffer.concat(samples),32-reserved.length)));
- }
+ for(const [id] of rooms)palettes.set(id,roomColors(id,plates));
  for(const [name,png] of plates){
   const owners=rooms.filter(([,sky])=>sky.includes(name));
   // Workshop planes reused by the finale retain their original room's palette.

@@ -1,3 +1,4 @@
+import {lamps,litSprite,withLights} from './relief.js';
 import {drawHeat} from '../../render/heat.js';
 import {printFront} from '../nursery/field-optics.js';
 import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
@@ -16,7 +17,7 @@ const sockets=[[6,6,36,37],[54,7,35,35],[102,7,35,35],[150,7,36,35],
  [5,109,38,21],[51,99,39,39],[110,96,20,45],[152,104,32,32]];
 export function fitting(c,i,x,y){
  const [u,v,w,h]=sockets[i];
- c.drawImage(fittings,u,v,w,h,q(x-w),q(y-h),2*w,2*h);
+ litSprite(c,fittings,u,v,w,h,q(x-w),q(y-h),2*w,2*h);
 }
 const ladder=loadImage('assets/platform56/ladder.png');
 const parts=[[12,2,104,123],[138,2,109,121],[280,24,80,79],[393,19,110,97],
@@ -26,7 +27,7 @@ const furniture=[[4,27,121,31],[137,16,111,47],[261,31,115,18],[389,16,116,43],
  [4,95,119,62],[140,90,106,71],[257,96,120,57],[384,90,124,57]];
 function stamp(c,i,x,y){
  const [u,v,w,h]=i<12?parts[i]:furniture[i-12];
- c.drawImage(i<12?kit:shop,u,v,w,h,q(x-w),q(y-2*h),2*w,2*h);
+ litSprite(c,i<12?kit:shop,u,v,w,h,q(x-w),q(y-2*h),2*w,2*h);
 }
 function clip(c,x,y,w,h){c.save();c.beginPath();c.rect(x,y,w,h);c.clip()}
 export function glow(c,x,y,r,color){
@@ -79,12 +80,12 @@ export function glassWell(c,m,x,t){
  // The side glass telescopes into the roof while the platform descends.
  const pane=78-Math.round(29*progress);
  refractWell(c,x,pane,t);
- c.drawImage(kit,139,130,106,pane,x-106,1066,212,pane*2);
+ litSprite(c,kit,139,130,106,pane,x-106,1066,212,pane*2);
  for(const u of [151,219]){
-  c.drawImage(kit,u,206,14,5,x-106+(u-139)*2,1066+pane*2-4,28,10);
+  litSprite(c,kit,u,206,14,5,x-106+(u-139)*2,1066+pane*2-4,28,10);
  }
  clip(c,x-106,1222,212,78);
- c.drawImage(kit,139,208,106,42,x-106,1222+drop,212,84);c.restore();
+ litSprite(c,kit,139,208,106,42,x-106,1222+drop,212,84);c.restore();
 }
 export function nightHero(c,s,h,normal,chamber=well,boundary=rows){
  const m=s.machine,x=q(h.x),y=q(h.y+44);
@@ -154,7 +155,7 @@ export function floor(c,x,y,w){
 }
 function column(c,x,start,end){
  clip(c,x-56,start,112,end-start+4);
- for(let v=end;v>start;v-=108)c.drawImage(kit,181,296,30,54,x-20,v-108,60,108);
+ for(let v=end;v>start;v-=108)litSprite(c,kit,181,296,30,54,x-20,v-108,60,108);
  stamp(c,9,x,end+4);
  c.restore();
 }
@@ -170,9 +171,9 @@ function stone(c,s){
  floor(c,1320,950,272);
  stamp(c,17,116,1300);stamp(c,16,298,1300);
  stamp(c,18,708,1300);
- for(const [x,y] of [[110,1040],[1502,520],[2602,470],[3204,862]])lamp(c,x,y,s.time);
+ for(const [x,y] of lamps)lamp(c,x,y,s.time);
  for(const l of s.level.ladders)for(let y=l.top;y<l.bottom;y+=26){
-  const h=Math.min(26,l.bottom-y);c.drawImage(ladder,0,0,24,h/2,l.x-24,y,48,h);
+  const h=Math.min(26,l.bottom-y);litSprite(c,ladder,0,0,24,h/2,l.x-24,y,48,h);
  }
 }
 function workshop(c,s){
@@ -184,7 +185,7 @@ function workshop(c,s){
  const cycle=(m.inspection??t)*1.65;
  const wx=704+q(Math.cos(cycle)*28),wy=956+q(Math.sin(cycle*2)*16);
  c.save();c.beginPath();c.arc(wx,wy,14,0,7);c.clip();
- c.drawImage(kit,12+Math.round((wx-600)/2)-6,2+Math.round((wy-830)/2)-8,14,14,wx-14,wy-14,28,28);
+ litSprite(c,kit,12+Math.round((wx-600)/2)-6,2+Math.round((wy-830)/2)-8,14,14,wx-14,wy-14,28,28);
  c.restore();
  glow(c,wx,wy,40-22*m.feed,'#ffd16a99');
  if(m.feed<1)for(let i=0;i<6;i++){
@@ -244,7 +245,7 @@ export function station(c,s,x,center,base=1304){
    const y=1106+dy*40-(220+190*Math.sin(j*32.3))*t+610*t*t;
    c.save();c.translate(q(wall+14+32*(j%7)+(dx*90+Math.sin(j*8.6)*127)*t),q(y+18));c.rotate(Math.round(t*(j%9-4)*24)/8);
    c.beginPath();c.moveTo(-16,-8);c.lineTo(4,-18);c.lineTo(14,-8);c.lineTo(8,18);c.lineTo(-12,14);c.closePath();c.clip();
-   c.drawImage(kit,393+15*(j%7),19+19*dy,16,19,-16,-18,32,38);c.restore();
+   litSprite(c,kit,393+15*(j%7),19+19*dy,16,19,-16,-18,32,38);c.restore();
   }
   c.restore();
   if(age<.4)glow(c,center-8,1196,320*(1-age/.4),'#bcffff');
@@ -306,11 +307,11 @@ function circuit(c,s){
  c.save();c.translate(0,offset-70);
  const shift=q(m.contact*14);
  // The suspended backplate leaves a clear line of fire beneath the contact.
- c.drawImage(kit,390,222,116,10,1652,882,232,20);
+ litSprite(c,kit,390,222,116,10,1652,882,232,20);
  for(let i=0;i<3;i++)fitting(c,4,plate+(i-1)*74,852+shift);
  for(const dx of [-86,86]){
   const h=(22-shift)/2;
-  c.drawImage(fittings,60,65,25,h,plate+dx-24,862+shift,50,h*2);
+  litSprite(c,fittings,60,65,25,h,plate+dx-24,862+shift,50,h*2);
  }
  c.restore();
  if(docked(m)){
@@ -341,8 +342,8 @@ export function drawNight(c,s,cam,view,text=()=>{}){
  if(![far,cool,mid,kit,shop,ladder,fittings].every(imageReady)||!connectionsReady())return {ready:false};
  const m=s.machine;
  c.save();c.imageSmoothingEnabled=false;
- background(c,cam,view,s);stone(c,s);
- circuit(c,s);workshop(c,s);home(c,s);
+ background(c,cam,view,s);
+ withLights(c,s,()=>{stone(c,s);circuit(c,s);workshop(c,s);home(c,s)});
  if(cam.x<980&&cam.y+view.height>=1100)field(c,s.time,rows);
  const port=terminal(m);
  if(s.active===2&&port){

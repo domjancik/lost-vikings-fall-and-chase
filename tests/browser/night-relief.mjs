@@ -11,7 +11,8 @@ fs.mkdirSync(dir,{recursive:true});
 const server=await createDevServer({built:true});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
-const origin='http://127.0.0.1:'+server.address().port+'/';
+// Reproduce the production hostname prefix without sending requests off the machine.
+const origin='http://vikings.localhost:'+server.address().port+'/';
 try{
  const {commands,milestones}=nightRun();
  for(const zoom of [2,1,1.5]){
@@ -87,6 +88,15 @@ try{
      const cam=JSON.parse(camera);
      return JSON.parse(heroes).map(h=>[Math.round((h.x-cam.x)/2),Math.round((h.y-cam.y)/2)]);
     });
+    let scenery=0;
+    for(let i=0;i<b.data.length;i+=4){
+     const x=(i/4)%b.width,y=Math.floor(i/4/b.width);
+     if(counts.some(([cx,cy])=>Math.abs(cx-x)<=40&&Math.abs(cy-y)<=50))continue;
+     if(environment.data.readUInt32BE(i)!==b.data.readUInt32BE(i))assert.fail('Viking strength changed scenery');
+     if(rimHeroes.data.readUInt32BE(i)!==b.data.readUInt32BE(i))assert.fail('Viking interior changed scenery');
+     if(rimWorld.data.readUInt32BE(i)!==b.data.readUInt32BE(i))scenery++;
+    }
+    assert.ok(scenery>0,'Environment slider must change scenery away from the crew');
     const changed=counts.map(([x,y])=>{
      let total=0;
      for(let v=y-20;v<y+21;v++)for(let u=x-12;u<x+12;u++){

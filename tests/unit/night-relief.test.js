@@ -5,7 +5,18 @@ import {gunzipSync} from 'node:zlib';
 import {PNG} from 'pngjs';
 import {rooms,roomColors,materials} from '../../tools/art/hybrid-palette.mjs';
 import {applyColors} from '../../tools/art/fall-palette.mjs';
-import {unpack,sources,withLights,trial,circuitPaths} from '../../src/levels/nightshift/relief.js';
+import {unpack,sources,withLights,trial,circuitPaths,sheetKey} from '../../src/levels/nightshift/relief.js';
+
+test('Viking lighting ownership comes from the atlas, never the production host or query',()=>{
+ const {sheets}=unpack(gunzipSync(readFileSync('assets/nightshift/relief.bin')));
+ for(const host of ['https://vikings.domj.net','http://127.0.0.1:3000']){
+  for(const file of Object.keys(sheets)){
+   const key=sheetKey(host+'/assets/'+file+'?retry=/vikings173');
+   assert.equal(key,file);
+   assert.equal(sheets[key].hero,!file.startsWith('nightshift/')&&!file.startsWith('platform56/'),file);
+  }
+ }
+});
 
 test('night relief is opt-in and arc endpoints follow flight',()=>{
  assert.equal(trial,false);

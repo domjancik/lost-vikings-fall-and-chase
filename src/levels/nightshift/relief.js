@@ -10,11 +10,16 @@ export const settings={strength:200,fill:55,heroes:150,heroFill:55};
 const frames=new WeakMap();
 export function setLighting(on){enabled=!!on}
 export function lightingEnabled(){return enabled}
+export function sheetKey(src){
+ return new URL(src).pathname.split('/assets/').pop();
+}
 export function unpack(bytes){
  const header=bytes.indexOf(10);
  const {sheets,palette,colors}=JSON.parse(new TextDecoder().decode(bytes.subarray(0,header)));
  let offset=header+1;
- for(const sheet of Object.values(sheets)){
+ for(const [key,sheet] of Object.entries(sheets)){
+  // Classify the baked atlas once. The production hostname also starts with "vikings".
+  sheet.hero=/^vikings\d+\//.test(key);
   const end=offset+sheet.width*sheet.height*6;
   sheet.data=bytes.subarray(offset,end);
   offset=end;
@@ -116,7 +121,7 @@ export function withLights(ctx,s,draw){
 function points(image,u,v,w,h){
  let entry=frames.get(image);
  if(!entry){
-  const sheet=atlas.sheets[image.src.split('?')[0].split('/assets/').pop()];
+  const sheet=atlas.sheets[sheetKey(image.src)];
   if(!sheet||image.naturalWidth!==sheet.width||image.naturalHeight!==sheet.height)return null;
   entry={sheet,cache:new Map()};frames.set(image,entry);
  }
@@ -132,7 +137,7 @@ function points(image,u,v,w,h){
  // Compact native 16px tiles so distant pulses never visit the inner loop.
  const blocks=[];
  tiles.forEach((list,i)=>blocks.push({x:(i%8)*32+16,y:(i>>3)*32+16,list:new Float32Array(list)}));
- const result={blocks,hero:image.src.includes('/vikings')};
+ const result={blocks,hero:entry.sheet.hero};
  entry.cache.set(key,result);
  return result;
 }

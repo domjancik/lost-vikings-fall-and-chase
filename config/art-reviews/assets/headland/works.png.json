@@ -1,0 +1,1223 @@
+{
+  "reviewVersion": 3,
+  "sha256": "ea634856761b747ad9a6c916e0cea0ee88ee1d50ecd50ae9439c3f258990e283",
+  "kind": "sprite",
+  "publicationAllowed": true,
+  "captureSkin": "imagegen90",
+  "artReviewer": "relief_rooms_review",
+  "comparison": "Matched Clockwork brass edge width, Freight painted steel and separate planes. The exposed truss now shows the city through the aperture.",
+  "views": [
+    {
+      "mobile": false,
+      "camera": {
+        "x": 864,
+        "y": 120,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/water-1-out.png",
+        "sha256": "fac3cf3e9f3b119aaff8ce87f996acb2ff0ae876586a69add789782ea7cbc9ac"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            0,
+            80,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            0,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": false,
+      "camera": {
+        "x": 1632,
+        "y": 292,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/water-2-out.png",
+        "sha256": "c9725d4976ca4399c95a23d69f091a3289b67297fba73218d5a40b44e2fe1f24"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            0,
+            80,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            0,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": true,
+      "camera": {
+        "x": 1260,
+        "y": 218,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/water-1.5-out.png",
+        "sha256": "ec9b8e8edd6c974cd279870119350910e55123448a0113b4a9f9bf07fc47192f"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            0,
+            80,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            0,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            240,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            0,
+            80,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            80,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            160,
+            80,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            0,
+            80,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            0,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            160,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            160,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            160,
+            80,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            0,
+            160,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            160,
+            160,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            240,
+            240,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            160,
+            160,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            160,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            240,
+            160,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            0,
+            240,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            240,
+            160,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            240,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": false,
+      "camera": {
+        "x": 1864,
+        "y": 36,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/momentum-1-out.png",
+        "sha256": "9bed83ca5a1d036a7f636487b401d8b365ad5563641e486524afbfc028854294"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            0,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            240,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": false,
+      "camera": {
+        "x": 2632,
+        "y": 260,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/momentum-2-out.png",
+        "sha256": "97db04bc78643aa3584ef9776a9950e11540c830b7ed70b6350a0c2e281e3f23"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            0,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            240,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": true,
+      "camera": {
+        "x": 2260,
+        "y": 186,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/momentum-1.5-out.png",
+        "sha256": "b58fb05c9a5c2cca34f834b6cecf95f9b03f945681bca27ed69ae855ae481e9c"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            0,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            240,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": false,
+      "camera": {
+        "x": 1764,
+        "y": 58,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/clockwork-1-out.png",
+        "sha256": "2b9deb1eb81681e8408ab10cfdc2dcfd4aa383d0394ba5a31beb38b1eeceb05c"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            240,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": false,
+      "camera": {
+        "x": 2532,
+        "y": 282,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/clockwork-2-out.png",
+        "sha256": "b4828d31afafde0d2dd8ea6462a16d389060f7eeee8b808e8b32d702c9bf124c"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            240,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": true,
+      "camera": {
+        "x": 2160,
+        "y": 208,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/clockwork-1.5-out.png",
+        "sha256": "f96ca0d6eb51349c783abec326f817bde2e6965de19ea24ea37b047f8f7005dc"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            240,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": false,
+      "camera": {
+        "x": 1704,
+        "y": 80,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/freight-1-out.png",
+        "sha256": "169e7769da5d432c416ac3e7df56065a611a08c46f2db524f0a23057b113ee22"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            160,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": false,
+      "camera": {
+        "x": 2472,
+        "y": 112,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/freight-2-out.png",
+        "sha256": "e3175ea95a522f0fa86555ab250cf347f77adbd39c17ad516a409e7980c56c5c"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            160,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": true,
+      "camera": {
+        "x": 2100,
+        "y": 80,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/freight-1.5-out.png",
+        "sha256": "97282033863fb33a6b35bc97456d7144a3bbe52b6e4ba424716f9c80cfd88ecb"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            160,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": false,
+      "camera": {
+        "x": 1464,
+        "y": 100,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/warden-1-out.png",
+        "sha256": "ab667994b14e3488def8427bfb807fe828e2bb295ee9e0d5bb93289dbe02f2f0"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            160,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            160,
+            80,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": false,
+      "camera": {
+        "x": 2232,
+        "y": 252,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/warden-2-out.png",
+        "sha256": "25f8a3143a1a4b56f59240d02a33da2e402cbb581fbd59a6edc3cf37940b0f11"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            160,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            160,
+            80,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": true,
+      "camera": {
+        "x": 1860,
+        "y": 178,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/warden-1.5-out.png",
+        "sha256": "483be7e8f2f71372b66b132c158b32322dc4de79936c4f03db2af7e2a4e46e80"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            160,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            160,
+            80,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": false,
+      "camera": {
+        "x": 2024,
+        "y": 80,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/orbit-1-out.png",
+        "sha256": "3f78e09aa3401c86541adc692cd4d6ae0ec4b5dbd3cca54aa4fe37821f0f4a5d"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            240,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": false,
+      "camera": {
+        "x": 2792,
+        "y": 80,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/orbit-2-out.png",
+        "sha256": "5b396ec7e3b124a1837add3fe100500e67cf420a207d013f13b8e72dca9945aa"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            240,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "mobile": true,
+      "camera": {
+        "x": 2420,
+        "y": 80,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "capture": {
+        "path": "docs/reviews/headland/orbit-1.5-out.png",
+        "sha256": "60734bbfc71809d1d8a6a23cd9158c4a733e942f374874f3ff864139180eb944"
+      },
+      "draws": [
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            80,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/headland/works.png",
+          "crop": [
+            240,
+            0,
+            80,
+            80
+          ],
+          "dest": [
+            80,
+            80
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ],
+  "sourceGate": {
+    "verdict": "accepted",
+    "evidence": "ImageGen second sheet. Logical grid and scale read at target size, some metallic grain."
+  },
+  "aestheticGate": {
+    "verdict": "accepted",
+    "evidence": "Independent reread after separating the shoe racks, removing matte and fixing contacts. See docs/standards/HEADLAND.md."
+  },
+  "runtimeGate": {
+    "verdict": "accepted",
+    "evidence": "Instrumented 80x80 native draws in tests/browser/headland.mjs, no smoothing. Checked both static hatches and installed parts."
+  },
+  "sceneGate": {
+    "verdict": "accepted",
+    "evidence": "Final independent stills pass including mobile and both desktop scales."
+  },
+  "raw": {
+    "path": "assets/concepts/headland/raw.png",
+    "sha256": "d211783347e98b64c49a70f41be43c55fb5f35caa8a0ccf6a6ad0cf7f3f70614"
+  },
+  "prompt": {
+    "path": "assets/concepts/headland/atlas.txt",
+    "sha256": "3e5ab199c8ffeaf5e497c2137a1859976ed72a6b539c84cd6d5dad6fb8e19bb0"
+  }
+}

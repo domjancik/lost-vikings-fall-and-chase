@@ -51,7 +51,7 @@ function line(c,points,color='#fff'){
 const seam=[[-6,-38],[4,-16],[-6,4],[6,18],[0,38]];
 const leftHalf=[...seam,[-30,24],[-36,0],[-28,-28],seam[0]];
 const rightHalf=[...seam,[28,28],[26,12],[40,-4],[26,-28],[12,-24],seam[0]];
-function vector(c,h,x,y){
+export function vector(c,h,x,y){
  c.save();c.translate(q(x),q(y));
  if(h.id===0){
   c.rotate(h.angle);

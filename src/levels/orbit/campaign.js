@@ -35,7 +35,7 @@ export const orbitLevel={name:'SCRAP ORBIT',subtitle:'Iron remembers the undersi
 
  hint:'Pick up magnetic shoes and use their bag slot to wear them. Olaf pushes roller frames into the coils. Shoes follow steel rails around the underside. Strike all three spring switches within one revolution. Cross the open service gap on the overhead rail. Shoot its short cable to release the crane brake, then round the far end to reach the second carrier. Bash the cracked crane cover, use the panel and steer the hook; action clamps, alt releases, use leaves.',
 
- floors:[floor(0,1180,3560),floor(0,1000,980),floor(1690,650,180),floor(2060,650,380),floor(2860,300,700)],platforms:[],ladders:[{x:260,top:1000,bottom:1180},{x:1780,top:650,bottom:1180}],exit:{x:3440,y:300,w:160}};
+ floors:[floor(0,1180,3560),floor(0,1000,980),floor(1690,650,180),floor(2060,650,380),floor(2860,300,700)],platforms:[],ladders:[{x:318,top:1000,bottom:1180},{x:1780,top:650,bottom:1180}],exit:{x:3440,y:300,w:160}};
 
 export function setupOrbit(s){
 

@@ -30,7 +30,7 @@ function fixture(){
 test('music follows the active campaign order only',()=>{
  const order=campaignOrder('fall',21);
  assert.deepEqual(order.map(id=>themeFor('fall',id)),[
-  'tumble','sluice','sluice',...Array(9).fill('ratchet'),...Array(7).fill('pursuit')
+  'tumble','sluice','sluice',...Array(8).fill('ratchet'),...Array(7).fill('pursuit')
  ]);
  for(const name of ['cycle','arcade','story'])for(const id of order)assert.equal(themeFor(name,id),undefined);
 });

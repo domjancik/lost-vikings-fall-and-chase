@@ -20,7 +20,7 @@ const ease=u=>u*u*(3-2*u);
 
 // The hand is 18 ahead of the spine and 86 above the soles. Only the
 // projecting lip needs a mantle. The stair treads take ordinary jumps.
-function grip(h,m,input,dt){
+export function grip(h,m,input,dt,barX=handle,barY=brakeY(m),ledge=true){
  const dir=Number(!!input.right)-Number(!!input.left);
  h.release=Math.max(0,(h.release||0)-dt);
  if(h.hanging&&(input.down||input.action||h.hanging.ring&&m.flower)){
@@ -31,10 +31,10 @@ function grip(h,m,input,dt){
   if(h.form!==0||h.ground||h.release||input.down||input.action||input.altHeld)return;
   const hand=h.y-42,reach=h.x+h.face*18;
   // Catch the lower arc, preserving the side of approach and grip point.
-  if(!m.flower&&Math.abs(reach-handle)<=14&&Math.abs(hand-brakeY(m))<=8){
-   h.hanging={x:reach,y:brakeY(m),face:h.face,ring:true};
+  if(!m.flower&&Math.abs(reach-barX)<=14&&Math.abs(hand-barY)<=8){
+   h.hanging={x:reach,y:barY,face:h.face,ring:true};
    m.latch=true;
-  }else if(dir&&hand<=lip.y+4&&hand>=lip.y-22){
+  }else if(ledge&&dir&&hand<=lip.y+4&&hand>=lip.y-22){
    const edge=dir>0?lip.x:lip.x+lip.w;
    if(Math.abs(edge-reach)<=5){
     // Hold against the edge until the hand settles onto the top.
@@ -48,7 +48,7 @@ function grip(h,m,input,dt){
  if(!g)return;
  h.face=g.face;h.vx=h.vy=h.coyote=0;h.ground=false;
  h.support=g.ring?'ring':'lip';
- if(g.ring)g.y=brakeY(m);
+ if(g.ring)g.y=barY;
  else if(input.up||g.pull)g.pull=Math.min(1,g.pull+dt*2.25);
  const u=g.pull||0;
  h.x=g.x-g.face*(18-42*ease(Math.max(0,(u-.48)/.52)));

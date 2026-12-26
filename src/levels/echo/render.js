@@ -66,7 +66,7 @@ export function traveller(c,h,row,x,y,action=false){
  if(row===3&&action){c.translate(0,-26);c.rotate(Math.round(h.spin*12)/12);c.translate(0,26)}
  c.drawImage(travel,frame*44,row*44,44,44,-x0*2,-base*2,88,88);c.restore();
 }
-function variant(c,s,h,x,y){
+export function variant(c,s,h,x,y){
  const m=s.machine,i=s.level.echo;
  if(h.id===0)traveller(c,{...h,cast:m.hook},i,x,y,h.tool||i===0&&(h.hook||h.hauling)||i===1&&(!h.ground||h.land>0)||i===2&&(h.charge||m.charged)&&Math.abs(h.vx)<4);
  else if(h.id===1&&i===0){

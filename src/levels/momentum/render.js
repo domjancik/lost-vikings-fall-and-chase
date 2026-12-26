@@ -1,3 +1,4 @@
+import {headland,worksReady} from '../../render/headland.js';
 import {drawWorldSprite,nativeComposite} from '../../render/sprite-light.js';
 import {drawHeat} from '../../render/heat.js';
 import {loadImage} from '../../render/image-loader.js';
@@ -8,7 +9,6 @@ import {drawTerrain} from '../../render/terrain-render.js?v=depth146';
 import {drawConnection,drawConnectionTile,connectionsReady} from '../../render/connection-render.js?v=connections53';
 import {snapPixel} from '../../render/pixel-grid.js?v=arc46';
 import {backdropY} from '../../render/vertical-parallax.js?v=vertical65';
-import {drawCycleGateField} from '../../campaigns/machines/cycle-gate.js?v=gate61';
 const relay=createAtlas('assets/momentum68/relay.png',4,4),hazards=createAtlas('assets/momentum68/hazards.png',4,4),gate=createAtlas('assets/gate61/gate.png',1,1);
 const rollingBall=createAtlas('assets/momentum72/ball.png',8,8);
 const furnace=createAtlas('assets/momentum68/furnace.png',4,1),bumper=createAtlas('assets/momentum68/bumper.png',4,1);
@@ -69,6 +69,6 @@ export function drawMomentumWorld(ctx,s,camera,viewport){
  for(const p of s.shots)if(p.kind==='fire'){drawHeat(ctx,s.time,p.x,p.y+8,44,52);const n=Math.floor(s.time*12)%4;ctx.save();if(p.v>0){ctx.translate(snapPixel(p.x),snapPixel(p.y));ctx.scale(-1,1);hazards.draw(ctx,n,-44,-70,128,128);}else hazards.draw(ctx,n,p.x-44,p.y-70,128,128);ctx.restore();}
  if(lift.complete&&lift.naturalWidth){const c=g.carrier,p=momentumLiftPlacement(c),y=snapPixel(p.y);for(const [sx,sw,dx,dw]of [[0,16,0,32],[16,32,32,64],[16,26,96,52],[48,16,148,32]])drawWorldSprite(ctx,lift,sx,0,sw,64,c.x+dx,y,dw,128);}
  drawConnection(ctx,[[2940,1120],[2940,220],[3060,220],[3060,1120]],'rail');
- const portal={x:3196,y:380,w:128,h:128,active:g.safety,glow:g.safety?.8:0,frame:Math.floor(s.time*12),aperture:{x:3260,y:454,w:40,h:80}};drawCycleGateField(ctx,portal);gate.drawGrounded(ctx,0,portal,surfaces);
- return {decor,ready:depthReady()&&connectionsReady()&&[rollingBall.image,relay.image,hazards.image,furnace.image,bumper.image,gate.image,scene,tiles,arm,ladder,lift].every(i=>i.complete&&i.naturalWidth),background,contacts,guide:g.guide,laser:phase,ball:{...b},fireballs:s.shots.filter(p=>p.kind==='fire').map(p=>({x:p.x,y:p.y,age:p.age})),lift:{x:g.carrier.x,y:g.carrier.y}};
+ headland(ctx,s);
+ return {decor,ready:worksReady()&&depthReady()&&connectionsReady()&&[rollingBall.image,relay.image,hazards.image,furnace.image,bumper.image,gate.image,scene,tiles,arm,ladder,lift].every(i=>i.complete&&i.naturalWidth),background,contacts,guide:g.guide,laser:phase,ball:{...b},fireballs:s.shots.filter(p=>p.kind==='fire').map(p=>({x:p.x,y:p.y,age:p.age})),lift:{x:g.carrier.x,y:g.carrier.y}};
 }

@@ -16,7 +16,7 @@ export function drawTransitionWarp(ctx,source,method,phase,elapsed,anchor){
 }
 function actors(ctx,method,phase,time,anchor,heroes,drawHero){
  for(const h of heroes){const p=transitionHeroPose(method.kind,phase,time,h,anchor);if(!p||p.alpha<=0)continue;
-  const gait=method.kind==='door'?{ground:true,climbing:false,face:1,vx:90,vy:0,walk:time*10,animTime:time}:{};
+  const gait=method.art!==undefined?{ground:true,climbing:false,face:p.vx<0?-1:1,vx:p.vx,vy:0,walk:Math.abs(p.x-h.x)*.23,animTime:time}:method.kind==='door'?{ground:true,climbing:false,face:1,vx:90,vy:0,walk:time*10,animTime:time}:{};
   ctx.save();ctx.globalAlpha=p.alpha;drawHero(ctx,{...h,...gait,entryTilt:p.rotation||0},p.x,p.y,p.scale);ctx.restore();
  }
 }
@@ -29,7 +29,35 @@ function waterArrival(ctx,width,height,time,cover){
 }
 export function drawLevelTransition(ctx,width,height,method,phase,time,anchor,heroes,drawHero){
  const p=transitionPose(method.kind,phase,time);ctx.clearRect(0,0,width,height);ctx.save();ctx.imageSmoothingEnabled=false;
- if(phase==='exit'&&method.kind==='portal'){const result=drawTransit(ctx,width,height,time,anchor,heroes.map(h=>({...h,screenX:h.x,screenY:h.y,scale:1})),drawHero,method.color);ctx.restore();return result;}
+ if(method.art!==undefined){
+  const entering=phase==='entry',crew=[...heroes].sort((a,b)=>a.x-b.x).map((h,rank)=>({...h,rank}));
+  const ride=method.art===1;
+  // The drum stays bolted to the lintel. Only the ropes and sill rise.
+  const lift=ride?Math.round((entering?-1:1)*58*Math.pow(Math.max(0,entering?1-time/.36:(time-.92)/.78),2)):0;
+  if(lift){
+   const y=crew[0].y+22-lift;
+   ctx.fillStyle='#191b21';ctx.fillRect(anchor.x-30,y,60,5);
+   ctx.fillStyle='#b58547';ctx.fillRect(anchor.x-30,y,60,1);
+   for(const dx of [-28,28])ctx.fillRect(anchor.x+dx,y,1,-height);
+  }
+  actors(ctx,method,phase,time,anchor,crew.map(h=>({...h,y:h.y-lift})),drawHero);
+  // Pass behind the near wall. Keep the party solid and at walking scale.
+  const t=Math.max(0,Math.min(1,entering?1-time/.54:(time-.86)/.78));
+  ctx.fillStyle='#090e14';ctx.globalAlpha=t*t*(3-2*t);ctx.fillRect(0,0,width,height);
+  ctx.restore();return p;
+ }
+ if(phase==='exit'&&method.kind==='portal'){
+  if(method.source==='lode'){
+   // Gather at the aperture before the current catches them. The last two
+   // arrivals can finish on precisely the same pixel in the simulation.
+   const u=Math.min(1,time/.31),k=u*u*(3-2*u);
+   heroes=[...heroes].sort((a,b)=>a.x-b.x).map((h,i)=>{
+    const dx=anchor.x+(i-1)*23-h.x;
+    return {...h,x:Math.round(h.x+dx*k),walk:Math.abs(dx*k)*.23,vx:u<1?dx*5:0,face:dx<0?-1:1};
+   });
+   time=Math.max(0,time-.31)*1.7/1.39;
+  }
+  const result=drawTransit(ctx,width,height,time,anchor,heroes.map(h=>({...h,screenX:h.x,screenY:h.y,scale:1})),drawHero,method.color);ctx.restore();return result;}
  if(phase==='exit'&&method.kind==='water'){const result=drawWaterTransit(ctx,width,height,time);ctx.restore();return result;}
  if(phase==='entry'&&method.kind==='portal'){
   ctx.globalAlpha=(1-p.reveal)*.95;ctx.fillStyle='#091b20';ctx.fillRect(0,0,width,height);ctx.globalAlpha=1-Math.max(0,Math.min(1,(time-.75)/.35));

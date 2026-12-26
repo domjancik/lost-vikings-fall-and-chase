@@ -1,3 +1,4 @@
+import {headland,worksReady} from '../../render/headland.js';
 import {drawWorldSprite,registerSurface,nativeComposite,registerAssembly} from '../../render/sprite-light.js';
 import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
 import {drawBraceSweat} from './strain-effects.js?v=warden105';
@@ -10,7 +11,6 @@ import {WARDEN_ART as A} from './art.js?v=warden105';
 import {drawTerrain,lightCachedTread} from '../../render/terrain-render.js?v=depth146';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js?v=connections53';
 import {createAtlas} from '../../render/sprite-atlas.js?v=fan66';
-import {drawCycleGateField} from '../../campaigns/machines/cycle-gate.js?v=gate61';
 import {snapPixel as q} from '../../render/pixel-grid.js?v=arc46';
 import {drawCombatRefraction} from './combat-refraction.js?v=warden105';
 import {rotationBounds,createRenderCache,visibleChunks,partitionLadders} from './render-cache.js?v=warden102';
@@ -138,8 +138,7 @@ export function drawWardenWorld(c,s,camera,viewport){
  cargo(c,s,p.cargo);
  // Human service fixtures give both ledges and recall controls a purpose.
  for(const [x,y] of [[650,760],[1720,940],[2310,500]]){const frame=g.disabled?2:0,place=tower.placement(frame,{x:x-64,y:y-192,w:128,h:192},floors);if(place&&imageReady(tower.image))drawWorldSprite(c,grade(tower.image),0,frame===2?tower.image.height/2:0,tower.image.width/2,tower.image.height/2,place.x,place.y,place.w,place.h);}
- const portal={x:2736,y:372,w:128,h:128},place=gate.placement(0,portal,floors);
- if(place){drawCycleGateField(c,{...place,active:g.disabled,frame:Math.floor(s.time*12),glow:.8,aperture:{x:2800,y:446,w:40,h:80}});drawWorldSprite(c,grade(gate.image),place.x,place.y,place.w,place.h);}
+ headland(c,s);
  c.restore();
  if(p.telegraph||g.braced){c.fillStyle=g.braced?'#95e9de':'#d59f4c';for(let n=0;n<3;n++)c.fillRect(q(g.footX-34+n*24),934,18,4);}
  for(const wave of g.waves||[]){c.save();c.globalAlpha=wardenWaveOpacity(wave.age);for(let n=0;n<7;n++){c.fillStyle=n%2?'#b98154':'#e2bd88';const dx=-wave.dir*n*6;c.fillRect(q(wave.x+dx),q(936-(6-n)*3),4,q((7-n)*3));}c.restore();}
@@ -148,7 +147,7 @@ export function drawWardenWorld(c,s,camera,viewport){
  const slamAge=s.time-(g.slamAt??-10);if(slamAge<.45)for(let n=0;n<10;n++){const x=g.footX+(n-5)*12*slamAge*4,y=938-Math.sin(n*2.1)*slamAge*45+slamAge*slamAge*130;c.fillStyle=n%2?'#a48b65':'#63746e';c.fillRect(q(x),q(Math.min(938,y)),4,4);}
  const age=s.time-g.disabledAt;if(g.disabled&&age<1.2)for(let n=0;n<14;n++){const t=age+n*.03,x=1724+Math.cos(n*2.4)*t*95,y=p.eye.y+Math.sin(n*2.4)*t*80+120*t*t;c.fillStyle=n%2?'#d6ae58':'#80dad8';c.fillRect(q(x),q(y),4,4);}
  renderView=null;
- return {decor,boardingLadders:ladderLayers.dynamic,renderCache:{chunks:fixed.size,draws:scenery.draws,rotations:cache.size},ready:scenery.ready&&depthReady()&&!!(imageReady(carriage)&&imageReady(emitter)&&imageReady(plunger)&&imageReady(parts)&&imageReady(scene)&&imageReady(brokenLens)&&imageReady(ladder)&&imageReady(tower.image)&&imageReady(gate.image)&&connectionsReady()),legs:p.legs,spine:p.spine,eye:p.eye,emitter:p.emitter,plunger:p.plunger,cargo:p.cargo,carriage:{...cartPlacement(p.cargo),deck:q(p.cargo.y),nativeSize:CART_ART.nativeSize,worldPixel:2,wheels:['wheelNear','wheelFar'].map(name=>cartWheelPlacement(p.cargo,name)),ports:Object.fromEntries(Object.keys(CART_ART.ports).map(name=>[name,cartPort(p.cargo,name)]))},shutter:g.shutter,capFrame,sourceDensity:'512native component atlas,192native carriage and960native-width archive; one native pixel=2world units',contacts:p.legs.map(l=>({id:l.id,sole:l.foot.y,surface:l.id===g.activeLeg&&g.braced?860:940}))};
+ return {decor,boardingLadders:ladderLayers.dynamic,renderCache:{chunks:fixed.size,draws:scenery.draws,rotations:cache.size},ready:worksReady()&&scenery.ready&&depthReady()&&!!(imageReady(carriage)&&imageReady(emitter)&&imageReady(plunger)&&imageReady(parts)&&imageReady(scene)&&imageReady(brokenLens)&&imageReady(ladder)&&imageReady(tower.image)&&imageReady(gate.image)&&connectionsReady()),legs:p.legs,spine:p.spine,eye:p.eye,emitter:p.emitter,plunger:p.plunger,cargo:p.cargo,carriage:{...cartPlacement(p.cargo),deck:q(p.cargo.y),nativeSize:CART_ART.nativeSize,worldPixel:2,wheels:['wheelNear','wheelFar'].map(name=>cartWheelPlacement(p.cargo,name)),ports:Object.fromEntries(Object.keys(CART_ART.ports).map(name=>[name,cartPort(p.cargo,name)]))},shutter:g.shutter,capFrame,sourceDensity:'512native component atlas,192native carriage and960native-width archive; one native pixel=2world units',contacts:p.legs.map(l=>({id:l.id,sole:l.foot.y,surface:l.id===g.activeLeg&&g.braced?860:940}))};
 }
 
 function drawWardenLaser(c,s,p){const g=s.machine;

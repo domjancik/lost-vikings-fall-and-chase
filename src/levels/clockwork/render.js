@@ -1,3 +1,4 @@
+import {headland,worksReady} from '../../render/headland.js';
 import {clockPlanes,clockLights} from '../../render/room-lights.js';
 import {nativeComposite,drawWorldSprite,withLights,lightingEnabled} from '../../render/sprite-light.js';
 import {loadImage} from '../../render/image-loader.js';
@@ -7,7 +8,6 @@ import {createAtlas} from '../../render/sprite-atlas.js?v=fan66';
 import {drawTerrain} from '../../render/terrain-render.js?v=depth146';
 import {drawConnection,drawConnectionTile,connectionsReady} from '../../render/connection-render.js?v=connections53';
 import {snapPixel} from '../../render/pixel-grid.js?v=arc46';
-import {drawCycleGateField} from '../../campaigns/machines/cycle-gate.js?v=gate61';
 import {drawSprite} from '../../heroes/sprite-render.js?v=orbit121';
 const parts=createAtlas('assets/clockwork69/parts.png',4,2),machine=createAtlas('assets/clockwork69/machine.png',4,2),dock=createAtlas('assets/clockwork69/dock.png',4,1),pin=createAtlas('assets/clockwork69/pin.png',4,1),gate=createAtlas('assets/gate61/gate.png',1,1);
 const tower=createAtlas('assets/clockwork71/tower.png',2,2);
@@ -95,8 +95,8 @@ export function drawClockworkWorld(ctx,s,camera,viewport){const g=s.machine,b=g.
  for(const c of [g.carrier,g.counter]){const p=clockLiftPlacement(c);if(lift.complete&&lift.naturalWidth)drawWorldSprite(ctx,lift,snapPixel(p.x),snapPixel(p.y),p.w,p.h);}
  // Remote retaining stem belongs to the same mechanically connected ratchet.
  drawConnection(ctx,[[2830,510],[2780,510]],'cable');const pinFrame=g.pinBroken?Math.min(3,1+Math.floor(g.collapse*3)):0;pin.draw(ctx,pinFrame,2798,418,64,112);
- const pose={x:3026,y:402,w:128,h:128,active:g.exitLatched,frame:Math.floor(s.time*12),glow:.65+.2*Math.sin(s.time*4),aperture:{x:3090,y:476,w:40,h:80}};drawCycleGateField(ctx,pose);gate.drawGrounded(ctx,0,pose,floors);
- return{decor,ready:depthReady()&&connectionsReady()&&[tower.image,parts.image,machine.image,dock.image,pin.image,gate.image,scene,catchArt,ladder,lift].every(i=>i.complete&&i.naturalWidth),half:{...h},wheel:{...b},dockFrame,pinFrame,catch:catchPose,drive:g.drive,split:b.occupied&&b.mode==='docked'&&s.active===0&&!g.pinBroken,steam:steam?phase:'off',contacts:[{name:'wheel',radius:CLOCK_RADIUS,center:[b.x,b.y]},{name:'carriage',rim:g.carrier.y},{name:'spring',rim:920,base:1004},{name:'housing',base:1002},{name:'pin',base:530}]};
+ headland(ctx,s);
+ return{decor,ready:worksReady()&&depthReady()&&connectionsReady()&&[tower.image,parts.image,machine.image,dock.image,pin.image,gate.image,scene,catchArt,ladder,lift].every(i=>i.complete&&i.naturalWidth),half:{...h},wheel:{...b},dockFrame,pinFrame,catch:catchPose,drive:g.drive,split:b.occupied&&b.mode==='docked'&&s.active===0&&!g.pinBroken,steam:steam?phase:'off',contacts:[{name:'wheel',radius:CLOCK_RADIUS,center:[b.x,b.y]},{name:'carriage',rim:g.carrier.y},{name:'spring',rim:920,base:1004},{name:'housing',base:1002},{name:'pin',base:530}]};
 }
 const inset=document.createElement('canvas');inset.width=120;inset.height=110;
 export function drawClockworkInset(ctx,s,view){if(!view.split)return;const g=inset.getContext('2d');g.imageSmoothingEnabled=false;g.setTransform(.5,0,0,.5,-view.runner.x*.5,-view.runner.y*.5);withLights(g,'clockwork',()=>{

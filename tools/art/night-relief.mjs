@@ -15,15 +15,17 @@ const shared={'platform56/ladder':null,
  'vikings168/baleog-native':'80x80','vikings168/olaf-native':'80x80','vikings169/bow-walk':'80x80',
  ...Object.fromEntries(['erik','baleog','olaf'].map(n=>['vikings172/'+n+'-climb','80x80']))
 };
+const maker={'alehall135/globe-native':'48x48','sewer136/leg-parts-native':'16x16'};
 const machinery={'terrain48/terrain':'32x32','connections53/connections':'16x16','gate61/gate':null};
 const hall={'alehall135/architecture-native':'64x64','alehall135/props-native':'64x64','alehall135/patrons-native':'56x56','alehall135/globe-native':'48x48','alehall135/cup-native':null};
-const metal={...machinery,'orbit121/hardware-native':'64x64','orbit121/plate-native':null,'shoes124/rack-native':null,'shoes124/boots-native':null};
+const passage={...machinery,'headland/works':'80x80'};
+const metal={...passage,'orbit121/hardware-native':'64x64','orbit121/plate-native':null,'shoes124/rack-native':null,'shoes124/boots-native':null};
 const jobs=[
- [2,'momentum',{...machinery,'depth94/a-native':'64x64','depth94/b-native':'64x64','momentum68/tiles':'40x32','momentum68/arm':null,'momentum68/relay':'64x64','momentum68/hazards':'64x64','momentum68/furnace':'72x72','momentum68/bumper':'80x64','momentum72/ball':'64x64','refraction62/lift':null}],
- [5,'warden',{...machinery,'depth94/a-native':'64x64','depth94/b-native':'64x64','warden102/parts-native':null,'warden102/broken-lens-native':null,'warden97/emitter-native':null,'warden97/plunger-native':'80x64','warden105/cart-native':null,'clockwork71/tower':'64x96'}],
+ [2,'momentum',{...passage,'clockwork69/parts':'96x96','depth94/a-native':'64x64','depth94/b-native':'64x64','momentum68/tiles':'40x32','momentum68/arm':null,'momentum68/relay':'64x64','momentum68/hazards':'64x64','momentum68/furnace':'72x72','momentum68/bumper':'80x64','momentum72/ball':'64x64','refraction62/lift':null}],
+ [5,'warden',{...passage,...maker,'depth94/a-native':'64x64','depth94/b-native':'64x64','warden102/parts-native':null,'warden102/broken-lens-native':null,'warden97/emitter-native':null,'warden97/plunger-native':'80x64','warden105/cart-native':null,'clockwork71/tower':'64x96'}],
  [20,'chair',{...hall,...machinery,'chair/machine':null,'chair/crew':null,'chair/orbs':'48x48','nightshift/hardware':'128x128','nightshift/fittings':'48x48','nightshift/workshop':null}],
  [11,'alehall',hall],
- [8,'orbit',{...metal,'orbit113/parts-native':'64x64','depth94/b-native':'64x64','freight109/machines-native':'64x64','freight109/cart-native':null}],
+ [8,'orbit',{...metal,...maker,'orbit113/parts-native':'64x64','depth94/b-native':'64x64','freight109/machines-native':'64x64','freight109/cart-native':null}],
  [9,'lode',{...metal,'lode123/stator-native':null,'lode123/kit-native':'64x64'}],
  [17,'observatory',{...machinery,'observatory/hardware':null,'observatory/station':null,'depth94/b-native':'64x64','clockwork69/parts':'96x96'}],
  [19,'nightshift',{'connections53/connections':'16x16','nightshift/hardware':'128x128','nightshift/fittings':'48x48','nightshift/workshop':null}],
@@ -32,9 +34,9 @@ const jobs=[
   'sewer125/grounded-native':null,'sewer125/items-native':'32x32',
   'sewer141/valve-axle':null,'sewer141/winch-axle':null,'sewer141/valve-fixed':null,'sewer141/valve-rotor':null,'sewer141/winch-fixed':null,'sewer141/winch-rotor':null
  }],
- [7,'freight',{'level96/parts-native':'96x96',...machinery,'freight109/machines-native':'64x64','freight109/cart-native':null,
+ [7,'freight',{'level96/parts-native':'96x96',...passage,...maker,'freight109/machines-native':'64x64','freight109/cart-native':null,
   'freight109/inspector-native':'48x64','freight112/fan-rotor-native':null,'freight109/cell-native':null,'freight112/fan-housing-native':null,'freight112/burner-body-native':null}],
- [3,'clockwork',{'clockwork69/catch':'48x80',...machinery,'clockwork69/parts':'96x96','clockwork69/machine':'96x104',
+ [3,'clockwork',{'clockwork69/catch':'48x80',...passage,...maker,'clockwork69/parts':'96x96','clockwork69/machine':'96x104',
   'clockwork69/dock':'160x224','clockwork69/pin':'32x56','clockwork71/tower':'64x96',
   'refraction62/lift':null,'depth94/b-native':'64x64'}]
 ];

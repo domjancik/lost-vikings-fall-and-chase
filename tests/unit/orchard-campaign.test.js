@@ -68,10 +68,10 @@ function game(){
  };
  return {s,m,tick,select,until,walk,startWheel,board};
 }
-test('Orchard • stable chapter 11, reversible individual forms, original controls restored',()=>{
+test('Orchard • stable chapter 10, reversible individual forms, original controls restored',()=>{
  const {s,walk}=game(),count=cycleLevels.length;
- assert.equal(campaignOrder('fall',count)[10],13);
- assert.equal(campaignNext('fall',0,count),13);
+ assert.equal(campaignOrder('fall',count)[9],13);
+ assert.equal(campaignNext('fall',9,count),13);
  assert.equal(campaignNext('fall',13,count),12);
  assert.match(objective(s),/Lemming/);
  for(const h of s.heroes){

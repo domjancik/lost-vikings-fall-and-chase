@@ -1,6 +1,6 @@
 # The Fall & The Chase • a route through the headland
 
-**Internal proposal • ending spoilers • 16 rooms.** This is the working cut for planning. The [shipped order](../src/campaigns/machines/cycle-order.js) still has 19 rooms. Numbers below are proposed positions. IDs are the durable save and test keys.
+**Internal proposal • ending spoilers • 16 rooms.** This is the working cut for planning. The [shipped order](../src/campaigns/machines/cycle-order.js) has 18 rooms. The first nine now lead to the Orchard. Later numbers are proposed positions. See [continuity and graybox checks](standards/HEADLAND.md). IDs are the durable save and test keys.
 
 ![A section through the hall, headland, hidden basin, power station and seven made worlds](fall-and-chase-map.svg)
 

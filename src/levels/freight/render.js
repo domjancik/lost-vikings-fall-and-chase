@@ -1,3 +1,4 @@
+import {headland,worksReady} from '../../render/headland.js';
 import {freightMiddle} from '../../render/room-lights.js';
 import {freightBurners} from './hardware-layout.js?v=orbit113';
 import {nativeComposite,drawWorldSprite,registerRotation} from '../../render/sprite-light.js';
@@ -6,7 +7,6 @@ import {createAtlas} from '../../render/sprite-atlas.js?v=freight109';
 import {snapPixel as q} from '../../render/pixel-grid.js?v=freight109';
 import {drawTerrain} from '../../render/terrain-render.js?v=depth146';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js?v=connections53';
-import {drawCycleGateField} from '../../campaigns/machines/cycle-gate.js?v=gate61';
 import {FREIGHT_ART as ART,inspectorArtFrame} from './art-layout.js?v=freight109';
 import {drawFreightFan,drawFreightBurner,freightHardwareReady} from './hardware-render.js?v=orbit113';
 import {drawFreightWindRefraction} from './wind-refraction.js?v=orbit113';
@@ -119,9 +119,9 @@ export function drawFreightWorld(ctx,s,camera,view){const g=s.machine,contacts=[
  for(const l of s.level.ladders)ladderSection(ctx,l);
  ctx.save();ctx.beginPath();ctx.rect(2626,254,128,106);ctx.clip();machine(ctx,13,2690,360-g.shutter*100);ctx.restore();machine(ctx,12,2690,360);
  contacts.push({kind:'shutter',bottom:360,travel:g.shutter*100,frameBottom:360});
- const rect={x:3056,y:230,w:128,h:128},p=portal.placement(0,rect,s.level.floors);
- if(p){drawCycleGateField(ctx,{...p,active:s.power,glow:.6,frame:Math.floor(s.time*12),aperture:{x:p.x+64,y:p.y+74,w:40,h:80}});portal.drawGrounded(ctx,0,rect,s.level.floors);contacts.push({kind:'portal',bottom:p.visibleBottom,surface:p.surface.y});}
- return{ready:connectionsReady()&&freightHardwareReady()&&[far,middle,cart,cell,ladder,parts.image,inspectors.image,legacy.image,portal.image].every(i=>i.complete&&i.naturalWidth),native:{far:[768,512],middle:[768,512],machines:[256,256],cart:[192,128],inspectors:[192,128],fan:[64,64],burner:[48,64]},contacts,rail:rail.anchors,feed:feed.anchors,burnerFeed:burnerFeed.anchors,wind,
+ headland(ctx,s);
+ contacts.push({kind:'passage',bottom:s.level.exit.y,surface:s.level.floors.find(f=>s.level.exit.x>=f.x&&s.level.exit.x<=f.x+f.w&&f.y===s.level.exit.y)?.y});
+ return{ready:worksReady()&&connectionsReady()&&freightHardwareReady()&&[far,middle,cart,cell,ladder,parts.image,inspectors.image,legacy.image,portal.image].every(i=>i.complete&&i.naturalWidth),native:{far:[768,512],middle:[768,512],machines:[256,256],cart:[192,128],inspectors:[192,128],fan:[64,64],burner:[48,64]},contacts,rail:rail.anchors,feed:feed.anchors,burnerFeed:burnerFeed.anchors,wind,
   parallax:{far:{x:farX,y:farY,factorX:.82,factorY:.62},middle:{x:middleX,y:middleY,factorX:.35,factorY:.04,foundationTop:middleY+748,foundationBottom:middleY+1024}},blocks:g.blocks,purge:g.purge,shutter:g.shutter};
 }
 

@@ -67,10 +67,13 @@ function burst(m,x,y){
 }
 // Integrate the same path for sighting and impact. A field removes only
 // acceleration. Even a fast projectile keeps both components on crossing.
-export function advance(p,m,dt){
+export function steerSaucer(h,vx,dir,dt){
+ h.vx=approach(vx,dir*252,dt*1800);h.moveX=h.vx*dt;h.vy=-1250*dt;
+}
+export function advance(p,m,dt,insideField=(x,y)=>region(m,x,y)>=0){
  const n=Math.ceil(dt*240),step=dt/n;
  for(let i=0;i<n;i++){
-  const a=region(m,p.x,p.y)<0?1250:0;
+  const a=insideField(p.x,p.y)?0:1250;
   p.x+=p.vx*step;p.y+=p.vy*step+.5*a*step*step;p.vy+=a*step;
  }
 }
@@ -149,7 +152,7 @@ export function stepRoom(s,input,dt){
   }else if(h.form===1&&!h.small){
    h.vx=v.vx;h.moveX=v.vx*dt;h.vy=v.vy-1250*dt;
   }else if(h.form===2){
-   h.vx=approach(v.vx,h===a?dir*252:0,dt*1800);h.moveX=h.vx*dt;h.vy=-1250*dt;
+   steerSaucer(h,v.vx,h===a?dir:0,dt);
   }else if(h.coast&&!h.ground){
    h.vx=v.vx+(h===a?dir*dt*310:0);h.moveX=h.vx*dt;
   }

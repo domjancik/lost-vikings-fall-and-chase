@@ -1,0 +1,131 @@
+import fs from 'node:fs';
+import {createRequire} from 'node:module';
+import assert from 'node:assert/strict';
+import {createDevServer} from '../../tools/dev/server.mjs';
+
+import {reviewNavigate} from './review-skin.mjs';
+
+const {chromium}=createRequire(process.env.PLAYWRIGHT_PACKAGE||'C:/Users/magne/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json')('playwright');
+const dir='output/headland/';
+fs.mkdirSync(dir,{recursive:true});
+const server=await createDevServer({built:true});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+// Reproduce the production hostname prefix without sending requests off the machine.
+const origin='http://vikings.localhost:'+server.address().port+'/';
+
+import {simulateFreightRoute} from '../routes/freight-route109.js';
+import {runClockworkRoute} from '../routes/clockwork-route.js';
+import {simulateSewerRoute} from '../routes/sewer-route125.js';
+import {nightRun} from '../routes/nightshift.js';
+
+import {simulateAlehallRoute} from '../routes/alehall135-route.js';
+import {simulateOrbitRoute} from '../routes/orbit-route113.js';
+import {simulateLodeRoute} from '../routes/lode-route123.js';
+import {simulateObservatoryRoute} from '../routes/observatory.js';
+import {runWardenRoute} from '../routes/warden-route.js';
+import {runMomentumRoute} from '../routes/momentum-route.js';
+import {chairRun} from '../routes/chair.js';
+
+import {runWaterRoute} from '../routes/water-route.js';
+try{
+ const clockwork=[],sewer=[];
+ runClockworkRoute(120,(s,input)=>clockwork.push({id:s.active,...input}));
+ simulateSewerRoute(120,(s,input)=>sewer.push({id:s.active,slot:s.heroes[s.active].itemSlot,...input}));
+ const freight=simulateFreightRoute().commands.flatMap(({frames,...c})=>Array(frames).fill(c));
+ const expand=r=>r.commands.flatMap(({frames,...c})=>Array(frames).fill(c));
+ const replay=run=>{
+  const commands=[];
+  run(120,(s,input)=>commands.push({id:s.active,...input}));
+  return commands;
+ };
+ const routes={momentum:replay(runMomentumRoute),warden:replay(runWardenRoute),alehall:expand(simulateAlehallRoute()),
+  orbit:expand(simulateOrbitRoute()),lode:simulateLodeRoute().commands,observatory:simulateObservatoryRoute().commands,
+  chair:chairRun().commands,freight,clockwork,sewer,nightshift:nightRun().commands};
+
+ const mobile=process.argv.includes('--mobile');
+ const p=await browser.newPage(mobile?{viewport:{width:844,height:390},isMobile:true,hasTouch:true}:{viewport:{width:1120,height:576}});
+ await p.addInitScript(()=>{
+  const draw=CanvasRenderingContext2D.prototype.drawImage;
+  CanvasRenderingContext2D.prototype.drawImage=function(image,...args){
+   if(image.src?.includes('headland/works.png')&&args.length===8){
+    const {a,b,c,d}=this.getTransform();
+    (window.worksDraws??=[]).push({asset:'assets/headland/works.png',crop:args.slice(0,4),
+     dest:[Math.round(Math.hypot(a,b)*args[6]),Math.round(Math.hypot(c,d)*args[7])],smoothing:this.imageSmoothingEnabled});
+   }
+   return draw.call(this,image,...args);
+  };
+ });
+ const errors=[];
+ p.on('pageerror',e=>{console.error(e.stack);errors.push(e.message)});
+ await p.route('**/game.js*',route=>route.fulfill({contentType:'text/javascript',body:fs.readFileSync('dist/game.js','utf8')
+ .replace('function loop(now){','function loop(now){return;')+`
+ window.start=(z,id)=>{zoom=z;document.querySelector("#zoom").textContent=z+"×";loadLevel('fall',id);advanceLevelTransitions(ENTRY_DURATION);draw()};
+ window.ready=()=>{draw();return JSON.parse(canvas.dataset.cycleArt||'{}').ready&&JSON.parse(canvas.dataset.heroArt).ready};
+ window.field=()=>{cameraTime=0;cameraX=1120-surface.width;cameraY=674-surface.height;draw()};
+ window.inspect=(x,y)=>{cameraTime=0;cameraX=x-surface.width;cameraY=y-surface.height;draw()};
+ window.finish=({commands,water})=>{
+  if(water) Object.assign(s,water);
+  else for(const {id,slot,...input} of commands){s.active=id;if(slot!==undefined)s.heroes[id].itemSlot=slot;step(s,input,SIM_STEP)}
+  if(!s.won)throw Error('Unfinished '+s.level.mechanic);
+  const target=cameraTarget(s.heroes[s.active],viewportSize(canvas.clientWidth,canvas.clientHeight,zoom),s.level);
+  cameraX=target.x;cameraY=target.y;cameraTime=0;beginPortalTransit(performance.now());
+  return completion.method.kind;
+ };
+ window.walkThrough=()=>{
+  const events=[];
+  for(let i=0;i<186;i++){
+   advanceLevelTransitions(1/60);
+   if(i%4===0||i===102)draw();
+   updatePortalTransit(performance.now());
+   const next=[round,arrival?.phase||completion?.phase||'idle'].join('/');
+   if(events.at(-1)!==next)events.push(next);
+  }
+  return events;
+ };
+ window.frame=t=>{
+  window.worksDraws=[];const trip=arrival||completion;trip.elapsed=t;draw();updatePortalTransit(performance.now());return round;
+ };
+ `}));
+ await reviewNavigate(p,origin+'?relief=momentum');
+ const ids=[11,10,4,2,3,7,5,8,9,13];
+ for(const z of mobile?[1.5]:[1,2]){
+  for(const [i,room] of ['alehall','sewer','water','momentum','clockwork','freight','warden','orbit','lode'].entries()){
+   const selected=process.argv.slice(2).filter(a=>!a.startsWith('--'));
+   if(selected.length&&!selected.includes(room))continue;
+   console.log(z,room);
+   await p.evaluate(a=>window.start(...a),[z,ids[i]]);
+   await p.waitForFunction(()=>window.ready(),null,{timeout:9000});
+   const snap=async(t,label)=>{const round=await p.evaluate(t=>window.frame(t),t);await p.screenshot({path:dir+room+'-'+z+'-'+label+'.png'});return round};
+   if(room==='clockwork'||room==='momentum'){
+    await p.evaluate(x=>window.inspect(...x),room==='clockwork'?[1760,940]:[3070,380]);
+    await p.screenshot({path:dir+room+'-race-'+z+'.png'});
+   }
+   if(room==='orbit'){
+    await p.evaluate(()=>window.field());
+    await p.screenshot({path:dir+'sorting-'+z+'.png'});
+   }
+   const kind=await p.evaluate(arg=>window.finish(arg),{commands:routes[room],water:i===2?runWaterRoute().s:null});
+   if(room==='lode')await snap(.02,'aperture');
+   if(process.argv.includes('--motion')&&i<8){
+    const events=await p.evaluate(()=>window.walkThrough());
+    assert.deepEqual(events,[ids[i]+'/exit',ids[i+1]+'/entry',ids[i+1]+'/idle']);
+    console.log('motion',events);
+    continue;
+   }
+   await snap(.4,'out');
+   if(i>=2&&i<8){
+    const draws=await p.evaluate(()=>window.worksDraws);
+    assert.ok(draws.length);
+    for(const d of draws){assert.deepEqual(d.dest,[80,80]);assert.equal(d.smoothing,false)}
+    fs.writeFileSync(dir+room+'-'+z+'-out.json',JSON.stringify(draws));
+   }
+   if(i===4||i===6)await snap(1.16,'lift');
+   if(i===8){assert.equal(kind,'portal');continue}
+   assert.equal(await p.evaluate(()=>window.frame(1.71)),ids[i+1]);
+   await p.waitForFunction(()=>window.ready(),null,{timeout:9000});
+   await snap(.68,'in');
+  }
+ }
+ assert.deepEqual(errors,[]);
+}finally{await browser.close();server.close()}

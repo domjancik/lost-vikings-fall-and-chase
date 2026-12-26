@@ -9,9 +9,9 @@ import {worldSoundOptions} from '../../src/audio/event-options.js';
 
 test('alehall and sewer precede water without renumbering old levels',()=>{
  const order=campaignOrder('fall',12);
- assert.deepEqual(order,[11,10,4,2,3,7,5,8,9,0]);assert.equal(new Set(order).size,10);
+ assert.deepEqual(order,[11,10,4,2,3,7,5,8,9]);assert.equal(new Set(order).size,9);
  assert.equal(campaignNext('fall',11,12),10);assert.equal(campaignNext('fall',10,12),4);assert.equal(campaignPrevious('fall',4,12),10);
- assert.equal(campaignPosition('fall',10,12),1);assert.equal(campaignPosition('fall',4,12),2);assert.equal(campaignNext('fall',0,12),11);assert.equal(campaignPrevious('fall',11,12),null);
+ assert.equal(campaignPosition('fall',10,12),1);assert.equal(campaignPosition('fall',4,12),2);assert.equal(campaignNext('fall',9,12),11);assert.equal(campaignPrevious('fall',11,12),null);
 });
 
 test('other campaigns retain their order and debug endpoints',()=>{

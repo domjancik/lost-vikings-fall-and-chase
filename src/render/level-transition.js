@@ -6,7 +6,18 @@ export function departureAnchor(s){
  const e=s.level.exit||{x:1356,y:610};return{x:e.x,y:e.y-(s.campaign==='story'?60:s.level.mechanic==='lode'?52:54)};
 }
 
+export const passages={
+ water:{kind:'stair',art:0,to:'momentum'},
+ momentum:{kind:'rail',art:3,to:'clockwork'},
+ clockwork:{kind:'lift',art:1,to:'freight'},
+ freight:{kind:'bridge',art:2,to:'warden'},
+ warden:{kind:'cradle',art:1,to:'orbit',entryX:436},
+ orbit:{kind:'salvage',art:3,to:'lode',entryX:386}
+};
+const physical=kind=>Object.values(passages).some(p=>p.kind===kind);
 export function departureMethod(s){
+ if(passages[s.level.mechanic])return passages[s.level.mechanic];
+ if(s.level.mechanic==='lode')return{kind:'portal',source:'lode',color:'#67efd3'};
  if(s.level.mechanic==='alehall')return{kind:'fall',color:'#ac8b5c'};
  if(s.level.mechanic==='sewer')return{kind:'water',color:'#82bfc1'};
  if(s.campaign==='story'&&s.round===6)return{kind:'transfer',color:'#d8c58d'};
@@ -17,6 +28,8 @@ export function arrivalMethod(s,previous=null){
  if(s.level.mechanic==='alehall')return{kind:'door',color:'#322b25'};
  if(s.level.mechanic==='sewer')return{kind:'fall',color:'#bfa47b'};
  if(previous)return{...previous};
+ const approach=Object.values(passages).find(p=>p.to===s.level.mechanic);
+ if(approach)return approach;
  if(s.campaign==='story'&&s.round===6)return{kind:'portal',color:s.level.accent};
  if(s.campaign==='story'&&s.round===7)return{kind:'transfer',color:'#d8c58d'};
  if(s.level.mechanic==='water')return{kind:'water',color:'#82bfc1'};
@@ -41,6 +54,13 @@ export function createTravelKeys(){
 export function transitionHeroPose(kind,phase,elapsed,h,anchor){
  if(kind==='fall'||kind==='water'&&phase==='exit')return null;
  const t=phase==='entry'?smooth((elapsed-h.id*.07)/.9):smooth((elapsed-h.id*.06)/.7),entry=phase==='entry';
+ if(physical(kind)){
+  const rank=h.rank??h.id,stop=anchor.x+(rank-1)*13;
+  const u=entry?smooth((elapsed-.34-(anchor.x>h.x?rank:2-rank)*.045)/.8):smooth((elapsed-rank*.05)/.82);
+  const d=entry?u:1-u;
+  return{x:Math.round(stop+(h.x-stop)*d),y:h.y,scale:1,alpha:1,
+   vx:u>0&&u<1?(entry?1:-1)*(h.x-stop)*3:0};
+ }
  if(kind==='portal')return{x:Math.round(entry?anchor.x+(h.x-anchor.x)*t:h.x+(anchor.x-h.x)*t),y:Math.round(entry?anchor.y+(h.y-anchor.y)*t:h.y+(anchor.y-h.y)*t),scale:entry?Math.max(.05,Math.round(t*12)/12):Math.max(.02,Math.round((1-t)*12)/12),alpha:entry?t:1-t*.6};
  if(kind==='water')return{x:Math.round(h.x-110*(1-t)),y:Math.round(h.y-28*(1-t)),scale:1,alpha:t,rotation:(1-t)*.6};
  if(kind==='door')return{x:Math.round(h.x+(entry?-52*(1-t):t*80)),y:h.y,scale:1,alpha:entry?t:1-t};
@@ -50,6 +70,7 @@ export function transitionHeroPose(kind,phase,elapsed,h,anchor){
 // Source AND destination rectangles stay inside the native framebuffer. The
 // scratch copy is sampled only with integer drawImage rectangles, never readback.
 export function distortionBands(kind,phase,elapsed,width,height,anchor){
+ if(physical(kind))return [];
  const p=transitionPose(kind,phase,elapsed),amp=Math.round(p.warp*(kind==='portal'?9:kind==='water'?6:4));
  if(!amp||width<2||height<2)return[];
  const bands=[],radius=Math.min(Math.max(width,height)*.58,200),step=4,time=Math.floor(elapsed*30)/30;

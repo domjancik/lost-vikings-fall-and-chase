@@ -4,6 +4,7 @@ import {drawSun} from '../../levels/suncrane/render.js';
 import {drawObservatory} from '../../levels/observatory/render.js';
 import {drawEcho} from '../../levels/echo/render.js';
 import {drawOrchard} from '../../levels/orchard/render.js';
+import {drawOverload} from '../../levels/overload/render.js';
 import {drawNursery} from '../../levels/nursery/render.js';
 import {loadImage} from '../../render/image-loader.js';
 import {createNativeSceneCache} from '../../render/native-scene-cache.js?v=depth146';
@@ -39,6 +40,7 @@ export function drawCycleWorld(ctx,s,camera,viewport,text=()=>{}){
  if(s.level.mechanic==='observatory')return drawObservatory(ctx,s,camera,viewport);
  if(s.level.mechanic==='echo')return drawEcho(ctx,s,camera,viewport,text);
  if(s.level.mechanic==='orchard')return drawOrchard(ctx,s,camera,viewport,text);
+ if(s.level.mechanic==='overload')return drawOverload(ctx,s,text);
  if(s.level.mechanic==='nursery')return drawNursery(ctx,s,camera,viewport);
  if(s.level.mechanic==='alehall')return drawAlehallWorld(ctx,s,camera,viewport);
  if(s.level.mechanic==='sewer')return drawSewerWorld(ctx,s,camera,viewport);

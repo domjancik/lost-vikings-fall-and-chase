@@ -1,7 +1,7 @@
+import {headland,worksReady} from '../../render/headland.js';
 import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {drawDepthMidground,drawDepthWallFaces,depthReady} from '../../render/depth-render94.js?v=depth146';
-import {drawCycleGateField} from '../../campaigns/machines/cycle-gate.js?v=gate61';
 import {createAtlas} from '../../render/sprite-atlas.js?v=fan66';
 import {drawWaterTerrain,waterTerrainReady} from './terrain.js?v=water92';
 import {drawWaterEffects,drawWaterPlants,waterDecorReady} from './effects.js?v=water142';
@@ -53,7 +53,8 @@ export function drawWaterWorld(c,s,camera,viewport){
  const pontoon=drawWater92Pontoon(c,f.x,f.y),valve=drawWater92Valve(c,1100,900,g.valvePose),crank=drawWater92Crank(c,1660,1000,{...g,time:s.time}),sluice=drawWater92Sluice(c,1900,1000,g.drainPose);
  placements.push(pontoon,valve,crank,sluice);
  // Portal is powered by the receding water, with a moving interior and fixed grounded pedestal.
- const pose={x:2236,y:412,w:128,h:128},place=exitAtlas.placement(0,pose,[{x:2100,y:540,w:300}]);if(place){drawCycleGateField(c,{...place,active:s.power,glow:.8,frame:Math.floor(s.time*12),aperture:{x:place.x+64,y:place.y+74,w:40,h:80}});exitAtlas.drawGrounded(c,0,pose,[{x:2100,y:540,w:300}]);placements.push({cell:'portal',x:2300,visibleBottom:place.visibleBottom,floorY:540});}
- return {decor,ready:depthReady()&&!!(water92Ready()&&waterTerrainReady()&&waterDecorReady()&&imageReady(scene)&&imageReady(ladder)&&imageReady(exitAtlas.image)&&connectionsReady()),waterY:g.waterY,jet:waterJet(s),sheltered:waterSheltered(s),placements,cradle,crank,sluice,valve,pontoon,nozzle,airPockets:waterAirPockets(s),floatDeck:f.y,gateBottom:bottom,sourceDensity:'generated96px native devices and128px cradle; two world units per source pixel'};
+ headland(c,s);
+ placements.push({cell:'passage',x:2300,visibleBottom:s.level.exit.y,floorY:540});
+ return {decor,ready:worksReady()&&depthReady()&&!!(water92Ready()&&waterTerrainReady()&&waterDecorReady()&&imageReady(scene)&&imageReady(ladder)&&imageReady(exitAtlas.image)&&connectionsReady()),waterY:g.waterY,jet:waterJet(s),sheltered:waterSheltered(s),placements,cradle,crank,sluice,valve,pontoon,nozzle,airPockets:waterAirPockets(s),floatDeck:f.y,gateBottom:bottom,sourceDensity:'generated96px native devices and128px cradle; two world units per source pixel'};
 }
 export function drawWaterOverlay(c,s){drawWaterEffects(c,s);if(s.level.basin?.intake)drawWater92NozzleLip(c,710,444);}

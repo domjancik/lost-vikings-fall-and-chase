@@ -1,6 +1,8 @@
 import * as chair from '../../levels/chair/campaign.js';
 import * as night from '../../levels/nightshift/campaign.js';
 import * as sun from '../../levels/suncrane/campaign.js';
+import * as overload from '../../levels/overload/campaign.js';
+import {passages} from '../../render/level-transition.js';
 import {stepWithReveals} from './cycle-reveals.js';
 import {prepareCrew} from '../../core/crew.js';
 import {level as observatory,setup as setupStars,stepRoom,floors as starFloors} from '../../levels/observatory/campaign.js';
@@ -39,7 +41,7 @@ export function setupCycle(s){
  if(s.round===17)return setupStars(s);
  if(echoLevels[s.round-14])return setupEcho(s);
  if(s.round===13)return setupOrchard(s);
- if(s.round===12)return setupNursery(s);
+ if(s.round===12)return overload.trial?overload.setup(s):setupNursery(s);
  if(s.round===11){setupAlehall(s);return;}
  if(s.round===10){setupSewer(s);return;}
  if(s.round===9){setupLode(s);return;}
@@ -56,8 +58,8 @@ export function setupCycle(s){
  s.machine={released:false,cutAt:-1,brake:false,brakePose:0,damper:0,damperReleased:false,selector:false,selectorPose:0,
   carrier:{x:850,y:940,w:160,segment:0,high:500,v:0,pause:1.5,laps:0,support:'cycle-carrier'},highArrival:false};
 }
-export function cycleSurfaces(s){if(s.level.mechanic==='chair')return chair.floors(s);if(s.level.mechanic==='nightshift')return night.floors(s);if(s.level.mechanic==='suncrane')return sun.floors();if(s.level.mechanic==='observatory')return starFloors(s);if(s.level.mechanic==='echo')return echoSurfaces(s);if(s.level.mechanic==='orchard')return orchardSurfaces(s);if(s.level.mechanic==='nursery')return nurserySurfaces(s);if(s.level.mechanic==='alehall')return alehallSurfaces(s);if(s.level.mechanic==='sewer')return sewerSurfaces(s);if(s.level.mechanic==='lode')return lodeSurfaces(s);if(s.level.mechanic==="orbit")return orbitSurfaces(s);if(s.level.mechanic==='freight')return freightSurfaces(s);if(s.level.mechanic==='loom')return loomSurfaces(s);if(s.level.mechanic==='warden')return wardenSurfaces(s);if(s.level.mechanic==='water')return waterSurfaces(s);if(s.level.mechanic==='clockwork')return clockSurfaces(s);if(s.level.mechanic==='momentum')return momentumSurfaces(s);return [s.machine.carrier,...s.level.floors,...s.level.platforms];}
-export function cycleObjects(s){if(s.level.mechanic==='chair')return [];if(s.level.mechanic==='nightshift')return [];if(s.level.mechanic==='suncrane')return [];if(s.level.mechanic==='observatory')return [];if(s.level.mechanic==='echo')return [];if(s.level.mechanic==='orchard')return orchardObjects(s);if(s.level.mechanic==='nursery')return nurseryObjects(s);if(s.level.mechanic==='alehall')return alehallObjects(s);if(s.level.mechanic==='sewer')return sewerObjects(s);if(s.level.mechanic==='lode')return lodeObjects(s);if(s.level.mechanic==="orbit")return orbitObjects(s);if(s.level.mechanic==='freight')return freightObjects(s);if(s.level.mechanic==='loom')return loomObjects(s);if(s.level.mechanic==='warden')return wardenObjects(s);if(s.level.mechanic==='water')return waterObjects(s);if(s.level.mechanic==='clockwork')return clockObjects(s);if(s.level.mechanic==='momentum')return momentumObjects(s);if(s.level.mechanic==='refraction')return refractionObjects(s);return [
+export function cycleSurfaces(s){if(s.level.mechanic==='overload')return overload.floors(s);if(s.level.mechanic==='chair')return chair.floors(s);if(s.level.mechanic==='nightshift')return night.floors(s);if(s.level.mechanic==='suncrane')return sun.floors();if(s.level.mechanic==='observatory')return starFloors(s);if(s.level.mechanic==='echo')return echoSurfaces(s);if(s.level.mechanic==='orchard')return orchardSurfaces(s);if(s.level.mechanic==='nursery')return nurserySurfaces(s);if(s.level.mechanic==='alehall')return alehallSurfaces(s);if(s.level.mechanic==='sewer')return sewerSurfaces(s);if(s.level.mechanic==='lode')return lodeSurfaces(s);if(s.level.mechanic==="orbit")return orbitSurfaces(s);if(s.level.mechanic==='freight')return freightSurfaces(s);if(s.level.mechanic==='loom')return loomSurfaces(s);if(s.level.mechanic==='warden')return wardenSurfaces(s);if(s.level.mechanic==='water')return waterSurfaces(s);if(s.level.mechanic==='clockwork')return clockSurfaces(s);if(s.level.mechanic==='momentum')return momentumSurfaces(s);return [s.machine.carrier,...s.level.floors,...s.level.platforms];}
+export function cycleObjects(s){if(s.level.mechanic==='overload')return [];if(s.level.mechanic==='chair')return [];if(s.level.mechanic==='nightshift')return [];if(s.level.mechanic==='suncrane')return [];if(s.level.mechanic==='observatory')return [];if(s.level.mechanic==='echo')return [];if(s.level.mechanic==='orchard')return orchardObjects(s);if(s.level.mechanic==='nursery')return nurseryObjects(s);if(s.level.mechanic==='alehall')return alehallObjects(s);if(s.level.mechanic==='sewer')return sewerObjects(s);if(s.level.mechanic==='lode')return lodeObjects(s);if(s.level.mechanic==="orbit")return orbitObjects(s);if(s.level.mechanic==='freight')return freightObjects(s);if(s.level.mechanic==='loom')return loomObjects(s);if(s.level.mechanic==='warden')return wardenObjects(s);if(s.level.mechanic==='water')return waterObjects(s);if(s.level.mechanic==='clockwork')return clockObjects(s);if(s.level.mechanic==='momentum')return momentumObjects(s);if(s.level.mechanic==='refraction')return refractionObjects(s);return [
  {id:'wind-brake',x:1070,y:346,radius:65,title:'WIND BRAKE',ready:true,done:s.machine.brake,run:()=>{s.machine.brake=true;return 'Brake pin withdrawn.';}},
  {id:'routing',x:1600,y:216,radius:65,title:'RAIL SELECTOR',ready:true,done:s.machine.selector,run:()=>{s.machine.selector=!s.machine.selector;return 'Route queued for the bottom dock.';}}
 ];}
@@ -77,9 +79,17 @@ export function advanceCycleCarrier(s,dt){
  }
 }
 export function cycleStep(s,input,dt){
- return stepWithReveals(s,input,dt,stepMachine);
+ const result=stepWithReveals(s,input,dt,stepMachine);
+ if(passages[s.level.mechanic]){
+  const m=s.machine,unlocked=s.power&&(s.level.mechanic!=='clockwork'||m.pinBroken);
+  if(s.level.mechanic==='momentum'&&unlocked)m.rimTravel=Math.min(420,(m.rimTravel||0)+dt*100);
+  if(s.level.mechanic==='freight'&&unlocked&&s.heroes.some(h=>h.x>2550))
+   m.glintTravel=Math.min(396,(m.glintTravel||0)+dt*178);
+  m.passageOpen=Math.max(0,Math.min(1,(m.passageOpen||0)+(unlocked?1:-1)*dt*2));
+ }
+ return result;
 }
-function stepMachine(s,input,dt){if(s.level.mechanic==='chair')return chair.stepRoom(s,input,dt);if(s.level.mechanic==='nightshift')return night.stepRoom(s,input,dt);if(s.level.mechanic==='suncrane')return sun.stepRoom(s,input,dt);if(s.level.mechanic==='observatory')return stepRoom(s,input,dt);if(s.level.mechanic==='echo')return echoStep(s,input,dt);if(s.level.mechanic==='orchard')return orchardStep(s,input,dt);if(s.level.mechanic==='nursery')return nurseryStep(s,input,dt);
+function stepMachine(s,input,dt){if(s.level.mechanic==='overload')return overload.stepRoom(s,input,dt);if(s.level.mechanic==='chair')return chair.stepRoom(s,input,dt);if(s.level.mechanic==='nightshift')return night.stepRoom(s,input,dt);if(s.level.mechanic==='suncrane')return sun.stepRoom(s,input,dt);if(s.level.mechanic==='observatory')return stepRoom(s,input,dt);if(s.level.mechanic==='echo')return echoStep(s,input,dt);if(s.level.mechanic==='orchard')return orchardStep(s,input,dt);if(s.level.mechanic==='nursery')return nurseryStep(s,input,dt);
  if(s.level.mechanic==='alehall'){alehallStep(s,input,dt);return;}
  if(s.level.mechanic==='sewer'){sewerStep(s,input,dt);return;}
  if(s.level.mechanic==='lode'){lodeStep(s,input,dt);return;}

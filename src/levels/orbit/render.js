@@ -1,3 +1,4 @@
+import {headland,worksReady,sortedScrap} from '../../render/headland.js';
 import {drawWorldSprite,registerRotation,withoutLights} from '../../render/sprite-light.js';
 import {loadImage} from '../../render/image-loader.js';
 import {drawShoeRack,shoeRackReady} from './shoe-rack-render.js?v=shoes124';
@@ -6,7 +7,6 @@ import {drawTerrain} from '../../render/terrain-render.js?v=depth146';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js?v=connections53';
 import {createAtlas} from '../../render/sprite-atlas.js?v=orbit113';
 import {wallBorderPlan} from '../../render/wall-boundaries.js?v=walls101';
-import {drawCycleGateField} from '../../campaigns/machines/cycle-gate.js?v=gate61';
 import {rotateNativeRaster} from '../freight/rotor.js?v=orbit113';
 import {orbitRaster} from './raster.js?v=orbit113';
 import {orbitMount,orbitRope} from './campaign.js?v=alehall135';
@@ -125,6 +125,7 @@ export function drawOrbitWorld(c,s,camera,view){const g=s.machine,contacts=[],pl
  });
  const distantScrap=scenery.middle,farSilhouettes=scenery.far;
  const magneticOptics=drawMagneticRefraction(c,s);const rooms=ORBIT_ROOMS.map(r=>roomWall(c,r,s.level));for(const p of orbitSupportPlan(s.level)){pier(c,p.x,p.top,p.bottom);contacts.push(p);}const fields=[];
+ sortedScrap(c,s);
  for(const [n,left,right,top,y]of [[0,900,1340,360,674],[1,2300,2780,200,444]]){for(const x of [left,right]){const bottom=base(s.level,x);pier(c,x,top,bottom);contacts.push({kind:'field-post',id:n,x,top,bottom});}beam(c,left,right,top);mountedCoil(c,left-14,y,-1,g.plates[n]);mountedCoil(c,right+14,y,1,g.plates[n]);fields.push({id:n,left,right,top,center:[n===0?1120:2540,y],phase:g.plates[n].phase,charge:g.plates[n].charge});if(n===0?g.sequence!==3:!g.hookDocked){for(let j=0;j<96;j++){const angle=j*Math.PI/48+s.time*.12,xx=(n===0?1120:2540)+Math.cos(angle)*(n===0?230:220),yy=y+Math.sin(angle)*(n===0?180:140);c.fillStyle=j%8<2?'#6a9eae':'#284351';c.fillRect(q(xx),q(yy),j%8<2?4:2,2);}}if(g.plates[n].phase!=='ground')for(let a=0;a<12;a++){const angle=s.time*.8+a*Math.PI/6,x=(n===0?1120:2540)+Math.cos(angle)*190,yy=y+Math.sin(angle)*170;c.fillStyle=a%3?'#426e80':'#80c2ce';c.fillRect(q(x),q(yy),4,a%3?4:6);}}
  for(const x of [2080,3060]){const bottom=base(s.level,x);pier(c,x,140,bottom);contacts.push({kind:'gantry-post',x,top:140,bottom});}beam(c,2080,3060,120);
  const routes=orbitConnectionRoutes(g.hook,orbitRope(s,1),orbitRope(s,0));for(const route of routes.slice(0,3))drawConnection(c,route,'cable');
@@ -144,7 +145,8 @@ export function drawOrbitWorld(c,s,camera,view){const g=s.machine,contacts=[],pl
  const hp=hookArtPlacement(g.hook),jaw=jawRaster(v.jaw),cable=drawConnection(c,routes[3],'cable');const wheel=orbitRaster(cart,craneWheelAngle(g.hook),{size:24,pivotX:8,pivotY:8,crop:[88,64,16,16]});if(wheel)drawWorldSprite(c,wheel,q(g.hook.x-24),96,48,48);if(jaw)c.drawImage(jaw,hp.x,hp.y,hp.w,hp.h);contacts.push({kind:'hook',stem:[hp.stemX,hp.stemY],cableEnd:[q(g.hook.x),hp.stemY],clampPoint:[q(g.hook.x),q(g.hook.y)],tipY:hp.tipY,jaw:v.jaw,plateId:g.hook.plateId,wheelAngle:craneWheelAngle(g.hook)});
  if(ready(ladder))for(const l of s.level.ladders)for(let y=l.top;y<l.bottom;y+=26){const h=Math.min(26,l.bottom-y);drawWorldSprite(c,ladder,0,0,24,h/2,q(l.x-24),q(y),48,h);}
  c.save();c.beginPath();c.rect(3276,194,128,106);c.clip();iron.draw(c,13,3276,194-g.exitPose*104,128,128);c.restore();iron.draw(c,12,3276,194,128,128);contacts.push({kind:'exit-door',frameBottom:300,leafBottom:300-g.exitPose*104,travel:g.exitPose*104});
- const rect={x:3376,y:170,w:128,h:128},p=portal.placement(0,rect,s.level.floors);if(p){drawCycleGateField(c,{...p,active:s.power,glow:.7,frame:Math.floor(s.time*12),aperture:{x:p.x+64,y:p.y+74,w:40,h:80}});portal.drawGrounded(c,0,rect,s.level.floors);contacts.push({kind:'portal',bottom:p.visibleBottom,surface:p.surface.y});}
+ headland(c,s);
+ contacts.push({kind:'passage',bottom:s.level.exit.y,surface:s.level.floors.find(f=>s.level.exit.x>=f.x&&s.level.exit.x<=f.x+f.w&&f.y===s.level.exit.y)?.y});
  contacts.push(drawShoeRack(c,s));
- return{ready:[far,middle,plate,parts,gear,hardware,ladder,cart,wall,iron.image,portal.image].every(ready)&&connectionsReady()&&shoeRackReady(),mechanic:'orbit',contacts,fields,rooms,gears,distantScrap,farSilhouettes,magneticOptics,sequence:g.sequence,sequenceRemaining:Math.max(0,g.sequenceUntil-s.time),parallax:planes,cable:cable.anchors,native:{far:[768,512],middle:[768,512],plate:[192,96],parts:[256,128],hardware:[256,128],gear:[256,256]},releasePose:g.releasePose,brakePose:g.brakePose,operator:g.operator,hookDocked:g.hookDocked,ropeCut:g.ropeCut,exitPose:g.exitPose};
+ return{ready:worksReady()&&[far,middle,plate,parts,gear,hardware,ladder,cart,wall,iron.image,portal.image].every(ready)&&connectionsReady()&&shoeRackReady(),mechanic:'orbit',contacts,fields,rooms,gears,distantScrap,farSilhouettes,magneticOptics,sequence:g.sequence,sequenceRemaining:Math.max(0,g.sequenceUntil-s.time),parallax:planes,cable:cable.anchors,native:{far:[768,512],middle:[768,512],plate:[192,96],parts:[256,128],hardware:[256,128],gear:[256,256]},releasePose:g.releasePose,brakePose:g.brakePose,operator:g.operator,hookDocked:g.hookDocked,ropeCut:g.ropeCut,exitPose:g.exitPose};
 }

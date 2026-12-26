@@ -1,3 +1,4 @@
+import {nativeRotation} from '../levels/freight/rotor.js?v=orbit113';
 // Opt-in native palette lighting. Load only the current room's normal maps.
 const mode=typeof location==='undefined'?null:new URLSearchParams(location.search).get('relief');
 export const trial=mode!==null;
@@ -85,7 +86,7 @@ export function litSprite(ctx,image,u,v,w,h,x,y,dw,dh){
  ctx.drawImage(image,u,v,w,h,x,y,dw,dh);
  shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh);
 }
-export function shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh){
+export function shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh,output){
  if(!active||active.ctx!==ctx||ctx.globalAlpha!==1||!image.src||w>224||h>224||!Number.isInteger(w)||!Number.isInteger(h)||dw!==2*w||dh!==2*h)return;
  const transform=ctx.getTransform();
  const cx=x+w,cy=y+h,r=Math.hypot(w,h);
@@ -142,7 +143,83 @@ export function shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh){
   }
  }
  if(changed){
+  if(output)return output(packed,224);
   overlay.putImageData(buffer,0,0,0,0,w,h);
   ctx.drawImage(overlay.canvas,0,0,w,h,x,y,dw,dh);
  }
+}
+
+// A composed actor has no atlas URL of its own. Shade its original crops
+// inside the same clips and transforms that assemble its native animation.
+let part;
+export function nativePartPainter(parent,g,x,y,degrees,mirror,pivotX,pivotY){
+ const pass=active;
+ const nearby=pass&&pass.ctx===parent&&settings.strength&&
+    pass.lights.some(([u,v,r])=>(x-u)**2+(y-v)**2<(r+160)**2);
+ const world=nearby&&pass.world.multiply(parent.getTransform()).translate(x,y)
+  .rotate(degrees).scale(mirror?-2:2,2).translate(-pivotX,-pivotY);
+ const layer=nearby&&{ctx:g,world,lights:pass.lights};
+ return (image,u,v,w,h,a,b)=>{
+  let painted=false;
+  if(layer){
+   g.save();g.scale(.5,.5);active=layer;
+   try{shadeSprite(g,image,u,v,w,h,a*2,b*2,w*2,h*2,()=>{painted=true})}
+   finally{active=pass;g.restore()}
+  }
+  if(!painted&&!trial)return g.drawImage(image,u,v,w,h,a,b,w,h);
+  // Composite before applying the animated clip. Repeating the clip on
+  // the overlay would change the coverage along the shell and leg edges.
+  if(!part){
+   const canvas=document.createElement('canvas');
+   canvas.width=canvas.height=224;part=canvas.getContext('2d');
+  }
+  part.clearRect(0,0,w,h);
+  part.drawImage(image,u,v,w,h,0,0,w,h);
+  if(painted){
+   overlay.putImageData(buffer,0,0,0,0,w,h);
+   part.drawImage(overlay.canvas,0,0,w,h,0,0,w,h);
+  }
+  g.drawImage(part.canvas,0,0,w,h,a,b,w,h);
+ };
+}
+
+// Cache source texel indices alongside each immutable rotated frame.
+// The lighting changes independently of the cached pose. Clip to the
+// actual alpha mask, including occlusion by fixed fan housings.
+const samples=new WeakMap();
+let rasterBuffer,rasterPixels;
+export function litRaster(ctx,frame,image,x,y,cx,cy,px,py,degrees,crop){
+ const {width,height}=frame;
+ ctx.drawImage(frame,x,y,width*2,height*2);
+ if(!active||active.ctx!==ctx||!settings.strength)return;
+ const [u,v,w,h]=crop||[0,0,image.naturalWidth,image.naturalHeight];
+ let painted=false;
+ ctx.save();
+ ctx.translate(x+2*cx,y+2*cy);ctx.rotate(degrees*Math.PI/180);
+ try{
+  shadeSprite(ctx,image,u,v,w,h,-2*px,-2*py,w*2,h*2,(colors,stride)=>{
+   let map=samples.get(frame);
+   if(!map){
+    map=new Int32Array(width*height).fill(-1);
+    const sample=nativeRotation(width,height,cx,cy,degrees/5);
+    const mask=frame.getContext('2d').getImageData(0,0,width,height).data;
+    for(let i=0;i<map.length;i++){
+     if(mask[i*4+3]!==255)continue;
+     const source=sample(i%width,Math.floor(i/width));
+     if(source<0)continue;
+     const sx=source%width-cx+px,sy=Math.floor(source/width)-cy+py;
+     if(sx>=0&&sx<w&&sy>=0&&sy<h)map[i]=sy*stride+sx;
+    }
+    samples.set(frame,map);
+   }
+   if(!rasterBuffer){
+    rasterBuffer=overlay.createImageData(224,224);
+    rasterPixels=new Uint32Array(rasterBuffer.data.buffer);
+   }
+   for(let i=0;i<map.length;i++)rasterPixels[Math.floor(i/width)*stride+i%width]=map[i]<0?0:colors[map[i]];
+   overlay.putImageData(rasterBuffer,0,0,0,0,width,height);
+   painted=true;
+  });
+ }finally{ctx.restore()}
+ if(painted)ctx.drawImage(overlay.canvas,0,0,width,height,x,y,width*2,height*2);
 }

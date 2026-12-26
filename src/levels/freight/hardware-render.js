@@ -1,4 +1,4 @@
-import {litSprite} from '../../render/sprite-light.js';
+import {litSprite,litRaster} from '../../render/sprite-light.js';
 import {drawHeat} from '../../render/heat.js';
 import {loadImage} from '../../render/image-loader.js';
 import {rotateNativeRaster,rotorFrameIndex} from './rotor.js?v=orbit113';
@@ -19,7 +19,7 @@ export function drawFreightFan(ctx,s,x,floor,power){
  ctx.imageSmoothingEnabled=false;
  const p=fanPlacement(x,floor),frame=rotorFrameIndex(s.time,power),r=rotorFrame(frame);
  if(housing.complete&&housing.naturalWidth)litSprite(ctx,housing,p.x,p.y,p.w,p.h);
- if(r)ctx.drawImage(r,p.x,p.y,p.w,p.h);
+ if(r)litRaster(ctx,r,rotor,p.x,p.y,...ART.fan.seat,...ART.fan.seat,frame*5);
  return{kind:'fan',x,bottom:floor,hub:p.hub,feed:p.feed,frame,housingStable:true,native:ART.fan.native};
 }
 export function drawFreightBurner(ctx,s,x,floor,warning,firing){

@@ -108,3 +108,11 @@ without illumination. Compare with Ember Freight and Inside the Clockwork.
 The Unfinished Kingdom, One More Thing and The Fourth Chair use native ordered coverage for halos. Select colors from the shared G ramps. Leave warm fixture centers clear. The ladder recess shades the cached discard pile once. No runtime readback of the game canvas is needed for these effects.
 
 Source gate passed with unchanged image assets. The palette tests check coverage, ground colors and the shadow opening. Runtime gate passed at 1×, touch 1.5× and 2× using `node tests/browser/palette-effects.mjs`. The One More Thing lighting sequence also passed. Independent scene review accepted the bird, then approved the workshop and finale after reducing the dots over the lamp, fireplace and chandelier. The gold box is slightly dimmer. The independent review covered stills.
+
+## Composed actors and rotating parts
+
+The sprite lighting pass needs a source atlas, native crop and world transform. A final canvas alone has no atlas identity. Use nativePartPainter for clipped actor pieces, and litRaster for cached nearest-sampled rotations. A baked sheet still needs a draw call that supplies its source. Preserve the same crop path during on/off comparisons so angled limbs use identical coverage.
+
+Source gate passed for unchanged sewer and freight sprites and regenerated G lookup maps. Runtime checks in `node tests/browser/composed-light.mjs` isolate the actor and moving parts on transparent backgrounds. Compare near, opposite and distant lighting. Reject changed alpha or a highlight that remains when the light leaves. Independent scene review accepted the native walking, turning and defeated samples. The turn still blends slightly with the brickwork. The matched 2× lamp views keep the original floor contact.
+
+This trial does not cover arbitrary cached canvases. Examples still outside the pass include the Freight spool, Clockwork’s cached ramp and catch posts, and the sewer globe’s individual arm segments.

@@ -1,4 +1,4 @@
-import {litSprite} from '../../render/sprite-light.js';
+import {litSprite,litRaster} from '../../render/sprite-light.js';
 import {drawHeat} from '../../render/heat.js';
 import {loadImage} from '../../render/image-loader.js';
 import {drawSewerSpray} from './stream-render.js?v=sewer136';
@@ -95,7 +95,7 @@ function shutter(c,x,top,w,height,pose,travel){
 function flow(c,s){drawSewerSpray(c,s);return drawSewerOutlet(c,s);}
 function deadLurker(c,e,time){
  const pose=lurkerDeathPose(e,time),image=orbitRaster(props,pose.angle,{size:96,pivotX:32,pivotY:45,crop:[192,192,64,64]});
- if(image){c.save();c.beginPath();c.rect(pose.x-110,pose.floor-240,220,240);c.clip();c.translate(pose.x,pose.y);if(e.dir>0)c.scale(-1,1);litSprite(c,image,-96,0,192,192);c.restore();}
+ if(image){c.save();c.beginPath();c.rect(pose.x-110,pose.floor-240,220,240);c.clip();c.translate(pose.x,pose.y);if(e.dir>0)c.scale(-1,1);litRaster(c,image,props,-96,0,48,48,32,45,Math.round(pose.angle*180/Math.PI),[192,192,64,64]);c.restore();}
  return {kind:'lurker',id:e.id,x:e.x,sole:e.y,phase:'dead',dead:true,...pose};
 }
 export function drawSewerWorld(c,s,camera,view){const g=s.machine,contacts=[],lights=sewerLights(s);c.imageSmoothingEnabled=false;c.fillStyle='#060707';c.fillRect(camera.x,camera.y,view.width,view.height);

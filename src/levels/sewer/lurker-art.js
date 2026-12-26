@@ -1,3 +1,4 @@
+import {nativePartPainter} from '../../render/sprite-light.js';
 import {snapPixel} from '../../render/pixel-grid.js';
 import {rotateNativeRaster} from '../freight/rotor.js?v=orbit113';
 // Alternating tripod gait, driven by distance rather than a wall clock.
@@ -16,6 +17,8 @@ export function drawLurkerWalk(c,image,enemy){
  if(!image.naturalWidth)return null;
  walkingCanvas??=document.createElement('canvas');walkingCanvas.width=96;walkingCanvas.height=64;
  const g=walkingCanvas.getContext('2d');g.imageSmoothingEnabled=false;g.translate(16,0);
+ const phase=Math.round((enemy.rotation||0)*36/Math.PI);
+ const paint=nativePartPainter(c,g,snapPixel(enemy.x),snapPixel(enemy.y),phase*5,enemy.dir>0,48,60);
  const legs=lurkerWalkPose(enemy);
  function segment(ax,ay,bx,by,far){
   const angle=Math.atan2(by-ay,bx-ax),length=Math.hypot(bx-ax,by-ay);
@@ -23,7 +26,7 @@ export function drawLurkerWalk(c,image,enemy){
   g.beginPath();g.rect(-3,0,6,length);g.clip();
   // Retain the native leg's shaded chitin; no flat outline replacement.
   if(far)g.filter='brightness(.68)';
-  for(let y=0;y<length;y+=5)g.drawImage(image,40,242,5,7,-2,y,5,7);
+  for(let y=0;y<length;y+=5)paint(image,40,242,5,7,-2,y);
   g.restore();
  }
  for(const l of [...legs].sort((a,b)=>b.side-a.side)){
@@ -33,7 +36,7 @@ export function drawLurkerWalk(c,image,enemy){
  // Preserve the shell, face and antennae, removing only the old fixed legs.
  const bite=enemy.phase==='attack'?Math.sin(Math.PI*Math.min(1,(.2-(enemy.attack||0))/.2)):0;
  const brace=enemy.phase==='warning'?Math.min(1,(enemy.warning||0)/.7):0;
- g.save();g.translate(-Math.round(bite*15),Math.round(brace*2));g.beginPath();[[0,0],[64,0],[64,45],[48,46],[42,48],[24,48],[21,54],[8,56],[0,52]].forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.clip();g.drawImage(image,0,192,64,64,0,0,64,64);g.restore();
+ g.save();g.translate(-Math.round(bite*15),Math.round(brace*2));g.beginPath();[[0,0],[64,0],[64,45],[48,46],[42,48],[24,48],[21,54],[8,56],[0,52]].forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.clip();paint(image,0,192,64,64,0,0);g.restore();
  // Rotated clip boundaries can retain fractional alpha on their last row.
  // The exclusive native sole is authoritative, including those edge pixels.
  g.clearRect(-16,60,96,4);
@@ -43,7 +46,7 @@ export function drawLurkerWalk(c,image,enemy){
   const t=turnCanvas.getContext('2d');t.imageSmoothingEnabled=false;
   // Mirror before turning: the walking plane must stay attached to the wall.
   t.translate(64,64);if(enemy.dir>0)t.scale(-1,1);t.drawImage(walkingCanvas,-48,-60);t.setTransform(1,0,0,1,0,0);
-  const data=t.getImageData(0,0,128,128),phase=Math.round(enemy.rotation*36/Math.PI);
+  const data=t.getImageData(0,0,128,128);
   t.putImageData(new ImageData(rotateNativeRaster(data.data,128,128,64,64,phase),128,128),0,0);
   c.drawImage(turnCanvas,-128,-128,256,256);
  }else{if(enemy.dir>0)c.scale(-1,1);c.drawImage(walkingCanvas,-96,-120,192,128);}

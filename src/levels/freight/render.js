@@ -100,7 +100,7 @@ export function drawFreightWorld(ctx,s,camera,view){const g=s.machine,contacts=[
  const receiverState=g.cellInstalled?4:3;machine(ctx,receiverState,1580,640);
  if(g.insertion&&!g.cellInstalled&&cell.complete&&cell.naturalWidth){const t=g.insertion.age/.6,e=t*t*(3-2*t),from=g.insertion.from,to={x:1580,y:598};ctx.drawImage(cell,q(from.x+(to.x-from.x)*e-8),q(from.y+(to.y-from.y)*e-12),16,24);}
  contacts.push({kind:'receiver',x:1580,bottom:640,state:receiverState,port:[1580,598]});
- for(const i of s.items)if(i.type==='pressureCell'&&cell.complete&&cell.naturalWidth)ctx.drawImage(cell,q(i.x-8),q(i.y-12),16,24);
+ for(const i of s.items)if(i.type==='pressureCell'&&cell.complete&&cell.naturalWidth)litSprite(ctx,cell,q(i.x-8),q(i.y-12),16,24);
  for(const e of g.inspectors){const frame=inspectorArtFrame(e),sole=ART.inspector.soles[frame];
   ctx.fillStyle='#081321';ctx.fillRect(q(e.x-22),e.floor-4,44,4);
   ctx.save();ctx.translate(q(e.x),e.floor);if(e.direction===1)ctx.scale(-1,1);inspectors.draw(ctx,frame,-48,-sole*2,96,128);ctx.restore();

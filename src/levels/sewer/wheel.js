@@ -1,6 +1,6 @@
-import {litSprite} from '../../render/sprite-light.js';
+import {litSprite,litRaster} from '../../render/sprite-light.js';
 import {loadImage} from '../../render/image-loader.js';
-import {orbitRaster} from '../orbit/raster.js';
+import {orbitRaster,orbitPhase} from '../orbit/raster.js';
 
 const mounts={
  valve:{origin:[986,512],pivot:[32,34],axis:[1050,580],width:64},
@@ -20,7 +20,7 @@ export function drawSewerWheel(c,kind,pose){
  if(ready){
   litSprite(c,fixed,...m.origin,m.width*2,128);
   const frame=orbitRaster(rotor,pose*Math.PI*1.5,{size:80,pivotX:m.pivot[0],pivotY:m.pivot[1]});
-  if(frame)c.drawImage(frame,m.axis[0]-80,m.axis[1]-80,160,160);
+  if(frame)litRaster(c,frame,rotor,m.axis[0]-80,m.axis[1]-80,40,40,...m.pivot,orbitPhase(pose*Math.PI*1.5));
   // The shaft cap and its directional glint stay fixed above the turning spokes.
   litSprite(c,axle,...m.origin,m.width*2,128);
  }

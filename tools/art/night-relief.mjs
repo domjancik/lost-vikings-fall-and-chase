@@ -21,10 +21,10 @@ const jobs=[
  [10,'sewer',{
   'sewer125/environment-native':'64x64','sewer125/props-native':'64x64',
   'sewer125/grounded-native':null,'sewer125/items-native':'32x32',
-  'sewer141/valve-fixed':null,'sewer141/valve-rotor':null,'sewer141/winch-fixed':null,'sewer141/winch-rotor':null
+  'sewer141/valve-axle':null,'sewer141/winch-axle':null,'sewer141/valve-fixed':null,'sewer141/valve-rotor':null,'sewer141/winch-fixed':null,'sewer141/winch-rotor':null
  }],
  [7,'freight',{...machinery,'freight109/machines-native':'64x64','freight109/cart-native':null,
-  'freight109/inspector-native':'48x64','freight112/fan-housing-native':null,'freight112/burner-body-native':null}],
+  'freight109/inspector-native':'48x64','freight112/fan-rotor-native':null,'freight109/cell-native':null,'freight112/fan-housing-native':null,'freight112/burner-body-native':null}],
  [3,'clockwork',{...machinery,'clockwork69/parts':'96x96','clockwork69/machine':'96x104',
   'clockwork69/dock':'160x224','clockwork69/pin':'32x56','clockwork71/tower':'64x96',
   'refraction62/lift':null,'depth94/b-native':'64x64'}]

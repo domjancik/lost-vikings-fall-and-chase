@@ -1,3 +1,6 @@
+import {freightMiddle} from '../../render/room-lights.js';
+import {freightBurners} from './hardware-layout.js?v=orbit113';
+import {litSprite,shadeSprite} from '../../render/sprite-light.js';
 import {loadImage} from '../../render/image-loader.js';
 import {createAtlas} from '../../render/sprite-atlas.js?v=freight109';
 import {snapPixel as q} from '../../render/pixel-grid.js?v=freight109';
@@ -13,14 +16,14 @@ const far=load('freight109/far-native.png'),middle=load('freight109/middle-nativ
 const parts=createAtlas('assets/freight109/machines-native.png?v=freight109',4,4),inspectors=createAtlas('assets/freight109/inspector-native.png?v=freight109',4,2);
 const legacy=createAtlas('assets/level96/parts-native.png?v=freight109',5,3),portal=createAtlas('assets/gate61/gate.png?v=freight109',1,1);
 function machine(ctx,n,x,floor){parts.draw(ctx,n,q(x-64),q(floor-ART.machines[n]*2),128,128);}
-function crop(ctx,n,sx,sy,w,h,x,y){if(parts.image.complete&&parts.image.naturalWidth)ctx.drawImage(parts.image,n%4*64+sx,Math.floor(n/4)*64+sy,w,h,q(x),q(y),w*2,h*2);}
+function crop(ctx,n,sx,sy,w,h,x,y){if(parts.image.complete&&parts.image.naturalWidth)litSprite(ctx,parts.image,n%4*64+sx,Math.floor(n/4)*64+sy,w,h,q(x),q(y),w*2,h*2);}
 function pier(ctx,x,top,bottom){
  if(bottom<=top)return;
  crop(ctx,14,22,0,20,9,x-20,top);
  for(let y=top+18;y<bottom-16;y+=48){const h=Math.min(48,bottom-16-y);crop(ctx,14,25,12,14,h/2,x-14,y);}
  crop(ctx,14,22,45,20,8,x-20,bottom-16);
 }
-function ladderSection(ctx,l){if(!ladder.complete||!ladder.naturalWidth)return;for(let y=l.top;y<l.bottom;y+=26){const h=Math.min(26,l.bottom-y);ctx.drawImage(ladder,0,0,24,h/2,q(l.x-24),q(y),48,h);}}
+function ladderSection(ctx,l){if(!ladder.complete||!ladder.naturalWidth)return;for(let y=l.top;y<l.bottom;y+=26){const h=Math.min(26,l.bottom-y);litSprite(ctx,ladder,0,0,24,h/2,q(l.x-24),q(y),48,h);}}
 const rolling=new Map();let cartPixels=null;
 const spoolFrames=new Map();
 function spoolRaster(phase){
@@ -57,7 +60,7 @@ function draft(ctx,s,x,floor,target,enabled){
 }
 export function drawFreightWorld(ctx,s,camera,view){const g=s.machine,contacts=[],surfaces=[...s.level.floors,...s.level.platforms];
  ctx.fillStyle='#0b192b';ctx.fillRect(camera.x,camera.y,view.width,view.height);
- const farX=q(camera.x*.82),farY=q(30+camera.y*.62),middleX=q(camera.x*.35),middleY=q(56+camera.y*.04);
+ const farX=q(camera.x*.82),farY=q(30+camera.y*.62),[middleX,middleY]=freightMiddle(camera);
  if(far.complete&&far.naturalWidth)for(let x=farX-1536;x<camera.x+view.width;x+=1536)ctx.drawImage(far,x,farY,1536,1024);
  if(middle.complete&&middle.naturalWidth)for(let x=middleX-1536;x<camera.x+view.width;x+=1536)ctx.drawImage(middle,x,middleY,1536,1024);
  const wind=drawFreightWindRefraction(ctx,s,{...camera,...view});
@@ -80,7 +83,7 @@ export function drawFreightWorld(ctx,s,camera,view){const g=s.machine,contacts=[
  for(const p of s.level.floors)drawTerrain(ctx,{campaign:'story',round:5},p.x,p.y,p.w,p.y===1080?100:64);
  for(const p of s.level.platforms)drawTerrain(ctx,{campaign:'story',round:5},p.x,p.y,p.w,24);
  const c=g.cart,raster=cartFrame((c.x-840)/22);
- if(raster)ctx.drawImage(raster,q(c.x-64),528,384,256);
+ if(raster){ctx.drawImage(raster,q(c.x-64),528,384,256);shadeSprite(ctx,cart,0,0,192,128,q(c.x-64),528,384,256);}
  contacts.push({kind:'trolley',x:c.x,deck:c.y,width:c.w,artDeck:528+56*2,sole:528+96*2,railTop:720});
  // Seat the connection in the measured copper inlet, behind both housings.
  const feed=drawConnection(ctx,freightFanFeedRoute(),'pipe',{time:s.time,phase:g.secondDraft*4});
@@ -104,8 +107,7 @@ export function drawFreightWorld(ctx,s,camera,view){const g=s.machine,contacts=[
   contacts.push({kind:'inspector',id:e.id,frame,nativeSole:sole,artSole:q(e.floor-sole*2)+sole*2,sole:e.floor,surface:e.floor,phase:e.phase,hp:e.hp});
  }
  const burnerFeed=drawConnection(ctx,freightBurnerFeedRoute(),'pipe',{time:s.time,phase:g.purge*6});
- for(const [n,x]of [2440,2530].entries()){
-  const phase=(g.heatClock+n*1.2)%5.8,hot=g.cellInstalled&&!g.safety&&g.purge<=.95,warn=hot&&phase<.55,fire=hot&&phase>=.55&&phase<1.1;
+ for(const {x,warn,fire} of freightBurners(g)){
   contacts.push(drawFreightBurner(ctx,s,x,360,warn,fire));
  }
  if(g.exhaustOpen&&g.purge<1)for(let n=0;n<12;n++){ctx.fillStyle=n%3?'#647d87':'#aac1bf';ctx.fillRect(q(2300+Math.sin(n*3)*18),q(160-((s.time*80+n*10)%100)),6,8);}

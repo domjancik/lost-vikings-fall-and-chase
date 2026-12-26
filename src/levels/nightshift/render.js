@@ -1,4 +1,5 @@
-import {lamps,litSprite,withLights,pulseStart,circuitPaths,windows,liftDots} from './relief.js';
+import {litSprite} from '../../render/sprite-light.js';
+import {lamps,pulseStart,circuitPaths,windows,liftDots} from './relief.js';
 import {drawHeat} from '../../render/heat.js';
 import {printFront} from '../nursery/field-optics.js';
 import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
@@ -327,7 +328,7 @@ export function drawNight(c,s,cam,view,text=()=>{}){
  const m=s.machine;
  c.save();c.imageSmoothingEnabled=false;
  background(c,cam,view,s);
- withLights(c,s,()=>{stone(c,s);circuit(c,s);workshop(c,s);home(c,s)});
+ stone(c,s);circuit(c,s);workshop(c,s);home(c,s);
  if(cam.x<980&&cam.y+view.height>=1100)field(c,s.time,rows);
  const port=terminal(m);
  if(s.active===2&&port){

@@ -1,17 +1,17 @@
-# One More Thing · SpriteFusion lighting experiment
+# The Fall & The Chase · SpriteFusion lighting experiment
 
 Open the built game with `?relief=1` or `?relief=0` for an initially unlit comparison.
-Both routes open the workshop without writing the campaign checkpoint. Toggle
+Both open One More Thing. Use `?relief=sewer`, `?relief=freight` or `?relief=clockwork` for the three other trial rooms. Trial visits preserve the campaign checkpoint. Toggle
 with **L** or the toolbar button. The amber underline indicates lighting is on.
 Open the sun button beside L to adjust the live effect. Drag the panel by
 its header. Values persist locally. Reset restores the following defaults.
 
 | Control | Default | Range | Purpose |
 | --- | --- | --- | --- |
-| Overall strength | 200% | 0–500% | Gain for all new directional lighting |
-| Environment interior | 55% | 0–100% | Extend edge light onto machinery and scenery |
-| Viking strength | 150% | 0–300% | Extra multiplier on the current Viking sheets |
-| Viking interior | 55% | 0–100% | Extend edge light onto Viking bodies and equipment |
+| Overall strength | 100% | 0–500% | Gain for all new directional lighting |
+| Environment interior | 22% | 0–100% | Extend edge light onto machinery and scenery |
+| Viking strength | 200% | 0–300% | Extra multiplier on the current Viking sheets |
+| Viking interior | 15% | 0–100% | Extend edge light onto Viking bodies and equipment |
 
 Both interior sliders use 1% steps and inherit the old shared interior value.
 At zero, only the corresponding group's rim pixels receive highlights.
@@ -19,8 +19,8 @@ At zero, only the corresponding group's rim pixels receive highlights.
 Changing a slider enables lighting. Setting Strength to zero restores the
 original scene with its existing glows. Viking gain does not affect other
 skins, guest forms or the spark itself.
-Ordinary visits skip the data request. The effect runs only in One More Thing,
-even when another room calls the same furniture and hero drawing functions.
+Ordinary visits skip the data request. Each supported room loads its own palette and normal atlas
+on entry. Unsupported rooms use the regular rendering path.
 
 ## Reproduce
 
@@ -38,6 +38,7 @@ npm run build
 npm run release:check
 node --test tests/unit/night-relief.test.js
 node tests/browser/night-relief.mjs
+node tests/browser/room-relief.mjs
 npm run dev -- --dist
 ```
 
@@ -87,3 +88,14 @@ without illumination. Compare with Ember Freight and Inside the Clockwork.
   easier to see on the lift. The shield bearer still reads against the press.
   Isolated Viking gain comparisons at spawn changed pixels on all three heroes
   at every scale. Tested strength zero, contour-only, reset and touch controls.
+
+## Four-room trial
+
+- Source gate passed for unchanged native sprites and baked palette ramps in all four rooms.
+- Runtime gate passed for matched native frames at 1×, 2× and touch 1.5×.
+  Ember Freight uses the projectile renderer’s interpolated position. The test checks the
+  exposed deck and each hero, then verifies exact restoration after the shot disappears.
+  Sewer flames use the lamp positions and cone. Clockwork sconces follow both parallax axes.
+- Independent scene review passed the sampled views after revision. A moving pattern on
+  Freight’s recessed girder was distracting. Only the tread now catches direct light.
+  These are sampled comparisons for an opt-in trial. Full playthrough and HUD approval remain open.

@@ -1,3 +1,4 @@
+import {litSprite} from './sprite-light.js';
 import {depthPlan} from './depth-layout94.js?v=depth94';
 import {loadImage} from './image-loader.js';
 import {snapPixel as q} from './pixel-grid.js?v=depth94';
@@ -5,15 +6,15 @@ import {wallBorderPlan} from './wall-boundaries.js?v=walls101';
 const sheets=['a','b'].map(name=>loadImage('assets/depth94/'+name+'-native.png'));
 export const depthReady=()=>sheets.every(i=>i.complete&&i.naturalWidth>0);
 function atlas(theme){return{image:sheets[Math.floor(theme/3)],row:theme%3};}
-function cell(c,theme,kind,x,y){const {image,row}=atlas(theme);if(!image.naturalWidth)return;c.imageSmoothingEnabled=false;c.drawImage(image,kind*64,row*64,64,64,q(x),q(y),128,128);}
-function wallTile(c,theme,x,y){const {image,row}=atlas(theme);if(!image.naturalWidth)return;c.imageSmoothingEnabled=false;c.drawImage(image,197,row*64+10,54,52,q(x),q(y),108,104);}
+function cell(c,theme,kind,x,y){const {image,row}=atlas(theme);if(!image.naturalWidth)return;c.imageSmoothingEnabled=false;litSprite(c,image,kind*64,row*64,64,64,q(x),q(y),128,128);}
+function wallTile(c,theme,x,y){const {image,row}=atlas(theme);if(!image.naturalWidth)return;c.imageSmoothingEnabled=false;litSprite(c,image,197,row*64+10,54,52,q(x),q(y),108,104);}
 // Authored masonry perimeter pixels become reusable coping/end/corner tiles.
 // Fixed 1:2 source/world scale; clipped final tiles never stretch their pixels.
 function wallBorders(c,theme,room,border){
  const {image,row}=atlas(theme);if(!image.naturalWidth)return;
  const top=theme<3?(theme===2?8:7):theme===3?7:theme===4?8:9;
  const sx=197,sy=row*64+top,edge=4,size=edge*2,leftSource=theme<3?196:197,rightSource=theme<3?252:251;
- const piece=(x,y,w,h,dx,dy)=>c.drawImage(image,x,y,w,h,q(dx),q(dy),w*2,h*2);
+ const piece=(x,y,w,h,dx,dy)=>litSprite(c,image,x,y,w,h,q(dx),q(dy),w*2,h*2);
  for(const e of border.edges){
   const horizontal=e.side==='top'||e.side==='bottom';
   const x=e.side==='right'?room.x+room.w-size:room.x;

@@ -9,14 +9,32 @@ const out='output/night-relief';
 fs.mkdirSync(out,{recursive:true});
 const cli=process.env.SPRITE_NORMALS||'output/sprite-normals/target/release/spritefusion-sprite-normals'+(process.platform==='win32'?'.exe':'');
 const read=path=>PNG.sync.read(fs.readFileSync(path+'.png'));
-const [,sky]=rooms.find(([id])=>id===19);
-const palette=roomColors(19,new Map(sky.map(n=>[n,read('assets/palette-source/'+n)])));
-const sources={
- 'nightshift/hardware':'128x128','nightshift/fittings':'48x48','nightshift/workshop':null,
- 'platform56/ladder':null,'vikings173/rest':'80x80','vikings173/erik-native':'80x80',
+const shared={'platform56/ladder':null,
+
+'vikings173/rest':'80x80','vikings173/erik-native':'80x80',
  'vikings168/baleog-native':'80x80','vikings168/olaf-native':'80x80','vikings169/bow-walk':'80x80',
  ...Object.fromEntries(['erik','baleog','olaf'].map(n=>['vikings172/'+n+'-climb','80x80']))
 };
+const machinery={'terrain48/terrain':'32x32','connections53/connections':'16x16','gate61/gate':null};
+const jobs=[
+ [19,'nightshift',{'nightshift/hardware':'128x128','nightshift/fittings':'48x48','nightshift/workshop':null}],
+ [10,'sewer',{
+  'sewer125/environment-native':'64x64','sewer125/props-native':'64x64',
+  'sewer125/grounded-native':null,'sewer125/items-native':'32x32',
+  'sewer141/valve-fixed':null,'sewer141/valve-rotor':null,'sewer141/winch-fixed':null,'sewer141/winch-rotor':null
+ }],
+ [7,'freight',{...machinery,'freight109/machines-native':'64x64','freight109/cart-native':null,
+  'freight109/inspector-native':'48x64','freight112/fan-housing-native':null,'freight112/burner-body-native':null}],
+ [3,'clockwork',{...machinery,'clockwork69/parts':'96x96','clockwork69/machine':'96x104',
+  'clockwork69/dock':'160x224','clockwork69/pin':'32x56','clockwork71/tower':'64x96',
+  'refraction62/lift':null,'depth94/b-native':'64x64'}]
+];
+const normals=new Map();
+for(const [id,room,local] of jobs){
+ if(process.argv[2]&&process.argv[2]!==room)continue;
+ const [,sky]=rooms.find(([n])=>n===id);
+ const palette=roomColors(id,new Map(sky.map(n=>[n,read('assets/palette-source/'+n)])));
+ const sources={...local,...shared};
 const luma=([r,g,b])=>.26*r+.61*g+.13*b;
 const cache=new Map(),colors=[],indices=new Map();
 function ramps(rgb){
@@ -50,9 +68,12 @@ const blobs=[],sheets={};
 for(const [name,cell] of Object.entries(sources)){
  const input='assets/'+name,output=out+'/'+name.replace('/','-');
  const hero=name.startsWith('vikings');
+ if(!normals.has(name)){
  execFileSync(cli,[input+'.png','-o',output+'.png','--normal-format','directx',
   '--shape-strength','1.5','--detail-strength',hero?'1.4':'3.2','--force',...(cell?['--frame-size',cell]:[])]);
- const map=read(output),{width,height,data}=read('dist/'+input);
+ normals.set(name,read(output));
+ }
+ const map=normals.get(name),{width,height,data}=read('dist/'+input);
  if(width!==map.width||height!==map.height)throw Error(name);
  const bytes=Buffer.alloc(width*height*6);
  const [cw,ch]=cell?cell.split('x').map(Number):[width,height];
@@ -78,5 +99,6 @@ for(const [name,cell] of Object.entries(sources)){
 }
 const header=Buffer.from(JSON.stringify({palette,sheets,colors})+'\n');
 const binary=gzipSync(Buffer.concat([header,...blobs]),{level:9});
-fs.writeFileSync('assets/nightshift/relief.bin',binary);
-console.log('SpriteFusion',blobs.length,'atlases,',binary.length,'compressed bytes');
+fs.writeFileSync('assets/'+room+'/relief.bin',binary);
+console.log(room,'SpriteFusion',blobs.length,'atlases,',binary.length,'compressed bytes');
+}

@@ -25,7 +25,7 @@ try{
    .replace('const camera=cameraAxis(cameraX,0,right),vertical=cameraAxis(cameraY,top,bottom);',
    'const camera=cameraAxis(window.focusX-viewWidth/2,0,right),vertical=cameraAxis(window.focusY-sceneHeight/2,top,bottom);cameraX=camera;cameraY=vertical;')
    +`
-    window.frozen=true;
+    window.frozen=true;lightControls(s.level.mechanic);
     window.scene=(batch,x,y)=>{
      loadLevel('fall',19);advanceLevelTransitions(ENTRY_DURATION);
      window.focusX=x;window.focusY=y;
@@ -71,7 +71,7 @@ try{
     };
     const rimHeroes=await slider('heroFill',0);
     const bothRim=await slider('fill',0);
-    const rimWorld=await slider('heroFill',55);
+    const rimWorld=await slider('heroFill',15);
     assert.ok(!rimHeroes.data.equals(b.data));
     assert.ok(!rimWorld.data.equals(b.data));
     for(let i=0;i<b.data.length;i+=4){
@@ -80,7 +80,7 @@ try{
      if(hero!==full&&world!==full)assert.fail('Both interior sliders changed the same pixel');
      if(bothRim.data.readUInt32BE(i)!==(hero===full?world:hero))assert.fail('Coupled interior lighting');
     }
-    await slider('fill',55);
+    await slider('fill',22);
     const environment=await slider('heroes',0);
     assert.ok((await slider('heroFill',17)).data.equals(environment.data));
     const counts=await p.evaluate(()=>{
@@ -108,7 +108,7 @@ try{
     console.log('Viking highlights',changed);
     assert.ok(changed.every(n=>n>0));
     assert.ok((await slider('strength',0)).data.equals(a.data));
-    await slider('strength',200);
+    await slider('strength',100);
     assert.ok(!(await slider('fill',0)).data.equals(environment.data));
     await p.locator('#light-panel footer button').click();
     await adjust.click();

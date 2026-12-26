@@ -1,4 +1,4 @@
-import {settings,ready,lightingEnabled,setLighting} from './relief.js';
+import {settings,lightRooms,selectLighting,lightingEnabled,setLighting} from '../../render/sprite-light.js';
 
 export function installLighting(draw){
  const timer=document.querySelector('#timer');
@@ -90,8 +90,16 @@ export function installLighting(draw){
   if(event.code==='KeyL'&&!event.repeat&&!toggle.hidden&&!event.ctrlKey&&!event.altKey&&!event.metaKey)toggle.click();
   if(event.key==='Escape'&&!panel.hidden){event.stopImmediatePropagation();open(false)}
  },true);
- ready.then(ok=>{if(ok){toggle.disabled=false;sync()}else toggle.textContent='!'});
- return here=>{
+ let current;
+ return room=>{
+  const here=Object.hasOwn(lightRooms,room);
+  if(here&&current!==room){
+   current=room;toggle.disabled=true;toggle.textContent='…';
+   selectLighting(room).then(ok=>{
+    if(current!==room)return;
+    if(ok){toggle.disabled=false;sync();draw()}else toggle.textContent='!';
+   });
+  }
   if(!!timer.hidden===here)return;
   toggle.hidden=adjust.hidden=!here;
   timer.hidden=here;

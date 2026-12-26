@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {PNG} from 'pngjs';
-import {rooms,roomColors,materials} from '../../tools/art/hybrid-palette.mjs';
-import {applyColors} from '../../tools/art/fall-palette.mjs';
-import {unpack,sources,withLights,trial,circuitPaths,sheetKey} from '../../src/levels/nightshift/relief.js';
+import {rooms,roomColors,materials,common} from '../../tools/art/hybrid-palette.mjs';
+import {applyColors,planes} from '../../tools/art/fall-palette.mjs';
+import {unpack,withLights,trial,sheetKey} from '../../src/render/sprite-light.js';
+import {sources,circuitPaths} from '../../src/levels/nightshift/relief.js';
 
 test('Viking lighting ownership comes from the atlas, never the production host or query',()=>{
  const {sheets}=unpack(gunzipSync(readFileSync('assets/nightshift/relief.bin')));
@@ -45,16 +46,29 @@ test('conduit lights travel with powered pulses and leave the arm when it discon
  assert.ok(!near(2258,650));
 });
 
-test('all baked SpriteFusion ramps use G, brighten only opaque texels and match sheet bounds',()=>{
- const {palette,sheets,ramps}=unpack(gunzipSync(readFileSync('assets/nightshift/relief.bin')));
- const [,sky]=rooms.find(([id])=>id===19);
+import {lightRooms} from '../../src/render/sprite-light.js';
+for(const [room,id] of Object.entries(lightRooms))test(room+' ramps use G, brighten only opaque texels and match sheet bounds',()=>{
+ const {palette,sheets,ramps}=unpack(gunzipSync(readFileSync('assets/'+room+'/relief.bin')));
+ const [,sky,art]=rooms.find(([n])=>n===id);
  const originals=new Map(sky.map(name=>[name,PNG.sync.read(readFileSync('assets/palette-source/'+name+'.png'))]));
- assert.deepEqual(palette,roomColors(19,originals));
+ assert.deepEqual(palette,roomColors(id,originals));
  const lum=(r,g,b)=>.26*r+.61*g+.13*b;
  for(const [file,{width,height,data}] of Object.entries(sheets)){
   const raw=PNG.sync.read(readFileSync('assets/'+file));
   assert.deepEqual([width,height],[raw.width,raw.height]);
-  const rgb=file.startsWith('vikings')?raw.data:applyColors(raw.data,width,height,file.startsWith('platform')?materials:palette);
+  const name=file.slice(0,-4);
+  if(sky.includes(name)){
+   const source=originals.get(name);
+   for(const [x,y,w,h] of planes.get(name)){
+    const tile=new PNG({width:w,height:h});
+    PNG.bitblt(source,tile,x,y,w,h,0,0);
+    tile.data=applyColors(tile.data,w,h,palette);
+    PNG.bitblt(tile,source,0,0,w,h,x,y);
+   }
+   raw.data=source.data;
+  }
+  const colors=common.includes(name)?materials:art.includes(name)?palette:null;
+  const rgb=colors?applyColors(raw.data,width,height,colors):raw.data;
   let total=0,interior=0;
   for(let i=0,j=0;i<data.length;i+=6,j+=4){
    if(!data[i]&&!data[i+1])continue;

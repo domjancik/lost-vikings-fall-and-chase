@@ -1,3 +1,4 @@
+import {litSprite} from '../../render/sprite-light.js';
 import {drawHeat} from '../../render/heat.js';
 import {loadImage} from '../../render/image-loader.js';
 import {rotateNativeRaster,rotorFrameIndex} from './rotor.js?v=orbit113';
@@ -17,7 +18,7 @@ function rotorFrame(frame){
 export function drawFreightFan(ctx,s,x,floor,power){
  ctx.imageSmoothingEnabled=false;
  const p=fanPlacement(x,floor),frame=rotorFrameIndex(s.time,power),r=rotorFrame(frame);
- if(housing.complete&&housing.naturalWidth)ctx.drawImage(housing,p.x,p.y,p.w,p.h);
+ if(housing.complete&&housing.naturalWidth)litSprite(ctx,housing,p.x,p.y,p.w,p.h);
  if(r)ctx.drawImage(r,p.x,p.y,p.w,p.h);
  return{kind:'fan',x,bottom:floor,hub:p.hub,feed:p.feed,frame,housingStable:true,native:ART.fan.native};
 }
@@ -25,7 +26,7 @@ export function drawFreightBurner(ctx,s,x,floor,warning,firing){
  ctx.imageSmoothingEnabled=false;
  const p=burnerPlacement(x,floor),a=ART.burner;
  if(firing)drawHeat(ctx,s.time,p.port[0]-12,p.port[1]+4,24,48,x);
- if(burner.complete&&burner.naturalWidth)ctx.drawImage(burner,p.x,p.y,p.w,p.h);
+ if(burner.complete&&burner.naturalWidth)litSprite(ctx,burner,p.x,p.y,p.w,p.h);
  if((warning||firing)&&mouth.complete&&mouth.naturalWidth){const [rx,ry,rw,rh]=a.hotRect;ctx.save();ctx.globalAlpha*=firing?1:.35+.25*Math.sin(s.time*10)**2;ctx.drawImage(mouth,p.x+rx*2,p.y+ry*2,rw*2,rh*2);ctx.restore();}
  return{kind:'burner',x,port:p.port,feed:p.feed,bottom:p.base,mount:x+52,floor,warning,firing,native:a.native};
 }

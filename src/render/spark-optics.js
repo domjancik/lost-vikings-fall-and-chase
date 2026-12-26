@@ -1,3 +1,4 @@
+import {paletteGlow as halo} from './palette-light.js';
 import {snapPixel as q,animationTime} from './pixel-grid.js';
 
 const tau=2*Math.PI;
@@ -5,11 +6,6 @@ const buffers=new WeakMap();
 const pixel=(c,x,y,color,size=1)=>{
  c.fillStyle=color;c.fillRect(q(x),q(y),size*2,size*2);
 };
-function halo(c,x,y,r,inner,rim){
- const g=c.createRadialGradient(x,y,0,x,y,r);
- g.addColorStop(0,inner);g.addColorStop(.52,rim);g.addColorStop(1,'transparent');
- c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);
-}
 // Like the freight draft and Warden shocks, sample only the affected native
 // rectangle. Split each scanline about the optical axis for radial displacement.
 export function refractSpark(c,x,y,time,flight=false){
@@ -48,18 +44,19 @@ export function illuminatePipe(c,p,x,y,length,angle,t){
  const charge=lineCharge(p,x,y,length,angle);
  if(!charge)return;
  const {u,power}=charge,phase=animationTime(t)*7;
- const alpha=c.globalAlpha;c.save();c.globalAlpha*=power;c.globalCompositeOperation='lighter';
+ c.save();c.globalCompositeOperation='source-over';
+ const gain=power*c.globalAlpha;
+ c.globalAlpha=1;
  const start=Math.max(0,q(u-174)),end=Math.min(length,q(u+174));
- const g=c.createLinearGradient(u-174,0,u+174,0);
- for(const [v,col] of [[0,'#ff480000'],[.25,'#ff71008a'],[.5,'#ffdd63'],[.75,'#ff71008a'],[1,'#ff480000']])g.addColorStop(v,col);
- c.fillStyle=g;c.fillRect(start,-15,end-start,30);
- c.globalCompositeOperation='source-over';
  for(let i=start;i<end;i+=4){
-  const d=Math.abs(u-i);
-  c.globalAlpha=alpha*power*Math.max(0,1-d/162);
-  c.fillStyle='#ff8d1b';c.fillRect(i,-6,Math.min(4,end-i),12);
+  const d=Math.abs(u-i),level=Math.round(5*gain*Math.max(0,1-d/174));
+  if(!level)continue;
+  const width=Math.min(4,end-i);
+  const rim=['','#673b20','#90512a','#b66630','#d78744','#f5ad5b'];
+  const core=['','#ad7848','#d78744','#f5ad5b','#ffda92','#fff2ad'];
+  c.fillStyle=rim[level];c.fillRect(i,-8,width,16);
   const r=2+q(2+2*Math.cos(d*.09-phase));
-  c.fillStyle='#fffaad';c.fillRect(i,-r,Math.min(4,end-i),2*r);
+  c.fillStyle=core[level];c.fillRect(i,-r,width,2*r);
  }
  c.restore();
 }
@@ -68,7 +65,7 @@ export function lightSocket(c,p,x,y){
  const d=Math.hypot(p.x-x,p.y-y);
  if(d>114)return;
  c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=1-d/114;
- halo(c,x,y,60,'#ffbc42ce','#ff6c0038');c.restore();
+ halo(c,x,y,60,'#ffbc42ce');c.restore();
 }
 // All contours use native pixel spans. A spoke changes its reach without
 // rescaling the core, and a single phase drives both halves of the loop.
@@ -170,7 +167,7 @@ function birth(c,p,x,y,t){
  const radius=144*Math.sin(Math.PI*Math.pow(u,.63));
  const f=u*u*(3-2*u);
  const cx=p.birthX+(x-p.birthX)*f,cy=p.birthY+(y-p.birthY)*f;
- halo(c,cx,cy,50+radius,'#fffaa8','#ed832933');
+ halo(c,cx,cy,50+radius,'#fffaa8');
  for(let i=0;i<112;i++){
   const r=radius*(.28+.72*((i*37)%113)/112);
   const a=i*2.4+f*(i%2?1:-1);
@@ -187,7 +184,7 @@ export function drawSpark(c,x,y,time,p){
   if(!refractSpark(c,x,y,t,p.flight)){c.restore();return}
   c.save();wake(c,p);c.restore();
   if(p.arc&&p.flight)for(const u of [p.arc.left,p.arc.right]){
-   halo(c,u,p.arc.y,44,'#bfffff','#2988ff66');
+   halo(c,u,p.arc.y,44,'#bfffff');
    filament(c,x,y,u,p.arc.y,t,u);
   }
   if(p.birthX!=null&&p.clock<.76){
@@ -197,7 +194,7 @@ export function drawSpark(c,x,y,time,p){
   }
  }
  c.globalCompositeOperation='lighter';
- halo(c,x,y,86+6*Math.sin(t*tau),'#ff9523','#fa50123c');
+ halo(c,x,y,86+6*Math.sin(t*tau),'#ff9523');
  c.globalCompositeOperation="source-over";
  core(c,x,y,t);c.restore();
 }

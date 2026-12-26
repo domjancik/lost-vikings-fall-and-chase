@@ -1,3 +1,4 @@
+import {paletteGlow} from '../../render/palette-light.js';
 import {printFront} from '../nursery/field-optics.js';
 import {drawCreationGlass} from '../nursery/glass.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
@@ -22,9 +23,7 @@ export function horizon(cam,view){
 }
 function mote(c,x,y,color,n=2){c.fillStyle=color;c.fillRect(q(x),q(y),n,n)}
 function flare(c,x,y,t){
- const g=c.createRadialGradient(x,y,0,x,y,32);
- g.addColorStop(0,'#ffffc66e');g.addColorStop(.25,'#ffbd4d40');g.addColorStop(1,'#ff990000');
- c.fillStyle=g;c.fillRect(q(x)-32,q(y)-32,64,64);
+ paletteGlow(c,x,y,32,'#ffffc66e');
  for(let i=0;i<4;i++){
   const f=(t*1.75+i/4)%1;
   mote(c,x+(i-1.5)*10*f,y-50*f+70*f*f,i%2?'#fff8cca0':'#ffb63599',2);

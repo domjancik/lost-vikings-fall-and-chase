@@ -1,3 +1,4 @@
+import {paletteGlow as light} from '../../render/palette-light.js';
 import {printFront} from '../nursery/field-optics.js';
 import {maker} from '../chair/glass.js';
 import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
@@ -80,11 +81,6 @@ function rotorFrame(r,angle){
 export function drawRotor(c,name,x,y,angle){
  const r=rotors[name],frame=rotorFrame(r,angle);
  c.drawImage(frame,q(x)-r.cx*2,q(y)-r.cy*2,frame.width*2,frame.height*2);
-}
-function light(c,x,y,r,colour){
- const g=c.createRadialGradient(x,y,1,x,y,r);
- g.addColorStop(0,colour);g.addColorStop(1,'transparent');
- c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);
 }
 export function sunHero(c,h,normal){
  const x=q(h.x),y=q(h.y+44);

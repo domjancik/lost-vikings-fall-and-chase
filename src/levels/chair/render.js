@@ -1,3 +1,4 @@
+import {shadeCastoffs} from '../../render/palette-light.js';
 import {drawHeat} from '../../render/heat.js';
 import {atChair,dropped,detail} from './cup.js';
 import {printFront} from '../nursery/field-optics.js';
@@ -202,13 +203,7 @@ export function castoffs(c){
    [16,556,490,-.4],[15,506,470,-.37],[14,686,494,.33],
    [-4,620,426,-.31],[17,754,524,.22],[14,292,560,.02]
   ])place(...p);
-  g.globalCompositeOperation='source-atop';
-  const shade=g.createLinearGradient(0,0,0,564);
-  shade.addColorStop(0,'#14142b69');shade.addColorStop(1,'#0a12289d');
-  g.fillStyle=shade;g.fillRect(-pad,0,heap.width*2,564);
-  const shadow=g.createLinearGradient(274,0,414,0);
-  shadow.addColorStop(0,'#060b1c00');shadow.addColorStop(.5,'#060b1cdb');shadow.addColorStop(1,'#060b1c00');
-  g.fillStyle=shadow;g.fillRect(274,214,140,350);
+  shadeCastoffs(g,(838-494+pad)/2,(950-736)/2);
  }
  c.drawImage(heap,494-pad,736,heap.width*2,heap.height*2);
 }

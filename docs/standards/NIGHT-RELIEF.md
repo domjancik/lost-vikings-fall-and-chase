@@ -102,3 +102,9 @@ without illumination. Compare with Ember Freight and Inside the Clockwork.
   All four automated input replays reached the exit with lighting on at 1.5× in mobile Chrome emulation.
   The replay runs every simulation tick, renders every 24 ticks and captures three HUD views per room.
   Midpoint views retained readable controls. This test does not measure real-device frame rate.
+
+## Campaign palette effects
+
+The Unfinished Kingdom, One More Thing and The Fourth Chair use native ordered coverage for halos. Select colors from the shared G ramps. Leave warm fixture centers clear. The ladder recess shades the cached discard pile once. No runtime readback of the game canvas is needed for these effects.
+
+Source gate passed with unchanged image assets. The palette tests check coverage, ground colors and the shadow opening. Runtime gate passed at 1×, touch 1.5× and 2× using `node tests/browser/palette-effects.mjs`. The One More Thing lighting sequence also passed. Independent scene review accepted the bird, then approved the workshop and finale after reducing the dots over the lamp, fireplace and chandelier. The gold box is slightly dimmer. The independent review covered stills.

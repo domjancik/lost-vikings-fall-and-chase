@@ -1,3 +1,4 @@
+import {paletteGlow} from '../../render/palette-light.js';
 import {litSprite} from '../../render/sprite-light.js';
 import {lamps,pulseStart,circuitPaths,windows,liftDots} from './relief.js';
 import {drawHeat} from '../../render/heat.js';
@@ -31,11 +32,7 @@ function stamp(c,i,x,y){
  litSprite(c,i<12?kit:shop,u,v,w,h,q(x-w),q(y-2*h),2*w,2*h);
 }
 function clip(c,x,y,w,h){c.save();c.beginPath();c.rect(x,y,w,h);c.clip()}
-export function glow(c,x,y,r,color){
- const g=c.createRadialGradient(x,y,0,x,y,r);
- g.addColorStop(0,color);g.addColorStop(1,'transparent');
- c.save();c.globalCompositeOperation='lighter';c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.restore();
-}
+export const glow=paletteGlow;
 export function dot(c,x,y,r,color){
  c.fillStyle=color;c.fillRect(q(x-r),q(y-r),2*r,2*r);
 }

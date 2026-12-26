@@ -67,6 +67,22 @@ function burst(m,x,y){
 }
 // Integrate the same path for sighting and impact. A field removes only
 // acceleration. Even a fast projectile keeps both components on crossing.
+export function steerShip(s,h,v,keys,dt){
+ const m=s.machine,dir=Number(!!keys.right)-Number(!!keys.left);
+   h.vx=v.vx;h.vy=v.vy;h.ground=false;
+   if(keys.left||keys.right)h.angle+=dir*dt*3.4;
+   else if(h.steering&&Math.abs(Math.sin(2*h.angle))<.32)h.angle=Math.round(h.angle/(Math.PI/2))*Math.PI/2;
+   h.steering=!!dir;
+   const dx=Math.sin(h.angle),dy=-Math.cos(h.angle);
+   h.thrust=!!(keys.altHeld||keys.action);
+   if(h.thrust){h.vx+=dx*dt*1420;h.vy+=dy*dt*1420}
+   h.vx=clamp(h.vx,-740,740);h.vy=clamp(h.vy,-960,880);
+   h.moveX=h.vx*dt;h.vy-=1250*dt;
+   if(keys.jump&&!s.cooldown){
+    m.shots.push({x:h.x+dx*26,y:h.y+22+dy*26,vx:dx*900,vy:dy*900});
+    s.cooldown=.24;cue(s,'arrow',h.x,h.y);
+   }
+}
 export function steerSaucer(h,vx,dir,dt){
  h.vx=approach(vx,dir*252,dt*1800);h.moveX=h.vx*dt;h.vy=-1250*dt;
 }
@@ -128,19 +144,7 @@ export function stepRoom(s,input,dt){
   const plan=planClimb(s,h,input,dt,grip);
   if(plan){climbs.push([h,plan.x,plan.y,keys]);continue}
   if(h.form===0){
-   h.vx=v.vx;h.vy=v.vy;h.ground=false;
-   if(keys.left||keys.right)h.angle+=dir*dt*3.4;
-   else if(h.steering&&Math.abs(Math.sin(2*h.angle))<.32)h.angle=Math.round(h.angle/(Math.PI/2))*Math.PI/2;
-   h.steering=!!dir;
-   const dx=Math.sin(h.angle),dy=-Math.cos(h.angle);
-   h.thrust=!!(keys.altHeld||keys.action);
-   if(h.thrust){h.vx+=dx*dt*1420;h.vy+=dy*dt*1420}
-   h.vx=clamp(h.vx,-740,740);h.vy=clamp(h.vy,-960,880);
-   h.moveX=h.vx*dt;h.vy-=1250*dt;
-   if(keys.jump&&!s.cooldown){
-    m.shots.push({x:h.x+dx*26,y:h.y+22+dy*26,vx:dx*900,vy:dy*900});
-    s.cooldown=.24;cue(s,'arrow',h.x,h.y);
-   }
+   steerShip(s,h,v,keys,dt);
   }else if(h.drifting){
    // Keep the shot's impulse through zero gravity, even with Erik selected.
    // Steering blends into the drift. Only the deck outside slows the fragment.

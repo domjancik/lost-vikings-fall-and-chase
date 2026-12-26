@@ -1,32 +1,46 @@
-import {advance,steerSaucer,forms} from '../observatory/campaign.js';
-import {prepareTravellers,labels} from '../echo/travellers.js';
+import {advance,steerSaucer,steerShip,forms,names} from '../observatory/campaign.js';
+import {prepareTravellers,labels,echoes} from '../echo/travellers.js';
 import {grip} from '../echo/gardens.js';
 import {changeForm} from '../../core/crew.js';
 import {integrateMotion,finishClimb} from '../../core/movement.js';
-import {planClimbs} from '../../core/ladder-context.js';
+import {planClimb} from '../../core/ladder-context.js';
 
 export const trial=typeof location!=='undefined'&&new URLSearchParams(location.search).get('overload')==='1';
-const cast=['prince','dizzy'];
-export const actions=[...labels(cast),forms[2]];
+const cast=echoes[1];
+const gardenActions=labels(cast);
+export const actions=h=>h.field==='space'?forms[h.id]:gardenActions[h.form];
+export const guestNames=h=>h.field==='space'?names:['PRINCE','DIZZY','LEMMING'];
+// A field is a volume. The occupant only determines which member of its cast appears.
+export function fields(m){
+ return [
+  ['garden',650,490,260,610],['garden',1480,580,450,520],
+  ['garden',912,48,404,352],
+  ['space',m.lens-150,400,300,460+150*m.rope],['space',930,1010,510,50]
+ ];
+}
+export function fieldAt(m,x,y){
+ return fields(m).find(([,l,t,w,h])=>x>=l&&x<l+w&&y>=t&&y<t+h)?.[0]??null;
+}
 const floor=1100;
 const level={name:'PATTERN OVERLOAD · GRAYBOX',mechanic:'overload',echo:1,
- subtitle:'Two loads. One lift. Keep the drain shut.',
- hint:'Hang from the drain handle, slide the lens under the shot, then tumble onto the brass tread. Watch where the second shot lands. Release the ladder from the dock.',
- worldWidth:2030,worldTop:180,worldBottom:1270,deathY:1400,
- floors:[{x:0,y:floor,w:2030}],platforms:[{x:270,y:800,w:310}],exit:{x:375,y:800,w:190}};
+ subtitle:'Free the feed. Raise the cradle. Take it through the roof.',
+ hint:'Raise the shield to reach the chain brake. Shoot the sling from the service ladder. Hang from the drain handle, slide the lens under the shot, then tumble onto the brass tread. Watch where the second shot lands. Board by the unrolling ladder. Fly through the top of the well to the second handle. Cut the red tie from the rising carriage.',
+ worldWidth:2030,worldTop:0,worldBottom:1270,deathY:1400,
+ floors:[{x:0,y:floor,w:2030}],platforms:[{x:70,y:924,w:184,support:'brake'},{x:424,y:924,w:84},
+ {x:270,y:800,w:310},{x:270,y:410,w:310},{x:880,y:374,w:416}],exit:{x:375,y:410,w:190}};
 export function setup(s){
  s.level={...level,ladders:[]};s.items=[];s.enemies=[];s.shots=[];s.turret=s.crate=false;
- s.machine={lens:1080,count:0,travel:0,latch:false,locked:false,returning:[],misses:0,
+ s.machine={shots:[],brake:0,cut:false,wind:0,upper:{latch:false},tie:true,lens:1080,count:0,travel:0,latch:false,locked:false,returning:[],misses:0,
   demo:0,spring:0,release:false,rope:0};
- for(const h of s.heroes)Object.assign(h,{x:304+h.id*66,form:-1,y:floor-44,ground:true,tool:0});
+ for(const h of s.heroes)Object.assign(h,{x:304+h.id*66,angle:0,field:null,form:-1,y:floor-44,ground:true,tool:0});
 }
 export const rim=m=>890+70*Math.min(m.travel,1.6);
-export const deck=m=>floor-150*m.travel;
+export const deck=m=>floor-150*m.travel-m.wind;
 export const floors=s=>[...s.level.floors,...s.level.platforms,{x:580,w:300,y:deck(s.machine),support:'load'}];
 const approach=(v,t,d)=>v+Math.max(-d,Math.min(d,t-v));
 const round=()=>({x:640,y:360,vx:900,vy:0});
 function fly(p,m,dt){
- advance(p,m,dt,(x,y)=>x>=m.lens-150&&x<m.lens+150&&y>=400&&y<=1060);
+ advance(p,m,dt,(x,y)=>fieldAt(m,x,y)==='space');
 }
 export function trajectory(m){
  const p=round(),path=[];
@@ -34,7 +48,7 @@ export function trajectory(m){
  return path;
 }
 function strike(m){
- if(m.shot||m.locked||m.spring>0||m.travel!==m.count)return;
+ if(!m.cut||m.shot||m.locked||m.spring>0||m.travel!==m.count)return;
  m.shot=round();m.spring=.22;
 }
 function spill(m){
@@ -60,7 +74,7 @@ function feed(m,dt){
  m.returning=m.returning.filter(b=>b.x>640);
 }
 export function stepRoom(s,input,dt){
- const m=s.machine,[prince,,pilot]=s.heroes,a=s.heroes[s.active],vx=pilot.vx;
+ const m=s.machine,[prince,,pilot]=s.heroes,a=s.heroes[s.active];
  s.time+=dt;
  const before=deck(m);
  if(!m.latch&&!m.locked&&m.count)spill(m);
@@ -71,39 +85,69 @@ export function stepRoom(s,input,dt){
  }
  if(m.locked&&!m.latch&&m.count)spill(m);
  m.spring=Math.max(0,m.spring-dt);
- if(m.demo<1){
-  m.demo=Math.min(1,m.demo+dt*.64);
+ const pressed=s.heroes.some(h=>h.support==='brake');
+ m.brake=approach(m.brake,pressed||m.cut?1:0,dt*1.25);
+ if(m.locked&&m.rope===1){
+  const target=m.upper.latch||m.wind===390?(m.tie?210:390):0;
+  m.wind=approach(m.wind,target,dt*104);
+ }
+ if(m.cut&&m.demo<1){
+  m.demo=Math.min(1,m.demo+dt*1.98);
   if(m.demo===1)strike(m);
  }
- if(m.locked&&input.interact&&Math.abs(a.x-620)<72&&Math.abs(a.y+44-800)<8)m.release=true;
+ if(m.locked)m.release=true;
  if(m.release)m.rope=Math.min(1,m.rope+dt*1.4);
- s.level.ladders=m.rope?[{x:534,top:800,bottom:800+300*m.rope}]:[];
- for(const h of s.heroes)if(h.support==='load')h.y+=deck(m)-before;
- prepareTravellers(s,input,dt,cast);
- const climbs=planClimbs(s,input,dt);
- if(prince.hanging)prince.moveX=0;
- const riding=pilot.form===2;
- if(riding)steerSaucer(pilot,vx,a===pilot?Number(!!input.right)-Number(!!input.left):0,dt);
+ s.level.ladders=[{x:1040,top:1050,bottom:1100}];
+ if(m.brake>0)s.level.ladders.push({x:466,top:924,bottom:924+176*m.brake});
+ if(m.rope)s.level.ladders.push({x:534,top:800,bottom:800+300*m.rope});
+ if(m.wind===390){
+  m.escape=Math.min(1,(m.escape||0)+dt*.85);
+  s.level.ladders.push({x:534,top:410,bottom:410+390*m.escape});
+ }
+ for(const h of s.heroes)if(h.support==='load'||h.support===2&&pilot.support==='load')h.y+=deck(m)-before;
+ const old=s.heroes.map(h=>({vx:h.vx,vy:h.vy}));
+ prepareTravellers(s,input,dt,a.field==='space'?[]:cast);
+ const climbs=s.heroes.map(h=>planClimb(s,h,input,dt,h.field!=='space'||h.form===1)).filter(Boolean);
+ for(const h of s.heroes){
+  if(h.hanging)h.moveX=0;
+  if(h.field!=='space'||h.climbing)continue;
+  const keys=h===a?input:{},v=old[h.id];
+  if(h.form===0)steerShip(s,h,v,keys,dt);
+  if(h.form===1){h.vx=v.vx;h.moveX=v.vx*dt;h.vy=v.vy-1250*dt}
+  if(h.form===2){
+   steerSaucer(h,v.vx,Number(!!keys.right)-Number(!!keys.left),dt);
+   if(keys.jump)h.lowering=true;
+   if(h.lowering)h.vy+=180;
+  }
+ }
  const falling=s.heroes.map(h=>h.vy);
  integrateMotion(s,floors(s),[],dt);
  for(const {h,x,y} of climbs)finishClimb(s,h,x,y,input);
- grip(prince,m,a===prince?input:{},dt,1710,rim(m),false);
- if(riding){
-  pilot.x=Math.min(1384,pilot.x);
-  if(pilot.x===1384)pilot.vx=0;
-  if(a===pilot&&input.jump)pilot.lowering=true;
-  if(pilot.lowering)pilot.y=Math.min(floor-44,pilot.y+180*dt);
- }
- if(pilot.x<1000||pilot.x>=1440)pilot.lowering=false;
  for(const h of s.heroes){
-  const zone=h.id===2?h.x>=1000&&h.x<1440&&!h.lowering:h.id===0?h.x>1480&&h.x<1930:h.x>564&&h.x<930;
-  if(h.id===2&&zone&&!riding)h.y=1028;
-  changeForm(s,h,zone?h.id:-1);
+  if(h.y<8){h.y=8;h.vy=Math.max(0,h.vy)}
+  const zone=fieldAt(m,h.x,h.y+22);
+  if(zone!==h.field){
+   changeForm(s,h,-1);h.field=zone;h.lowering=false;
+   if(zone)changeForm(s,h,h.id);
+   if(zone==='space'&&!h.climbing){if(h.form===2)h.vy=0;h.support=null;h.ground=false}
+  }
   if(h.support==='load'&&Math.abs(h.x-730)<64&&falling[h.id]>310)strike(m);
  }
- const carrying=pilot.form===2&&Math.abs(pilot.x-m.lens)<76;
- m.lens=approach(m.lens,carrying?Math.max(1080,pilot.x):1080,dt*(carrying?320:150));
+ if(prince.field==='garden'){
+  const high=prince.y<400;
+  grip(prince,high?m.upper:m,a===prince?input:{},dt,high?1100:1710,high?184:rim(m),false);
+ }
+ // Only actual arrows intersect the two lengths of rope. A missed shot leaves the room.
+ for(const shot of s.shots)if(shot.kind==='arrow'){
+  const crosses=x=>(shot.prevX-x)*(shot.x-x)<=0;
+  if(!m.cut&&crosses(550)&&shot.y>=840&&shot.y<=900){m.cut=true;m.cutAt=s.time;shot.life=0}
+  if(m.tie&&crosses(210)&&shot.y>=438&&shot.y<=482){m.tie=false;m.tieAt=s.time;shot.life=0}
+ }
+ for(const shot of m.shots)advance(shot,m,dt,(x,y)=>fieldAt(m,x,y)==='space');
+ m.shots=m.shots.filter(p=>p.x>0&&p.y>0&&p.x<2030&&p.y<1100);
+ const carrying=pilot.field==='space'&&pilot.y+22>=1010&&Math.abs(pilot.x-m.lens)<76;
+ m.lens=approach(m.lens,carrying?Math.min(1384,Math.max(1080,pilot.x)):1080,dt*(carrying?320:150));
  feed(m,dt);
- s.power=m.rope===1;
- s.won=s.power&&s.heroes.every(h=>h.ground&&Math.abs(h.x-375)<95&&Math.abs(h.y+44-800)<3);
+ s.power=m.wind===390;
+ s.won=s.power&&s.heroes.every(h=>h.ground&&Math.abs(h.x-375)<95&&Math.abs(h.y+44-410)<3);
 }

@@ -18,3 +18,95 @@ test('Omitting any role prevents the same inputs from delivering the carriage',(
   assert.equal(s.machine.locked,false);
  }
 });
+import {guestNames,fields,fieldAt} from '../../src/levels/overload/campaign.js';
+function room(){
+ const s=createState(4,'cycle');
+ setup(s);
+ return s;
+}
+test('Each volume transforms the entire crew, with no exemptions on a ladder or in transit',()=>{
+ for(const [kind,x,y,w,h] of fields(room().machine)){
+  const s=room();
+  for(const v of s.heroes)Object.assign(v,{x:x+w/2,y:y+h/2-22,ground:false});
+  step(s,{},1/120);
+  for(const v of s.heroes){
+   assert.equal(v.field,kind);
+   assert.equal(v.form,v.id);
+   assert.equal(guestNames(v)[v.id],(kind==='space'?['SHIP','ROCK','SAUCER']:['PRINCE','DIZZY','LEMMING'])[v.id]);
+   v.x=30;v.y=1056;
+  }
+  step(s,{},1/120);
+  assert.ok(s.heroes.every(h=>h.form===-1&&!h.field));
+ }
+});
+test('A moving boundary transforms stationary crew and the normal floor remains below it',()=>{
+ const s=room();
+ for(const h of s.heroes){h.x=988;h.y=700}
+ step(s,{},1/120);
+ assert.ok(s.heroes.every(h=>h.field==='space'));
+ s.machine.lens=1384;
+ step(s,{},1/120);
+ assert.ok(s.heroes.every(h=>!h.field));
+ assert.equal(fieldAt(s.machine,1200,1078),null);
+});
+test('A normal jump cannot reach the foot brake and standing on the tread cannot fire it',()=>{
+ const s=room();
+ s.heroes[0].x=155;step(s,{jump:true},1/120);
+ for(let n=0;n<160;n++)step(s,{},1/120);
+ assert.equal(s.machine.brake,0);
+ s.machine.cut=true;s.machine.demo=1;s.heroes[1].x=730;
+ for(let n=0;n<200;n++)step(s,{},1/120);
+ assert.ok(!s.machine.shot&&!s.machine.misses);
+});
+test('Each mechanism matters even if the other two stages are already working',()=>{
+ const {commands}=runOverload();
+ for(const missing of ['bow','thrust','hoist','lens','impact']){
+  const s=room();
+  for(const {id,...input} of commands){
+   s.active=id;
+   const m=s.machine;
+   if(missing==='bow'&&m.wind===210&&id===1)input.action=false;
+   if(missing==='thrust')input.altHeld=false;
+   if(missing==='hoist'&&m.locked&&id===0)input.jump=false;
+   if(missing==='lens'&&id===2&&s.heroes[2].field==='space')input.right=false;
+   if(missing==='impact'&&id===1&&!m.locked)input.sword=false;
+   step(s,input,1/120);
+  }
+  assert.ok(!s.power,missing);
+ }
+});
+test('An early flight from the maintenance strip falls short of the unextended projection',()=>{
+ for(const hz of [60,120,240]){
+  const s=room(),h=s.heroes[0];
+  for(let i=0;i<hz*6&&h.x<1026;i++)step(s,{right:true},1/hz);
+  for(let i=0;i<hz&&h.field!=='space';i++)step(s,{up:true},1/hz);
+  assert.equal(h.field,'space');
+  for(let i=0;i<hz*4;i++){
+   step(s,{altHeld:i<hz*.55},1/hz);
+   assert.ok(h.y+22>860);
+  }
+  assert.equal(s.machine.brake,0);
+ }
+});
+test('A missed ride deploys the ladder without a hidden use prompt and can be recalled',()=>{
+ const s=room(),m=s.machine;
+ m.cut=m.locked=true;m.travel=2;
+ for(let i=0;i<180;i++)step(s,{},1/120);
+ assert.equal(m.rope,1);
+ assert.ok(s.level.ladders.some(l=>l.top===800&&l.bottom===1100));
+ m.upper.latch=true;
+ for(let i=0;i<300;i++)step(s,{},1/120);
+ assert.equal(m.wind,210);
+ m.upper.latch=false;
+ for(let i=0;i<300;i++)step(s,{},1/120);
+ assert.equal(m.wind,0);
+});
+test('Shooting directly from the stalled platform misses the upper tie',()=>{
+ const s=room(),m=s.machine;
+ Object.assign(m,{cut:true,locked:true,rope:1,travel:2,wind:210});m.upper.latch=true;
+ Object.assign(s.heroes[1],{x:604,y:546,face:-1});
+ s.active=1;step(s,{action:true},1/120);
+ assert.equal(s.shots[0].kind,'arrow');
+ for(let i=0;i<100;i++)step(s,{},1/120);
+ assert.ok(m.tie);
+});

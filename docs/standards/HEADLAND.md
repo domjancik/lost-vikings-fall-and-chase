@@ -31,9 +31,27 @@ ImageGen prompts, the rejected first pass and the selected raw sheet are in [con
 
 Open `?overload=1` for the experiment. It borrows the Nursery slot for a session and leaves the player's saved chapter alone. Normal play retains the Nursery. The overview shows the whole mechanism. 2× returns to a close camera. The grid, color blocks, language and trajectory are diagnostic aids.
 
-Erik approaches the right handle as the Prince and jumps to hang. Olaf moves the lens using the saucer. Baleog tumbles on the sprung tread as Dizzy. The trajectory preview and the shot use the same gravity integrator. A hard landing fires the striker. A stroll cannot fire it. The first retained shot lowers the mouth, so the second needs a different aim. Early release spills the load. The top pawl holds even after the drain opens. Use the release at the left edge of the raised deck, drop the ladder and regroup on the dock.
+### Second graybox
 
-**Pass for mechanical prototyping only.** The cyan flight section and miss marker were added after independent critique. The test route deliberately fires twice on the same line, drains the first load in the reset case, then changes aim. Omitting any one role from the recorded solution leaves the lift unlocked. This is a regression check, not an exhaustive proof. Before campaign replacement, test discovery without diagnostic labels, visible return feed and water drive, passenger cargo, transformed fields and full layered art.
+The first cut put each form behind an identity test and repeated a single shot. It failed the cooperation and progression checks. The older 2250 and 2850 stills are historical evidence of that cut.
+
+The revised route uses one geometric lookup for every actor. Green regions use the garden cast. Black regions use the observatory cast. Each actor's center crosses the same edges, including when the projection itself moves. A clear path runs underneath the lower strip. Existing jumps, grip, shield, arrow, ship thrust and saucer steering supply the actions.
+
+1. [Feed](../reviews/headland/overload-750.png). The raised shield gives enough height to land on the brake. Occupying it lowers the ladder at the bow line. Severing the sling drops a sample round and starts the demonstration.
+2. [Catch](../reviews/headland/overload-3600.png). A hard landing strikes the tread. The saucer moves the lens while the Prince holds the drain. The first load changes the receiver height and invalidates the old trajectory. Releasing the grip early loses the load.
+3. [Launch](../reviews/headland/overload-5900.png). The dock releases the return ladder automatically and extends the well to the flight strip. Fly up the former shot path and leave it as the Prince.
+4. [Stop](../reviews/headland/overload-6900.png). Hang on the high brake to wind the same lift. At the stop, the left end of the platform is outside the garden. Deploy the shield there. Jump as Dizzy, cross back into ordinary air and fire from the shield. [The final lift](../reviews/headland/phone-overload-7600.png) carries the stack. Releasing the brake before docking recalls the lift.
+
+### Gameplay review
+
+Independent first reading identified the counterweight, lens, hanging drain and top brake. The reviewer reproduced a critical shortcut by flying to the top directly and jumping down onto the first brake. The original ladder release was also invisible. The projection now stops above the flight strip until docking. The ladder unrolls from a visible reel. A guide marks the upper firing height and chevrons mark the new flight path.
+
+- Diagram and prediction. The brake pays out a ladder, the sling drops onto the tread, and the preview changes through the field. Test discovery again without graybox labels before production.
+- Dependency and cooperation. Omitting each actor, shot, thrust, catch or lift prevents completion in regression replays. The upper grip, transformation jump and restored bow provide a second simultaneous combination. A skilled shot in midair is legitimate.
+- Exploration and recall. Return through the same apparatus at four elevations. The stunt is using the lens vertically after using it horizontally, then jumping out of a transformation to regain a weapon.
+- Recovery. Check the solo early launch, walking onto the spring, spilling a catch, repeating an obsolete aim, releasing the upper brake, missing the ride and firing too low. No claim of exhaustive path coverage.
+
+Independent verdict after the second pass **accepted for graybox testing**. The brake and lens labels were moved clear of the actor and phone controls. Browser replays use the control mapper on desktop and a touch viewport. They do not assess physical thumb reach. This remains a prototype. The return feed, energy source, projectile interactions, cargo and full layered artwork still need a production pass.
 
 ## Reproduction
 
@@ -45,6 +63,7 @@ node tests/browser/headland.mjs --mobile water momentum clockwork freight warden
 node tests/browser/headland.mjs --motion --mobile alehall sewer water momentum clockwork freight warden orbit
 node tests/browser/relief-routes.mjs momentum warden orbit lode freight clockwork
 node tests/browser/overload.mjs
+node tests/browser/overload.mjs --mobile
 ```
 
 The crossing harness replays ordinary inputs. Water uses the end state from its dedicated simulation route. Captures in output/headland are temporary. Copy approved evidence and refresh its receipt only after a new visual review.

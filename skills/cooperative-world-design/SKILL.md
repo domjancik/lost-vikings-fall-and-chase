@@ -108,3 +108,9 @@ Start with the defining locomotion, momentum and contacts of the supplied charac
 ## Mechanics across rooms
 
 Start with the [shared mechanic owners](../../docs/ARCHITECTURE.md#shared-campaign-mechanics). Give rooms targets, forces and geometry. Keep actions, cooldowns, ladder handling, transformation cleanup and shot travel shared. Describe the visible reason and reset condition for any exception and prove both in the [cross-room veto](../../docs/standards/GAMEPLAY-GAUNTLET.md#cross-room-consistency-veto). Show the consequence of a distant action with the shared reveal clock.
+
+### Shared fields and late chapters
+
+Resolve field membership once from geometry and a consistent actor reference point. Pick the transformation from the field's cast after resolving membership. Every Viking crossing the same patch must transform, including during a ladder climb and when a moving patch sweeps over a stationary hero. Use reach, momentum and useful abilities to differentiate routes. Test every actor against every patch.
+
+A late chapter must change the problem as it progresses. Require a second use of the same geography with different consequences, an opportunity to combine forms across a boundary and a recovery path for a missed ride. Repeating an aim at another height counts as one puzzle. Attempt the endgame machinery from spawn before signing off the opening.

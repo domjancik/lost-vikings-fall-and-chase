@@ -16,7 +16,8 @@ const origin='http://vikings.localhost:'+server.address().port+'/';
 
 import {runOverload} from '../routes/overload.js';
 try{
- const p=await browser.newPage({viewport:{width:1120,height:576}});
+ const mobile=process.argv.includes('--mobile');
+ const p=await browser.newPage(mobile?{viewport:{width:844,height:390},hasTouch:true,isMobile:true}:{viewport:{width:1120,height:576}});
  const errors=[];
  p.on('pageerror',e=>{console.error(e.stack);errors.push(e.message)});
  await p.route('**/game.js*',route=>route.fulfill({contentType:'text/javascript',body:fs.readFileSync('dist/game.js','utf8')
@@ -24,8 +25,16 @@ try{
 
  window.batch=commands=>{
   advanceLevelTransitions(ENTRY_DURATION);
-  for(const {id,...input} of commands){s.active=id;step(s,input,SIM_STEP)}
-  draw();
+  for(const {id,...input} of commands){
+   if(s.active!==id)select(id);
+   const keys={left:input.left,right:input.right,up:input.up,down:input.down,
+    primary:input.jump||input.sword,secondary:input.action||input.altHeld,interact:input.interact};
+   for(const [key,on] of Object.entries(keys)){
+    if(on)controls.press(key,key);else controls.release(key);
+   }
+   step(s,consumeGameControls(),SIM_STEP);
+  }
+  updateActionLabels();draw();
   return {won:s.won,room:s.level.mechanic,count:s.machine.count};
  };
  draw();
@@ -34,11 +43,11 @@ try{
  await p.waitForFunction(()=>{window.batch([]);return JSON.parse(document.querySelector('#game').dataset.heroArt).ready});
  const {commands}=runOverload();
  let k=0;
- for(const n of [0,1200,2250,2850,commands.length]){
+ for(const n of [0,750,1600,3600,4800,5900,6900,7600,commands.length]){
   const state=await p.evaluate(cmd=>window.batch(cmd),commands.slice(k,n));k=n;
   console.log(n,state);
   assert.equal(state.room,'overload');
-  await p.screenshot({path:dir+'overload-'+n+'.png'});
+  await p.screenshot({path:dir+(mobile?'phone-':'')+'overload-'+n+'.png'});
   if(n===commands.length)assert.ok(state.won);
  }
  assert.deepEqual(errors,[]);

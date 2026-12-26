@@ -10,7 +10,7 @@ export function runOverload(hz=120,reset=false){
   }
  }
  function until(condition,id,input){
-  for(let i=0;i<14*hz;i++){
+  for(let i=0;i<20*hz;i++){
    if(condition()||s.won)return;
    tick(id,typeof input==='function'?input():input);
   }
@@ -26,16 +26,34 @@ export function runOverload(hz=120,reset=false){
  }
  function hold(){move(0,1692);tick(0,{jump:true});until(()=>m.latch,0,{})}
  function hit(){tick(1,{sword:true});tick(1,{},Math.ceil(hz*2.9))}
- hold();move(2,1200);move(1,730);hit();
+ const climb=(id,y)=>until(()=>s.heroes[id].y<=y-44,id,{up:true});
+ move(2,162);tick(2,{jump:true});move(0,170);
+ tick(0,{jump:true});tick(0,{},hz);tick(0,{jump:true});tick(0,{},2*hz);
+ move(1,466);climb(1,924);tick(1,{right:true},3);tick(1,{action:true});tick(1,{},hz);
+ if(!m.cut)throw Error('feed '+JSON.stringify(s.heroes.map(h=>[h.x,h.y,h.support,h.face])));
+ tick(2,{action:true});move(0,350);tick(0,{},hz);
+ hold();move(2,1040);until(()=>s.heroes[2].field==='space',2,{up:true});move(2,1200);move(1,730);hit();
  if(m.count!==1)throw Error('first '+JSON.stringify([m,s.heroes.map(h=>[h.x,h.y,h.support,h.form])]));
  if(reset){tick(0,{down:true},hz*2);if(m.count||m.travel)throw Error('reset');hold();hit()}
  hit();if(m.count!==1)throw Error('same aim scored twice');
  move(2,1382);hit();until(()=>m.locked,1,{});
- move(1,620);tick(1,{interact:true});move(1,380);
+ move(1,620);tick(1,{},hz);
  tick(0,{down:true},hz);tick(2,{jump:true},hz);
- for(const id of [0,2]){
-  move(id,534);until(()=>s.heroes[id].y<=756,id,{up:true});move(id,375);
+ move(2,534);climb(2,800);move(2,762);
+ move(0,1040);until(()=>s.heroes[0].field==='space',0,{up:true});tick(0,{altHeld:true},Math.round(hz*.55));
+ until(()=>s.heroes[0].ground&&s.heroes[0].y===330,0,{});
+ move(0,1082);tick(0,{jump:true});until(()=>m.upper.latch,0,{});
+ until(()=>m.wind===210,1,{});
+ if(reset){
+  tick(0,{down:true},hz*3);if(m.wind!==0)throw Error('hoist reset');
+  tick(0,{jump:true});until(()=>m.upper.latch,0,{});until(()=>m.wind===210,1,{});
  }
- if(!s.won)throw Error('dock');
+ move(2,610);tick(2,{jump:true});
+ move(1,710);tick(1,{sword:true});move(1,610);
+ tick(1,{},hz);
+ if(s.heroes[1].support!==2)throw Error('shield '+JSON.stringify(s.heroes.map(h=>[h.x,h.y,h.form,h.support,h.face,h.shieldUp])));
+ tick(1,{left:true},2);tick(1,{action:true});until(()=>s.power,1,{});
+ move(1,375);move(2,390);tick(0,{down:true},hz);move(0,365);
+ if(!s.won)throw Error('dock '+JSON.stringify(s.heroes.map(h=>[h.x,h.y,h.support])));
  return {s,commands};
 }

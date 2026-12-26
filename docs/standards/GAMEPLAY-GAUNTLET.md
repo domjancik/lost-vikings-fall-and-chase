@@ -37,3 +37,7 @@ Test signature locomotion before designing a room around it. Apply the same inpu
 List the physical consequences of each activation, including reverse strokes, remote calls and delayed starts. Use the common reveal clock and directional frame. Attach the cue to actual motion. If a switch queues a later change, show the mechanism when it moves. Aim at the changed part and follow a travelling target. When several things move together, order targets by what the player needs next.
 
 Demonstrate the action with the target on screen and off screen. Existing visibility suppresses the frame. Bringing the target into view retires it. Walking away must not resurrect it. Test both world edges and the touch selector. Check a full action route separately from the controlled layout samples in tests/browser/campaign-insets.mjs. Include 1×, 1.5× touch and 2× captures.
+
+## Transformation chapters
+
+Test every actor in every field, at its edges and during a switch. Cross with the field moving as well as with the actor moving. The field must affect each occupant. Reject identity checks that exempt people from a visible boundary. For late chapters, identify distinct changes of problem and a return through earlier geometry that now has a new purpose. Try to reach the final mechanism first, then work backward. Replaying a walkthrough with one input omitted cannot replace this search.

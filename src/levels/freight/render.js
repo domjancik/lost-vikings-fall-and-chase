@@ -1,6 +1,6 @@
 import {freightMiddle} from '../../render/room-lights.js';
 import {freightBurners} from './hardware-layout.js?v=orbit113';
-import {litSprite,shadeSprite} from '../../render/sprite-light.js';
+import {nativeComposite,drawWorldSprite,registerRotation} from '../../render/sprite-light.js';
 import {loadImage} from '../../render/image-loader.js';
 import {createAtlas} from '../../render/sprite-atlas.js?v=freight109';
 import {snapPixel as q} from '../../render/pixel-grid.js?v=freight109';
@@ -16,22 +16,25 @@ const far=load('freight109/far-native.png'),middle=load('freight109/middle-nativ
 const parts=createAtlas('assets/freight109/machines-native.png?v=freight109',4,4),inspectors=createAtlas('assets/freight109/inspector-native.png?v=freight109',4,2);
 const legacy=createAtlas('assets/level96/parts-native.png?v=freight109',5,3),portal=createAtlas('assets/gate61/gate.png?v=freight109',1,1);
 function machine(ctx,n,x,floor){parts.draw(ctx,n,q(x-64),q(floor-ART.machines[n]*2),128,128);}
-function crop(ctx,n,sx,sy,w,h,x,y){if(parts.image.complete&&parts.image.naturalWidth)litSprite(ctx,parts.image,n%4*64+sx,Math.floor(n/4)*64+sy,w,h,q(x),q(y),w*2,h*2);}
+function crop(ctx,n,sx,sy,w,h,x,y){if(parts.image.complete&&parts.image.naturalWidth)drawWorldSprite(ctx,parts.image,n%4*64+sx,Math.floor(n/4)*64+sy,w,h,q(x),q(y),w*2,h*2);}
 function pier(ctx,x,top,bottom){
  if(bottom<=top)return;
  crop(ctx,14,22,0,20,9,x-20,top);
  for(let y=top+18;y<bottom-16;y+=48){const h=Math.min(48,bottom-16-y);crop(ctx,14,25,12,14,h/2,x-14,y);}
  crop(ctx,14,22,45,20,8,x-20,bottom-16);
 }
-function ladderSection(ctx,l){if(!ladder.complete||!ladder.naturalWidth)return;for(let y=l.top;y<l.bottom;y+=26){const h=Math.min(26,l.bottom-y);litSprite(ctx,ladder,0,0,24,h/2,q(l.x-24),q(y),48,h);}}
+function ladderSection(ctx,l){if(!ladder.complete||!ladder.naturalWidth)return;for(let y=l.top;y<l.bottom;y+=26){const h=Math.min(26,l.bottom-y);drawWorldSprite(ctx,ladder,0,0,24,h/2,q(l.x-24),q(y),48,h);}}
 const rolling=new Map();let cartPixels=null;
 const spoolFrames=new Map();
 function spoolRaster(phase){
  if(!legacy.image.complete||!legacy.image.naturalWidth)return null;
  const frame=Math.floor(phase*18)%6;if(spoolFrames.has(frame))return spoolFrames.get(frame);
- const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(legacy.image,192,96,96,96,0,0,96,96);
- // Thread moves on the drum; the generated bronze flanges and mounting silhouette stay.
- for(let y=36;y<54;y++){const sourceY=36+(y-36+frame)%18;g.drawImage(legacy.image,192+36,96+sourceY,28,1,36,y,28,1);}
+ const c=nativeComposite(96,96,part=>{
+  part(legacy.image,192,96,96,96,48,48);
+  // Slide the winding alone. Split at the wrap so each crop keeps its normals.
+  part(legacy.image,228,132+frame,28,18-frame,50,45-frame/2);
+  if(frame)part(legacy.image,228,132,28,frame,50,54-frame/2);
+ });
  spoolFrames.set(frame,c);return c;
 }
 function cartFrame(angle){
@@ -44,7 +47,7 @@ function cartFrame(angle){
   const dx=x-cx,dy=y-cy;if(dx*dx+dy*dy>r*r)continue;const sx=Math.round(cx+dx*co+dy*si),sy=Math.round(cy-dx*si+dy*co);
   for(let k=0;k<4;k++)out.data[(y*192+x)*4+k]=cartPixels.data[(sy*192+sx)*4+k];
  }
- c.putImageData(out,0,0);rolling.set(frame,canvas);return canvas;
+ c.putImageData(out,0,0);registerRotation(canvas,cart,0,0,0,0,0);rolling.set(frame,canvas);return canvas;
 }
 function brick(ctx,x,floor,pose){
  const n=pose<.18?5:pose<.72?6:7;
@@ -83,7 +86,7 @@ export function drawFreightWorld(ctx,s,camera,view){const g=s.machine,contacts=[
  for(const p of s.level.floors)drawTerrain(ctx,{campaign:'story',round:5},p.x,p.y,p.w,p.y===1080?100:64);
  for(const p of s.level.platforms)drawTerrain(ctx,{campaign:'story',round:5},p.x,p.y,p.w,24);
  const c=g.cart,raster=cartFrame((c.x-840)/22);
- if(raster){ctx.drawImage(raster,q(c.x-64),528,384,256);shadeSprite(ctx,cart,0,0,192,128,q(c.x-64),528,384,256);}
+ if(raster)drawWorldSprite(ctx,raster,q(c.x-64),528,384,256);
  contacts.push({kind:'trolley',x:c.x,deck:c.y,width:c.w,artDeck:528+56*2,sole:528+96*2,railTop:720});
  // Seat the connection in the measured copper inlet, behind both housings.
  const feed=drawConnection(ctx,freightFanFeedRoute(),'pipe',{time:s.time,phase:g.secondDraft*4});
@@ -91,16 +94,16 @@ export function drawFreightWorld(ctx,s,camera,view){const g=s.machine,contacts=[
  brick(ctx,480,940,g.ventPose);brick(ctx,2300,200,g.exhaustPose);
  for(const [n,x,y]of [[0,620,640],[1,1840,360]]){
   const p=legacy.placement(7,{x:x-96,y:y-192,w:192,h:192},surfaces),spool=spoolRaster(g.rescuePose[n]);const ladderX=[900,1880][n];
-  if(p&&spool)ctx.drawImage(spool,p.x,p.y,p.w,p.h);
+  if(p&&spool)drawWorldSprite(ctx,spool,p.x,p.y,p.w,p.h);
   // Cut cable ends remain attached to their own anchors while the spool pays out.
   if(!g.rescue[n])drawConnection(ctx,[[x-22,y-34],[x-22,y-66],[ladderX,y-66],[ladderX,y]],'cable');
   else{drawConnection(ctx,[[x-22,y-16],[x-22,y-48]],'cable');drawConnection(ctx,[[x-22,y-66],[ladderX,y-66],[ladderX,y]],'cable');}
   if(p)contacts.push({kind:'winch',x,bottom:p.visibleBottom,surface:p.surface.y,pose:g.rescuePose[n]});
  }
  const receiverState=g.cellInstalled?4:3;machine(ctx,receiverState,1580,640);
- if(g.insertion&&!g.cellInstalled&&cell.complete&&cell.naturalWidth){const t=g.insertion.age/.6,e=t*t*(3-2*t),from=g.insertion.from,to={x:1580,y:598};ctx.drawImage(cell,q(from.x+(to.x-from.x)*e-8),q(from.y+(to.y-from.y)*e-12),16,24);}
+ if(g.insertion&&!g.cellInstalled&&cell.complete&&cell.naturalWidth){const t=g.insertion.age/.6,e=t*t*(3-2*t),from=g.insertion.from,to={x:1580,y:598};drawWorldSprite(ctx,cell,q(from.x+(to.x-from.x)*e-8),q(from.y+(to.y-from.y)*e-12),16,24);}
  contacts.push({kind:'receiver',x:1580,bottom:640,state:receiverState,port:[1580,598]});
- for(const i of s.items)if(i.type==='pressureCell'&&cell.complete&&cell.naturalWidth)litSprite(ctx,cell,q(i.x-8),q(i.y-12),16,24);
+ for(const i of s.items)if(i.type==='pressureCell'&&cell.complete&&cell.naturalWidth)drawWorldSprite(ctx,cell,q(i.x-8),q(i.y-12),16,24);
  for(const e of g.inspectors){const frame=inspectorArtFrame(e),sole=ART.inspector.soles[frame];
   ctx.fillStyle='#081321';ctx.fillRect(q(e.x-22),e.floor-4,44,4);
   ctx.save();ctx.translate(q(e.x),e.floor);if(e.direction===1)ctx.scale(-1,1);inspectors.draw(ctx,frame,-48,-sole*2,96,128);ctx.restore();

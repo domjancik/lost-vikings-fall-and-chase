@@ -1,4 +1,4 @@
-import {litSprite,litRaster} from '../../render/sprite-light.js';
+import {drawWorldSprite,registerRotation} from '../../render/sprite-light.js';
 import {drawHeat} from '../../render/heat.js';
 import {loadImage} from '../../render/image-loader.js';
 import {rotateNativeRaster,rotorFrameIndex} from './rotor.js?v=orbit113';
@@ -13,20 +13,20 @@ function rotorFrame(frame){
  const a=ART.fan,data=rotateNativeRaster(rotorData,64,64,...a.seat,frame);
  // Blades behind the fixed iron aperture are occluded on the native raster.
  for(let y=0;y<64;y++)for(let x=0;x<64;x++)if((x-a.seat[0])**2+(y-a.seat[1])**2>a.radius**2)data[(y*64+x)*4+3]=0;
- const result=document.createElement('canvas');result.width=result.height=64;result.getContext('2d').putImageData(new ImageData(data,64,64),0,0);rotorFrames.set(frame,result);return result;
+ const result=document.createElement('canvas');result.width=result.height=64;result.getContext('2d').putImageData(new ImageData(data,64,64),0,0);registerRotation(result,rotor,...a.seat,...a.seat,frame*5);rotorFrames.set(frame,result);return result;
 }
 export function drawFreightFan(ctx,s,x,floor,power){
  ctx.imageSmoothingEnabled=false;
  const p=fanPlacement(x,floor),frame=rotorFrameIndex(s.time,power),r=rotorFrame(frame);
- if(housing.complete&&housing.naturalWidth)litSprite(ctx,housing,p.x,p.y,p.w,p.h);
- if(r)litRaster(ctx,r,rotor,p.x,p.y,...ART.fan.seat,...ART.fan.seat,frame*5);
+ if(housing.complete&&housing.naturalWidth)drawWorldSprite(ctx,housing,p.x,p.y,p.w,p.h);
+ if(r)drawWorldSprite(ctx,r,p.x,p.y,128,128);
  return{kind:'fan',x,bottom:floor,hub:p.hub,feed:p.feed,frame,housingStable:true,native:ART.fan.native};
 }
 export function drawFreightBurner(ctx,s,x,floor,warning,firing){
  ctx.imageSmoothingEnabled=false;
  const p=burnerPlacement(x,floor),a=ART.burner;
  if(firing)drawHeat(ctx,s.time,p.port[0]-12,p.port[1]+4,24,48,x);
- if(burner.complete&&burner.naturalWidth)litSprite(ctx,burner,p.x,p.y,p.w,p.h);
+ if(burner.complete&&burner.naturalWidth)drawWorldSprite(ctx,burner,p.x,p.y,p.w,p.h);
  if((warning||firing)&&mouth.complete&&mouth.naturalWidth){const [rx,ry,rw,rh]=a.hotRect;ctx.save();ctx.globalAlpha*=firing?1:.35+.25*Math.sin(s.time*10)**2;ctx.drawImage(mouth,p.x+rx*2,p.y+ry*2,rw*2,rh*2);ctx.restore();}
  return{kind:'burner',x,port:p.port,feed:p.feed,bottom:p.base,mount:x+52,floor,warning,firing,native:a.native};
 }

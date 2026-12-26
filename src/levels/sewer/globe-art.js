@@ -1,3 +1,4 @@
+import {drawWorldSprite} from '../../render/sprite-light.js';
 import {fabrication} from './globe.js';
 import {loadImage} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
@@ -50,7 +51,7 @@ function component(c,index,x,y,radians=0){
  const image=parts[index];if(!image.complete||!image.naturalWidth)return;
  const column=index%4,row=Math.floor(index/4),pivot=[[4,7],[4,7],[5,7],[8,8]][column];
  const raster=orbitRaster(image,radians,{brightness:index>=4?.70:1,size:32,pivotX:pivot[0],pivotY:pivot[1],crop:[column*16,row*16,16,16]});
- if(raster)c.drawImage(raster,q(x-32),q(y-32),64,64);
+ if(raster)drawWorldSprite(c,raster,q(x-32),q(y-32),64,64);
 }
 function drawLeg(c,leg){const row=leg.near?0:4;component(c,row,leg.hip.x,leg.hip.y,angle(leg.hip,leg.knee));component(c,row+1,leg.knee.x,leg.knee.y,angle(leg.knee,leg.ankle));component(c,row+3,leg.knee.x,leg.knee.y);component(c,row+2,leg.ankle.x,leg.ankle.y);}
 // Native miniatures occupy at most 10×11 pixels of the 20px glass.
@@ -120,8 +121,8 @@ export function drawSewerGlobe(c,s,item){
  const frame=g.phase==='run'?Math.floor(s.time*6)%4:Math.floor(s.time*3)%4;
  if(body.complete&&body.naturalWidth){
   const crop=[frame%2*48+14,Math.floor(frame/2)*48+12,20,22];
-  if(g.legs>.01||!g.rotation)c.drawImage(body,...crop,q(g.x-20),q(g.y-20),40,44);
-  else {const raster=orbitRaster(body,Math.round(g.rotation*36/Math.PI)*Math.PI/36,{size:48,pivotX:10,pivotY:10,crop});if(raster)c.drawImage(raster,q(g.x-48),q(g.y-48),96,96);}
+  if(g.legs>.01||!g.rotation)drawWorldSprite(c,body,...crop,q(g.x-20),q(g.y-20),40,44);
+  else {const raster=orbitRaster(body,Math.round(g.rotation*36/Math.PI)*Math.PI/36,{size:48,pivotX:10,pivotY:10,crop});if(raster)drawWorldSprite(c,raster,q(g.x-48),q(g.y-48),96,96);}
  }
  if(g.legs>.01){
   // Folded legs emerge from beneath the bronze chassis rather than popping

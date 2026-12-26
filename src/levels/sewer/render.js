@@ -1,4 +1,4 @@
-import {litSprite,litRaster} from '../../render/sprite-light.js';
+import {drawWorldSprite} from '../../render/sprite-light.js';
 import {drawHeat} from '../../render/heat.js';
 import {loadImage} from '../../render/image-loader.js';
 import {drawSewerSpray} from './stream-render.js?v=sewer136';
@@ -15,8 +15,8 @@ import {SEWER_OUTLET} from './outlet.js?v=sewer150';
 import {drawSewerOutlet} from './outlet-render.js?v=sewer150';
 const load=name=>loadImage('assets/sewer125/'+name+'-native.png?v=sewer125');
 const environment=load('environment'),props=load('props'),items=load('items'),grounded=load('grounded'),ready=i=>i.complete&&i.naturalWidth>0;
-function crop(c,image,sx,sy,w,h,x,y){if(ready(image))litSprite(c,image,sx,sy,w,h,q(x),q(y),w*2,h*2);}
-function cell(c,image,n,x,y,flip=false){if(!ready(image))return;c.save();c.translate(q(x),q(y));if(flip){c.translate(128,0);c.scale(-1,1);}litSprite(c,image,n%4*64,Math.floor(n/4)*64,64,64,0,0,128,128);c.restore();}
+function crop(c,image,sx,sy,w,h,x,y){if(ready(image))drawWorldSprite(c,image,sx,sy,w,h,q(x),q(y),w*2,h*2);}
+function cell(c,image,n,x,y,flip=false){if(!ready(image))return;c.save();c.translate(q(x),q(y));if(flip){c.translate(128,0);c.scale(-1,1);}drawWorldSprite(c,image,n%4*64,Math.floor(n/4)*64,64,64,0,0,128,128);c.restore();}
 function wall(c,x,y,w,h,variant=0){if(w<=0||h<=0)return;c.save();c.beginPath();c.rect(q(x),q(y),q(w),q(h));c.clip();for(let yy=y;yy<y+h;yy+=96)for(let xx=x;xx<x+w;xx+=96)crop(c,environment,variant?68:4,8,48,48,xx,yy);c.restore();}
 function floor(c,x,y,w,h=64){c.save();c.beginPath();c.rect(q(x),q(y),q(w),q(h));c.clip();for(let xx=x;xx<x+w;xx+=120){crop(c,environment,130,16,60,10,xx,y);for(let yy=y+20;yy<y+h;yy+=76)crop(c,environment,130,26,60,38,xx,yy);}c.restore();}
 function pipe(c,x,top,bottom){c.save();c.beginPath();c.rect(x-24,top,48,bottom-top);c.clip();for(let y=top;y<bottom;y+=112)crop(c,environment,148,67,26,56,x-26,y);c.restore();}
@@ -95,7 +95,7 @@ function shutter(c,x,top,w,height,pose,travel){
 function flow(c,s){drawSewerSpray(c,s);return drawSewerOutlet(c,s);}
 function deadLurker(c,e,time){
  const pose=lurkerDeathPose(e,time),image=orbitRaster(props,pose.angle,{size:96,pivotX:32,pivotY:45,crop:[192,192,64,64]});
- if(image){c.save();c.beginPath();c.rect(pose.x-110,pose.floor-240,220,240);c.clip();c.translate(pose.x,pose.y);if(e.dir>0)c.scale(-1,1);litRaster(c,image,props,-96,0,48,48,32,45,Math.round(pose.angle*180/Math.PI),[192,192,64,64]);c.restore();}
+ if(image){c.save();c.beginPath();c.rect(pose.x-110,pose.floor-240,220,240);c.clip();c.translate(pose.x,pose.y);if(e.dir>0)c.scale(-1,1);drawWorldSprite(c,image,-96,0,192,192);c.restore();}
  return {kind:'lurker',id:e.id,x:e.x,sole:e.y,phase:'dead',dead:true,...pose};
 }
 export function drawSewerWorld(c,s,camera,view){const g=s.machine,contacts=[],lights=sewerLights(s);c.imageSmoothingEnabled=false;c.fillStyle='#060707';c.fillRect(camera.x,camera.y,view.width,view.height);

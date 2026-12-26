@@ -1,3 +1,4 @@
+import {drawWorldSprite} from '../render/sprite-light.js';
 import {walkFrame,heroAnimationCell,HERO_CELL,HERO_ORIGIN} from './hero-frames.js?v=orbit121';
 import {loadImage,whenImageReady} from '../render/image-loader.js';
 import {imagegen81} from './imagegen81-registration.js?v=trial82';
@@ -75,8 +76,7 @@ export function drawHeroArt(ctx,h,x,y,pose,frame,scale=1){
  const source=resting?rest.image:movingBow?walkingBow.image:grip?climbs[h.id].image:sheet==='erik-swim114'?erikSwim.image:sheet==='imagegen90'?imagegen90[h.id].image:sheet==='imagegen88'?imagegen88[h.id].image:sheet==='native85'?native85[h.id].image:sheet==='locomotion'?locomotion[h.id].image:sheets[h.id].image;
  const image=h.brass?bronze(source):source;
  const generated=['imagegen88','imagegen90','erik-swim114'].includes(sheet),size=generated?80:HERO_CELL,origin=generated?{x:40,y:48}:HERO_ORIGIN;
- if(h.spriteLight)h.spriteLight(ctx,image,cell%cols*size,Math.floor(cell/cols)*size,size,size,-origin.x*2,-origin.y*2,size*2,size*2);
- else ctx.drawImage(image,cell%cols*size,Math.floor(cell/cols)*size,size,size,
+ drawWorldSprite(ctx,image,cell%cols*size,Math.floor(cell/cols)*size,size,size,
   -origin.x*2,-origin.y*2,size*2,size*2);
  // The opaque shield face covers the gripping palm in front as well as overhead.
  if(h.id===2&&!['native85','imagegen88','imagegen90'].includes(sheet))drawShield(ctx,h,pose,frame);

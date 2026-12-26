@@ -1,5 +1,5 @@
 import {installLighting} from '../levels/nightshift/light-controls.js';
-import {trial,trialRoom,lightRooms,withLights,litSprite,lightingEnabled} from '../render/sprite-light.js';
+import {trial,trialRoom,lightRooms,withLights,lightingEnabled} from '../render/sprite-light.js';
 import {roomLights} from '../render/room-lights.js';
 let lights;
 import {createDetails} from '../audio/details.js';
@@ -73,7 +73,7 @@ import {drawBashEffects} from '../core/bash.js?v=arc46';
 import {drawMechanismInset} from '../render/mechanism-inset.js';
 import {followMechanism} from '../campaigns/machines/cycle-reveals.js';
 function drawRemoteRoom(c,state,focus,view){
- const scene=drawScene(c,state,focus,view);
+ const scene=withLights(c,state.level.mechanic,()=>drawScene(c,state,focus,view),trial&&lightingEnabled()?roomLights(state,renderAlpha,focus,view):null);
  if(['nightshift','chair'].includes(state.level.mechanic)){
   for(const h of heroDrawOrder(state.heroes)){
    if(h.x<focus.x-60||h.x>focus.x+view.width+60||h.y<focus.y-60||h.y>focus.y+view.height+60)continue;
@@ -120,12 +120,12 @@ function hero(g,h,x,y,scale=1){
   const m=s.machine;
   const boundary=s.level.mechanic==='chair'?(m.hits&&!m.broken?s.level.contour:null):undefined;
   const pose=h.id===2&&m.spark&&m.build?{...h,ground:true,shield:true,shieldPose:.4,shieldUp:false,vx:0,vy:0}:h;
-  return nightHero(g,s,h,layer=>withLights(layer,s.level.mechanic,()=>drawSprite(layer,{...pose,skin:selectedSkin,spriteLight:trial?litSprite:null},x,y,1),lights),s.level.chamber,boundary);
+  return nightHero(g,s,h,layer=>withLights(layer,s.level.mechanic,()=>drawSprite(layer,{...pose,skin:selectedSkin},x,y,1),lights),s.level.chamber,boundary);
  }
  if(scale===1&&s.level.mechanic==='suncrane')return sunHero(g,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,1));
  if(scale===1&&s.level.mechanic==='observatory')return vectorHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,1));
  if(scale===1&&s.level.mechanic==='echo')return echoHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,scale));
- const sweep=s.level.mechanic==='sewer'?sweptHeroPose(h,s.machine.captured[h.id]?s.machine.escapeTravel[h.id]:null):null;if(scale===1&&sweep)drawMagneticHero(g,{...h,...sweep,skin:selectedSkin},sweep.scale??1);else if(scale===1&&h.magnetSole&&!h.dead)drawMagneticHero(g,{...h,skin:selectedSkin});else if(scale===1&&s.level.mechanic==='orchard')orchardHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,scale));else if(scale===1&&s.level.mechanic==='nursery')nurseryHero(g,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,scale));else drawSprite(g,{...h,skin:selectedSkin,spriteLight:trial?litSprite:null},x,y,scale);}
+ const sweep=s.level.mechanic==='sewer'?sweptHeroPose(h,s.machine.captured[h.id]?s.machine.escapeTravel[h.id]:null):null;if(scale===1&&sweep)drawMagneticHero(g,{...h,...sweep,skin:selectedSkin},sweep.scale??1);else if(scale===1&&h.magnetSole&&!h.dead)drawMagneticHero(g,{...h,skin:selectedSkin});else if(scale===1&&s.level.mechanic==='orchard')orchardHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,scale));else if(scale===1&&s.level.mechanic==='nursery')nurseryHero(g,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,scale));else drawSprite(g,{...h,skin:selectedSkin},x,y,scale);}
 for(const card of document.querySelectorAll('.hero-card')){const info=card.querySelector('div');info.classList.add('hero-info');const bag=document.createElement('span');bag.className='hud-bag';bag.setAttribute('role','group');bag.setAttribute('aria-label','Carried items');for(let slot=0;slot<4;slot++){const icon=document.createElement('canvas');icon.width=16;icon.height=16;icon.dataset.slot=String(slot);icon.setAttribute('role','img');bag.append(icon);}info.append(bag);mountHeroResource(card);}
 function updateHudBag(h,card){let badge=card.querySelector('.magnet-status');if(!badge){badge=document.createElement('span');badge.className='magnet-status';card.append(badge);}badge.hidden=!h.inventory.includes('magneticShoes');badge.textContent=h.boots?'MAG ON':'MAG OFF';badge.classList.toggle('on',!!h.boots);badge.title=h.boots?'Magnetic shoes engaged. Use their inventory slot to release.':'Use magnetic shoes from their inventory slot to engage.';const icons=card.querySelectorAll('.hud-bag canvas');icons.forEach((icon,slot)=>{const type=h.inventory[slot],selected=slot===h.itemSlot,label=(type?itemTypes[type].name:'Empty')+(selected?' · selected':'')+(type==='magneticShoes'&&h.boots?' · equipped':'');icon.dataset.item=type||'';icon.classList.toggle('selected',selected);icon.setAttribute('aria-label','Slot '+(slot+1)+': '+label);icon.title=label;const key=campaign+':'+(type||'empty')+(type==='magneticShoes'?String(!!h.boots):'');if(icon.dataset.painted!==key){const g=icon.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,16,16);if(!type||(campaign==='story'?drawStoryItem(g,type,8,14,12,12):drawItemSprite(g,itemTypes[type].icon,8,14,12,12))){icon.dataset.painted=key;if(type==='magneticShoes'&&h.boots){g.fillStyle='#8edee5';g.fillRect(1,15,14,1);g.fillRect(1,14,1,1);g.fillRect(14,14,1,1);}}}});}
 let orchardFaces='';
@@ -215,7 +215,7 @@ function draw(){
  for(const h of heroDrawOrder(painted.heroes)){if(h.sweptAway||arrival&&arrival.method.kind!=='fall'||s.won&&completion&&!['alehall','chair'].includes(s.level.mechanic))continue;ctx.save();if(h.dead){ctx.translate(snapPixel(h.x),snapPixel(h.y+44));ctx.rotate(-Math.PI/2);hero(ctx,h,-22,-22);text('FALLEN',h.x,h.y-25,'#ff8d7f',12);}else{if(h.transferred)ctx.globalAlpha=.3;else if(h.hurt>0&&Math.floor(s.time*16)%2)ctx.globalAlpha=.4;withLights(ctx,s.level.mechanic,()=>hero(ctx,h,h.x,h.y),lights);}ctx.restore();}
  drawAlehallOverlay(ctx,s,{x:camera,y:vertical},viewport,text);drawBashEffects(ctx,s,box,text);drawWaterOverlay(ctx,s);const wardenOptics=drawWardenOverlay(ctx,s);if(wardenOptics)canvas.dataset.wardenOptics=JSON.stringify(wardenOptics);else delete canvas.dataset.wardenOptics;
  const magneticOptics=scene.cycleArt?.magneticOptics;if(magneticOptics)canvas.dataset.magneticOptics=JSON.stringify(magneticOptics);else delete canvas.dataset.magneticOptics;
- const sewerDarkness=drawSewerDarkness(ctx,s,{x:camera,y:vertical},viewport);if(sewerDarkness)canvas.dataset.sewerDarkness=JSON.stringify(sewerDarkness);else delete canvas.dataset.sewerDarkness;
+ const sewerDarkness=withLights(ctx,s.level.mechanic,()=>drawSewerDarkness(ctx,s,{x:camera,y:vertical},viewport),lights);if(sewerDarkness)canvas.dataset.sewerDarkness=JSON.stringify(sewerDarkness);else delete canvas.dataset.sewerDarkness;
  const travel=arrival||completion?.phase==='exit'&&completion;if(travel){const anchor={x:(travel.anchor.x-camera)/2,y:(travel.anchor.y-vertical)/2};canvas.dataset.transitionOptics=JSON.stringify(drawTransitionWarp(ctx,surface,travel.method,travel.phase,travel.elapsed,anchor));}else delete canvas.dataset.transitionOptics;
  if(!cinematic)drawHeroFeedback(painted,box,text);
  const reveal=!cinematic&&!travel&&s.campaign==='cycle'&&s.machine?.reveal&&

@@ -111,8 +111,18 @@ Source gate passed with unchanged image assets. The palette tests check coverage
 
 ## Composed actors and rotating parts
 
-The sprite lighting pass needs a source atlas, native crop and world transform. A final canvas alone has no atlas identity. Use nativePartPainter for clipped actor pieces, and litRaster for cached nearest-sampled rotations. A baked sheet still needs a draw call that supplies its source. Preserve the same crop path during on/off comparisons so angled limbs use identical coverage.
+The sprite lighting pass needs a source atlas, native crop and world transform. A final canvas alone has no atlas identity. Use nativePartPainter for clipped actor pieces, and registerRotation for cached nearest-sampled rotations. A baked sheet still needs a draw call that supplies its source. Preserve the same crop path during on/off comparisons so angled limbs use identical coverage.
 
 Source gate passed for unchanged sewer and freight sprites and regenerated G lookup maps. Runtime checks in `node tests/browser/composed-light.mjs` isolate the actor and moving parts on transparent backgrounds. Compare near, opposite and distant lighting. Reject changed alpha or a highlight that remains when the light leaves. Independent scene review accepted the native walking, turning and defeated samples. The turn still blends slightly with the brickwork. The matched 2× lamp views keep the original floor contact.
 
-This trial does not cover arbitrary cached canvases. Examples still outside the pass include the Freight spool, Clockwork’s cached ramp and catch posts, and the sewer globe’s individual arm segments.
+## Shared draw contract
+
+Use `drawWorldSprite` for native world sprites. The atlas, hero and grounded helpers already use it. Keep scene, actor, inset and foreground passes inside `withLights` using their own camera transform. The HUD, distant scenery, optical copies and self-emissive flashes remain outside material shading. Terrain receives light along its contact edge.
+
+Cache multipart art through `nativeComposite` with native crop coordinates, center and radians. The shared renderer lights the source before rotating and clipping, then samples the assembled frame at the camera scale. Register nearest-neighbour rotations with their original pivot and crop in degrees when caching. Never store a baked-in light direction. Add each new source to `tools/art/night-relief.mjs` and rebuild the affected room maps.
+
+Run `node --test tests/unit/night-relief.test.js` to catch new direct canvas draws. After building, run the browser scripts `composed-light.mjs`, `room-relief.mjs` and `relief-routes.mjs` in tests/browser. The routes audit missing source registrations and atlas dimensions in all four rooms. Also probe each new assembly in isolation because the route may never bring a lamp close to it.
+
+Source verdict — pass. Native drawings unchanged, four generated maps checked against G and opaque source pixels.
+Runtime verdict — pass. Opposite lights change the spool, ramp, catch, chassis and articulated leg samples. Zero silhouette drift and exact restoration under a distant light. Matched 1×, 1.5× and 2× room captures passed.
+Scene verdict — independent review passed Freight, Clockwork and Lamplighter. One More Thing passed after confining the dotted lamp glow to the wick. All four routes cleared with the current hero sheets.

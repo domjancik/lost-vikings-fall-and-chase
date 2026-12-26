@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {PNG} from 'pngjs';
 import {rooms,roomColors,materials,common} from '../../tools/art/hybrid-palette.mjs';
@@ -8,13 +8,37 @@ import {applyColors,planes} from '../../tools/art/fall-palette.mjs';
 import {unpack,withLights,trial,sheetKey} from '../../src/render/sprite-light.js';
 import {sources,circuitPaths} from '../../src/levels/nightshift/relief.js';
 
+test('foreground art uses the shared world sprite path',()=>{
+ // Raw copies are restricted to scenery, optics, emissive flashes,
+ // source extraction and already shaded buffers.
+ const copies={
+  'clockwork/render.js':['scene','inset'],
+  'freight/hardware-render.js':['rotor','mouth'],
+  'freight/render.js':['cart','far','middle'],
+  'freight/wind-refraction.js':['ctx.canvas','buffer'],
+  'nightshift/render.js':['c.canvas','g.canvas','image','image','cool'],
+  'sewer/fog.js':['image'],
+  'sewer/lurker-art.js':['walkingCanvas','turnCanvas','walkingCanvas'],
+  'sewer/render.js':['mask']
+ };
+ for(const room of ['clockwork','freight','nightshift','sewer']){
+  for(const path of readdirSync('src/levels/'+room,{recursive:true})){
+   if(!path.endsWith('.js'))continue;
+   const file=room+'/'+path.replaceAll('\\','/');
+   const code=readFileSync('src/levels/'+file,'utf8');
+   const raw=Array.from(code.matchAll(/\.drawImage\s*\(\s*([^,]+)/g),m=>m[1].trim());
+   assert.deepEqual(raw.sort(),(copies[file]||[]).sort(),file+' must use drawWorldSprite for new sprites');
+  }
+ }
+});
+
 test('Viking lighting ownership comes from the atlas, never the production host or query',()=>{
  const {sheets}=unpack(gunzipSync(readFileSync('assets/nightshift/relief.bin')));
  for(const host of ['https://vikings.domj.net','http://127.0.0.1:3000']){
   for(const file of Object.keys(sheets)){
    const key=sheetKey(host+'/assets/'+file+'?retry=/vikings173');
    assert.equal(key,file);
-   assert.equal(sheets[key].hero,!file.startsWith('nightshift/')&&!file.startsWith('platform56/'),file);
+   assert.equal(sheets[key].hero,file.startsWith('vikings'),file);
   }
  }
 });

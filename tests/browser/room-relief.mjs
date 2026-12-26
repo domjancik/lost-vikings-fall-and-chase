@@ -14,7 +14,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:
 // Reproduce the production hostname prefix without sending requests off the machine.
 const origin='http://vikings.localhost:'+server.address().port+'/';
 try{
- for(const [room,x,y] of [['freight',2270,360],['sewer',280,725],['clockwork',250,765]])
+ for(const [room,x,y] of [['nightshift',1502,480],['freight',2270,360],['sewer',280,725],['clockwork',250,765]])
  for(const zoom of [2,1,1.5]){
   const errors=[];
   const p=await browser.newPage(zoom===1.5?{viewport:{width:844,height:390},isMobile:true,hasTouch:true}:{viewport:{width:1404,height:790}});
@@ -32,8 +32,9 @@ try{
      for(let i=0;i<920;i++)step(s,{},SIM_STEP);
      s.heroes[0].inventory[0]='inspectionLamp';s.machine.lamp.lit=true;
     }
-    const [start,floor]=({sewer:[230,760],freight:[2110,360],clockwork:[130,800]})[s.level.mechanic];
+    const [start,floor]=({sewer:[230,760],freight:[2110,360],clockwork:[130,800],nightshift:[0,0]})[s.level.mechanic];
     s.heroes.forEach((h,i)=>{
+     if(!floor)return;
      const x=start+i*(floor===360?150:64),y=floor-44;
      Object.assign(h,{x,y,prevX:x,prevY:y,ground:true,face:1});
     });

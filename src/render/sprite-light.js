@@ -78,7 +78,53 @@ function points(image,u,v,w,h){
  return result;
 }
 
-export function litSprite(ctx,image,u,v,w,h,x,y,dw,dh){
+// Native sources remain attached to cached art, never to a particular
+// room's light list or palette. Cache hits reevaluate light at draw time.
+const sources=new WeakMap();
+export function registerRotation(frame,image,cx,cy,px,py,degrees,crop){
+ sources.set(frame,{image,cx,cy,px,py,degrees,crop});
+ return frame;
+}
+export function nativeComposite(width,height,compose){
+ const canvas=document.createElement('canvas');
+ canvas.width=width;canvas.height=height;
+ const g=canvas.getContext('2d'),parts=[];
+ g.imageSmoothingEnabled=false;
+ compose((image,u,v,w,h,x,y,angle=0)=>{
+  parts.push({image,u,v,w,h,x,y,angle});
+  g.save();g.translate(x,y);g.rotate(angle);
+  paintCrop(g,image,u,v,w,h,-w/2,-h/2,false);g.restore();
+ });
+ sources.set(canvas,{parts});
+ return canvas;
+}
+// Resolve angled parts on their native grid before the camera samples them.
+// Reuse one scratch surface per frame size, even across animation states.
+const scratch=new Map();
+function drawComposite(ctx,frame,parts,x,y){
+ const {width,height}=frame,key=width+'x'+height;
+ let g=scratch.get(key);
+ if(!g){
+  const canvas=document.createElement('canvas');
+  canvas.width=width;canvas.height=height;
+  g=canvas.getContext('2d');g.imageSmoothingEnabled=false;scratch.set(key,g);
+ }
+ g.clearRect(0,0,width,height);
+ const paint=nativePartPainter(ctx,g,x,y,0,false,0,0,2*Math.hypot(width,height));
+ try{
+  for(const p of parts){
+   g.setTransform(1,0,0,1,p.x,p.y);g.rotate(p.angle);
+   paint(p.image,p.u,p.v,p.w,p.h,-p.w/2,-p.h/2);
+  }
+ }finally{g.resetTransform()}
+ ctx.drawImage(g.canvas,x,y,width*2,height*2);
+}
+export function drawWorldSprite(ctx,image,u,v,w,h,x,y,dw,dh){
+ if(active?.ctx===ctx&&arguments.length===6&&w===2*image.width&&h===2*image.height){
+  const source=sources.get(image);
+  if(source?.parts)return drawComposite(ctx,image,source.parts,u,v);
+  if(source)return litRaster(ctx,image,source.image,u,v,source.cx,source.cy,source.px,source.py,source.degrees,source.crop);
+ }
  if(arguments.length===6){
   ctx.drawImage(image,u,v,w,h);
   return shadeSprite(ctx,image,0,0,image.naturalWidth,image.naturalHeight,u,v,w,h);
@@ -152,10 +198,10 @@ export function shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh,output){
 // A composed actor has no atlas URL of its own. Shade its original crops
 // inside the same clips and transforms that assemble its native animation.
 let part;
-export function nativePartPainter(parent,g,x,y,degrees,mirror,pivotX,pivotY){
+export function nativePartPainter(parent,g,x,y,degrees,mirror,pivotX,pivotY,radius=160){
  const pass=active;
  const nearby=pass&&pass.ctx===parent&&settings.strength&&
-    pass.lights.some(([u,v,r])=>(x-u)**2+(y-v)**2<(r+160)**2);
+    pass.lights.some(([u,v,r])=>(x-u)**2+(y-v)**2<(r+radius)**2);
  const world=nearby&&pass.world.multiply(parent.getTransform()).translate(x,y)
   .rotate(degrees).scale(mirror?-2:2,2).translate(-pivotX,-pivotY);
  const layer=nearby&&{ctx:g,world,lights:pass.lights};
@@ -166,6 +212,10 @@ export function nativePartPainter(parent,g,x,y,degrees,mirror,pivotX,pivotY){
    try{shadeSprite(g,image,u,v,w,h,a*2,b*2,w*2,h*2,()=>{painted=true})}
    finally{active=pass;g.restore()}
   }
+  paintCrop(g,image,u,v,w,h,a,b,painted);
+ };
+}
+function paintCrop(g,image,u,v,w,h,a,b,painted){
   if(!painted&&!trial)return g.drawImage(image,u,v,w,h,a,b,w,h);
   // Composite before applying the animated clip. Repeating the clip on
   // the overlay would change the coverage along the shell and leg edges.
@@ -180,7 +230,6 @@ export function nativePartPainter(parent,g,x,y,degrees,mirror,pivotX,pivotY){
    part.drawImage(overlay.canvas,0,0,w,h,0,0,w,h);
   }
   g.drawImage(part.canvas,0,0,w,h,a,b,w,h);
- };
 }
 
 // Cache source texel indices alongside each immutable rotated frame.
@@ -188,7 +237,7 @@ export function nativePartPainter(parent,g,x,y,degrees,mirror,pivotX,pivotY){
 // actual alpha mask, including occlusion by fixed fan housings.
 const samples=new WeakMap();
 let rasterBuffer,rasterPixels;
-export function litRaster(ctx,frame,image,x,y,cx,cy,px,py,degrees,crop){
+function litRaster(ctx,frame,image,x,y,cx,cy,px,py,degrees,crop){
  const {width,height}=frame;
  ctx.drawImage(frame,x,y,width*2,height*2);
  if(!active||active.ctx!==ctx||!settings.strength)return;

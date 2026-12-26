@@ -27,6 +27,13 @@ try{
  const routes={freight,clockwork,sewer,nightshift:nightRun().commands};
  const p=await browser.newPage({viewport:{width:844,height:390},isMobile:true,hasTouch:true});
  const errors=[];
+ // Audit the actual sources seen in play, including the children of cached assemblies.
+ await p.route('**/sprite-light.js*',route=>route.fulfill({contentType:'text/javascript',
+  body:fs.readFileSync('dist/sprite-light.js','utf8').replace('const source=sources.get(image);',`
+   if(!image.src&&!sources.has(image)) (window.unlit??=new Set()).add('unregistered canvas '+w+'x'+h);
+   const source=sources.get(image);`).replace('const sheet=atlas.sheets[sheetKey(image.src)];',`
+   const sheet=atlas.sheets[sheetKey(image.src)];
+   if(!sheet||image.naturalWidth!==sheet.width||image.naturalHeight!==sheet.height)(window.unlit??=new Set()).add(sheetKey(image.src));`)}));
  p.on('pageerror',e=>{console.error(e.message);errors.push(e.message)});
  await p.route('**/game.js*',route=>route.fulfill({contentType:'text/javascript',body:fs.readFileSync('dist/game.js','utf8')
   .replace('function loop(now){','function loop(now){if(window.frozen)return;')+`
@@ -56,6 +63,7 @@ try{
    const batch=commands.slice(Math.floor(i*commands.length/4),Math.floor((i+1)*commands.length/4));
    const result=await p.evaluate(batch=>window.runInputs(batch),batch);
    console.log(room,i,result);
+   assert.deepEqual(await p.evaluate(()=>[...window.unlit||[]]),[],room+' missing lighting sources');
    assert.equal(result.room,room);
    assert.ok(result.lit&&!result.failed);
    if(i===3)assert.ok(result.won);

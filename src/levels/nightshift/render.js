@@ -1,5 +1,5 @@
 import {paletteGlow} from '../../render/palette-light.js';
-import {litSprite} from '../../render/sprite-light.js';
+import {drawWorldSprite,lightingEnabled,trial} from '../../render/sprite-light.js';
 import {lamps,pulseStart,circuitPaths,windows,liftDots} from './relief.js';
 import {drawHeat} from '../../render/heat.js';
 import {printFront} from '../nursery/field-optics.js';
@@ -19,7 +19,7 @@ const sockets=[[6,6,36,37],[54,7,35,35],[102,7,35,35],[150,7,36,35],
  [5,109,38,21],[51,99,39,39],[110,96,20,45],[152,104,32,32]];
 export function fitting(c,i,x,y){
  const [u,v,w,h]=sockets[i];
- litSprite(c,fittings,u,v,w,h,q(x-w),q(y-h),2*w,2*h);
+ drawWorldSprite(c,fittings,u,v,w,h,q(x-w),q(y-h),2*w,2*h);
 }
 const ladder=loadImage('assets/platform56/ladder.png');
 const parts=[[12,2,104,123],[138,2,109,121],[280,24,80,79],[393,19,110,97],
@@ -29,7 +29,7 @@ const furniture=[[4,27,121,31],[137,16,111,47],[261,31,115,18],[389,16,116,43],
  [4,95,119,62],[140,90,106,71],[257,96,120,57],[384,90,124,57]];
 function stamp(c,i,x,y){
  const [u,v,w,h]=i<12?parts[i]:furniture[i-12];
- litSprite(c,i<12?kit:shop,u,v,w,h,q(x-w),q(y-2*h),2*w,2*h);
+ drawWorldSprite(c,i<12?kit:shop,u,v,w,h,q(x-w),q(y-2*h),2*w,2*h);
 }
 function clip(c,x,y,w,h){c.save();c.beginPath();c.rect(x,y,w,h);c.clip()}
 export const glow=paletteGlow;
@@ -78,12 +78,12 @@ export function glassWell(c,m,x,t){
  // The side glass telescopes into the roof while the platform descends.
  const pane=78-Math.round(29*progress);
  refractWell(c,x,pane,t);
- litSprite(c,kit,139,130,106,pane,x-106,1066,212,pane*2);
+ drawWorldSprite(c,kit,139,130,106,pane,x-106,1066,212,pane*2);
  for(const u of [151,219]){
-  litSprite(c,kit,u,206,14,5,x-106+(u-139)*2,1066+pane*2-4,28,10);
+  drawWorldSprite(c,kit,u,206,14,5,x-106+(u-139)*2,1066+pane*2-4,28,10);
  }
  clip(c,x-106,1222,212,78);
- litSprite(c,kit,139,208,106,42,x-106,1222+drop,212,84);c.restore();
+ drawWorldSprite(c,kit,139,208,106,42,x-106,1222+drop,212,84);c.restore();
 }
 export function nightHero(c,s,h,normal,chamber=well,boundary=rows){
  const m=s.machine,x=q(h.x),y=q(h.y+44);
@@ -153,12 +153,15 @@ export function floor(c,x,y,w){
 }
 function column(c,x,start,end){
  clip(c,x-56,start,112,end-start+4);
- for(let v=end;v>start;v-=108)litSprite(c,kit,181,296,30,54,x-20,v-108,60,108);
+ for(let v=end;v>start;v-=108)drawWorldSprite(c,kit,181,296,30,54,x-20,v-108,60,108);
  stamp(c,9,x,end+4);
  c.restore();
 }
 function lamp(c,x,y,t){
- drawConnection(c,[[x,0],[x,y-74]],'cable');fitting(c,10,x,y-44);drawHeat(c,t,x,y-12,14,30,x);glow(c,x,y-32,118+8*Math.sin(7*t+x),'#ff812074');
+ drawConnection(c,[[x,0],[x,y-74]],'cable');fitting(c,10,x,y-44);drawHeat(c,t,x,y-12,14,30,x);
+ // In the lighting trial, the nearby metal carries the light beyond the wick.
+ const radius=trial&&lightingEnabled()?34:118;
+ glow(c,x,y-32,radius*(1+.068*Math.sin(7*t+x)),'#ff812074');
 }
 function stone(c,s){
  brick(c,0,1300,3320,160);floor(c,0,1300,3320);
@@ -171,7 +174,7 @@ function stone(c,s){
  stamp(c,18,708,1300);
  for(const [x,y] of lamps)lamp(c,x,y,s.time);
  for(const l of s.level.ladders)for(let y=l.top;y<l.bottom;y+=26){
-  const h=Math.min(26,l.bottom-y);litSprite(c,ladder,0,0,24,h/2,l.x-24,y,48,h);
+  const h=Math.min(26,l.bottom-y);drawWorldSprite(c,ladder,0,0,24,h/2,l.x-24,y,48,h);
  }
 }
 function workshop(c,s){
@@ -183,7 +186,7 @@ function workshop(c,s){
  const cycle=(m.inspection??t)*1.65;
  const wx=704+q(Math.cos(cycle)*28),wy=956+q(Math.sin(cycle*2)*16);
  c.save();c.beginPath();c.arc(wx,wy,14,0,7);c.clip();
- litSprite(c,kit,12+Math.round((wx-600)/2)-6,2+Math.round((wy-830)/2)-8,14,14,wx-14,wy-14,28,28);
+ drawWorldSprite(c,kit,12+Math.round((wx-600)/2)-6,2+Math.round((wy-830)/2)-8,14,14,wx-14,wy-14,28,28);
  c.restore();
  glow(c,wx,wy,40-22*m.feed,'#ffd16a99');
  if(m.feed<1)for(let i=0;i<6;i++){
@@ -242,7 +245,7 @@ export function station(c,s,x,center,base=1304){
    const y=1106+dy*40-(220+190*Math.sin(j*32.3))*t+610*t*t;
    c.save();c.translate(q(wall+14+32*(j%7)+(dx*90+Math.sin(j*8.6)*127)*t),q(y+18));c.rotate(Math.round(t*(j%9-4)*24)/8);
    c.beginPath();c.moveTo(-16,-8);c.lineTo(4,-18);c.lineTo(14,-8);c.lineTo(8,18);c.lineTo(-12,14);c.closePath();c.clip();
-   litSprite(c,kit,393+15*(j%7),19+19*dy,16,19,-16,-18,32,38);c.restore();
+   drawWorldSprite(c,kit,393+15*(j%7),19+19*dy,16,19,-16,-18,32,38);c.restore();
   }
   c.restore();
   if(age<.4)glow(c,center-8,1196,320*(1-age/.4),'#bcffff');
@@ -291,11 +294,11 @@ function circuit(c,s){
  c.save();c.translate(0,offset-70);
  const shift=q(m.contact*14);
  // The suspended backplate leaves a clear line of fire beneath the contact.
- litSprite(c,kit,390,222,116,10,1652,882,232,20);
+ drawWorldSprite(c,kit,390,222,116,10,1652,882,232,20);
  for(let i=0;i<3;i++)fitting(c,4,plate+(i-1)*74,852+shift);
  for(const dx of [-86,86]){
   const h=(22-shift)/2;
-  litSprite(c,fittings,60,65,25,h,plate+dx-24,862+shift,50,h*2);
+  drawWorldSprite(c,fittings,60,65,25,h,plate+dx-24,862+shift,50,h*2);
  }
  c.restore();
  if(docked(m)){

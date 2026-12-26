@@ -2,9 +2,10 @@ import {nativeRotation} from '../levels/freight/rotor.js?v=orbit113';
 // Opt-in native palette lighting. Load only the current room's normal maps.
 const mode=typeof location==='undefined'?null:new URLSearchParams(location.search).get('relief');
 export const trial=mode!==null;
-export const lightRooms={nightshift:19,sewer:10,freight:7,clockwork:3};
+export const lightRooms={nightshift:19,sewer:10,freight:7,clockwork:3,momentum:2,warden:5,chair:20,alehall:11,orbit:8,lode:9,observatory:17};
 export const trialRoom=Object.hasOwn(lightRooms,mode)?mode:'nightshift';
 let enabled=trial&&mode!=='0',loaded,request=0;
+const MAX_NATIVE=384;
 let atlas,active,overlay,buffer,packed;
 export const settings={strength:100,fill:22,heroes:200,heroFill:15};
 let frames=new WeakMap();
@@ -37,8 +38,8 @@ export async function selectLighting(room){
  const next=unpack(new Uint8Array(await new Response(stream).arrayBuffer()));
  if(id!==request)return false;
  atlas=next;frames=new WeakMap();loaded=room;
- const canvas=document.createElement('canvas');canvas.width=canvas.height=224;
- overlay=canvas.getContext('2d');buffer=overlay.createImageData(224,224);
+ const canvas=document.createElement('canvas');canvas.width=canvas.height=MAX_NATIVE;
+ overlay=canvas.getContext('2d');buffer=overlay.createImageData(MAX_NATIVE,MAX_NATIVE);
  packed=new Uint32Array(buffer.data.buffer);
  atlas.colors=atlas.palette.map(rgb=>new Uint32Array(new Uint8Array([...rgb,255]).buffer)[0]);
  return true;
@@ -54,25 +55,49 @@ export function withLights(ctx,room,draw,lights){
  try{return draw()}finally{active=previous}
 }
 
+// A native assembly can be the input of a second operation (e.g. rotation).
+// Reuse the same crop list for its normal map, lazily and per room palette.
+const assemblies=new WeakMap();
+export function registerAssembly(frame,image,crops){
+ assemblies.set(frame,{image,crops});
+ return frame;
+}
+function assembledSheet(frame,{image,crops}){
+ const source=atlas.sheets[sheetKey(image.src)];
+ if(!source)return null;
+ const {width,height}=frame,data=new Uint8Array(width*height*6);
+ for(const [u,v,w,h,x,y] of crops){
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+   const from=((v+j)*source.width+u+i)*6;
+   if(source.data[from+3])data.set(source.data.subarray(from,from+6),((y+j)*width+x+i)*6);
+  }
+ }
+ return {data,width,height};
+}
+export function withoutLights(draw){
+ const pass=active;active=null;
+ try{return draw()}finally{active=pass}
+}
 function points(image,u,v,w,h){
  let entry=frames.get(image);
  if(!entry){
-  const sheet=atlas.sheets[sheetKey(image.src)];
-  if(!sheet||image.naturalWidth!==sheet.width||image.naturalHeight!==sheet.height)return null;
+  const assembly=assemblies.get(image);
+  const sheet=assembly?assembledSheet(image,assembly):atlas.sheets[sheetKey(image.src)];
+  if(!sheet||image.width!==sheet.width||image.height!==sheet.height)return null;
   entry={sheet,cache:new Map()};frames.set(image,entry);
  }
- const key=((v*1024+u)*256+w)*256+h;
+ const key=((v*1024+u)*512+w)*512+h;
  if(entry.cache.has(key))return entry.cache.get(key);
  const {width,data}=entry.sheet,tiles=[];
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const i=6*((v+y)*width+u+x);
   if(!data[i+3])continue;
-  const tile=(y>>4)*16+(x>>4);
+  const tile=(y>>4)*32+(x>>4);
   (tiles[tile]??=[]).push(x,y,data[i]-127.5,data[i+1]-127.5,data[i+2]-127.5,data[i+3],(data[i+4]+256*data[i+5])*8);
  }
  // Compact native 16px tiles so distant pulses never visit the inner loop.
  const blocks=[];
- tiles.forEach((list,i)=>blocks.push({x:(i%16)*32+16,y:(i>>4)*32+16,list:new Float32Array(list)}));
+ tiles.forEach((list,i)=>blocks.push({x:(i%32)*32+16,y:(i>>5)*32+16,list:new Float32Array(list)}));
  const result={blocks,hero:entry.sheet.hero};
  entry.cache.set(key,result);
  return result;
@@ -80,7 +105,26 @@ function points(image,u,v,w,h){
 
 // Native sources remain attached to cached art, never to a particular
 // room's light list or palette. Cache hits reevaluate light at draw time.
-const sources=new WeakMap();
+const sources=new WeakMap(),surfaces=new WeakMap();
+// A color-graded copy has the same texel coordinates as its original sheet.
+export function registerSurface(copy,original){
+ surfaces.set(copy,original);
+ return copy;
+}
+export function lightsNear(ctx,x,y,r){
+ if(active?.ctx!==ctx)return false;
+ const m=active.world.multiply(ctx.getTransform()),p=m.transformPoint({x,y});
+ return active.lights.some(([u,v,d])=>(p.x-u)**2+(p.y-v)**2<(d+r)**2);
+}
+export function withNativeLights(parent,g,x,y,degrees,pivot,draw){
+ const pass=active;
+ if(pass?.ctx!==parent)return draw();
+ const world=pass.world.multiply(parent.getTransform()).translate(x,y)
+   .rotate(degrees).scale(2).translate(-pivot,-pivot);
+ active={ctx:g,world,lights:pass.lights};
+ try{return draw()}finally{active=pass}
+}
+
 export function registerRotation(frame,image,cx,cy,px,py,degrees,crop){
  sources.set(frame,{image,cx,cy,px,py,degrees,crop});
  return frame;
@@ -122,18 +166,19 @@ function drawComposite(ctx,frame,parts,x,y){
 export function drawWorldSprite(ctx,image,u,v,w,h,x,y,dw,dh){
  if(active?.ctx===ctx&&arguments.length===6&&w===2*image.width&&h===2*image.height){
   const source=sources.get(image);
-  if(source?.parts)return drawComposite(ctx,image,source.parts,u,v);
-  if(source)return litRaster(ctx,image,source.image,u,v,source.cx,source.cy,source.px,source.py,source.degrees,source.crop);
+  if(source?.parts&&lightsNear(ctx,u+w/2,v+h/2,Math.hypot(w,h)/2))return drawComposite(ctx,image,source.parts,u,v);
+  if(source?.image)return litRaster(ctx,image,source.image,u,v,source.cx,source.cy,source.px,source.py,source.degrees,source.crop);
  }
  if(arguments.length===6){
   ctx.drawImage(image,u,v,w,h);
-  return shadeSprite(ctx,image,0,0,image.naturalWidth,image.naturalHeight,u,v,w,h);
+  return shadeSprite(ctx,image,0,0,image.width,image.height,u,v,w,h);
  }
  ctx.drawImage(image,u,v,w,h,x,y,dw,dh);
  shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh);
 }
 export function shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh,output){
- if(!active||active.ctx!==ctx||ctx.globalAlpha!==1||!image.src||w>224||h>224||!Number.isInteger(w)||!Number.isInteger(h)||dw!==2*w||dh!==2*h)return;
+ image=surfaces.get(image)||image;
+ if(!active||active.ctx!==ctx||ctx.globalAlpha!==1||(!image.src&&!assemblies.has(image))||w>MAX_NATIVE||h>MAX_NATIVE||!Number.isInteger(w)||!Number.isInteger(h)||dw!==2*w||dh!==2*h)return;
  const transform=ctx.getTransform();
  const cx=x+w,cy=y+h,r=Math.hypot(w,h);
  const px=transform.a*cx+transform.c*cy+transform.e,py=transform.b*cx+transform.d*cy+transform.f;
@@ -154,7 +199,7 @@ export function shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh,output){
  const gain=settings.strength*.01*(hero?settings.heroes*.01:1);
  if(!gain)return;
  const fill=(hero?settings.heroFill:settings.fill)*.01;
- packed.fill(0,0,224*h);
+ packed.fill(0,0,MAX_NATIVE*h);
  let changed=false;
  const lights=[];
  for(const {x:tx,y:ty,list} of blocks){
@@ -185,11 +230,11 @@ export function shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh,output){
    if(tone<0)continue;
    const color=atlas.ramps[list[i+6]+tone*2+(best<.42?0:best<.82?1:best<1.4?2:3)];
    if(color===255)continue;
-   packed[224*b+a]=atlas.colors[color];changed=true;
+   packed[MAX_NATIVE*b+a]=atlas.colors[color];changed=true;
   }
  }
  if(changed){
-  if(output)return output(packed,224);
+  if(output)return output(packed,MAX_NATIVE);
   overlay.putImageData(buffer,0,0,0,0,w,h);
   ctx.drawImage(overlay.canvas,0,0,w,h,x,y,dw,dh);
  }
@@ -221,7 +266,7 @@ function paintCrop(g,image,u,v,w,h,a,b,painted){
   // the overlay would change the coverage along the shell and leg edges.
   if(!part){
    const canvas=document.createElement('canvas');
-   canvas.width=canvas.height=224;part=canvas.getContext('2d');
+   canvas.width=canvas.height=MAX_NATIVE;part=canvas.getContext('2d');
   }
   part.clearRect(0,0,w,h);
   part.drawImage(image,u,v,w,h,0,0,w,h);
@@ -262,7 +307,7 @@ function litRaster(ctx,frame,image,x,y,cx,cy,px,py,degrees,crop){
     samples.set(frame,map);
    }
    if(!rasterBuffer){
-    rasterBuffer=overlay.createImageData(224,224);
+    rasterBuffer=overlay.createImageData(MAX_NATIVE,MAX_NATIVE);
     rasterPixels=new Uint32Array(rasterBuffer.data.buffer);
    }
    for(let i=0;i<map.length;i++)rasterPixels[Math.floor(i/width)*stride+i%width]=map[i]<0?0:colors[map[i]];

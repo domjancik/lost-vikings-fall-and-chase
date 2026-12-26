@@ -1,3 +1,4 @@
+import {drawWorldSprite} from '../../render/sprite-light.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {printFront} from '../nursery/field-optics.js';
 import {glow,dot} from '../nightshift/render.js';
@@ -27,13 +28,13 @@ function pewter(crew){
 function vessel(c,crew,x,y,style,offset=0,broken=false){
  const {ear,extra,silver,twin}=style;
  const art=silver?pewter(crew):crew,u=silver?0:102,v=silver?0:103;
- c.drawImage(art,u,v,15,14,x-16,y-38-extra,30,28);
- if(extra)c.drawImage(art,u,v+7,15,extra/2,x-16,y-10-extra,30,extra);
- c.drawImage(art,u,v+14,15,5,x-16,y-10,30,10);
+ drawWorldSprite(c,art,u,v,15,14,x-16,y-38-extra,30,28);
+ if(extra)drawWorldSprite(c,art,u,v+7,15,extra/2,x-16,y-10-extra,30,extra);
+ drawWorldSprite(c,art,u,v+14,15,5,x-16,y-10,30,10);
  for(const side of twin?[1,-1]:[1]){
   if(broken&&side===1)continue;
   c.save();c.translate(x,y);c.scale(side,1);
-  c.drawImage(art,u+15,v+4,8,13,12,-30+ear+offset,16,26);
+  drawWorldSprite(c,art,u+15,v+4,8,13,12,-30+ear+offset,16,26);
   c.restore();
  }
 }
@@ -49,8 +50,8 @@ function reachFor(c,crew,person,x,sole,hx,hy){
  c.save();c.beginPath();c.rect(-28,-46,56,50);c.rect(-28,-30,16,12);c.clip('evenodd');
  person(c,2,0,0);c.restore();
  const reach=Math.max(0,-10-hx-12);
- for(let i=0;i<reach;i+=2)c.drawImage(crew,75,17,1,5,hx+12+i,q(hy+4+(-28-hy)*i/reach),2,10);
- c.drawImage(crew,67,15,7,6,hx,hy,14,12);
+ for(let i=0;i<reach;i+=2)drawWorldSprite(c,crew,75,17,1,5,hx+12+i,q(hy+4+(-28-hy)*i/reach),2,10);
+ drawWorldSprite(c,crew,67,15,7,6,hx,hy,14,12);
  c.restore();
 }
 function drafting(c,crew,m,x,y){
@@ -159,7 +160,7 @@ function woodenFrame(cup,ear){
  const canvas=document.createElement('canvas');canvas.width=16;canvas.height=8;
  const c=canvas.getContext('2d');c.imageSmoothingEnabled=false;
  c.scale(.5,.5);c.translate(16,4);
- c.drawImage(cup,-8,-4,16,16);
+ drawWorldSprite(c,cup,-8,-4,16,16);
  if(ear){
   // A slightly crooked ear, with the upper joint one pixel too high.
   c.scale(Math.sign(ear),1);

@@ -1,3 +1,4 @@
+import {drawWorldSprite} from '../../render/sprite-light.js';
 import {drawHeat} from '../../render/heat.js';
 import {loadImage} from '../../render/image-loader.js';
 import {PUB_PEOPLE,dialogueLayout} from './dialogue.js?v=pub151';
@@ -5,7 +6,7 @@ import {drawAlehallHearth} from './hearth.js?v=pub139';
 import {cupFactoryScene,cupFactoryFrame} from './cup-factory.js?v=pub139';
 import {createAtlas} from '../../render/sprite-atlas.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
-import {alehallSag} from './campaign.js?v=pub154';
+import {alehallSag,globeBottom} from './campaign.js?v=pub154';
 import {ALEHALL_DELIVERY_X,ALEHALL_LOFT,ALEHALL_DRYER,alehallDryingCups} from './layout.js?v=pub154';
 import {ALEHALL_WINDOWS,ALEHALL_ROOM_LIGHTING,alehallRoomLights,alehallCoastPlacement,drawAlehallSky,drawAlehallWindowScenery,alehallLoftBacking,alehallRoomPartition,alehallRoomShade} from './scenery.js?v=pub154';
 const architecture=createAtlas('assets/alehall135/architecture-native.png',4,4);
@@ -17,7 +18,7 @@ const cup=loadImage('assets/alehall135/cup-native.png');
 const ready=i=>i.complete&&i.naturalWidth>0;
 const visible=(x,w,c,v)=>x+w>=c.x&&x<=c.x+v.width;
 function sprite(c,atlas,n,x,bottom,cell=64){return atlas.drawGrounded(c,n,{x:q(x-cell),y:bottom-cell*2,w:cell*2,h:cell*2},[{x:-10000,y:bottom,w:20000}]);}
-function crop(c,atlas,n,sx,sy,w,h,x,y){if(!ready(atlas.image))return;const cell=atlas.image.width/4;c.drawImage(atlas.image,n%4*cell+sx,Math.floor(n/4)*cell+sy,w,h,q(x),q(y),w*2,h*2);}
+function crop(c,atlas,n,sx,sy,w,h,x,y){if(!ready(atlas.image))return;const cell=atlas.image.width/4;drawWorldSprite(c,atlas.image,n%4*cell+sx,Math.floor(n/4)*cell+sy,w,h,q(x),q(y),w*2,h*2);}
 function beam(c,x,y,w){for(let n=x;n<x+w;n+=96)crop(c,architecture,5,7,24,48,18,n,y);}
 function column(c,x,top,bottom){sprite(c,architecture,4,x,bottom);for(let y=bottom-110;y>top;y-=48)crop(c,architecture,4,26,24,12,24,x-12,y-48);}
 function fire(c,time,x,y,scale=1){for(let n=0;n<14;n++){const age=(time*(.8+n%3*.17)+n*.127)%1,xx=q(x+Math.sin(n*2.4+age*3)*12*scale),yy=q(y-age*(18+n%5*4)*scale);c.fillStyle=['#ab522b','#d58a3b','#e7bc6a','#f0dba3'][n%4];c.fillRect(xx,yy,q(4*scale)||2,q((7-age*5)*scale)||2);}for(let n=0;n<8;n++){const age=(time*.17+n*.13)%1;c.fillStyle=`rgba(116,109,94,${(1-age)*.13})`;c.fillRect(q(x+Math.sin(n+age*4)*12),q(y-35-age*120),8,8);}}
@@ -57,7 +58,6 @@ function terrain(c,s,camera,view){const g=s.machine,hole=g.phase==='crack'||g.ph
  }
 }
 const globeFrame=s=>cupFactoryFrame(s);
-function globeBottom(s){return 734+(s.machine.phase==='fall'?40*s.machine.fallTime+625*s.machine.fallTime**2:alehallSag(s,2120));}
 function drawGlobe(c,s){return sprite(c,globe,globeFrame(s),2120,globeBottom(s),48);}
 // Cups in flight cross in front of bodies; cups that reached the tabletop
 // belong to the room behind them. Keep a serving attempt's departure fixed.
@@ -71,10 +71,10 @@ export function alehallCupPoses(s){const o=s.heroes[2],cups=s.machine.cups,mode=
   poses.push({x,y,alpha,pass});
  }return poses;
 }
-function drawCups(c,s,pass){if(!ready(cup))return;for(const pose of alehallCupPoses(s)){if(pose.pass!==pass)continue;c.save();c.globalAlpha=pose.alpha;c.drawImage(cup,q(pose.x-cup.width),q(pose.y-cup.height*2),cup.width*2,cup.height*2);c.restore();}}
-function drawFactoryCups(c,s){if(!ready(cup))return;const scene=cupFactoryScene(s);for(const p of [...scene.pile,...scene.flying]){c.save();c.translate(q(p.x),q(p.bottom-p.height/2));c.rotate(p.phase==='throw'?Math.round(p.angle*24)/24:p.angle);c.drawImage(cup,-6,-8,16,16);c.restore();}}
+function drawCups(c,s,pass){if(!ready(cup))return;for(const pose of alehallCupPoses(s)){if(pose.pass!==pass)continue;c.save();c.globalAlpha=pose.alpha;drawWorldSprite(c,cup,q(pose.x-cup.width),q(pose.y-cup.height*2),cup.width*2,cup.height*2);c.restore();}}
+function drawFactoryCups(c,s){if(!ready(cup))return;const scene=cupFactoryScene(s);for(const p of [...scene.pile,...scene.flying]){c.save();c.translate(q(p.x),q(p.bottom-p.height/2));c.rotate(p.phase==='throw'?Math.round(p.angle*24)/24:p.angle);drawWorldSprite(c,cup,-6,-8,16,16);c.restore();}}
 function drawPracticeTarget(c,s){const g=s.machine,sway=q(Math.sin(s.time*7)*g.targetPose*3),lean=g.bashPose||0;c.save();c.translate(164,760);c.rotate(Math.round(-lean*.3*24)/24);sprite(c,props,3,sway,0);c.restore();}
-function drawPracticeCups(c,s){if(!ready(cup))return;for(const p of s.shots){if(p.kind!=='hall-cup')continue;c.save();c.translate(q(p.x),q(p.y));c.rotate(Math.round((p.spin||0)*24)/24);c.drawImage(cup,-cup.width,-cup.height,cup.width*2,cup.height*2);c.restore();}}
+function drawPracticeCups(c,s){if(!ready(cup))return;for(const p of s.shots){if(p.kind!=='hall-cup')continue;c.save();c.translate(q(p.x),q(p.y));c.rotate(Math.round((p.spin||0)*24)/24);drawWorldSprite(c,cup,-cup.width,-cup.height,cup.width*2,cup.height*2);c.restore();}}
 export function drawAlehallWorld(c,s,camera,view){const g=s.machine,contacts=[];c.imageSmoothingEnabled=false;c.fillStyle='#47575c';c.fillRect(camera.x,camera.y,view.width,view.height);
  drawAlehallSky(c,coast,camera,view);const far=alehallCoastPlacement(camera);if(ready(coast))c.drawImage(coast,far.x,far.y,far.w,far.h);
  const windowScenery=drawAlehallWindowScenery(c,coast,camera);
@@ -98,7 +98,7 @@ export function drawAlehallWorld(c,s,camera,view){const g=s.machine,contacts=[];
  // The target face is in front of its fence/backstop, never behind a plank.
  drawPracticeTarget(c,s);
  sprite(c,props,g.wrapPose<.5?6:7,ALEHALL_DELIVERY_X,760);
- const dryingCups=alehallDryingCups(g);if(ready(cup))for(const p of dryingCups){c.save();c.globalAlpha=p.alpha;c.drawImage(cup,q(p.x-cup.width),p.bottom-cup.height*2,cup.width*2,cup.height*2);c.restore();}
+ const dryingCups=alehallDryingCups(g);if(ready(cup))for(const p of dryingCups){c.save();c.globalAlpha=p.alpha;drawWorldSprite(c,cup,q(p.x-cup.width),p.bottom-cup.height*2,cup.width*2,cup.height*2);c.restore();}
  if(dryingCups.length){const rim=ALEHALL_DRYER.front;crop(c,props,7,rim.x,rim.y,rim.w,rim.h,ALEHALL_DELIVERY_X-64+rim.x*2,ALEHALL_DRYER.bottom+(rim.y-ALEHALL_DRYER.footRow)*2);}
  if(g.wrapPose>0&&g.wrapPose<1){c.save();c.globalAlpha=1-g.wrapPose;sprite(c,props,14,ALEHALL_DELIVERY_X+q(g.wrapPose*18),760+q(g.wrapPose*20));c.restore();}
  if(ready(props.image)){c.save();c.translate(1708,646);c.scale(Math.max(.06,1-g.door.pose),1);props.draw(c,4,-28,0,128,128);c.restore();}

@@ -12,6 +12,23 @@ test('foreground art uses the shared world sprite path',()=>{
  // Raw copies are restricted to scenery, optics, emissive flashes,
  // source extraction and already shaded buffers.
  const copies={
+  'momentum/render.js':['scene'],
+  'warden/cart-art.js':['image','image'],
+  'warden/combat-refraction.js':['b','c.canvas'],
+  'warden/render.js':['entry.image','grade(scene)','image','raw'],
+  'chair/cup.js':['crew','g.canvas','image','style.silver?pewter(crew):crew'],
+  'chair/dawn.js':['cup','sky','sky','sky','sky','sky','sky','sky','sky'],
+  'chair/glass.js':['c.canvas','fog.canvas','rim.canvas','scene.canvas'],
+  'chair/home.js':['c.canvas','cup','pane','props.image','props.image','sky','wood.image'],
+  'chair/render.js':['firePalette(index)','firePalette(index)','heap','image','kit'],
+  'pub/render.js':['coast','darkness','roomShadeMask()'],
+  'pub/scenery.js':['image','image','skyCanvas'],
+  'orbit/field-optics.js':['buffer','c.canvas'],
+  'orbit/raster.js':['image','image'],
+  'orbit/render.js':['arm','b','b','b','b','closed','far','frame','frame','jaw','middle','open','open','open','open','open','open','rope','rope','shutters','shutters','shutters','shutters','source','source','source','source','strike'],
+  'lode/render.js':['far','kit','middle','plate'],
+  'observatory/render.js':['buffer','c.canvas'],
+  'observatory/scenery.js':['brass','fixed()','image','masonry'],
   'clockwork/render.js':['scene','inset'],
   'freight/hardware-render.js':['rotor','mouth'],
   'freight/render.js':['cart','far','middle'],
@@ -21,7 +38,8 @@ test('foreground art uses the shared world sprite path',()=>{
   'sewer/lurker-art.js':['walkingCanvas','turnCanvas','walkingCanvas'],
   'sewer/render.js':['mask']
  };
- for(const room of ['clockwork','freight','nightshift','sewer']){
+ for(const name of Object.keys(lightRooms)){
+  const room=name==='alehall'?'pub':name;
   for(const path of readdirSync('src/levels/'+room,{recursive:true})){
    if(!path.endsWith('.js'))continue;
    const file=room+'/'+path.replaceAll('\\','/');
@@ -91,7 +109,10 @@ for(const [room,id] of Object.entries(lightRooms))test(room+' ramps use G, brigh
    }
    raw.data=source.data;
   }
-  const colors=common.includes(name)?materials:art.includes(name)?palette:null;
+  // Shared art retains the material colors of its originating level.
+  const owner=rooms.find(([,,files])=>files.includes(name));
+  const colors=common.includes(name)?materials:art.includes(name)?palette:owner?
+   roomColors(owner[0],new Map(owner[1].map(n=>[n,PNG.sync.read(readFileSync('assets/palette-source/'+n+'.png'))]))):null;
   const rgb=colors?applyColors(raw.data,width,height,colors):raw.data;
   let total=0,interior=0;
   for(let i=0,j=0;i<data.length;i+=6,j+=4){
@@ -123,4 +144,81 @@ test('painted fixtures cannot light the playfield, but live projectiles and gate
  assert.deepEqual(roomLights(s,1),[]);
  s.machine.exitLatched=true;
  assert.deepEqual(roomLights(s,1),[[3090,476,236,1.2,2]]);
+});
+
+import {createState} from '../../src/core/engine.js';
+import {wardenGeometry} from '../../src/levels/warden/campaign.js';
+import {laserTrace,WARDEN_WAVE_LIFETIME} from '../../src/levels/warden/combat.js';
+
+test('lighting trial follows physical sources and excludes Drowned Regulator',()=>{
+ assert.equal(roomLights(createState(4,'cycle'),1),null);
+ assert.ok(!Object.values(lightRooms).includes(4));
+ for(const [name,id] of Object.entries(lightRooms)){
+  const s=createState(id,'cycle');
+  assert.equal(s.level.mechanic,name);
+  for(const l of roomLights(s,1))assert.ok(l.slice(0,5).every(Number.isFinite),name);
+ }
+ const m=createState(2,'cycle');
+ m.machine.safety=true;
+ m.shots.push({kind:'fire',x:2116,y:454});
+ assert.ok(roomLights(m,1).some(([x])=>x===2116));
+ m.shots[0].dead=true;
+ assert.ok(!roomLights(m,1).some(([x])=>x===2116));
+});
+
+test('vector shots light only their material phase, including repeated crossings',()=>{
+ const s=createState(17,'cycle'),g=s.machine,shot={x:g.lens,y:1268};
+ const before=roomLights(s,1);
+ g.shots.push(shot);
+ assert.deepEqual(roomLights(s,1),before);
+ shot.y=1280;
+ assert.equal(roomLights(s,1).length,before.length+1);
+ shot.y=1400;
+ assert.deepEqual(roomLights(s,1),before);
+});
+
+test('Warden light ends at the same laser hit and fades with the wave',()=>{
+ const s=createState(5,'cycle'),m=s.machine;
+ const target={x:1490,y:940};
+ m.laser={phase:'fire',target};
+ m.waves=[];
+ const hit=laserTrace(s,wardenGeometry(s).emitter,target);
+ const last=roomLights(s,1).at(-1);
+ assert.ok(Math.hypot(last[0]-hit.x,last[1]-hit.y)<.001);
+ m.laser.phase='cooldown';
+ m.waves=[{x:1210,age:.2}];
+ const peak=roomLights(s,1)[0][3];
+ m.waves[0].age=WARDEN_WAVE_LIFETIME-.1;
+ assert.ok(roomLights(s,1)[0][3]<peak*.1);
+ m.disabled=true;
+ assert.equal(roomLights(s,1).length,1);
+});
+
+test('magnetic lights rotate about the actual rail pivot and follow attached boots',()=>{
+ for(const id of [8,9]){
+  const s=createState(id,'cycle'),p=s.machine.plates[id===8?0:1];
+  Object.assign(p,{phase:'moving',angle:Math.PI/2});
+  const at=(x,y)=>roomLights(s,1).some(l=>Math.hypot(l[0]-x,l[1]-y)<.01);
+  assert.ok(at(p.x,p.y+p.w/2-24));
+  p.angle=0;
+  assert.ok(at(p.x+p.w/2-24,p.y));
+  Object.assign(s.heroes[0],{boots:true,magnetSole:{x:980,y:670},rotation:1});
+  assert.ok(at(980,670));
+  s.heroes[0].boots=false;
+  assert.ok(!at(980,670));
+ }
+});
+
+test('hearth, globe and sentries follow the story beats',()=>{
+ const pub=createState(11,'cycle');
+ const y=roomLights(pub,1).at(-1)[1];
+ Object.assign(pub.machine,{phase:'fall',fallTime:.5});
+ assert.ok(roomLights(pub,1).at(-1)[1]>y);
+ const s=createState(20,'cycle');
+ s.time=7;
+ assert.equal(roomLights(s,1)[0][4],2);
+ s.machine.releaseTime=7;
+ assert.equal(roomLights(s,1).length,1);
+ s.machine.phase='dawn';
+ assert.deepEqual(roomLights(s,1),[]);
 });

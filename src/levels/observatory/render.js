@@ -1,3 +1,4 @@
+import {drawWorldSprite} from '../../render/sprite-light.js';
 import {scenery} from './scenery.js';
 import {fields,region,gantry,track,plunger} from './campaign.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
@@ -8,13 +9,13 @@ const station=loadImage('assets/observatory/station.png');
 const kit=loadImage('assets/observatory/hardware.png'),ladder=loadImage('assets/platform56/ladder.png');
 const art=[[7,17,88,42],[109,21,83,37],[219,4,62,60],[23,71,55,58],[121,75,58,57],[209,89,82,35],[17,142,67,52],[106,152,88,33],[205,159,90,18]];
 function part(c,i,x,y){
- const [u,v,w,h]=art[i];c.drawImage(kit,u,v,w,h,q(x)-w,q(y)-h,w*2,h*2);
+ const [u,v,w,h]=art[i];drawWorldSprite(c,kit,u,v,w,h,q(x)-w,q(y)-h,w*2,h*2);
 }
 function rect(c,color,x,y,w,h){c.fillStyle=color;c.fillRect(q(x),q(y),q(w),q(h))}
 function stone(c,x,y,w,h){
  for(let v=0;v<h;v+=104)for(let u=0;u<w;u+=134){
   const a=Math.min(134,w-u),b=Math.min(104,h-v);
-  c.drawImage(kit,17,142,a/2,b/2,x+u,y+v,a,b);
+  drawWorldSprite(c,kit,17,142,a/2,b/2,x+u,y+v,a,b);
  }
 }
 function beam(c,x,y,w){
@@ -172,7 +173,7 @@ function panes(c,s,camera,view){
 }
 // A small optical finder on each control shows the same simulated shot.
 function finder(c,m,x,y){
- c.drawImage(station,1,12,195,82,q(x-52),q(y-34),390,164);
+ drawWorldSprite(c,station,1,12,195,82,q(x-52),q(y-34),390,164);
  rect(c,'#081621',x-4,y-8,288,112);
  const k=.24,X=v=>x+10+(v-640)*k,Y=v=>y+4+(v-360)*.152;
  rect(c,'#000',X(m.lens-150),y,72,100);
@@ -215,11 +216,11 @@ export function drawObservatory(c,s,cam,view){
  for(const u of [790,958])drawConnection(c,[[u,212],[u,284]],'pipe');
  finder(c,m,728,124);
 
- c.drawImage(station,207,0,120,98,2620,1346,240,196);
- c.drawImage(station,222,104,89,108,2434,q(1324-m.gate*240),178,216);
+ drawWorldSprite(c,station,207,0,120,98,2620,1346,240,196);
+ drawWorldSprite(c,station,222,104,89,108,2434,q(1324-m.gate*240),178,216);
  for(const l of s.level.ladders){
   for(let y=l.top;y<l.bottom;y+=26){
-   const h=Math.min(26,l.bottom-y);c.drawImage(ladder,0,0,24,h/2,l.x-24,y,48,h);
+   const h=Math.min(26,l.bottom-y);drawWorldSprite(c,ladder,0,0,24,h/2,l.x-24,y,48,h);
   }
  }
  drawConnection(c,[[736,1410],[1470,1410]],'rail');
@@ -227,7 +228,7 @@ export function drawObservatory(c,s,cam,view){
  // The brass shoes face inward at the two ends of the saucer rail.
  for(const [end,side] of [[track.left,1],[track.right,-1]]){
   c.save();c.translate(end,1412);c.scale(side,1);
-  c.drawImage(kit,205,159,17,18,-34,-18,34,36);
+  drawWorldSprite(c,kit,205,159,17,18,-34,-18,34,36);
   c.restore();
  }
  part(c,1,580,368);
@@ -237,11 +238,11 @@ export function drawObservatory(c,s,cam,view){
  for(const x of [1260,1480]){
   c.save();c.translate(x,308);c.rotate(-m.hatch*3.8);part(c,4,0,0);c.restore();
  }
- c.drawImage(kit,209,89,82,17,plunger.x-plunger.width/2,q(plunger.top-4+plunger.travel*m.gate),164,34);
- c.drawImage(kit,209,106,82,18,plunger.x-plunger.width/2,plunger.base,164,36);
+ drawWorldSprite(c,kit,209,89,82,17,plunger.x-plunger.width/2,q(plunger.top-4+plunger.travel*m.gate),164,34);
+ drawWorldSprite(c,kit,209,106,82,18,plunger.x-plunger.width/2,plunger.base,164,36);
  // The release ring hangs into the crawlway and winds into the housing.
- c.drawImage(station,78,190,40,27,1784,q(890-50*m.hatch),80,54);
- c.drawImage(station,19,105,158,85,1666,722,316,170);
+ drawWorldSprite(c,station,78,190,40,27,1784,q(890-50*m.hatch),80,54);
+ drawWorldSprite(c,station,19,105,158,85,1666,722,316,170);
  if(m.fragment){
   c.save();c.translate(q(m.fragment.x),q(m.fragment.y+22));
   line(c,leftHalf);line(c,[[-28,-28],[-6,4]]);c.restore();

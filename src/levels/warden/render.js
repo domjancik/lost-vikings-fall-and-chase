@@ -1,12 +1,13 @@
+import {drawWorldSprite,registerSurface,nativeComposite,registerAssembly} from '../../render/sprite-light.js';
 import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
 import {drawBraceSweat} from './strain-effects.js?v=warden105';
 import {loadImage,imageReady} from '../../render/image-loader.js';
-import {CART_ART,cartPlacement,cartPort,cartWheelPlacement,createCartPieces} from './cart-art.js?v=warden105';
+import {CART_ART,circleRows,cartPlacement,cartPort,cartWheelPlacement,createCartPieces} from './cart-art.js?v=warden105';
 import {drawDepthMidground,drawDepthWallFaces,depthReady} from '../../render/depth-render94.js?v=depth146';
 import {wardenWaveOpacity,laserTrace} from './combat.js?v=warden105';
 import {wardenGeometry,WARDEN_TRACK,wardenLevel} from './campaign.js?v=warden105';
 import {WARDEN_ART as A} from './art.js?v=warden105';
-import {drawTerrain} from '../../render/terrain-render.js?v=depth146';
+import {drawTerrain,lightCachedTread} from '../../render/terrain-render.js?v=depth146';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js?v=connections53';
 import {createAtlas} from '../../render/sprite-atlas.js?v=fan66';
 import {drawCycleGateField} from '../../campaigns/machines/cycle-gate.js?v=gate61';
@@ -23,15 +24,22 @@ const footOffsets={near:(A.anchors.footSoles['foot-near']-A.anchors.footPivot[1]
 function grade(image,filter='saturate(.62) brightness(.88)'){
  if(!('naturalWidth' in image)||!imageReady(image))return image;
  let map=grades.get(image);if(!map){map=new Map();grades.set(image,map);}if(map.has(filter))return map.get(filter);
- const b=document.createElement('canvas');b.width=image.naturalWidth;b.height=image.naturalHeight;const c=b.getContext('2d');c.imageSmoothingEnabled=false;c.filter=filter;c.drawImage(image,0,0);map.set(filter,b);return b;
+ const b=document.createElement('canvas');b.width=image.naturalWidth;b.height=image.naturalHeight;const c=b.getContext('2d');c.imageSmoothingEnabled=false;c.filter=filter;c.drawImage(image,0,0);registerSurface(b,image);map.set(filter,b);return b;
 }
 function sprite(c,name,x,y,angle=0,anchor=[0,0],source=parts,r=A.parts[name]){
  if(!imageReady(source))return;
  const deg=Math.round(angle*180/Math.PI/2)*2,key=name+':'+deg+':'+anchor;
- let entry=cache.get(key);if(!entry){const bounds=rotationBounds(r,anchor,deg*Math.PI/180),b=document.createElement('canvas');b.width=bounds.w;b.height=bounds.h;const t=b.getContext('2d');t.imageSmoothingEnabled=false;t.translate(-bounds.x,-bounds.y);t.rotate(deg*Math.PI/180);t.drawImage(grade(source),...r,-anchor[0],-anchor[1],r[2],r[3]);entry=cache.set(key,{image:b,...bounds});}
+ let entry=cache.get(key);
+ if(!entry){
+  const angleRad=deg*Math.PI/180,bounds=rotationBounds(r,anchor,angleRad);
+  const u=r[2]/2-anchor[0],v=r[3]/2-anchor[1],co=Math.cos(angleRad),si=Math.sin(angleRad);
+  const image=nativeComposite(bounds.w,bounds.h,part=>part(grade(source),...r,
+    u*co-v*si-bounds.x,u*si+v*co-bounds.y,angleRad));
+  entry=cache.set(key,{image,...bounds});
+ }
  const dx=q(x+entry.x*2),dy=q(y+entry.y*2),w=entry.w*2,h=entry.h*2;
  if(renderView&&(dx+w<renderView.x||dx>renderView.x+renderView.width||dy+h<renderView.y||dy>renderView.y+renderView.height))return;
- c.drawImage(entry.image,dx,dy,w,h);
+ drawWorldSprite(c,entry.image,dx,dy,w,h);
 }
 function limb(c,leg){const idx=leg.far?2:0;for(const [i,p,n] of [[idx,leg.hip,leg.knee],[idx+1,leg.knee,leg.ankle]]){
  const name=['upper-near','lower-near','upper-far','lower-far'][i];sprite(c,name,p.x,p.y,-Math.atan2(n.x-p.x,n.y-p.y),A.anchors.linkPivots[i]);}
@@ -41,7 +49,7 @@ function limb(c,leg){const idx=leg.far?2:0;for(const [i,p,n] of [[idx,leg.hip,le
  const foot=leg.far?'foot-far':'foot-near';
  sprite(c,foot,leg.foot.x,leg.foot.y,0,[A.anchors.footPivot[0],A.anchors.footSoles[foot]]);
 }
-function ladders(c,collection){if(!imageReady(ladder))return;for(const l of collection)for(let y=l.top;y<l.bottom;y+=26){const h=Math.min(26,l.bottom-y);c.drawImage(ladder,0,0,24,h/2,q(l.x-24),q(y),48,q(h));}}
+function ladders(c,collection){if(!imageReady(ladder))return;for(const l of collection)for(let y=l.top;y<l.bottom;y+=26){const h=Math.min(26,l.bottom-y);drawWorldSprite(c,ladder,0,0,24,h/2,q(l.x-24),q(y),48,q(h));}}
 function head(c,s,p){
  sprite(c,'head-closed',1552,p.y,0,[0,58]);
  if(!imageReady(parts))return;
@@ -49,21 +57,32 @@ function head(c,s,p){
  // Keep the closed housing fixed: its registered 27x45 aperture is narrower
  // than the separately authored open head. Only its glass and shutters move.
  c.save();c.beginPath();c.rect(1696,q(p.y-52),54,90);c.clip();
- c.drawImage(grade(parts),280,192,27,45,1696,q(p.y-52),54,90);
+ drawWorldSprite(c,grade(parts),280,192,27,45,1696,q(p.y-52),54,90);
  const rise=q(s.machine.shutter*54);
- c.drawImage(grade(parts),72,192,27,25,1696,q(p.y-52-rise),54,50);
- c.drawImage(grade(parts),72,217,27,20,1696,q(p.y-2+rise),54,40);
+ drawWorldSprite(c,grade(parts),72,192,27,25,1696,q(p.y-52-rise),54,50);
+ drawWorldSprite(c,grade(parts),72,217,27,20,1696,q(p.y-2+rise),54,40);
  c.restore();
- if(s.machine.disabled&&imageReady(brokenLens))c.drawImage(grade(brokenLens,'saturate(.62) brightness(.616)'),1552,q(p.y-116),208,232);
+ if(s.machine.disabled&&imageReady(brokenLens))drawWorldSprite(c,grade(brokenLens,'saturate(.62) brightness(.616)'),1552,q(p.y-116),208,232);
 }
 function cargo(c,s,p){
  if(!imageReady(carriage))return;
- carriagePieces??=createCartPieces(grade(carriage));
+ if(!carriagePieces){
+  carriagePieces=createCartPieces(grade(carriage));
+  for(const [name,spec] of Object.entries(CART_ART.pieces)){
+   const {center:[x,y],radius}=spec;
+   registerAssembly(carriagePieces[name],carriage,circleRows(spec).map(r=>[r.x,r.y,r.w,1,r.x-x+radius,r.y-y+radius]));
+  }
+ }
  // Dock rams carry the raised chassis until the wheels meet the rail.
  const dockX=WARDEN_TRACK[0][0],ramTop=q(850+76*s.machine.release);
- for(const dx of [96,204])drawConnection(c,[[dockX+dx,ramTop],[dockX+dx,940]],'rail');
+ for(const dx of [96,204]){
+  // Retract below the dock lip. The rail planner requires one full tile.
+  const x=dockX+dx;
+  c.save();c.beginPath();c.rect(x-16,ramTop,32,940-ramTop);c.clip();
+  drawConnection(c,[[x,ramTop],[x,Math.max(940,ramTop+32)]],'rail');c.restore();
+ }
  const r=cartPlacement(p),[sx,sy,sw,sh]=CART_ART.sourceBounds;
- c.drawImage(carriagePieces.body,sx,sy,sw,sh,r.x+sx*2,r.y+sy*2,sw*2,sh*2);
+ drawWorldSprite(c,registerSurface(carriagePieces.body,carriage),sx,sy,sw,sh,r.x+sx*2,r.y+sy*2,sw*2,sh*2);
  // Complete native caster components retain their outlines; their measured
  // soles register to the dock rather than inheriting the source cell padding.
  for(const name of ['wheelNear','wheelFar']){const v=cartWheelPlacement(p,name),part=carriagePieces[name],radius=CART_ART.pieces[name].radius;sprite(c,'cart-'+name,v.x,v.y,0,[radius,radius],part,[0,0,part.width,part.height]);}
@@ -97,6 +116,8 @@ function fixedChunks(c,s,view){
   }
   ready=ready&&entry.ready;decor=entry.decor;c.drawImage(entry.image,chunk.x,chunk.y,chunk.w,chunk.h);draws++;
  }
+ for(const f of s.level.floors)lightCachedTread(c,{round:5,campaign:'story'},f.x,f.y,f.w,f.y===1120?80:140);
+ for(const f of s.level.platforms)lightCachedTread(c,{round:5,campaign:'story'},f.x,f.y,f.w,20);
  return{decor,ready,draws};
 }
 export function drawWardenWorld(c,s,camera,viewport){
@@ -109,16 +130,16 @@ export function drawWardenWorld(c,s,camera,viewport){
  sprite(c,'body',p.body.x,p.body.y,p.body.angle,[0,A.anchors.bodyDeck]);
  for(const leg of p.legs)if(leg.far)sprite(c,'joint-far',leg.hip.x,leg.hip.y,0,[16,16]);
  drawConnection(c,[[1544,q(p.body.y+80)],[1584,q(p.body.y+80)],[1584,q(p.eye.y)]],'pipe');
- head(c,s,p.eye);if(imageReady(emitter))c.drawImage(grade(emitter),q(p.emitter.x-34),q(p.eye.y-146),64,64);
+ head(c,s,p.eye);if(imageReady(emitter))drawWorldSprite(c,grade(emitter),q(p.emitter.x-34),q(p.eye.y-146),64,64);
  for(const l of p.legs)if(!l.far)limb(c,l);
- const capFrame=Math.min(3,Math.floor(g.stroke*3+.25));if(imageReady(plunger))c.drawImage(grade(plunger),capFrame*80,0,80,64,1340,q(p.plunger.y-76),160,128);
+ const capFrame=Math.min(3,Math.floor(g.stroke*3+.25));if(imageReady(plunger))drawWorldSprite(c,grade(plunger),capFrame*80,0,80,64,1340,q(p.plunger.y-76),160,128);
  // Visible sprung actuator and pipe enter the optic's maintenance port.
  drawConnection(c,[[1420,q(p.plunger.y+8)],[1454,q(p.plunger.y+8)],[1454,q(p.eye.y-80)],[1572,q(p.eye.y-80)]],'cable');
  cargo(c,s,p.cargo);
  // Human service fixtures give both ledges and recall controls a purpose.
- for(const [x,y] of [[650,760],[1720,940],[2310,500]]){const frame=g.disabled?2:0,place=tower.placement(frame,{x:x-64,y:y-192,w:128,h:192},floors);if(place&&imageReady(tower.image))c.drawImage(grade(tower.image),0,frame===2?tower.image.height/2:0,tower.image.width/2,tower.image.height/2,place.x,place.y,place.w,place.h);}
+ for(const [x,y] of [[650,760],[1720,940],[2310,500]]){const frame=g.disabled?2:0,place=tower.placement(frame,{x:x-64,y:y-192,w:128,h:192},floors);if(place&&imageReady(tower.image))drawWorldSprite(c,grade(tower.image),0,frame===2?tower.image.height/2:0,tower.image.width/2,tower.image.height/2,place.x,place.y,place.w,place.h);}
  const portal={x:2736,y:372,w:128,h:128},place=gate.placement(0,portal,floors);
- if(place){drawCycleGateField(c,{...place,active:g.disabled,frame:Math.floor(s.time*12),glow:.8,aperture:{x:2800,y:446,w:40,h:80}});c.drawImage(grade(gate.image),place.x,place.y,place.w,place.h);}
+ if(place){drawCycleGateField(c,{...place,active:g.disabled,frame:Math.floor(s.time*12),glow:.8,aperture:{x:2800,y:446,w:40,h:80}});drawWorldSprite(c,grade(gate.image),place.x,place.y,place.w,place.h);}
  c.restore();
  if(p.telegraph||g.braced){c.fillStyle=g.braced?'#95e9de':'#d59f4c';for(let n=0;n<3;n++)c.fillRect(q(g.footX-34+n*24),934,18,4);}
  for(const wave of g.waves||[]){c.save();c.globalAlpha=wardenWaveOpacity(wave.age);for(let n=0;n<7;n++){c.fillStyle=n%2?'#b98154':'#e2bd88';const dx=-wave.dir*n*6;c.fillRect(q(wave.x+dx),q(936-(6-n)*3),4,q((7-n)*3));}c.restore();}

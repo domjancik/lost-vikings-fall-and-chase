@@ -1,6 +1,6 @@
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel} from '../../render/pixel-grid.js?v=arc46';
-import {drawTerrain,terrainReady} from '../../render/terrain-render.js?v=depth146';
+import {drawTerrain,terrainReady,lightCachedTread} from '../../render/terrain-render.js?v=depth146';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js?v=connections53';
 
 const sky=loadImage('assets/observatory/sky.png');
@@ -149,6 +149,7 @@ export function scenery(c,s,camera,view){
  rect(c,'#17152d38',camera.x,camera.y,view.width+2,view.height+2);
  const ready=terrainReady()&&connectionsReady()&&imageReady(masonry)&&imageReady(brass);
  if(ready)c.drawImage(fixed(),0,0,width*2,bottom*2);
+ if(ready)lightCachedTread(c,{campaign:"story",round:5},0,floor*2,width*2,(bottom-floor)*2);
  c.restore();
  return ready&&imageReady(sky)&&imageReady(arcade);
 }

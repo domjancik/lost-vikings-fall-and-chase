@@ -16,7 +16,16 @@ const shared={'platform56/ladder':null,
  ...Object.fromEntries(['erik','baleog','olaf'].map(n=>['vikings172/'+n+'-climb','80x80']))
 };
 const machinery={'terrain48/terrain':'32x32','connections53/connections':'16x16','gate61/gate':null};
+const hall={'alehall135/architecture-native':'64x64','alehall135/props-native':'64x64','alehall135/patrons-native':'56x56','alehall135/globe-native':'48x48','alehall135/cup-native':null};
+const metal={...machinery,'orbit121/hardware-native':'64x64','orbit121/plate-native':null,'shoes124/rack-native':null,'shoes124/boots-native':null};
 const jobs=[
+ [2,'momentum',{...machinery,'depth94/a-native':'64x64','depth94/b-native':'64x64','momentum68/tiles':'40x32','momentum68/arm':null,'momentum68/relay':'64x64','momentum68/hazards':'64x64','momentum68/furnace':'72x72','momentum68/bumper':'80x64','momentum72/ball':'64x64','refraction62/lift':null}],
+ [5,'warden',{...machinery,'depth94/a-native':'64x64','depth94/b-native':'64x64','warden102/parts-native':null,'warden102/broken-lens-native':null,'warden97/emitter-native':null,'warden97/plunger-native':'80x64','warden105/cart-native':null,'clockwork71/tower':'64x96'}],
+ [20,'chair',{...hall,...machinery,'chair/machine':null,'chair/crew':null,'chair/orbs':'48x48','nightshift/hardware':'128x128','nightshift/fittings':'48x48','nightshift/workshop':null}],
+ [11,'alehall',hall],
+ [8,'orbit',{...metal,'orbit113/parts-native':'64x64','depth94/b-native':'64x64','freight109/machines-native':'64x64','freight109/cart-native':null}],
+ [9,'lode',{...metal,'lode123/stator-native':null,'lode123/kit-native':'64x64'}],
+ [17,'observatory',{...machinery,'observatory/hardware':null,'observatory/station':null,'depth94/b-native':'64x64','clockwork69/parts':'96x96'}],
  [19,'nightshift',{'connections53/connections':'16x16','nightshift/hardware':'128x128','nightshift/fittings':'48x48','nightshift/workshop':null}],
  [10,'sewer',{'alehall135/globe-native':'48x48','sewer136/leg-parts-native':'16x16',
   'sewer125/environment-native':'64x64','sewer125/props-native':'64x64',
@@ -31,7 +40,7 @@ const jobs=[
 ];
 const normals=new Map();
 for(const [id,room,local] of jobs){
- if(process.argv[2]&&process.argv[2]!==room)continue;
+ if(process.argv[2]&&!process.argv.slice(2).includes(room))continue;
  const [,sky]=rooms.find(([n])=>n===id);
  const palette=roomColors(id,new Map(sky.map(n=>[n,read('assets/palette-source/'+n)])));
  const sources={...local,...shared};
@@ -99,6 +108,7 @@ for(const [name,cell] of Object.entries(sources)){
 }
 const header=Buffer.from(JSON.stringify({palette,sheets,colors})+'\n');
 const binary=gzipSync(Buffer.concat([header,...blobs]),{level:9});
+fs.mkdirSync('assets/'+room,{recursive:true});
 fs.writeFileSync('assets/'+room+'/relief.bin',binary);
 console.log(room,'SpriteFusion',blobs.length,'atlases,',binary.length,'compressed bytes');
 }

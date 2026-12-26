@@ -82,3 +82,5 @@ export function alehallStep(s,input,dt){const g=s.machine,a=s.heroes[s.active];s
 }
 
 export function alehallViewport(s,view){if(s.level.mechanic!=='alehall'||s.machine.phase==='play'||view.width>=560)return view;return {...view,width:560,height:Math.round(view.height*560/view.width)};}
+
+export function globeBottom(s){return 734+(s.machine.phase==='fall'?40*s.machine.fallTime+625*s.machine.fallTime**2:alehallSag(s,2120));}

@@ -1,3 +1,4 @@
+import {drawWorldSprite,nativeComposite} from '../../render/sprite-light.js';
 import {drawHeat} from '../../render/heat.js';
 import {loadImage} from '../../render/image-loader.js';
 import {drawDepthMidground,drawDepthWallFaces,depthReady} from '../../render/depth-render94.js?v=depth146';
@@ -17,11 +18,17 @@ const armFrames=new Map();
 const railImage=load('assets/connections53/connections.png'),railCache=new Map();
 function curvedRail(branch){
  if(railCache.has(branch))return railCache.get(branch);if(!railImage.complete||!railImage.naturalWidth)return null;
- const c=document.createElement('canvas');c.width=1700;c.height=640;const r=c.getContext('2d');r.imageSmoothingEnabled=false;
- for(let p=branch==='upper'?480:1000;p<=(branch==='upper'?1800:1500);p+=8){const q=railPoint(p,branch);r.save();r.translate(Math.round(p/2),Math.round((q.y+8)/2));r.rotate(Math.atan(q.slope));r.drawImage(railImage,0,48,16,16,-8,-8,16,16);r.restore();}
+ const c=nativeComposite(1700,640,part=>{
+  for(let p=branch==='upper'?480:1000;p<=(branch==='upper'?1800:1500);p+=8){
+   const r=railPoint(p,branch);
+   part(railImage,0,48,16,16,Math.round(p/2),Math.round((r.y+8)/2),Math.atan(r.slope));
+  }
+ });
  railCache.set(branch,c);return c;
 }
-function paddle(angle){const deg=Math.round(angle*180/Math.PI);if(armFrames.has(deg))return armFrames.get(deg);const c=document.createElement('canvas');c.width=c.height=192;const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.translate(96,96);ctx.rotate(deg*Math.PI/180);ctx.drawImage(arm,-80,-26);armFrames.set(deg,c);return c;}
+function paddle(angle){const deg=Math.round(angle*180/Math.PI);if(armFrames.has(deg))return armFrames.get(deg);const angleRad=deg*Math.PI/180;
+ const c=nativeComposite(192,192,part=>part(arm,0,0,96,64,96-32*Math.cos(angleRad)-6*Math.sin(angleRad),96-32*Math.sin(angleRad)+6*Math.cos(angleRad),angleRad));
+ armFrames.set(deg,c);return c;}
 export function drawMomentumWorld(ctx,s,camera,viewport){
  const g=s.machine,b=g.ball,surfaces=[...s.level.floors,...s.level.platforms],contacts=[];
  ctx.fillStyle='#142a31';ctx.fillRect(camera.x,camera.y,viewport.width,viewport.height);
@@ -30,17 +37,17 @@ export function drawMomentumWorld(ctx,s,camera,viewport){
  const decor=drawDepthMidground(ctx,s);
  // Piers always connect deck undersides to a real lower footing.
  for(const p of s.level.platforms)for(const x of [p.x+18,p.x+p.w-26]){const f=surfaces.filter(f=>f.y>p.y&&x>=f.x&&x<=f.x+f.w).sort((a,b)=>a.y-b.y)[0];if(f)drawConnection(ctx,[[x,p.y+22],[x,f.y]],'rail');}
- for(const branch of ['upper','lower']){const rail=curvedRail(branch);if(rail){ctx.save();ctx.filter=branch===b.branch&&b.mode!=='cradle'?'brightness(1.4)':'brightness(.7)';ctx.drawImage(rail,0,0,3400,1280);ctx.restore();}}
+ for(const branch of ['upper','lower']){const rail=curvedRail(branch);if(rail){ctx.save();ctx.filter=branch===b.branch&&b.mode!=='cradle'?'brightness(1.4)':'brightness(.7)';drawWorldSprite(ctx,rail,0,0,3400,1280);ctx.restore();}}
  for(const p of [600,800,1040,1300,1550,1780])drawConnection(ctx,[[p,railPoint(p,'upper').y+16],[p,1120]],'rail');
  drawConnection(ctx,[[680,1120],[680,664],[480,664]],'rail');drawConnection(ctx,[[520,1100],[1520,1100]],'rail');
  for(const p of s.level.floors)drawTerrain(ctx,{round:5,campaign:'story'},p.x,p.y,p.w,160);
  for(const p of s.level.platforms)drawTerrain(ctx,{round:5,campaign:'story'},p.x,p.y,p.w,24);
  drawDepthWallFaces(ctx,s);
- if(ladder.complete&&ladder.naturalWidth)for(const l of s.level.ladders)for(let y=l.top;y<l.bottom;y+=26){const h=Math.min(26,l.bottom-y);ctx.drawImage(ladder,0,0,24,h/2,snapPixel(l.x-24),snapPixel(y),48,snapPixel(h));}
- if(tiles.complete&&tiles.naturalWidth)for(const t of g.tiles){const n=t.t===0?0:t.t<.45?1:t.t<.9?2:3;ctx.drawImage(tiles,n*40,0,40,32,t.x,snapPixel(t.y+(t.t<.9?Math.min(2,t.t*2):t.drop)),80,64);}
+ if(ladder.complete&&ladder.naturalWidth)for(const l of s.level.ladders)for(let y=l.top;y<l.bottom;y+=26){const h=Math.min(26,l.bottom-y);drawWorldSprite(ctx,ladder,0,0,24,h/2,snapPixel(l.x-24),snapPixel(y),48,snapPixel(h));}
+ if(tiles.complete&&tiles.naturalWidth)for(const t of g.tiles){const n=t.t===0?0:t.t<.45?1:t.t<.9?2:3;drawWorldSprite(ctx,tiles,n*40,0,40,32,t.x,snapPixel(t.y+(t.t<.9?Math.min(2,t.t*2):t.drop)),80,64);}
  // The striker's spring pedestal rests on a connected service post.
  drawConnection(ctx,[[1030,1034],[1030,1120]],'rail');relay.draw(ctx,12,966,906,128,128);
- if(arm.complete&&arm.naturalWidth)ctx.drawImage(paddle(g.guide*.62),838,740,384,384);
+ if(arm.complete&&arm.naturalWidth)drawWorldSprite(ctx,paddle(g.guide*.62),838,740,384,384);
  drawConnection(ctx,[[1030,932],[1070,932],[1070,970],[1000,970]],'cable',{time:s.time});
  drawConnectionTile(ctx,g.guide>.55?31:30,1000,970);
  for(const [x,y,on]of [[330,720,b.mode==='return'||g.returnPending],[1350,1120,b.mode==='return'||g.returnPending],[2580,508,g.safety]])relay.draw(ctx,on?15:14,x-64,y-128,128,128);
@@ -60,7 +67,7 @@ export function drawMomentumWorld(ctx,s,camera,viewport){
   if(floor<1120)drawConnection(ctx,[[end+BALL_RADIUS+56,floor],[end+BALL_RADIUS+56,1120]],'rail');
  }
  for(const p of s.shots)if(p.kind==='fire'){drawHeat(ctx,s.time,p.x,p.y+8,44,52);const n=Math.floor(s.time*12)%4;ctx.save();if(p.v>0){ctx.translate(snapPixel(p.x),snapPixel(p.y));ctx.scale(-1,1);hazards.draw(ctx,n,-44,-70,128,128);}else hazards.draw(ctx,n,p.x-44,p.y-70,128,128);ctx.restore();}
- if(lift.complete&&lift.naturalWidth){const c=g.carrier,p=momentumLiftPlacement(c),y=snapPixel(p.y);for(const [sx,sw,dx,dw]of [[0,16,0,32],[16,32,32,64],[16,26,96,52],[48,16,148,32]])ctx.drawImage(lift,sx,0,sw,64,c.x+dx,y,dw,128);}
+ if(lift.complete&&lift.naturalWidth){const c=g.carrier,p=momentumLiftPlacement(c),y=snapPixel(p.y);for(const [sx,sw,dx,dw]of [[0,16,0,32],[16,32,32,64],[16,26,96,52],[48,16,148,32]])drawWorldSprite(ctx,lift,sx,0,sw,64,c.x+dx,y,dw,128);}
  drawConnection(ctx,[[2940,1120],[2940,220],[3060,220],[3060,1120]],'rail');
  const portal={x:3196,y:380,w:128,h:128,active:g.safety,glow:g.safety?.8:0,frame:Math.floor(s.time*12),aperture:{x:3260,y:454,w:40,h:80}};drawCycleGateField(ctx,portal);gate.drawGrounded(ctx,0,portal,surfaces);
  return {decor,ready:depthReady()&&connectionsReady()&&[rollingBall.image,relay.image,hazards.image,furnace.image,bumper.image,gate.image,scene,tiles,arm,ladder,lift].every(i=>i.complete&&i.naturalWidth),background,contacts,guide:g.guide,laser:phase,ball:{...b},fireballs:s.shots.filter(p=>p.kind==='fire').map(p=>({x:p.x,y:p.y,age:p.age})),lift:{x:g.carrier.x,y:g.carrier.y}};

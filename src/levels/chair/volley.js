@@ -1,3 +1,4 @@
+import {snapPixel} from '../../render/pixel-grid.js';
 import {segmentHit,segmentEllipseHit,shieldHit} from '../../core/projectile-collision.js';
 import {damage} from '../../core/health.js';
 
@@ -81,4 +82,26 @@ export function volley(s,dt,y){
   return true;
  });
  s.shots.push(...fresh);
+}
+
+export function job(i,t){
+ return i?[1274+8*Math.cos(3*t),1128+4*Math.sin(t*5)]:[300+44*Math.sin(t*2),1124+8*Math.cos(t*4)];
+}
+
+const progress=t=>smooth(Math.max(0,Math.min(1,t)));
+export function patrolPositions(s,restY){
+ const m=s.machine,released=m.releaseTime!=null,clock=m.releaseTime??s.time;
+ const positions=[];
+ const away=m.phase==='welcome'?1:m.phase==='rise'?1-progress(m.age/2.7):0;
+ // Use the final patrol positions, independent of the descending chair.
+ for(const g of sentries(m,(released?restY:m.bottom)-314)){
+  const [u,v]=job(g.i,m.phase==='welcome'?s.time:s.time-m.age);
+  const age=s.time-clock;
+  // Catch the brake cable by the top fittings, leaving the cup alone.
+  const slide=progress(age/.54),land=progress((age-.12)/.94);
+  const x=snapPixel(g.x+(u-g.x)*away+(1290+g.i*98-g.x)*slide);
+  const y=snapPixel(g.y+(v-g.y)*away-130*Math.sin(away*Math.PI)+(620-g.y)*land);
+  positions.push({...g,x,y});
+ }
+ return positions;
 }

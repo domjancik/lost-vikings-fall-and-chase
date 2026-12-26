@@ -1,3 +1,4 @@
+import {drawWorldSprite} from '../../render/sprite-light.js';
 import {shadeCastoffs} from '../../render/palette-light.js';
 import {drawHeat} from '../../render/heat.js';
 import {atChair,dropped,detail} from './cup.js';
@@ -8,7 +9,7 @@ import {bench,discarded,passage,drink,homeWords,homeReady} from './home.js';
 import {glaze,maker} from './glass.js';
 import {horizon,farWorld,changedWorld,passingGlass,lensReady} from './dawn.js';
 import {drawProjectile} from '../../render/environment-animation.js';
-import {sentries,caughtShot} from './volley.js';
+import {job,patrolPositions,caughtShot} from './volley.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
@@ -19,7 +20,7 @@ const [sky,kit,actor,orb]=['dawn','machine','crew','orbs'].map(n=>loadImage('ass
 const parts=[[19,5,90,117],[138,5,110,118],[271,0,99,121],[394,12,109,106],[23,133,82,116],[130,148,124,94],[266,136,108,108],[385,169,125,53],[26,261,77,117],[130,262,124,114],[260,292,120,51],[390,256,116,119]];
 const people=[[4,8,24,22],[38,9,20,21],[67,8,26,22],[104,6,16,24],[6,37,20,25],[39,37,18,25],[72,37,16,25],[103,37,18,25],[6,72,20,22],[34,79,27,15],[71,69,18,25],[104,69,16,25],[5,99,19,28],[32,105,32,21]];
 const stride=[4,5,6,7,10,11];
-function put(c,image,[u,v,w,h],x,y){c.drawImage(image,u,v,w,h,q(x-w),q(y-2*h),2*w,2*h)}
+function put(c,image,[u,v,w,h],x,y){drawWorldSprite(c,image,u,v,w,h,q(x-w),q(y-2*h),2*w,2*h)}
 const part=(c,i,x,y)=>put(c,kit,parts[i],x,y);
 const small=(c,i,x,y)=>put(c,actor,people[i+8],x,y);
 const person=(c,i,x,y)=>put(c,actor,people[i],x,y);
@@ -53,14 +54,11 @@ function planes(c,s,cam,view){
 }
 function post(c,x,top,y){
  c.save();c.beginPath();c.rect(x-80,top,160,y-top);c.clip();
- for(let v=y-144;v>top;v-=80)c.drawImage(kit,55,303,19,40,x-18,v-80,38,80);
+ for(let v=y-144;v>top;v-=80)drawWorldSprite(c,kit,55,303,19,40,x-18,v-80,38,80);
  part(c,8,x,y);c.restore();
 }
 // Both guards have jobs before the knock. Their last working positions
 // are also the departure points of their flight to the chamber.
-function job(i,t){
- return i?[1274+8*Math.cos(3*t),1128+4*Math.sin(t*5)]:[300+44*Math.sin(t*2),1124+8*Math.cos(t*4)];
-}
 function workbench(c,s){
  const t=s.time,m=s.machine;
  const work=t;
@@ -341,7 +339,7 @@ function room(c,s,crew){
  floor(c,692,950,322);
  revisions(c,s,crew);workbench(c,s);
  for(let y=950;y<1300;y+=26){
-  const h=Math.min(26,1300-y);c.drawImage(ladder,0,0,24,h/2,814,y,48,h);
+  const h=Math.min(26,1300-y);drawWorldSprite(c,ladder,0,0,24,h/2,814,y,48,h);
  }
  // The quay lifts all four into the open, leaving the rain below.
  for(const x of [2420,2920]){
@@ -466,7 +464,7 @@ function apparatus(c,s){
  if(!free&&m.tension>0)for(let j=0;j<14;j++)dot(c,1234+q((t*220+j*24)%266),590,3,'#ffd654');
  part(c,1,brake,458);
  for(const x of [brake-40,brake+40])fitting(c,4,x,tread+10);
- c.drawImage(kit,385,198,96,6,brake-96,882,192,12);
+ drawWorldSprite(c,kit,385,198,96,6,brake-96,882,192,12);
  // Keep both end caps seated. Extend only the coil between them.
  const fitted=m.jackAt!=null?jackJob(m,t).built:0;
  for(const x of [brake-54,brake+54,brake]){
@@ -476,12 +474,12 @@ function apparatus(c,s){
    c.save();c.beginPath();c.rect(x-26,edge,52,884-edge);c.clip();
   }
   const top=tread+14;
-  c.drawImage(fittings,60,53,25,6,x-24,top,50,12);
+  drawWorldSprite(c,fittings,60,53,25,6,x-24,top,50,12);
   for(let y=top+12;y<874;y+=36){
    const h=Math.min(36,874-y);
-   c.drawImage(fittings,60,60,25,h/2,x-24,y,50,h);
+   drawWorldSprite(c,fittings,60,60,25,h/2,x-24,y,50,h);
   }
-  c.drawImage(fittings,60,82,25,6,x-24,872,50,12);
+  drawWorldSprite(c,fittings,60,82,25,6,x-24,872,50,12);
   if(x===brake)c.restore();
  }
  if(m.jack){
@@ -513,16 +511,16 @@ function apparatus(c,s){
   }
  }
  const hatch=q(m.cover*52-(m.hits?6*(1-m.cover):0));
- c.drawImage(kit,402,16,92,21,seat-92,hub-42-hatch,184,42);
- c.drawImage(kit,402,92,92,21,seat-92,hub+hatch,184,42);
+ drawWorldSprite(c,kit,402,16,92,21,seat-92,hub-42-hatch,184,42);
+ drawWorldSprite(c,kit,402,92,92,21,seat-92,hub+hatch,184,42);
  // Cap the sheared face of each sliding shutter with the same brass channel as the brake.
- for(const y of [hub-hatch-10,hub+hatch-2])c.drawImage(kit,385,198,96,6,seat-96,y,192,12);
+ for(const y of [hub-hatch-10,hub+hatch-2])drawWorldSprite(c,kit,385,198,96,6,seat-96,y,192,12);
  if(m.docked&&!free&&m.repair===1&&m.cover===1)glow(c,seat,hub,90+8*Math.sin(t*5),'#ff931455');
  const settle=free?m.phase==='free'?ease((m.settle||0)/.72):1:0;
  const foot=q(b-94*(1-settle));
  if(foot<b-34){
   const length=(b-34-foot)/2;
-  c.drawImage(kit,55,303,19,length,seat-18,foot,38,length*2);
+  drawWorldSprite(c,kit,55,303,19,length,seat-18,foot,38,length*2);
  }
  small(c,4,seat,foot);
  glaze(c,seat,glass-112,41,t);
@@ -541,8 +539,8 @@ function apparatus(c,s){
   const a=t*1.6+i*2.39;dot(c,seat+76*Math.cos(a),glass-110+78*Math.sin(a),2,'#cefcff');
  }
  c.restore();
- c.drawImage(kit,19,5,90,96,seat-90,glass-234,180,192);
- if(settle<1)c.drawImage(kit,19,101,90,21,seat-90,b-42,180,42);
+ drawWorldSprite(c,kit,19,5,90,96,seat-90,glass-234,180,192);
+ if(settle<1)drawWorldSprite(c,kit,19,101,90,21,seat-90,b-42,180,42);
  if(m.phase==='hoist'||m.phase==='rise'||free||m.phase==='welcome'){
   for(const d of [-1,1]){
    const welding=m.hits&&m.repair<1;
@@ -578,15 +576,8 @@ export function drawKnutDetail(c,s,x,y,v){
 function patrol(c,s){
  const m=s.machine;
  const released=m.releaseTime!=null,clock=m.releaseTime??s.time;
- const away=m.phase==='welcome'?1:m.phase==='rise'?1-ease(m.age/2.7):0;
- // Use the final patrol positions, independent of the descending chair.
- for(const g of sentries(m,(released?dockY:m.bottom)-314)){
-  const [u,v]=job(g.i,m.phase==='welcome'?s.time:s.time-m.age);
-  const age=s.time-clock;
-  // Catch the brake cable by the top fittings, leaving the cup alone.
-  const slide=ease(age/.54),land=ease((age-.12)/.94);
-  const x=q(g.x+(u-g.x)*away+(1290+g.i*98-g.x)*slide);
-  const y=q(g.y+(v-g.y)*away-130*Math.sin(away*Math.PI)+(620-g.y)*land);
+ for(const g of patrolPositions(s,dockY)){
+  const {x,y}=g;
   const held=!released&&caughtShot(m.catches[g.i],g.age);
   // Never mask the glass. Only the projectile changes inside it.
   glaze(c,x,y,11,clock,()=>put(c,orb,[99,101,41,29],x,y+28),held?()=>{

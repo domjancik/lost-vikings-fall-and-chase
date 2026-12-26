@@ -1,7 +1,7 @@
 # The Fall & The Chase · SpriteFusion lighting experiment
 
 Open the built game with `?relief=1` or `?relief=0` for an initially unlit comparison.
-Both open One More Thing. Use `?relief=sewer`, `?relief=freight` or `?relief=clockwork` for the three other trial rooms. Trial visits preserve the campaign checkpoint. Toggle
+Both open One More Thing. The other original trial links are `?relief=sewer`, `?relief=freight` and `?relief=clockwork`. See the seven additional rooms below. Trial visits preserve the campaign checkpoint. Toggle
 with **L** or the toolbar button. The amber underline indicates lighting is on.
 Open the sun button beside L to adjust the live effect. Drag the panel by
 its header. Values persist locally. Reset restores the following defaults.
@@ -121,10 +121,28 @@ Use `drawWorldSprite` for native world sprites. The atlas, hero and grounded hel
 
 Cache multipart art through `nativeComposite` with native crop coordinates, center and radians. The shared renderer lights the source before rotating and clipping, then samples the assembled frame at the camera scale. Register nearest-neighbour rotations with their original pivot and crop in degrees when caching. Never store a baked-in light direction. Add each new source to `tools/art/night-relief.mjs` and rebuild the affected room maps.
 
-Run `node --test tests/unit/night-relief.test.js` to catch new direct canvas draws. After building, run the browser scripts `composed-light.mjs`, `room-relief.mjs` and `relief-routes.mjs` in tests/browser. The routes audit missing source registrations and atlas dimensions in all four rooms. Also probe each new assembly in isolation because the route may never bring a lamp close to it.
+Run `node --test tests/unit/night-relief.test.js` to catch new direct canvas draws. After building, run the browser scripts `composed-light.mjs`, `room-relief.mjs` and `relief-routes.mjs` in tests/browser. The routes audit missing source registrations and atlas dimensions in all eleven rooms. Also probe each new assembly in isolation because the route may never bring a lamp close to it.
 
 Source verdict — pass. Native drawings unchanged, four generated maps checked against G and opaque source pixels.
 Runtime verdict — pass. Opposite lights change the spool, ramp, catch, chassis and articulated leg samples. Zero silhouette drift and exact restoration under a distant light. Matched 1×, 1.5× and 2× room captures passed.
 Scene verdict — independent review passed Freight, Clockwork and Lamplighter. One More Thing passed after confining the dotted lamp glow to the wick. All four routes cleared with the current hero sheets.
 
 Plane separation review — source art unchanged. Runtime passed at all three zooms with zero pixel changes in the inactive test views. The active gate and travelling shots still light the scene. Independent scene review passed both rooms at 1× and 2×.
+
+## Additional trial rooms
+
+| Link | What should catch your eye |
+| --- | --- |
+| `?relief=momentum` | The dragon mouth charges, fire travels over the deck and a live laser brightens the impact area. Closing the valve leaves airborne shots lit. |
+| `?relief=warden` | The emitter warms during lock. Beam samples stop at the combat hit and wave highlights fade with the visible wave. |
+| `?relief=chair` | The changing hearth turns cold during the frost beat. The patrol follows the orbs, the spark uses the One More Thing lighting path and the sentries stand down on release. |
+| `?relief=alehall` | The hearth, back-room flame and falling creation globe each have their own light. |
+| `?relief=orbit` | The coils, powered carriers and magnetic soles cast cool highlights. Gear scenery remains separate. |
+| `?relief=lode` | The rail lights rotate around their bearings. The sentry warning and bolts cast warm light. |
+| `?relief=observatory` | The projector moves with its housing. A projectile emits warm light only while material. The torn black fields retain their vector art. |
+
+The Drowned Regulator stays outside the trial. The same four controls apply throughout. Only the selected room’s atlas is loaded. Rebuild a subset with e.g. `node tools/art/night-relief.mjs momentum chair` after the palette build, then rebuild the release.
+
+Use `registerAssembly` for exact unscaled native source strips that will be rotated later. Use `registerSurface` for a graded copy with identical coordinates. Wrap camera-relative set dressing in `withoutLights` when it calls foreground helpers. Cache pose geometry independently from moving illumination. Fixed scenery caches can call `lightCachedTread` for just the exposed floor edge.
+
+Source review passed on unchanged native sprites and seven new SpriteFusion maps. The palette test resolves reused metal against the original sheet's build palette. Runtime review passed in `node tests/browser/campaign-light.mjs` at 1×, 1.5× touch emulation and 2×. These matched captures stage specific mechanisms. The separate input replays in `node tests/browser/relief-routes.mjs` cover progression and atlas loading. Independent whole-scene review passed all seven rooms, including the intended opaque star fields in the observatory.

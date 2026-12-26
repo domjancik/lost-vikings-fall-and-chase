@@ -2,7 +2,7 @@ import {createState,step} from '../../src/core/engine.js';
 import {motionProfiles} from '../../src/core/movement.js';
 export function runMomentumRoute(hz=120,onTick=()=>{}){
  const s=createState(2,'cycle'),dt=1/hz,stages=[];let ticks=0;
- const tick=(input={},n=1)=>{for(let i=0;i<n;i++){step(s,i?{...input,jump:false,sword:false,action:false,interact:false}:input,dt);onTick(s,input);ticks++;if(s.failed)throw Error('Died '+JSON.stringify(s.heroes));}};
+ const tick=(input={},n=1)=>{for(let i=0;i<n;i++){const command=i?{...input,jump:false,sword:false,action:false,interact:false}:input;step(s,command,dt);onTick(s,command);ticks++;if(s.failed)throw Error('Died '+JSON.stringify(s.heroes));}};
  const until=(fn,input=()=>({}),limit=40,label='')=>{for(let n=0;n<limit*hz;n++){if(fn())return;tick(input());}throw Error('Timeout '+label+' '+JSON.stringify({time:s.time,heroes:s.heroes,ball:s.machine.ball,guide:s.machine.guide,clock:s.machine.clock}));};
  const move=(id,x)=>{s.active=id;const p=motionProfiles[id];until(()=>s.won||Math.abs(s.heroes[id].x-x)<3&&Math.abs(s.heroes[id].vx)<12,()=>{const h=s.heroes[id],d=x-h.x-h.vx*Math.abs(h.vx)/(2*(h.ground?p.brake:p.air*1.5));return Math.abs(d)<2?{}:d>0?{right:true}:{left:true};},40,'move'+id+':'+x);tick({},Math.ceil(.1*hz));};
  const climb=(id,x,top)=>{move(id,x);until(()=>s.heroes[id].y+44<=top+.01,()=>({up:true}),12,'climb');tick({});};

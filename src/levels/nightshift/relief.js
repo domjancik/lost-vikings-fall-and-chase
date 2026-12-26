@@ -57,15 +57,19 @@ export function sources({machine:m,time:t,items,heroes}){
  for(const item of items)lights.push([item.x,item.y+18,180,.95,0]);
  if(m.press>.58&&m.press<1)lights.push([442,1250,190,Math.sin(Math.PI*(m.press-.58)/.42),0]);
  if(m.preview||m.fuse)lights.push([heroes[2].x,1220,204,1,0]);
- if(m.spark){
-  const p=m.spark;
-  lights.push([p.x,p.y,344,1.38*(1-(m.build||0)),0]);
-  if(p.flight&&p.arc)for(const x of [p.arc.left,p.arc.right])lights.push([x,p.arc.y,185,1.1,2]);
- }
+ sparkLights(lights,m);
  if(m.driving||docked(m))lights.push([plate,806,215,1,0]);
  if(docked(m))lights.push([pivot.x,pivot.y,198,.95,2]);
  if(m.feed===1)lights.push([well,1176,194,1,2]);
  if(m.build)lights.push([well,1226-100*Math.min(1,m.build/.64),162,1,0]);
  if(m.door)lights.push([3078,1190,230,m.door,0]);
  return lights;
+}
+
+export function sparkLights(lights,m){
+ if(m.spark){
+  const p=m.spark;
+  lights.push([p.x,p.y,344,1.38*(1-(m.build||0)),0]);
+  if(p.flight&&p.arc)for(const x of [p.arc.left,p.arc.right])lights.push([x,p.arc.y,185,1.1,2]);
+ }
 }

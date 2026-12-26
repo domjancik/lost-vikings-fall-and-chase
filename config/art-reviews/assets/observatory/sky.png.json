@@ -3,29 +3,39 @@
   "kind": "scenery",
   "captureSkin": "imagegen90",
   "preparation": "native",
-  "sha256": "1b61ae8becf5921a2a8409331f40f022362dfe90d8d4a57fe1f0abadd4c7da6d",
+  "sha256": "3d99e03392c7dada128ef58c7e6fc15a93e4c5e24c2b525f726697cf24bff0d9",
   "publicationAllowed": true,
   "raw": {
-    "path": "assets/concepts/observatory/back.png",
-    "sha256": "568a5c260311571cb8f13731f404561b85535b73c3c6b994428cd78c929f5383"
+    "path": "assets/palette-source/observatory/sky.png",
+    "sha256": "1b61ae8becf5921a2a8409331f40f022362dfe90d8d4a57fe1f0abadd4c7da6d"
   },
   "prompt": {
-    "path": "assets/concepts/observatory/back.txt",
-    "sha256": "36c99b939812d1c3cb56c5d447108e76018e7b475fd65790311044049f1e28db"
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
   },
-  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. Sunset cloud rims stay distinct without breaking up slow gradients near the fields.",
-  "artReviewer": "planes637",
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/observatory/sky.png",
+      "sha256": "1b61ae8becf5921a2a8409331f40f022362dfe90d8d4a57fe1f0abadd4c7da6d"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to observatory/sky at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
   "sourceGate": {
-    "verdict": "accepted",
-    "findings": "Retained plate and processed native crop inspected. Sunset cloud rims stay distinct without breaking up slow gradients near the fields."
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
   },
   "runtimeGate": {
-    "verdict": "accepted",
-    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. Sunset cloud rims stay distinct without breaking up slow gradients near the fields."
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
   },
   "aestheticGate": {
-    "verdict": "accepted",
-    "findings": "Sunset cloud rims stay distinct without breaking up slow gradients near the fields."
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
   },
   "views": [
     {
@@ -39,8 +49,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/17-1-entry.png",
-        "sha256": "934f2815e2f6c1c45ade2196ac104281411f70af9ccae053ab717a748844e555"
+        "path": "config/art-reviews/assets/palette-c/17-1.png",
+        "sha256": "f77d4474eecd0aa2f847a8f71be5f101749e26cbf7ef2c66b04ff864cbca69f2"
       },
       "draws": [
         {
@@ -61,39 +71,8 @@
     },
     {
       "camera": {
-        "x": 0,
-        "y": 1218,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
-        "look": 0
-      },
-      "mobile": true,
-      "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/17-1.5-entry.png",
-        "sha256": "d84abb88831051a754ce929c462de4ac439305b0499299b07d9994359aaf5243"
-      },
-      "draws": [
-        {
-          "asset": "assets/observatory/sky.png",
-          "crop": [
-            0,
-            0,
-            836,
-            470
-          ],
-          "dest": [
-            836,
-            470
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 0,
-        "y": 1292,
+        "x": 108,
+        "y": 1298,
         "width": 702,
         "height": 395,
         "zoom": 2,
@@ -101,8 +80,39 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/17-2-entry.png",
-        "sha256": "276df42727ec83e7adb0216eaad47271bf88abedc5b9f1c0da50349188e6c572"
+        "path": "config/art-reviews/assets/palette-c/17-2.png",
+        "sha256": "491d3aaea4dcea75fd717ab0cafe9d5f2b8397fbadd139dda0ceeb020cfc9d70"
+      },
+      "draws": [
+        {
+          "asset": "assets/observatory/sky.png",
+          "crop": [
+            0,
+            0,
+            836,
+            470
+          ],
+          "dest": [
+            836,
+            470
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 1232,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/17-1.5.png",
+        "sha256": "ff2e76a2903e8d69a1eba9b5a18c4e48ea44534f74f78eeaa82869b8c34467e0"
       },
       "draws": [
         {

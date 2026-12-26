@@ -3,35 +3,45 @@
   "kind": "scenery",
   "captureSkin": "imagegen90",
   "preparation": "native",
-  "sha256": "9137b980b59ffa28054a94f11bb32556366ab6db17f44047bc336d3918c594af",
+  "sha256": "dd97111f35547061ebdb338eda49b14b0f2d15753a77eff2c0f305dd9bd6a459",
   "publicationAllowed": true,
   "raw": {
-    "path": "assets/concepts/chair/dawn.png",
-    "sha256": "677e5cf025423ede5a7f3b2ab1ea6578dc24ca5d9ebfa0ed9dd425c607dadcd9"
+    "path": "assets/palette-source/chair/dawn.png",
+    "sha256": "9137b980b59ffa28054a94f11bb32556366ab6db17f44047bc336d3918c594af"
   },
   "prompt": {
-    "path": "assets/concepts/chair/dawn.txt",
-    "sha256": "415e966aee1c6d3aedf855f9db823c4fe1a7f1d7c1269f0695c8141d4d61b628"
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
   },
-  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. The broken viaduct and snowy peaks resolve against the sky. The foreground hearth and suspended pads still dominate.",
-  "artReviewer": "planes637",
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/chair/dawn.png",
+      "sha256": "9137b980b59ffa28054a94f11bb32556366ab6db17f44047bc336d3918c594af"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to chair/dawn at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
   "sourceGate": {
-    "verdict": "accepted",
-    "findings": "Retained plate and processed native crop inspected. The broken viaduct and snowy peaks resolve against the sky. The foreground hearth and suspended pads still dominate."
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
   },
   "runtimeGate": {
-    "verdict": "accepted",
-    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. The broken viaduct and snowy peaks resolve against the sky. The foreground hearth and suspended pads still dominate."
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
   },
   "aestheticGate": {
-    "verdict": "accepted",
-    "findings": "The broken viaduct and snowy peaks resolve against the sky. The foreground hearth and suspended pads still dominate."
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
   },
   "views": [
     {
       "camera": {
-        "x": 2078,
-        "y": -930,
+        "x": 2080,
+        "y": -896,
         "width": 1042,
         "height": 586,
         "zoom": 1,
@@ -39,8 +49,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/20-1-sleep.png",
-        "sha256": "4b3e3161f82027bba3b722442817a7d7641994a806e58e7944b4dc13247b1e52"
+        "path": "config/art-reviews/assets/palette-c/chair-1.png",
+        "sha256": "d1818a4f6af85188c847125c7d4102f3683e843c4080313e7e620a76fb191511"
       },
       "draws": [
         {
@@ -63,11 +73,25 @@
             747,
             395,
             6,
-            1
+            20
           ],
           "dest": [
             6,
-            1
+            20
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            747,
+            395,
+            6,
+            5
+          ],
+          "dest": [
+            6,
+            5
           ],
           "smoothing": false
         },
@@ -82,62 +106,6 @@
           "dest": [
             6,
             3
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            421,
-            6,
-            1
-          ],
-          "dest": [
-            6,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            422,
-            6,
-            1
-          ],
-          "dest": [
-            6,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            747,
-            395,
-            6,
-            20
-          ],
-          "dest": [
-            6,
-            20
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            747,
-            395,
-            6,
-            5
-          ],
-          "dest": [
-            6,
-            5
           ],
           "smoothing": false
         },
@@ -970,657 +938,13 @@
         {
           "asset": "assets/chair/dawn.png",
           "crop": [
-            221,
-            442,
-            66,
-            1
-          ],
-          "dest": [
-            66,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            221,
-            441,
-            66,
-            1
-          ],
-          "dest": [
-            66,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            221,
-            440,
-            66,
-            1
-          ],
-          "dest": [
-            66,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            221,
-            439,
-            66,
-            1
-          ],
-          "dest": [
-            66,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            221,
-            438,
-            66,
-            1
-          ],
-          "dest": [
-            66,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            223,
-            437,
-            62,
-            1
-          ],
-          "dest": [
-            62,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            224,
-            436,
-            60,
-            1
-          ],
-          "dest": [
-            60,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            224,
-            435,
-            60,
-            1
-          ],
-          "dest": [
-            60,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            225,
-            434,
-            58,
-            1
-          ],
-          "dest": [
-            58,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            225,
-            433,
-            58,
-            1
-          ],
-          "dest": [
-            58,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            226,
-            432,
-            56,
-            1
-          ],
-          "dest": [
-            56,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            226,
-            431,
-            56,
-            1
-          ],
-          "dest": [
-            56,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            227,
-            430,
-            54,
-            1
-          ],
-          "dest": [
-            54,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            227,
-            429,
-            54,
-            1
-          ],
-          "dest": [
-            54,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            228,
-            428,
-            52,
-            1
-          ],
-          "dest": [
-            52,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            228,
-            427,
-            52,
-            1
-          ],
-          "dest": [
-            52,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            229,
-            426,
-            50,
-            1
-          ],
-          "dest": [
-            50,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            229,
-            425,
-            50,
-            1
-          ],
-          "dest": [
-            50,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            424,
-            48,
-            1
-          ],
-          "dest": [
-            48,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            423,
-            48,
-            1
-          ],
-          "dest": [
-            48,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            231,
-            422,
-            46,
-            1
-          ],
-          "dest": [
-            46,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            231,
+            474,
             421,
-            46,
+            6,
             1
           ],
           "dest": [
-            46,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            232,
-            420,
-            44,
-            1
-          ],
-          "dest": [
-            44,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            232,
-            419,
-            44,
-            1
-          ],
-          "dest": [
-            44,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            233,
-            418,
-            42,
-            1
-          ],
-          "dest": [
-            42,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            233,
-            417,
-            42,
-            1
-          ],
-          "dest": [
-            42,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            234,
-            416,
-            40,
-            1
-          ],
-          "dest": [
-            40,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            234,
-            415,
-            40,
-            1
-          ],
-          "dest": [
-            40,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            235,
-            414,
-            38,
-            1
-          ],
-          "dest": [
-            38,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            413,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            413,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            412,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            412,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            411,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            411,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            410,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            410,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            409,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            409,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            408,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            408,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            407,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            407,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            406,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            406,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            405,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            405,
-            8,
-            1
-          ],
-          "dest": [
-            8,
+            6,
             1
           ],
           "smoothing": false
@@ -1629,13 +953,478 @@
           "asset": "assets/chair/dawn.png",
           "crop": [
             474,
-            392,
-            11,
+            422,
+            6,
+            1
+          ],
+          "dest": [
+            6,
+            1
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 2080,
+        "y": -896,
+        "width": 1042,
+        "height": 586,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/chair-2.png",
+        "sha256": "022559c7432088bf458dca1e6eb37d83016230b6bb35ec39589e32b8d9b387e3"
+      },
+      "draws": [
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            747,
+            395,
+            6,
+            20
+          ],
+          "dest": [
+            6,
+            20
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            747,
+            395,
+            6,
+            5
+          ],
+          "dest": [
+            6,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            747,
+            394,
+            6,
             3
           ],
           "dest": [
-            11,
+            6,
             3
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            748,
+            385,
+            1,
+            18
+          ],
+          "dest": [
+            1,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            749,
+            385,
+            1,
+            13
+          ],
+          "dest": [
+            1,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            750,
+            385,
+            1,
+            11
+          ],
+          "dest": [
+            1,
+            11
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            751,
+            385,
+            1,
+            10
+          ],
+          "dest": [
+            1,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            752,
+            385,
+            1,
+            9
+          ],
+          "dest": [
+            1,
+            9
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            753,
+            385,
+            1,
+            8
+          ],
+          "dest": [
+            1,
+            8
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            754,
+            385,
+            1,
+            8
+          ],
+          "dest": [
+            1,
+            8
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            755,
+            385,
+            1,
+            7
+          ],
+          "dest": [
+            1,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            756,
+            385,
+            1,
+            7
+          ],
+          "dest": [
+            1,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            757,
+            385,
+            1,
+            6
+          ],
+          "dest": [
+            1,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            758,
+            385,
+            1,
+            6
+          ],
+          "dest": [
+            1,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            759,
+            385,
+            1,
+            6
+          ],
+          "dest": [
+            1,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            771,
+            385,
+            1,
+            13
+          ],
+          "dest": [
+            1,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            770,
+            385,
+            1,
+            11
+          ],
+          "dest": [
+            1,
+            11
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            769,
+            385,
+            1,
+            10
+          ],
+          "dest": [
+            1,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            768,
+            385,
+            1,
+            9
+          ],
+          "dest": [
+            1,
+            9
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            767,
+            385,
+            1,
+            8
+          ],
+          "dest": [
+            1,
+            8
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            766,
+            385,
+            1,
+            8
+          ],
+          "dest": [
+            1,
+            8
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            765,
+            385,
+            1,
+            7
+          ],
+          "dest": [
+            1,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            764,
+            385,
+            1,
+            7
+          ],
+          "dest": [
+            1,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            763,
+            385,
+            1,
+            6
+          ],
+          "dest": [
+            1,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            762,
+            385,
+            1,
+            6
+          ],
+          "dest": [
+            1,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            761,
+            385,
+            1,
+            6
+          ],
+          "dest": [
+            1,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            760,
+            385,
+            1,
+            6
+          ],
+          "dest": [
+            1,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            447,
+            356,
+            12,
+            37
+          ],
+          "dest": [
+            12,
+            37
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            479,
+            357,
+            2,
+            7
+          ],
+          "dest": [
+            2,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            362,
+            11,
+            6
+          ],
+          "dest": [
+            11,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            474,
+            368,
+            11,
+            27
+          ],
+          "dest": [
+            11,
+            27
           ],
           "smoothing": false
         },
@@ -1643,26 +1432,12 @@
           "asset": "assets/chair/dawn.png",
           "crop": [
             462,
-            392,
-            28,
-            3
-          ],
-          "dest": [
-            28,
-            3
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
             391,
-            11,
+            28,
             4
           ],
           "dest": [
-            11,
+            28,
             4
           ],
           "smoothing": false
@@ -1670,55 +1445,13 @@
         {
           "asset": "assets/chair/dawn.png",
           "crop": [
-            474,
-            371,
-            11,
-            24
-          ],
-          "dest": [
-            11,
-            24
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            373,
-            11,
-            22
-          ],
-          "dest": [
-            11,
-            22
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            479,
-            363,
-            2,
-            1
-          ],
-          "dest": [
-            2,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            363,
-            11,
+            448,
+            395,
+            53,
             5
           ],
           "dest": [
-            11,
+            53,
             5
           ],
           "smoothing": false
@@ -1726,13 +1459,279 @@
         {
           "asset": "assets/chair/dawn.png",
           "crop": [
-            474,
-            394,
-            11,
+            451,
+            400,
+            49,
+            5
+          ],
+          "dest": [
+            49,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            459,
+            405,
+            38,
+            5
+          ],
+          "dest": [
+            38,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            465,
+            410,
+            27,
+            5
+          ],
+          "dest": [
+            27,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            470,
+            415,
+            20,
+            4
+          ],
+          "dest": [
+            20,
+            4
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            472,
+            419,
+            9,
+            6
+          ],
+          "dest": [
+            9,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            440,
+            397,
+            74,
             1
           ],
           "dest": [
-            11,
+            74,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            440,
+            398,
+            74,
+            1
+          ],
+          "dest": [
+            74,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            445,
+            399,
+            64,
+            1
+          ],
+          "dest": [
+            64,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            445,
+            400,
+            64,
+            1
+          ],
+          "dest": [
+            64,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            444,
+            401,
+            66,
+            1
+          ],
+          "dest": [
+            66,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            448,
+            402,
+            58,
+            1
+          ],
+          "dest": [
+            58,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            450,
+            403,
+            54,
+            1
+          ],
+          "dest": [
+            54,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            448,
+            404,
+            58,
+            1
+          ],
+          "dest": [
+            58,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            452,
+            405,
+            50,
+            1
+          ],
+          "dest": [
+            50,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            454,
+            406,
+            46,
+            1
+          ],
+          "dest": [
+            46,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            452,
+            407,
+            50,
+            1
+          ],
+          "dest": [
+            50,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            455,
+            408,
+            44,
+            1
+          ],
+          "dest": [
+            44,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            458,
+            409,
+            38,
+            1
+          ],
+          "dest": [
+            38,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            456,
+            410,
+            42,
+            1
+          ],
+          "dest": [
+            42,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            458,
+            411,
+            38,
+            1
+          ],
+          "dest": [
+            38,
             1
           ],
           "smoothing": false
@@ -1741,12 +1740,124 @@
           "asset": "assets/chair/dawn.png",
           "crop": [
             462,
-            394,
-            28,
+            412,
+            30,
             1
           ],
           "dest": [
-            28,
+            30,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            461,
+            413,
+            32,
+            1
+          ],
+          "dest": [
+            32,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            462,
+            414,
+            30,
+            1
+          ],
+          "dest": [
+            30,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            466,
+            415,
+            22,
+            1
+          ],
+          "dest": [
+            22,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            465,
+            416,
+            24,
+            1
+          ],
+          "dest": [
+            24,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            465,
+            417,
+            24,
+            1
+          ],
+          "dest": [
+            24,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            470,
+            418,
+            14,
+            1
+          ],
+          "dest": [
+            14,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            470,
+            419,
+            14,
+            1
+          ],
+          "dest": [
+            14,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            469,
+            420,
+            16,
+            1
+          ],
+          "dest": [
+            16,
             1
           ],
           "smoothing": false
@@ -1755,12 +1866,12 @@
           "asset": "assets/chair/dawn.png",
           "crop": [
             474,
-            367,
-            11,
+            421,
+            6,
             1
           ],
           "dest": [
-            11,
+            6,
             1
           ],
           "smoothing": false
@@ -1769,55 +1880,13 @@
           "asset": "assets/chair/dawn.png",
           "crop": [
             474,
-            383,
-            11,
-            12
+            422,
+            6,
+            1
           ],
           "dest": [
-            11,
-            12
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            387,
-            11,
-            8
-          ],
-          "dest": [
-            11,
-            8
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            479,
-            359,
-            2,
-            5
-          ],
-          "dest": [
-            2,
-            5
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            479,
-            358,
-            2,
-            6
-          ],
-          "dest": [
-            2,
-            6
+            6,
+            1
           ],
           "smoothing": false
         }
@@ -1826,7 +1895,7 @@
     {
       "camera": {
         "x": 1986,
-        "y": -920,
+        "y": -888,
         "width": 1228,
         "height": 568,
         "zoom": 1.5,
@@ -1834,8 +1903,8 @@
       },
       "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/20-1.5-sleep.png",
-        "sha256": "43667d9f2e908fca188ee87641973c95f754463600b90ac10048b1f5932cebe1"
+        "path": "config/art-reviews/assets/palette-c/chair-1.5.png",
+        "sha256": "e309c07407fac9ff98a7fdddcbd9d623104e321d748543d41584cbfb4feb2498"
       },
       "draws": [
         {
@@ -1858,11 +1927,25 @@
             747,
             395,
             6,
-            1
+            20
           ],
           "dest": [
             6,
-            1
+            20
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/chair/dawn.png",
+          "crop": [
+            747,
+            395,
+            6,
+            5
+          ],
+          "dest": [
+            6,
+            5
           ],
           "smoothing": false
         },
@@ -1877,62 +1960,6 @@
           "dest": [
             6,
             3
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            421,
-            6,
-            1
-          ],
-          "dest": [
-            6,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            422,
-            6,
-            1
-          ],
-          "dest": [
-            6,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            747,
-            395,
-            6,
-            20
-          ],
-          "dest": [
-            6,
-            20
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            747,
-            395,
-            6,
-            5
-          ],
-          "dest": [
-            6,
-            5
           ],
           "smoothing": false
         },
@@ -2765,919 +2792,6 @@
         {
           "asset": "assets/chair/dawn.png",
           "crop": [
-            221,
-            442,
-            66,
-            1
-          ],
-          "dest": [
-            66,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            221,
-            441,
-            66,
-            1
-          ],
-          "dest": [
-            66,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            221,
-            440,
-            66,
-            1
-          ],
-          "dest": [
-            66,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            221,
-            439,
-            66,
-            1
-          ],
-          "dest": [
-            66,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            221,
-            438,
-            66,
-            1
-          ],
-          "dest": [
-            66,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            223,
-            437,
-            62,
-            1
-          ],
-          "dest": [
-            62,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            224,
-            436,
-            60,
-            1
-          ],
-          "dest": [
-            60,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            224,
-            435,
-            60,
-            1
-          ],
-          "dest": [
-            60,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            225,
-            434,
-            58,
-            1
-          ],
-          "dest": [
-            58,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            225,
-            433,
-            58,
-            1
-          ],
-          "dest": [
-            58,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            226,
-            432,
-            56,
-            1
-          ],
-          "dest": [
-            56,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            226,
-            431,
-            56,
-            1
-          ],
-          "dest": [
-            56,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            227,
-            430,
-            54,
-            1
-          ],
-          "dest": [
-            54,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            227,
-            429,
-            54,
-            1
-          ],
-          "dest": [
-            54,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            228,
-            428,
-            52,
-            1
-          ],
-          "dest": [
-            52,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            228,
-            427,
-            52,
-            1
-          ],
-          "dest": [
-            52,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            229,
-            426,
-            50,
-            1
-          ],
-          "dest": [
-            50,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            229,
-            425,
-            50,
-            1
-          ],
-          "dest": [
-            50,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            424,
-            48,
-            1
-          ],
-          "dest": [
-            48,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            423,
-            48,
-            1
-          ],
-          "dest": [
-            48,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            231,
-            422,
-            46,
-            1
-          ],
-          "dest": [
-            46,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            231,
-            421,
-            46,
-            1
-          ],
-          "dest": [
-            46,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            232,
-            420,
-            44,
-            1
-          ],
-          "dest": [
-            44,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            232,
-            419,
-            44,
-            1
-          ],
-          "dest": [
-            44,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            233,
-            418,
-            42,
-            1
-          ],
-          "dest": [
-            42,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            233,
-            417,
-            42,
-            1
-          ],
-          "dest": [
-            42,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            234,
-            416,
-            40,
-            1
-          ],
-          "dest": [
-            40,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            234,
-            415,
-            40,
-            1
-          ],
-          "dest": [
-            40,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            235,
-            414,
-            38,
-            1
-          ],
-          "dest": [
-            38,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            413,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            413,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            412,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            412,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            411,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            411,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            410,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            410,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            409,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            409,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            408,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            408,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            407,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            407,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            406,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            406,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            405,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            405,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            392,
-            11,
-            3
-          ],
-          "dest": [
-            11,
-            3
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            462,
-            392,
-            28,
-            3
-          ],
-          "dest": [
-            28,
-            3
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            391,
-            11,
-            4
-          ],
-          "dest": [
-            11,
-            4
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            371,
-            11,
-            24
-          ],
-          "dest": [
-            11,
-            24
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            373,
-            11,
-            22
-          ],
-          "dest": [
-            11,
-            22
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            479,
-            363,
-            2,
-            1
-          ],
-          "dest": [
-            2,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            363,
-            11,
-            5
-          ],
-          "dest": [
-            11,
-            5
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            394,
-            11,
-            1
-          ],
-          "dest": [
-            11,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            462,
-            394,
-            28,
-            1
-          ],
-          "dest": [
-            28,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            367,
-            11,
-            1
-          ],
-          "dest": [
-            11,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            383,
-            11,
-            12
-          ],
-          "dest": [
-            11,
-            12
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            387,
-            11,
-            8
-          ],
-          "dest": [
-            11,
-            8
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            479,
-            359,
-            2,
-            5
-          ],
-          "dest": [
-            2,
-            5
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            479,
-            358,
-            2,
-            6
-          ],
-          "dest": [
-            2,
-            6
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 2078,
-        "y": -930,
-        "width": 1042,
-        "height": 586,
-        "zoom": 2,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/20-2-sleep.png",
-        "sha256": "f7f1ad6b574cbbe7c43cdfc874b6f060391f0f72a82cc512ae41421c8f623858"
-      },
-      "draws": [
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            0,
-            0,
-            960,
-            640
-          ],
-          "dest": [
-            960,
-            640
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            747,
-            395,
-            6,
-            1
-          ],
-          "dest": [
-            6,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            747,
-            394,
-            6,
-            3
-          ],
-          "dest": [
-            6,
-            3
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
             474,
             421,
             6,
@@ -3700,1714 +2814,6 @@
           "dest": [
             6,
             1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            747,
-            395,
-            6,
-            20
-          ],
-          "dest": [
-            6,
-            20
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            747,
-            395,
-            6,
-            5
-          ],
-          "dest": [
-            6,
-            5
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            748,
-            385,
-            1,
-            18
-          ],
-          "dest": [
-            1,
-            18
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            749,
-            385,
-            1,
-            13
-          ],
-          "dest": [
-            1,
-            13
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            750,
-            385,
-            1,
-            11
-          ],
-          "dest": [
-            1,
-            11
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            751,
-            385,
-            1,
-            10
-          ],
-          "dest": [
-            1,
-            10
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            752,
-            385,
-            1,
-            9
-          ],
-          "dest": [
-            1,
-            9
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            753,
-            385,
-            1,
-            8
-          ],
-          "dest": [
-            1,
-            8
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            754,
-            385,
-            1,
-            8
-          ],
-          "dest": [
-            1,
-            8
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            755,
-            385,
-            1,
-            7
-          ],
-          "dest": [
-            1,
-            7
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            756,
-            385,
-            1,
-            7
-          ],
-          "dest": [
-            1,
-            7
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            757,
-            385,
-            1,
-            6
-          ],
-          "dest": [
-            1,
-            6
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            758,
-            385,
-            1,
-            6
-          ],
-          "dest": [
-            1,
-            6
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            759,
-            385,
-            1,
-            6
-          ],
-          "dest": [
-            1,
-            6
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            771,
-            385,
-            1,
-            13
-          ],
-          "dest": [
-            1,
-            13
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            770,
-            385,
-            1,
-            11
-          ],
-          "dest": [
-            1,
-            11
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            769,
-            385,
-            1,
-            10
-          ],
-          "dest": [
-            1,
-            10
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            768,
-            385,
-            1,
-            9
-          ],
-          "dest": [
-            1,
-            9
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            767,
-            385,
-            1,
-            8
-          ],
-          "dest": [
-            1,
-            8
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            766,
-            385,
-            1,
-            8
-          ],
-          "dest": [
-            1,
-            8
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            765,
-            385,
-            1,
-            7
-          ],
-          "dest": [
-            1,
-            7
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            764,
-            385,
-            1,
-            7
-          ],
-          "dest": [
-            1,
-            7
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            763,
-            385,
-            1,
-            6
-          ],
-          "dest": [
-            1,
-            6
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            762,
-            385,
-            1,
-            6
-          ],
-          "dest": [
-            1,
-            6
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            761,
-            385,
-            1,
-            6
-          ],
-          "dest": [
-            1,
-            6
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            760,
-            385,
-            1,
-            6
-          ],
-          "dest": [
-            1,
-            6
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            447,
-            356,
-            12,
-            37
-          ],
-          "dest": [
-            12,
-            37
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            479,
-            357,
-            2,
-            7
-          ],
-          "dest": [
-            2,
-            7
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            362,
-            11,
-            6
-          ],
-          "dest": [
-            11,
-            6
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            368,
-            11,
-            27
-          ],
-          "dest": [
-            11,
-            27
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            462,
-            391,
-            28,
-            4
-          ],
-          "dest": [
-            28,
-            4
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            448,
-            395,
-            53,
-            5
-          ],
-          "dest": [
-            53,
-            5
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            451,
-            400,
-            49,
-            5
-          ],
-          "dest": [
-            49,
-            5
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            459,
-            405,
-            38,
-            5
-          ],
-          "dest": [
-            38,
-            5
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            465,
-            410,
-            27,
-            5
-          ],
-          "dest": [
-            27,
-            5
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            470,
-            415,
-            20,
-            4
-          ],
-          "dest": [
-            20,
-            4
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            472,
-            419,
-            9,
-            6
-          ],
-          "dest": [
-            9,
-            6
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            440,
-            397,
-            74,
-            1
-          ],
-          "dest": [
-            74,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            440,
-            398,
-            74,
-            1
-          ],
-          "dest": [
-            74,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            445,
-            399,
-            64,
-            1
-          ],
-          "dest": [
-            64,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            445,
-            400,
-            64,
-            1
-          ],
-          "dest": [
-            64,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            444,
-            401,
-            66,
-            1
-          ],
-          "dest": [
-            66,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            448,
-            402,
-            58,
-            1
-          ],
-          "dest": [
-            58,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            450,
-            403,
-            54,
-            1
-          ],
-          "dest": [
-            54,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            448,
-            404,
-            58,
-            1
-          ],
-          "dest": [
-            58,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            452,
-            405,
-            50,
-            1
-          ],
-          "dest": [
-            50,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            454,
-            406,
-            46,
-            1
-          ],
-          "dest": [
-            46,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            452,
-            407,
-            50,
-            1
-          ],
-          "dest": [
-            50,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            455,
-            408,
-            44,
-            1
-          ],
-          "dest": [
-            44,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            458,
-            409,
-            38,
-            1
-          ],
-          "dest": [
-            38,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            456,
-            410,
-            42,
-            1
-          ],
-          "dest": [
-            42,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            458,
-            411,
-            38,
-            1
-          ],
-          "dest": [
-            38,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            462,
-            412,
-            30,
-            1
-          ],
-          "dest": [
-            30,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            461,
-            413,
-            32,
-            1
-          ],
-          "dest": [
-            32,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            462,
-            414,
-            30,
-            1
-          ],
-          "dest": [
-            30,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            466,
-            415,
-            22,
-            1
-          ],
-          "dest": [
-            22,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            465,
-            416,
-            24,
-            1
-          ],
-          "dest": [
-            24,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            465,
-            417,
-            24,
-            1
-          ],
-          "dest": [
-            24,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            470,
-            418,
-            14,
-            1
-          ],
-          "dest": [
-            14,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            470,
-            419,
-            14,
-            1
-          ],
-          "dest": [
-            14,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            469,
-            420,
-            16,
-            1
-          ],
-          "dest": [
-            16,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            221,
-            442,
-            66,
-            1
-          ],
-          "dest": [
-            66,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            221,
-            441,
-            66,
-            1
-          ],
-          "dest": [
-            66,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            221,
-            440,
-            66,
-            1
-          ],
-          "dest": [
-            66,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            221,
-            439,
-            66,
-            1
-          ],
-          "dest": [
-            66,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            221,
-            438,
-            66,
-            1
-          ],
-          "dest": [
-            66,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            223,
-            437,
-            62,
-            1
-          ],
-          "dest": [
-            62,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            224,
-            436,
-            60,
-            1
-          ],
-          "dest": [
-            60,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            224,
-            435,
-            60,
-            1
-          ],
-          "dest": [
-            60,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            225,
-            434,
-            58,
-            1
-          ],
-          "dest": [
-            58,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            225,
-            433,
-            58,
-            1
-          ],
-          "dest": [
-            58,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            226,
-            432,
-            56,
-            1
-          ],
-          "dest": [
-            56,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            226,
-            431,
-            56,
-            1
-          ],
-          "dest": [
-            56,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            227,
-            430,
-            54,
-            1
-          ],
-          "dest": [
-            54,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            227,
-            429,
-            54,
-            1
-          ],
-          "dest": [
-            54,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            228,
-            428,
-            52,
-            1
-          ],
-          "dest": [
-            52,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            228,
-            427,
-            52,
-            1
-          ],
-          "dest": [
-            52,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            229,
-            426,
-            50,
-            1
-          ],
-          "dest": [
-            50,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            229,
-            425,
-            50,
-            1
-          ],
-          "dest": [
-            50,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            424,
-            48,
-            1
-          ],
-          "dest": [
-            48,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            423,
-            48,
-            1
-          ],
-          "dest": [
-            48,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            231,
-            422,
-            46,
-            1
-          ],
-          "dest": [
-            46,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            231,
-            421,
-            46,
-            1
-          ],
-          "dest": [
-            46,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            232,
-            420,
-            44,
-            1
-          ],
-          "dest": [
-            44,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            232,
-            419,
-            44,
-            1
-          ],
-          "dest": [
-            44,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            233,
-            418,
-            42,
-            1
-          ],
-          "dest": [
-            42,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            233,
-            417,
-            42,
-            1
-          ],
-          "dest": [
-            42,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            234,
-            416,
-            40,
-            1
-          ],
-          "dest": [
-            40,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            234,
-            415,
-            40,
-            1
-          ],
-          "dest": [
-            40,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            235,
-            414,
-            38,
-            1
-          ],
-          "dest": [
-            38,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            413,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            413,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            412,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            412,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            411,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            411,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            410,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            410,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            409,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            409,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            408,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            408,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            407,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            407,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            406,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            406,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            230,
-            405,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            269,
-            405,
-            8,
-            1
-          ],
-          "dest": [
-            8,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            392,
-            11,
-            3
-          ],
-          "dest": [
-            11,
-            3
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            462,
-            392,
-            28,
-            3
-          ],
-          "dest": [
-            28,
-            3
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            391,
-            11,
-            4
-          ],
-          "dest": [
-            11,
-            4
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            371,
-            11,
-            24
-          ],
-          "dest": [
-            11,
-            24
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            373,
-            11,
-            22
-          ],
-          "dest": [
-            11,
-            22
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            479,
-            363,
-            2,
-            1
-          ],
-          "dest": [
-            2,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            363,
-            11,
-            5
-          ],
-          "dest": [
-            11,
-            5
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            394,
-            11,
-            1
-          ],
-          "dest": [
-            11,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            462,
-            394,
-            28,
-            1
-          ],
-          "dest": [
-            28,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            367,
-            11,
-            1
-          ],
-          "dest": [
-            11,
-            1
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            383,
-            11,
-            12
-          ],
-          "dest": [
-            11,
-            12
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            474,
-            387,
-            11,
-            8
-          ],
-          "dest": [
-            11,
-            8
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            479,
-            359,
-            2,
-            5
-          ],
-          "dest": [
-            2,
-            5
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/chair/dawn.png",
-          "crop": [
-            479,
-            358,
-            2,
-            6
-          ],
-          "dest": [
-            2,
-            6
           ],
           "smoothing": false
         }

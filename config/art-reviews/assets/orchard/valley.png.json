@@ -3,35 +3,45 @@
   "kind": "scenery",
   "captureSkin": "imagegen90",
   "preparation": "native",
-  "sha256": "55a3f3b8d9b4dd4d8d82f6d7951dd7bbd86f4656de87717f129905235139b6d0",
+  "sha256": "876dc6341bd96272763f9956ef68e1474102e6d8a40f66a5381d94816ca17cfd",
   "publicationAllowed": true,
   "raw": {
-    "path": "assets/concepts/orchard/valley.png",
-    "sha256": "0f7dc69e57a7060cb464105d47f342df20e82733a0f096ee4c3c2a2a124903c0"
+    "path": "assets/palette-source/orchard/valley.png",
+    "sha256": "55a3f3b8d9b4dd4d8d82f6d7951dd7bbd86f4656de87717f129905235139b6d0"
   },
   "prompt": {
-    "path": "assets/concepts/orchard/valley.txt",
-    "sha256": "c47d79355b0a51d6f5fc723f8f7c927d40190222ac5e53f89886209085bb3ccb"
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
   },
-  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. The orchard mist retains gradual changes in value and a clearer tree line. The skyline still recedes behind the submerged city.",
-  "artReviewer": "scene637b",
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/orchard/valley.png",
+      "sha256": "55a3f3b8d9b4dd4d8d82f6d7951dd7bbd86f4656de87717f129905235139b6d0"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to orchard/valley at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
   "sourceGate": {
-    "verdict": "accepted",
-    "findings": "Retained plate and processed native crop inspected. The orchard mist retains gradual changes in value and a clearer tree line. The skyline still recedes behind the submerged city."
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
   },
   "runtimeGate": {
-    "verdict": "accepted",
-    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. The orchard mist retains gradual changes in value and a clearer tree line. The skyline still recedes behind the submerged city."
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
   },
   "aestheticGate": {
-    "verdict": "accepted",
-    "findings": "The orchard mist retains gradual changes in value and a clearer tree line. The skyline still recedes behind the submerged city."
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
   },
   "views": [
     {
       "camera": {
-        "x": 0,
-        "y": 150,
+        "x": 188,
+        "y": 46,
         "width": 1404,
         "height": 790,
         "zoom": 1,
@@ -39,8 +49,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/13-1-entry.png",
-        "sha256": "ff10d0e0c5573d0d4b5c96f5858b096c55a5cda290cf2f0c1571405cc3edc265"
+        "path": "config/art-reviews/assets/palette-c/valley-1.png",
+        "sha256": "8e830fe8b0ad3a87ff4594f8ffc22a42cea3eef0c9cc9f16132a79ceba2111d0"
       },
       "draws": [
         {
@@ -61,39 +71,8 @@
     },
     {
       "camera": {
-        "x": 0,
-        "y": 412,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
-        "look": 0
-      },
-      "mobile": true,
-      "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/13-1.5-entry.png",
-        "sha256": "6b9ef6a5fed13263c4cc5e7a73ad8daea59a93b6883c78c95a85d4b322aabc06"
-      },
-      "draws": [
-        {
-          "asset": "assets/orchard/valley.png",
-          "crop": [
-            0,
-            0,
-            836,
-            470
-          ],
-          "dest": [
-            836,
-            470
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 0,
-        "y": 544,
+        "x": 540,
+        "y": 242,
         "width": 702,
         "height": 395,
         "zoom": 2,
@@ -101,8 +80,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/13-2-entry.png",
-        "sha256": "a5e6457f61c273654281e4670eac02432025ffc964194b3728258cd0f2a4cdf4"
+        "path": "config/art-reviews/assets/palette-c/valley-2.png",
+        "sha256": "406ebf207a49f31e1bfc0f9fdbeee795d08099078126f366802ad4e41f668a3b"
       },
       "draws": [
         {
@@ -123,39 +102,8 @@
     },
     {
       "camera": {
-        "x": 0,
-        "y": 668,
-        "width": 1404,
-        "height": 790,
-        "zoom": 1,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/14-1-entry.png",
-        "sha256": "d53a2c229f7113b8d853895b108975f6b3fb10d53baa9475885b75a58fb1a43b"
-      },
-      "draws": [
-        {
-          "asset": "assets/orchard/valley.png",
-          "crop": [
-            0,
-            0,
-            836,
-            222
-          ],
-          "dest": [
-            836,
-            222
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 0,
-        "y": 818,
+        "x": 320,
+        "y": 176,
         "width": 1140,
         "height": 527,
         "zoom": 1.5,
@@ -163,8 +111,8 @@
       },
       "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/14-1.5-entry.png",
-        "sha256": "dd9a4307d5b318aa629e706d7f02b89e74d00c1a68f9cda183b90443a922c196"
+        "path": "config/art-reviews/assets/palette-c/valley-1.5.png",
+        "sha256": "3ad1bf0912fe8d3660f0b125112090733642c7564fe080a04ee1bee462fa9efb"
       },
       "draws": [
         {
@@ -173,42 +121,11 @@
             0,
             0,
             836,
-            222
+            470
           ],
           "dest": [
             836,
-            222
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 0,
-        "y": 892,
-        "width": 702,
-        "height": 395,
-        "zoom": 2,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/14-2-entry.png",
-        "sha256": "ff3a5ea9c72d2175d6792662b3455aecf47961bd3edcb13fd5b7b1f95ab694bc"
-      },
-      "draws": [
-        {
-          "asset": "assets/orchard/valley.png",
-          "crop": [
-            0,
-            0,
-            836,
-            222
-          ],
-          "dest": [
-            836,
-            222
+            470
           ],
           "smoothing": false
         }

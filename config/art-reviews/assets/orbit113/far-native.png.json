@@ -1,0 +1,135 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "captureSkin": "imagegen90",
+  "preparation": "native",
+  "sha256": "d335b80cea2a19a210897b8e7a1d5ef195d37a5c3fab6f9289757b99fc2f55b9",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/palette-source/orbit113/far-native.png",
+    "sha256": "77c04ba1aea2a07084a61a45794ea348f6860c31331d786f2af1eae7a215de27"
+  },
+  "prompt": {
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
+  },
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/orbit113/far-native.png",
+      "sha256": "77c04ba1aea2a07084a61a45794ea348f6860c31331d786f2af1eae7a215de27"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to orbit113/far-native at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
+  "sourceGate": {
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
+  },
+  "runtimeGate": {
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
+  },
+  "aestheticGate": {
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 450,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/8-1.png",
+        "sha256": "d1b8acb9ec8760f54245f980a82bd3ed6a14f23e5ed1f40b603d3496a29dbee2"
+      },
+      "draws": [
+        {
+          "asset": "assets/orbit113/far-native.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 48,
+        "y": 758,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/8-2.png",
+        "sha256": "245cd6b64a20ebc3a1721827a555dd3e57d827765f81cabb61e5e0e399a1a1b7"
+      },
+      "draws": [
+        {
+          "asset": "assets/orbit113/far-native.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 692,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/8-1.5.png",
+        "sha256": "1414c5c22b2a764a86116d6a4c8dbfbe5344c2594471301810e339acb984c636"
+      },
+      "draws": [
+        {
+          "asset": "assets/orbit113/far-native.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

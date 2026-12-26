@@ -1,0 +1,135 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "captureSkin": "imagegen90",
+  "preparation": "native",
+  "sha256": "9548717f5768bf9b853c5b8cd1214d4868b05cac52a9ff016601e4458ab96cbe",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/palette-source/alehall135/coast-native.png",
+    "sha256": "1c769ecb88b3e94bedfc2d70875c5555e175bf78da36f0cc6c586924b2c26558"
+  },
+  "prompt": {
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
+  },
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/alehall135/coast-native.png",
+      "sha256": "1c769ecb88b3e94bedfc2d70875c5555e175bf78da36f0cc6c586924b2c26558"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to alehall135/coast-native at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
+  "sourceGate": {
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
+  },
+  "runtimeGate": {
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
+  },
+  "aestheticGate": {
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 250,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/shore-1.png",
+        "sha256": "254cdaddca05e0be79522940b863fe4f2330478c7fe9b6e47e808b1eb4fbe87f"
+      },
+      "draws": [
+        {
+          "asset": "assets/alehall135/coast-native.png",
+          "crop": [
+            0,
+            0,
+            384,
+            192
+          ],
+          "dest": [
+            384,
+            192
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 366,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/shore-2.png",
+        "sha256": "002d68aa9a784c8aa187999dfc1222aaf8bb3208ca82fa3ec516560c7ccede09"
+      },
+      "draws": [
+        {
+          "asset": "assets/alehall135/coast-native.png",
+          "crop": [
+            0,
+            0,
+            384,
+            192
+          ],
+          "dest": [
+            384,
+            192
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 300,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/shore-1.5.png",
+        "sha256": "f9cdd9e129366941947a0597fafe21049ccfa00c7e0f7556d31cd9c7708112c7"
+      },
+      "draws": [
+        {
+          "asset": "assets/alehall135/coast-native.png",
+          "crop": [
+            0,
+            0,
+            384,
+            192
+          ],
+          "dest": [
+            384,
+            192
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

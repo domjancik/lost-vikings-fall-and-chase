@@ -1,0 +1,135 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "captureSkin": "imagegen90",
+  "preparation": "native",
+  "sha256": "e0ac03b527e8407e4e59e9efd06df19948f997913f1842ac51765feb55c37087",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/palette-source/lode123/middle-native.png",
+    "sha256": "eab1422cbb679ac19de4ea905a87ba745c1935c87dabb08f082182fb3b96eebb"
+  },
+  "prompt": {
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
+  },
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/lode123/middle-native.png",
+      "sha256": "eab1422cbb679ac19de4ea905a87ba745c1935c87dabb08f082182fb3b96eebb"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to lode123/middle-native at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
+  "sourceGate": {
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
+  },
+  "runtimeGate": {
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
+  },
+  "aestheticGate": {
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 550,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/9-1.png",
+        "sha256": "34eb2734e25b761c5010df010d154d2dacb9291a540d9b2de055d9b729e53eec"
+      },
+      "draws": [
+        {
+          "asset": "assets/lode123/middle-native.png",
+          "crop": [
+            0,
+            0,
+            768,
+            640
+          ],
+          "dest": [
+            768,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 48,
+        "y": 944,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/9-2.png",
+        "sha256": "f758fdb81067830b861febc5102f40205c2da15e28837e35f50758d8fdafabf1"
+      },
+      "draws": [
+        {
+          "asset": "assets/lode123/middle-native.png",
+          "crop": [
+            0,
+            0,
+            768,
+            640
+          ],
+          "dest": [
+            768,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 812,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/9-1.5.png",
+        "sha256": "3fecb6e0d2c3155f0ceaea2ae3be55b7eaf4aec18e608a8c92e0b1986ac84a6a"
+      },
+      "draws": [
+        {
+          "asset": "assets/lode123/middle-native.png",
+          "crop": [
+            0,
+            0,
+            768,
+            640
+          ],
+          "dest": [
+            768,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

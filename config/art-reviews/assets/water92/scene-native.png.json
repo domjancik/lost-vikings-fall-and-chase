@@ -3,29 +3,39 @@
   "kind": "scenery",
   "captureSkin": "imagegen90",
   "preparation": "native",
-  "sha256": "d265886ef01ac130f99eb6df264a3fbb1b6565a021829a1f27603297a8099f92",
+  "sha256": "74f2989c1422e4b51ad387e23c21d21ae9214b0c593c1d5f2b9851ee94842963",
   "publicationAllowed": true,
   "raw": {
-    "path": "assets/water92/scene-raw-v2.png",
-    "sha256": "0dd9e5fddb6fcd556565430785a4359722e33aae7c9aeb51578b0dcbf2c19ab7"
+    "path": "assets/palette-source/water92/scene-native.png",
+    "sha256": "d265886ef01ac130f99eb6df264a3fbb1b6565a021829a1f27603297a8099f92"
   },
   "prompt": {
-    "path": "assets/water92/scene-prompt-v2.txt",
-    "sha256": "7789813bf7792c358266f2dd3e35c8f11c8766565a3a992125e5489d5a8b38f6"
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
   },
-  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. Rivets and wheel spokes read through the water. The bell and the foreground pipe retain brighter rims.",
-  "artReviewer": "scene637b",
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/water92/scene-native.png",
+      "sha256": "d265886ef01ac130f99eb6df264a3fbb1b6565a021829a1f27603297a8099f92"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to water92/scene-native at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
   "sourceGate": {
-    "verdict": "accepted",
-    "findings": "Retained plate and processed native crop inspected. Rivets and wheel spokes read through the water. The bell and the foreground pipe retain brighter rims."
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
   },
   "runtimeGate": {
-    "verdict": "accepted",
-    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. Rivets and wheel spokes read through the water. The bell and the foreground pipe retain brighter rims."
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
   },
   "aestheticGate": {
-    "verdict": "accepted",
-    "findings": "Rivets and wheel spokes read through the water. The bell and the foreground pipe retain brighter rims."
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
   },
   "views": [
     {
@@ -39,8 +49,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/4-1-entry.png",
-        "sha256": "37b6cd58dcb268691c73b8dca76f2310f990ed44c86a21339e66d9fec8555a58"
+        "path": "config/art-reviews/assets/palette-c/4-1.png",
+        "sha256": "01c042058a5e86ca272577491aa007d10136e3deb117431f61ac9d7d75870794"
       },
       "draws": [
         {
@@ -61,39 +71,8 @@
     },
     {
       "camera": {
-        "x": 0,
-        "y": 218,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
-        "look": 0
-      },
-      "mobile": true,
-      "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/4-1.5-entry.png",
-        "sha256": "e8494f6d96add2f8a164653d2a4eb7d73a7eff923b2ffcaa0dd6de4005c9f6eb"
-      },
-      "draws": [
-        {
-          "asset": "assets/water92/scene-native.png",
-          "crop": [
-            0,
-            0,
-            960,
-            640
-          ],
-          "dest": [
-            960,
-            640
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 0,
-        "y": 292,
+        "x": 48,
+        "y": 298,
         "width": 702,
         "height": 395,
         "zoom": 2,
@@ -101,8 +80,39 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/4-2-entry.png",
-        "sha256": "a1577d79f37fe2dcd3c03b15f5017c4eecbc4bf4c5d4478eba0b347d0fca56ca"
+        "path": "config/art-reviews/assets/palette-c/4-2.png",
+        "sha256": "94b2ca90f1440383ba380ea1c2b35faa848a1258c40e36ab098f59b130131b17"
+      },
+      "draws": [
+        {
+          "asset": "assets/water92/scene-native.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 232,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/4-1.5.png",
+        "sha256": "799fc579829302459ecab34a5c59e0126baec58b855e5b3609e6ff32b3ad414d"
       },
       "draws": [
         {

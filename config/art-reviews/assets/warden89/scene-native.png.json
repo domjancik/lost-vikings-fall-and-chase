@@ -3,29 +3,39 @@
   "kind": "scenery",
   "captureSkin": "imagegen90",
   "preparation": "native",
-  "sha256": "3eee9d7ff374b4001e6d1e5fd4c0097795f6ee9f78f21b094ac3965d4bddb982",
+  "sha256": "42c06dbfd00f4c90587afcdf40e2a83521e231858f003f612151a2fe2372783c",
   "publicationAllowed": true,
   "raw": {
-    "path": "assets/warden89/scene-raw-v1.png",
-    "sha256": "99a5cf4c2d2b43444baed38350b50240d5e9a3427e3953f78218855e9e1da3e6"
+    "path": "assets/palette-source/warden89/scene-native.png",
+    "sha256": "3eee9d7ff374b4001e6d1e5fd4c0097795f6ee9f78f21b094ac3965d4bddb982"
   },
   "prompt": {
-    "path": "assets/warden89/scene-prompt.txt",
-    "sha256": "4747af72c736dbfc9f758d9b7006b853afcb459f719b6fad96ab037780f4dbe8"
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
   },
-  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. Blue cross-bracing and arches stay behind the brighter Warden and the ladder after color grading.",
-  "artReviewer": "scene637b",
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/warden89/scene-native.png",
+      "sha256": "3eee9d7ff374b4001e6d1e5fd4c0097795f6ee9f78f21b094ac3965d4bddb982"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to warden89/scene-native at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
   "sourceGate": {
-    "verdict": "accepted",
-    "findings": "Retained plate and processed native crop inspected. Blue cross-bracing and arches stay behind the brighter Warden and the ladder after color grading."
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
   },
   "runtimeGate": {
-    "verdict": "accepted",
-    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. Blue cross-bracing and arches stay behind the brighter Warden and the ladder after color grading."
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
   },
   "aestheticGate": {
-    "verdict": "accepted",
-    "findings": "Blue cross-bracing and arches stay behind the brighter Warden and the ladder after color grading."
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
   },
   "views": [
     {
@@ -39,8 +49,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/5-1-entry.png",
-        "sha256": "24e4e25a90b5072a705ca506ccc297ea6f6c901dd39ad2d135620c8840bbdd9d"
+        "path": "config/art-reviews/assets/palette-c/5-1.png",
+        "sha256": "0b0751d3495ff028970808d71c9f3fa73b15c6a63a65806fe73a97ce4948a5ad"
       },
       "draws": [
         {
@@ -61,39 +71,8 @@
     },
     {
       "camera": {
-        "x": 0,
-        "y": 618,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
-        "look": 0
-      },
-      "mobile": true,
-      "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/5-1.5-entry.png",
-        "sha256": "3363a0cf0e7900ab3f01b56b8e6673f9435d59fe974e8a1b531c67558f56c996"
-      },
-      "draws": [
-        {
-          "asset": "assets/warden89/scene-native.png",
-          "crop": [
-            0,
-            0,
-            960,
-            720
-          ],
-          "dest": [
-            960,
-            720
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 0,
-        "y": 692,
+        "x": 48,
+        "y": 698,
         "width": 702,
         "height": 395,
         "zoom": 2,
@@ -101,8 +80,39 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/5-2-entry.png",
-        "sha256": "0cb57cd3d8774c651913de39ebd8c492625467702c8428043a40faa319b6b418"
+        "path": "config/art-reviews/assets/palette-c/5-2.png",
+        "sha256": "1575d38c0743e95a3ac99143c632c24ff48bf532eeae5f006048507396af8e34"
+      },
+      "draws": [
+        {
+          "asset": "assets/warden89/scene-native.png",
+          "crop": [
+            0,
+            0,
+            960,
+            720
+          ],
+          "dest": [
+            960,
+            720
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 632,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/5-1.5.png",
+        "sha256": "600fec00285192ebee26c0d1171c76dfefeb90d831722a65adea8027bd7d7b71"
       },
       "draws": [
         {

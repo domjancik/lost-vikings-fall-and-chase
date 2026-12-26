@@ -3,35 +3,45 @@
   "kind": "scenery",
   "captureSkin": "imagegen90",
   "preparation": "native",
-  "sha256": "088b8d391eb061c2dff079530b817ed20a39b37ef44132f55535eea9e3aea2cf",
+  "sha256": "912161be75c0b572bedc66ba0e33360c49d71dba129d51bf9b5bc7924a3bd567",
   "publicationAllowed": true,
   "raw": {
-    "path": "assets/concepts/echo/distance.png",
-    "sha256": "e3dc291fc620952e4ed0a74f7bc715b5e1b064246ee8597621afbc59af57eb82"
+    "path": "assets/palette-source/echo/distance.png",
+    "sha256": "088b8d391eb061c2dff079530b817ed20a39b37ef44132f55535eea9e3aea2cf"
   },
   "prompt": {
-    "path": "assets/concepts/echo/distance.txt",
-    "sha256": "3d88f52da5ca56cfc167d7dbb3903e7c7eda29b0cf9ed59cb05ff156fd044263"
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
   },
-  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. Separate crops prevent neighboring panels from entering the water, garden skyline or cathedral windows. Clearer falls and window leads.",
-  "artReviewer": "planes637",
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/echo/distance.png",
+      "sha256": "088b8d391eb061c2dff079530b817ed20a39b37ef44132f55535eea9e3aea2cf"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to echo/distance at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
   "sourceGate": {
-    "verdict": "accepted",
-    "findings": "Retained plate and processed native crop inspected. Separate crops prevent neighboring panels from entering the water, garden skyline or cathedral windows. Clearer falls and window leads."
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
   },
   "runtimeGate": {
-    "verdict": "accepted",
-    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. Separate crops prevent neighboring panels from entering the water, garden skyline or cathedral windows. Clearer falls and window leads."
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
   },
   "aestheticGate": {
-    "verdict": "accepted",
-    "findings": "Separate crops prevent neighboring panels from entering the water, garden skyline or cathedral windows. Clearer falls and window leads."
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
   },
   "views": [
     {
       "camera": {
         "x": 0,
-        "y": 668,
+        "y": 690,
         "width": 1404,
         "height": 790,
         "zoom": 1,
@@ -39,8 +49,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/14-1-entry.png",
-        "sha256": "d53a2c229f7113b8d853895b108975f6b3fb10d53baa9475885b75a58fb1a43b"
+        "path": "config/art-reviews/assets/palette-c/14-1.png",
+        "sha256": "4ed3d4c059f66d354b5dc26190e9c059be2c0be5bdb3f31a3c876c411e46c802"
       },
       "draws": [
         {
@@ -62,16 +72,16 @@
     {
       "camera": {
         "x": 0,
-        "y": 818,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
+        "y": 898,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
         "look": 0
       },
-      "mobile": true,
+      "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/14-1.5-entry.png",
-        "sha256": "dd9a4307d5b318aa629e706d7f02b89e74d00c1a68f9cda183b90443a922c196"
+        "path": "config/art-reviews/assets/palette-c/14-2.png",
+        "sha256": "8cf055e28ffacee7d0b6bcf9c77d69f81a17858b32b111f216d470ecc5a9b34d"
       },
       "draws": [
         {
@@ -93,16 +103,16 @@
     {
       "camera": {
         "x": 0,
-        "y": 892,
-        "width": 702,
-        "height": 395,
-        "zoom": 2,
+        "y": 832,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
         "look": 0
       },
-      "mobile": false,
+      "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/14-2-entry.png",
-        "sha256": "ff3a5ea9c72d2175d6792662b3455aecf47961bd3edcb13fd5b7b1f95ab694bc"
+        "path": "config/art-reviews/assets/palette-c/14-1.5.png",
+        "sha256": "e3f04b16f4d890e14fe95d905de97b1d44c6744c3daeb3c9100581aeb8779fcd"
       },
       "draws": [
         {
@@ -116,192 +126,6 @@
           "dest": [
             836,
             318
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 0,
-        "y": 684,
-        "width": 1404,
-        "height": 790,
-        "zoom": 1,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/15-1-entry.png",
-        "sha256": "0a5992d436ef9c7624f8c8525219d18631ebd6204eedda540e618fc16f27e5d6"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/distance.png",
-          "crop": [
-            0,
-            470,
-            836,
-            470
-          ],
-          "dest": [
-            836,
-            470
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 0,
-        "y": 834,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
-        "look": 0
-      },
-      "mobile": true,
-      "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/15-1.5-entry.png",
-        "sha256": "449d7aa11d62f56107c122f63a732103e5a3187920d2a9aa144e381e62713ac2"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/distance.png",
-          "crop": [
-            0,
-            470,
-            836,
-            470
-          ],
-          "dest": [
-            836,
-            470
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 0,
-        "y": 908,
-        "width": 702,
-        "height": 395,
-        "zoom": 2,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/15-2-entry.png",
-        "sha256": "a16ce265a522ad1a9f693ca604be0ff7d533dec38c515e78e88286d77ed5d7e2"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/distance.png",
-          "crop": [
-            0,
-            470,
-            836,
-            470
-          ],
-          "dest": [
-            836,
-            470
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 0,
-        "y": 150,
-        "width": 1404,
-        "height": 790,
-        "zoom": 1,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/16-1-entry.png",
-        "sha256": "9f64a1be777e9468f0fe47af3393eac473fd18b60a05303fe1f75a4ff88d2cd2"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/distance.png",
-          "crop": [
-            0,
-            940,
-            836,
-            470
-          ],
-          "dest": [
-            836,
-            470
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 0,
-        "y": 412,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
-        "look": 0
-      },
-      "mobile": true,
-      "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/16-1.5-entry.png",
-        "sha256": "0ccd4f3fda5121dc25f2dea71557e957f45f1387e9c38a3fcb5564b660f34862"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/distance.png",
-          "crop": [
-            0,
-            940,
-            836,
-            470
-          ],
-          "dest": [
-            836,
-            470
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 0,
-        "y": 544,
-        "width": 702,
-        "height": 395,
-        "zoom": 2,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/16-2-entry.png",
-        "sha256": "9e9c4e66b21fefd14247278bf82d883a3695a513aa180b16ef7da830bf8612e7"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/distance.png",
-          "crop": [
-            0,
-            940,
-            836,
-            470
-          ],
-          "dest": [
-            836,
-            470
           ],
           "smoothing": false
         }

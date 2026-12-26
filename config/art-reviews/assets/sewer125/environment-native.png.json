@@ -1,0 +1,639 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "captureSkin": "imagegen90",
+  "preparation": "native",
+  "sha256": "59ab83b94b67c82c1b8f91b9715841fe9ee33ea4dafa85056c98da607c5352be",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/palette-source/sewer125/environment-native.png",
+    "sha256": "e9f577fdfa9cbb94f314f12b183d14c96fe5268c78fe1be9e4418d2b971af113"
+  },
+  "prompt": {
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
+  },
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/sewer125/environment-native.png",
+      "sha256": "e9f577fdfa9cbb94f314f12b183d14c96fe5268c78fe1be9e4418d2b971af113"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to sewer125/environment-native at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
+  "sourceGate": {
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
+  },
+  "runtimeGate": {
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
+  },
+  "aestheticGate": {
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 310,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/10-1.png",
+        "sha256": "005da7e58779aca7f50549c795c419a557cd729dfa24271d9e7babe96e74e4b7"
+      },
+      "draws": [
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            4,
+            8,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            192,
+            192,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            148,
+            67,
+            26,
+            56
+          ],
+          "dest": [
+            26,
+            56
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            128,
+            128,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            194,
+            2,
+            60,
+            15
+          ],
+          "dest": [
+            60,
+            15
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            0,
+            128,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            64,
+            128,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            130,
+            16,
+            60,
+            10
+          ],
+          "dest": [
+            60,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            130,
+            26,
+            60,
+            38
+          ],
+          "dest": [
+            60,
+            38
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            64,
+            192,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            154,
+            76,
+            12,
+            35
+          ],
+          "dest": [
+            12,
+            35
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            146,
+            68,
+            12,
+            8
+          ],
+          "dest": [
+            12,
+            8
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            0,
+            192,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 518,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/10-2.png",
+        "sha256": "3c5f4d42ee5c235f2a4e5eb15be35057209c9a265ee51e30a793067f7748f147"
+      },
+      "draws": [
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            4,
+            8,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            192,
+            192,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            148,
+            67,
+            26,
+            56
+          ],
+          "dest": [
+            26,
+            56
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            128,
+            128,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            194,
+            2,
+            60,
+            15
+          ],
+          "dest": [
+            60,
+            15
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            0,
+            128,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            64,
+            128,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            130,
+            16,
+            60,
+            10
+          ],
+          "dest": [
+            60,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            130,
+            26,
+            60,
+            38
+          ],
+          "dest": [
+            60,
+            38
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            64,
+            192,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            154,
+            76,
+            12,
+            35
+          ],
+          "dest": [
+            12,
+            35
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            146,
+            68,
+            12,
+            8
+          ],
+          "dest": [
+            12,
+            8
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            0,
+            192,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 452,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/10-1.5.png",
+        "sha256": "2e543bd523350c42d56f5b40a57634ae0f7fbc669c83737b383bc91216ee486f"
+      },
+      "draws": [
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            4,
+            8,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            192,
+            192,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            148,
+            67,
+            26,
+            56
+          ],
+          "dest": [
+            26,
+            56
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            128,
+            128,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            194,
+            2,
+            60,
+            15
+          ],
+          "dest": [
+            60,
+            15
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            0,
+            128,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            64,
+            128,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            130,
+            16,
+            60,
+            10
+          ],
+          "dest": [
+            60,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            130,
+            26,
+            60,
+            38
+          ],
+          "dest": [
+            60,
+            38
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            64,
+            192,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            154,
+            76,
+            12,
+            35
+          ],
+          "dest": [
+            12,
+            35
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            146,
+            68,
+            12,
+            8
+          ],
+          "dest": [
+            12,
+            8
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/sewer125/environment-native.png",
+          "crop": [
+            0,
+            192,
+            64,
+            64
+          ],
+          "dest": [
+            64,
+            64
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

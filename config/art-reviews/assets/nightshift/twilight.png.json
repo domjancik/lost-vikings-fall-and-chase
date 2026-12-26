@@ -1,36 +1,46 @@
 {
   "reviewVersion": 3,
   "kind": "scenery",
-  "preparation": "native",
   "captureSkin": "imagegen90",
-  "sha256": "69ab6522326f918cbc028151555c8b811a5a4a019d32170fa1b2a20f7a492978",
+  "preparation": "native",
+  "sha256": "b6334ec1c9a8c9bff74f117f9038799fe8dafc4b3ac0150a3f39d4a855c9a15f",
   "publicationAllowed": true,
   "raw": {
-    "path": "assets/concepts/nightshift/horizon.png",
-    "sha256": "155737c9c1a37f9afe20e5f1bea0f57b131e323847bf4c945dc0ed793c1e959f"
+    "path": "assets/palette-source/nightshift/twilight.png",
+    "sha256": "69ab6522326f918cbc028151555c8b811a5a4a019d32170fa1b2a20f7a492978"
   },
   "prompt": {
-    "path": "assets/concepts/nightshift/horizon.txt",
-    "sha256": "81abc2425227f4489cfd9f8f2718a93e545601312479d8d9c114226cbbf89204"
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
   },
-  "comparison": "Ember Freight and Inside the Clockwork at gameplay scale. Before on left, recovered on right in plane-edges.png. The cooler field matches the sky silhouette and retains broken reflections. The saturated blue edge was present before this change.",
-  "artReviewer": "nightreview",
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/nightshift/twilight.png",
+      "sha256": "69ab6522326f918cbc028151555c8b811a5a4a019d32170fa1b2a20f7a492978"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to nightshift/twilight at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
   "sourceGate": {
-    "verdict": "accepted",
-    "findings": "Retained source compared with native output at matching scale. The cooler field matches the sky silhouette and retains broken reflections. The saturated blue edge was present before this change."
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
   },
   "runtimeGate": {
-    "verdict": "accepted",
-    "findings": "Completed One More Thing at 1×, 1.5× touch and 2× with native raster traces. The cooler field matches the sky silhouette and retains broken reflections. The saturated blue edge was present before this change."
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
   },
   "aestheticGate": {
-    "verdict": "accepted",
-    "findings": "The cooler field matches the sky silhouette and retains broken reflections. The saturated blue edge was present before this change."
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
   },
   "views": [
     {
       "camera": {
-        "x": 134,
+        "x": 0,
         "y": 660,
         "width": 1404,
         "height": 790,
@@ -39,8 +49,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/nightshift/1-preview.png",
-        "sha256": "0d29d74d4a8aefe35a0972079f657af79baa67d1089683f8585c7cd0a148e3ee"
+        "path": "config/art-reviews/assets/palette-c/field-1.png",
+        "sha256": "d2dd6609086e2599f79cfe02c00a6dd173bf8232c5a4f17ce256981912bb7b05"
       },
       "draws": [
         {
@@ -61,7 +71,38 @@
     },
     {
       "camera": {
-        "x": 266,
+        "x": 20,
+        "y": 1002,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/field-2.png",
+        "sha256": "22ed5a4627e0a221c0a182be80bcb6e05b11674d54f6ea3594d2c80f7572a9ff"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/twilight.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
         "y": 922,
         "width": 1140,
         "height": 527,
@@ -70,39 +111,8 @@
       },
       "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/nightshift/1.5-preview.png",
-        "sha256": "c3ec5c2fafec42c37091d095dabc62097efc88a291192a1cdd3900626be07085"
-      },
-      "draws": [
-        {
-          "asset": "assets/nightshift/twilight.png",
-          "crop": [
-            0,
-            0,
-            960,
-            640
-          ],
-          "dest": [
-            960,
-            640
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 484,
-        "y": 1052,
-        "width": 702,
-        "height": 395,
-        "zoom": 2,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/nightshift/2-preview.png",
-        "sha256": "0fab064d4b064bd8cbfb08c11dc72a63d7ef2a735071a04369710ce8aae2178a"
+        "path": "config/art-reviews/assets/palette-c/field-1.5.png",
+        "sha256": "139b80924c2ea6b1133adf9712d3085219c5e6671f484502d141cdda49c9bc6b"
       },
       "draws": [
         {
@@ -121,14 +131,5 @@
         }
       ]
     }
-  ],
-  "preparationTrace": "Offline recovery from the original plate via tools/art/nightshift.mjs and tools/art/scene/recover-plane.mjs. See docs/standards/NIGHTSHIFT-PLANES.md.",
-  "edges": {
-    "path": "config/art-reviews/assets/nightshift/plane-edges.png",
-    "sha256": "6b814f69ff81bb576e1f1980014b1c82bf350203345949cc2d099f2103b7bb3a"
-  },
-  "sceneGate": {
-    "verdict": "accepted",
-    "findings": "Independent still review of One More Thing and The Fourth Chair against previous gameplay. The cooler field matches the sky silhouette and retains broken reflections. The saturated blue edge was present before this change."
-  }
+  ]
 }

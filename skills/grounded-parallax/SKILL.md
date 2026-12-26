@@ -90,3 +90,5 @@ Use the [gameplay design veto](../../docs/standards/GAMEPLAY-GAUNTLET.md). Recor
 Read surface bounds, deck masks and dry pockets from the same basin as the simulation. Reuse the water overlay and refraction bands. Compare two rooms at matching zoom before changing an effect. Check the camera extremes, a moving surface and occlusion by a deck. Keep HUD indicators out of the effect pass.
 
 For older mixed-density backgrounds use [campaign recovery](../../docs/standards/CAMPAIGN-PLANES.md). Compare the same frame with the original textures. Check soft masks, small openings, cables and distant highlights against the playable layer. Keep quieter planes where stronger edges confuse the controls.
+
+For The Fall & The Chase, finish native far and middle planes with [palette C](../../docs/standards/FALL-PALETTE.md). Retain the untreated native source and register separate crops for shared sheets. Keep the 64-color palette and light, edge-protected ordered dithering anchored to source pixels. Check the final processed scene in gameplay.

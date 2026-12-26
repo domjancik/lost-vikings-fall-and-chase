@@ -1,37 +1,47 @@
 {
   "reviewVersion": 3,
   "kind": "scenery",
-  "preparation": "native",
   "captureSkin": "imagegen90",
-  "sha256": "8bc12b66f5e007c72889607e8db48795486f0f72d1da89ad830a5b3d3251d5fa",
+  "preparation": "native",
+  "sha256": "04ac60c68c399aeedf839034863a9656a456bd1fba825c2ca03463c2be82d10b",
   "publicationAllowed": true,
   "raw": {
-    "path": "assets/concepts/nightshift/village.png",
-    "sha256": "94e198f5f99c68aa84e7b1cca7ee087b25f10945642c50a1e533c877aa1d7968"
+    "path": "assets/palette-source/nightshift/middle.png",
+    "sha256": "8bc12b66f5e007c72889607e8db48795486f0f72d1da89ad830a5b3d3251d5fa"
   },
   "prompt": {
-    "path": "assets/concepts/nightshift/village.txt",
-    "sha256": "700cb43008dd48810fbcf9360cb5e744a3f92df2c9c754421b4128be2af47d42"
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
   },
-  "comparison": "Ember Freight and Inside the Clockwork at gameplay scale. Before on left, recovered on right in plane-edges.png. Both spires connect to the skyline. Roof edges, slate highlights and amber lattice windows remain distinct without magenta fringe.",
-  "artReviewer": "nightreview",
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/nightshift/middle.png",
+      "sha256": "8bc12b66f5e007c72889607e8db48795486f0f72d1da89ad830a5b3d3251d5fa"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to nightshift/middle at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
   "sourceGate": {
-    "verdict": "accepted",
-    "findings": "Retained source compared with native output at matching scale. Both spires connect to the skyline. Roof edges, slate highlights and amber lattice windows remain distinct without magenta fringe."
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
   },
   "runtimeGate": {
-    "verdict": "accepted",
-    "findings": "Completed One More Thing at 1×, 1.5× touch and 2× with native raster traces. Both spires connect to the skyline. Roof edges, slate highlights and amber lattice windows remain distinct without magenta fringe."
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
   },
   "aestheticGate": {
-    "verdict": "accepted",
-    "findings": "Both spires connect to the skyline. Roof edges, slate highlights and amber lattice windows remain distinct without magenta fringe."
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
   },
   "views": [
     {
       "camera": {
-        "x": 1916,
-        "y": 660,
+        "x": 898,
+        "y": 140,
         "width": 1404,
         "height": 790,
         "zoom": 1,
@@ -39,8 +49,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/nightshift/1-finish.png",
-        "sha256": "9ee54474f47e69aa1659ca70e16f59bea9b34a2549d514b32467e592e787c824"
+        "path": "config/art-reviews/assets/palette-c/night-1.png",
+        "sha256": "7fe090cf6b8e5de0ab978a6dbcdfc8218cd5eadbb50bbd6748e7f928c0a32f7f"
       },
       "draws": [
         {
@@ -61,39 +71,8 @@
     },
     {
       "camera": {
-        "x": 2180,
-        "y": 922,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
-        "look": 0
-      },
-      "mobile": true,
-      "capture": {
-        "path": "config/art-reviews/assets/nightshift/1.5-finish.png",
-        "sha256": "3a86ec03b5138ab0acf26c84c4000ffbb3f611899b3c14638d61d03023fbbb5d"
-      },
-      "draws": [
-        {
-          "asset": "assets/nightshift/middle.png",
-          "crop": [
-            0,
-            0,
-            960,
-            270
-          ],
-          "dest": [
-            960,
-            270
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 2618,
-        "y": 1052,
+        "x": 1250,
+        "y": 336,
         "width": 702,
         "height": 395,
         "zoom": 2,
@@ -101,8 +80,39 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/nightshift/2-finish.png",
-        "sha256": "e1a778b2582a8acc25b6fc3a9fd891ced473e505a9a4e00537fd71803fb28a9d"
+        "path": "config/art-reviews/assets/palette-c/night-2.png",
+        "sha256": "ff28937ad75d6cadd274daf87934a17020b4edbe5849b05a3486ae1873f95f23"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/middle.png",
+          "crop": [
+            0,
+            0,
+            960,
+            270
+          ],
+          "dest": [
+            960,
+            270
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1030,
+        "y": 270,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/night-1.5.png",
+        "sha256": "d5b9a102fdfbff7e508890c8d07b7e5f31411f54b802577004be57f203bd2d19"
       },
       "draws": [
         {
@@ -121,14 +131,5 @@
         }
       ]
     }
-  ],
-  "preparationTrace": "Offline recovery from the original plate via tools/art/nightshift.mjs and tools/art/scene/recover-plane.mjs. See docs/standards/NIGHTSHIFT-PLANES.md.",
-  "edges": {
-    "path": "config/art-reviews/assets/nightshift/plane-edges.png",
-    "sha256": "6b814f69ff81bb576e1f1980014b1c82bf350203345949cc2d099f2103b7bb3a"
-  },
-  "sceneGate": {
-    "verdict": "accepted",
-    "findings": "Independent still review of One More Thing and The Fourth Chair against previous gameplay. Both spires connect to the skyline. Roof edges, slate highlights and amber lattice windows remain distinct without magenta fringe."
-  }
+  ]
 }

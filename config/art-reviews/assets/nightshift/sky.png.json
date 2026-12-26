@@ -1,37 +1,47 @@
 {
   "reviewVersion": 3,
   "kind": "scenery",
-  "preparation": "native",
   "captureSkin": "imagegen90",
-  "sha256": "8b7c72df42b82648f7ce64432f67e761db962634a84b31b848a6a04ae9b894a4",
+  "preparation": "native",
+  "sha256": "ddc86c1d869c9dd33be669c48aa1e15c7ef9a522eb22922ec9dd2d4bf6ef297c",
   "publicationAllowed": true,
   "raw": {
-    "path": "assets/concepts/nightshift/horizon.png",
-    "sha256": "155737c9c1a37f9afe20e5f1bea0f57b131e323847bf4c945dc0ed793c1e959f"
+    "path": "assets/palette-source/nightshift/sky.png",
+    "sha256": "8b7c72df42b82648f7ce64432f67e761db962634a84b31b848a6a04ae9b894a4"
   },
   "prompt": {
-    "path": "assets/concepts/nightshift/horizon.txt",
-    "sha256": "81abc2425227f4489cfd9f8f2718a93e545601312479d8d9c114226cbbf89204"
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
   },
-  "comparison": "Ember Freight and Inside the Clockwork at gameplay scale. Before on left, recovered on right in plane-edges.png. Sharper snow ridges and stars. The aurora retains slightly more texture at 2×. The spark and copper circuits remain dominant.",
-  "artReviewer": "nightreview",
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/nightshift/sky.png",
+      "sha256": "8b7c72df42b82648f7ce64432f67e761db962634a84b31b848a6a04ae9b894a4"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to nightshift/sky at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
   "sourceGate": {
-    "verdict": "accepted",
-    "findings": "Retained source compared with native output at matching scale. Sharper snow ridges and stars. The aurora retains slightly more texture at 2×. The spark and copper circuits remain dominant."
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
   },
   "runtimeGate": {
-    "verdict": "accepted",
-    "findings": "Completed One More Thing at 1×, 1.5× touch and 2× with native raster traces. Sharper snow ridges and stars. The aurora retains slightly more texture at 2×. The spark and copper circuits remain dominant."
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
   },
   "aestheticGate": {
-    "verdict": "accepted",
-    "findings": "Sharper snow ridges and stars. The aurora retains slightly more texture at 2×. The spark and copper circuits remain dominant."
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
   },
   "views": [
     {
       "camera": {
-        "x": 1066,
-        "y": 0,
+        "x": 898,
+        "y": 140,
         "width": 1404,
         "height": 790,
         "zoom": 1,
@@ -39,8 +49,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/nightshift/1-roof.png",
-        "sha256": "fbf43dff8c297696b8398d29091055d8c3e5ca38a0ff9268106dea3f5dc24fb1"
+        "path": "config/art-reviews/assets/palette-c/night-1.png",
+        "sha256": "7fe090cf6b8e5de0ab978a6dbcdfc8218cd5eadbb50bbd6748e7f928c0a32f7f"
       },
       "draws": [
         {
@@ -61,39 +71,8 @@
     },
     {
       "camera": {
-        "x": 1198,
-        "y": 42,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
-        "look": 0
-      },
-      "mobile": true,
-      "capture": {
-        "path": "config/art-reviews/assets/nightshift/1.5-roof.png",
-        "sha256": "3c1251ba0d2a601fc4c7af5bfa778ee6830c866bd4a670c657092f015cffe9ea"
-      },
-      "draws": [
-        {
-          "asset": "assets/nightshift/sky.png",
-          "crop": [
-            0,
-            0,
-            960,
-            640
-          ],
-          "dest": [
-            960,
-            640
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 1416,
-        "y": 116,
+        "x": 1250,
+        "y": 336,
         "width": 702,
         "height": 395,
         "zoom": 2,
@@ -101,8 +80,39 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/nightshift/2-roof.png",
-        "sha256": "09485a932d0460c17f36b7850ed7fcad2a301f164b6b93c9259db597ee6b05aa"
+        "path": "config/art-reviews/assets/palette-c/night-2.png",
+        "sha256": "ff28937ad75d6cadd274daf87934a17020b4edbe5849b05a3486ae1873f95f23"
+      },
+      "draws": [
+        {
+          "asset": "assets/nightshift/sky.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1030,
+        "y": 270,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/night-1.5.png",
+        "sha256": "d5b9a102fdfbff7e508890c8d07b7e5f31411f54b802577004be57f203bd2d19"
       },
       "draws": [
         {
@@ -121,14 +131,5 @@
         }
       ]
     }
-  ],
-  "preparationTrace": "Offline recovery from the original plate via tools/art/nightshift.mjs and tools/art/scene/recover-plane.mjs. See docs/standards/NIGHTSHIFT-PLANES.md.",
-  "edges": {
-    "path": "config/art-reviews/assets/nightshift/plane-edges.png",
-    "sha256": "6b814f69ff81bb576e1f1980014b1c82bf350203345949cc2d099f2103b7bb3a"
-  },
-  "sceneGate": {
-    "verdict": "accepted",
-    "findings": "Independent still review of One More Thing and The Fourth Chair against previous gameplay. Sharper snow ridges and stars. The aurora retains slightly more texture at 2×. The spark and copper circuits remain dominant."
-  }
+  ]
 }

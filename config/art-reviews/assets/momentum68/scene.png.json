@@ -1,0 +1,135 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "captureSkin": "imagegen90",
+  "preparation": "native",
+  "sha256": "7601327c45abdba1867b8520be7aeaaf71364466c511aae9b87e82a48eb5e685",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/palette-source/momentum68/scene.png",
+    "sha256": "6ef2bc2205a968ef7c07225903451f79028e1dd8a1f15af51a9a4c1f4dae4817"
+  },
+  "prompt": {
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
+  },
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/momentum68/scene.png",
+      "sha256": "6ef2bc2205a968ef7c07225903451f79028e1dd8a1f15af51a9a4c1f4dae4817"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to momentum68/scene at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
+  "sourceGate": {
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
+  },
+  "runtimeGate": {
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
+  },
+  "aestheticGate": {
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 282,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/2-1.png",
+        "sha256": "4ffa9dd2638513c11523c3122e59b5c53f44a13ad6d820f808e0df90fa245b16"
+      },
+      "draws": [
+        {
+          "asset": "assets/momentum68/scene.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 48,
+        "y": 478,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/2-2.png",
+        "sha256": "ad2245b2e4f96eb8811c7c7b954db6265201bb1e6b5a2f1f863efeb91b81c60d"
+      },
+      "draws": [
+        {
+          "asset": "assets/momentum68/scene.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 412,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/2-1.5.png",
+        "sha256": "a612d43dc3d696d787671602d04b8b7c1d47c84aed82c1be599b41866b4ab69c"
+      },
+      "draws": [
+        {
+          "asset": "assets/momentum68/scene.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

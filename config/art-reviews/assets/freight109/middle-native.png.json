@@ -1,0 +1,135 @@
+{
+  "reviewVersion": 3,
+  "kind": "scenery",
+  "captureSkin": "imagegen90",
+  "preparation": "native",
+  "sha256": "db96fccaae852ace7001f71bc2d80d9fcd6105424852df3e68b1841e8fd1f69e",
+  "publicationAllowed": true,
+  "raw": {
+    "path": "assets/palette-source/freight109/middle-native.png",
+    "sha256": "a6aea5fc3a61de3b460c211e75b8b6b5114b01893233973d9ff6c9779a5a41ef"
+  },
+  "prompt": {
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
+  },
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/freight109/middle-native.png",
+      "sha256": "a6aea5fc3a61de3b460c211e75b8b6b5114b01893233973d9ff6c9779a5a41ef"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to freight109/middle-native at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
+  "sourceGate": {
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
+  },
+  "runtimeGate": {
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
+  },
+  "aestheticGate": {
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 1318,
+        "y": 80,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/freight-1.png",
+        "sha256": "7c8efa94de7fe6aeab53740b256f1d0286d867237282cf33857719564afa29d9"
+      },
+      "draws": [
+        {
+          "asset": "assets/freight109/middle-native.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1670,
+        "y": 172,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/freight-2.png",
+        "sha256": "843694cadfa9dbae9a464d0da1fba7a5244f7d7954735df6a77cbaa188d55cc7"
+      },
+      "draws": [
+        {
+          "asset": "assets/freight109/middle-native.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1450,
+        "y": 106,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/freight-1.5.png",
+        "sha256": "729c1e393e44c5a33a6931b7b6e5f9aea2be80feeb31fc407dd076f766c28412"
+      },
+      "draws": [
+        {
+          "asset": "assets/freight109/middle-native.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

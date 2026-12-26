@@ -3,34 +3,44 @@
   "kind": "scenery",
   "captureSkin": "imagegen90",
   "preparation": "native",
-  "sha256": "62f317ece4bab10fc3ae9c6a7ed9ea86f52451f2c1d0590e1522144ae5753743",
+  "sha256": "cfe0ba5a06da4041041645045a12bf3e95790956bfba10a54f37074bdcc53e1a",
   "publicationAllowed": true,
   "raw": {
-    "path": "assets/nursery/source/world.png",
-    "sha256": "6df16966a2fd4a9f6d02240a04f187e440fb7f327e0146f56488d82739eb492b"
+    "path": "assets/palette-source/nursery/grid.png",
+    "sha256": "62f317ece4bab10fc3ae9c6a7ed9ea86f52451f2c1d0590e1522144ae5753743"
   },
   "prompt": {
-    "path": "assets/nursery/source/world.txt",
-    "sha256": "ebf5f9865829a68b6b3fc5abd44beac24a47d1cf94728f5114fa28592f7cdf81"
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
   },
-  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. Only the four field landscapes changed. The central hall was reverted after review so its gold arcs stay quiet behind the drive.",
-  "artReviewer": "scene637b",
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/nursery/grid.png",
+      "sha256": "62f317ece4bab10fc3ae9c6a7ed9ea86f52451f2c1d0590e1522144ae5753743"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to nursery/grid at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
   "sourceGate": {
-    "verdict": "accepted",
-    "findings": "Retained plate and processed native crop inspected. Only the four field landscapes changed. The central hall was reverted after review so its gold arcs stay quiet behind the drive."
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
   },
   "runtimeGate": {
-    "verdict": "accepted",
-    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. Only the four field landscapes changed. The central hall was reverted after review so its gold arcs stay quiet behind the drive."
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
   },
   "aestheticGate": {
-    "verdict": "accepted",
-    "findings": "Only the four field landscapes changed. The central hall was reverted after review so its gold arcs stay quiet behind the drive."
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
   },
   "views": [
     {
       "camera": {
-        "x": 366,
+        "x": 526,
         "y": 470,
         "width": 1404,
         "height": 790,
@@ -39,8 +49,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/12-1-entry.png",
-        "sha256": "4f1a1334c8dcdc9c2e470bb72502b7484c8e6ef9c723a4b6e38cfb8341ba35dc"
+        "path": "config/art-reviews/assets/palette-c/12-1.png",
+        "sha256": "bda57cbf6686d08383175b533354aacd5690a8a42fb84aefb3c2bbecd8f299cf"
       },
       "draws": [
         {
@@ -145,20 +155,6 @@
           "asset": "assets/nursery/grid.png",
           "crop": [
             0,
-            1106,
-            20,
-            18
-          ],
-          "dest": [
-            20,
-            18
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            0,
             1314,
             38,
             38
@@ -172,7 +168,7 @@
         {
           "asset": "assets/nursery/grid.png",
           "crop": [
-            104,
+            312,
             1106,
             14,
             13
@@ -186,7 +182,7 @@
         {
           "asset": "assets/nursery/grid.png",
           "crop": [
-            312,
+            104,
             1106,
             14,
             13
@@ -411,7 +407,346 @@
     },
     {
       "camera": {
-        "x": 502,
+        "x": 878,
+        "y": 838,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/12-2.png",
+        "sha256": "03c11c7d1f78725056f33f99d9ee722d208ee958df2421f224c7997ed4c59e16"
+      },
+      "draws": [
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            0,
+            1100,
+            550
+          ],
+          "dest": [
+            1100,
+            550
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            828,
+            420,
+            278
+          ],
+          "dest": [
+            420,
+            278
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            420,
+            828,
+            420,
+            278
+          ],
+          "dest": [
+            420,
+            278
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            104,
+            1626,
+            34,
+            34
+          ],
+          "dest": [
+            34,
+            34
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            416,
+            1210,
+            102,
+            102
+          ],
+          "dest": [
+            102,
+            102
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1314,
+            38,
+            38
+          ],
+          "dest": [
+            38,
+            38
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            312,
+            1106,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            104,
+            1106,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            312,
+            1314,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1418,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            312,
+            1522,
+            14,
+            13
+          ],
+          "dest": [
+            14,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            104,
+            1522,
+            19,
+            19
+          ],
+          "dest": [
+            19,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1522,
+            20,
+            20
+          ],
+          "dest": [
+            20,
+            20
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            0,
+            1626,
+            29,
+            28
+          ],
+          "dest": [
+            29,
+            28
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            312,
+            1418,
+            18,
+            13
+          ],
+          "dest": [
+            18,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            104,
+            1314,
+            22,
+            22
+          ],
+          "dest": [
+            22,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            208,
+            1522,
+            63,
+            63
+          ],
+          "dest": [
+            63,
+            63
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            416,
+            1106,
+            16,
+            24
+          ],
+          "dest": [
+            16,
+            24
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            208,
+            1314,
+            19,
+            19
+          ],
+          "dest": [
+            19,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            208,
+            1210,
+            57,
+            57
+          ],
+          "dest": [
+            57,
+            57
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            416,
+            1314,
+            27,
+            27
+          ],
+          "dest": [
+            27,
+            27
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            208,
+            1626,
+            38,
+            38
+          ],
+          "dest": [
+            38,
+            38
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/nursery/grid.png",
+          "crop": [
+            416,
+            1522,
+            40,
+            43
+          ],
+          "dest": [
+            40,
+            43
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 658,
         "y": 732,
         "width": 1140,
         "height": 527,
@@ -420,8 +755,8 @@
       },
       "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/12-1.5-entry.png",
-        "sha256": "c7f5d2385431cb074d598a97a49501c8b06bea42c8fc4a8553c211484c276833"
+        "path": "config/art-reviews/assets/palette-c/12-1.5.png",
+        "sha256": "5148d8be7f4f45c007b8c716cb0fbca1e4fcf021276a66bc50274f85478d7ddd"
       },
       "draws": [
         {
@@ -498,20 +833,6 @@
           "asset": "assets/nursery/grid.png",
           "crop": [
             0,
-            1106,
-            20,
-            18
-          ],
-          "dest": [
-            20,
-            18
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            0,
             1314,
             38,
             38
@@ -519,20 +840,6 @@
           "dest": [
             38,
             38
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            104,
-            1106,
-            14,
-            13
-          ],
-          "dest": [
-            14,
-            13
           ],
           "smoothing": false
         },
@@ -553,346 +860,7 @@
         {
           "asset": "assets/nursery/grid.png",
           "crop": [
-            312,
-            1314,
-            14,
-            13
-          ],
-          "dest": [
-            14,
-            13
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            0,
-            1418,
-            14,
-            13
-          ],
-          "dest": [
-            14,
-            13
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            312,
-            1522,
-            14,
-            13
-          ],
-          "dest": [
-            14,
-            13
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
             104,
-            1522,
-            19,
-            19
-          ],
-          "dest": [
-            19,
-            19
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            0,
-            1522,
-            20,
-            20
-          ],
-          "dest": [
-            20,
-            20
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            0,
-            1626,
-            29,
-            28
-          ],
-          "dest": [
-            29,
-            28
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            312,
-            1418,
-            18,
-            13
-          ],
-          "dest": [
-            18,
-            13
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            104,
-            1314,
-            22,
-            22
-          ],
-          "dest": [
-            22,
-            22
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            208,
-            1522,
-            63,
-            63
-          ],
-          "dest": [
-            63,
-            63
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            416,
-            1106,
-            16,
-            24
-          ],
-          "dest": [
-            16,
-            24
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            208,
-            1314,
-            19,
-            19
-          ],
-          "dest": [
-            19,
-            19
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            208,
-            1210,
-            57,
-            57
-          ],
-          "dest": [
-            57,
-            57
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            416,
-            1314,
-            27,
-            27
-          ],
-          "dest": [
-            27,
-            27
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            208,
-            1626,
-            38,
-            38
-          ],
-          "dest": [
-            38,
-            38
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            416,
-            1522,
-            40,
-            43
-          ],
-          "dest": [
-            40,
-            43
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 720,
-        "y": 832,
-        "width": 702,
-        "height": 395,
-        "zoom": 2,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/12-2-entry.png",
-        "sha256": "faf6ea5b7b7a0d9bfe427e2eb9ee4ae6fd53cbb7373962b0fca9793ea3b34ef4"
-      },
-      "draws": [
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            0,
-            0,
-            1100,
-            550
-          ],
-          "dest": [
-            1100,
-            550
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            0,
-            828,
-            420,
-            278
-          ],
-          "dest": [
-            420,
-            278
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            420,
-            828,
-            420,
-            278
-          ],
-          "dest": [
-            420,
-            278
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            104,
-            1626,
-            34,
-            34
-          ],
-          "dest": [
-            34,
-            34
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            416,
-            1210,
-            102,
-            102
-          ],
-          "dest": [
-            102,
-            102
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            0,
-            1106,
-            20,
-            18
-          ],
-          "dest": [
-            20,
-            18
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            0,
-            1314,
-            38,
-            38
-          ],
-          "dest": [
-            38,
-            38
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            104,
-            1106,
-            14,
-            13
-          ],
-          "dest": [
-            14,
-            13
-          ],
-          "smoothing": false
-        },
-        {
-          "asset": "assets/nursery/grid.png",
-          "crop": [
-            312,
             1106,
             14,
             13

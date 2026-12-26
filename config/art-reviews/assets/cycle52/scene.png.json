@@ -3,29 +3,39 @@
   "kind": "scenery",
   "captureSkin": "imagegen90",
   "preparation": "native",
-  "sha256": "749b153a560cc3f0d73c801e9c0a1ee73c9701b54cac0b141ff698bb2e8d3af9",
+  "sha256": "7f092e26a1e044c4f605b555bccc3b07bae44c04043c84bbb09692ff4fdcab97",
   "publicationAllowed": true,
   "raw": {
-    "path": "assets/cycle52/source-scene.png",
-    "sha256": "c292f4efab7d85af2e347ea23e927013daa8db2363d879e4b40989be377077c3"
+    "path": "assets/palette-source/cycle52/scene.png",
+    "sha256": "749b153a560cc3f0d73c801e9c0a1ee73c9701b54cac0b141ff698bb2e8d3af9"
   },
   "prompt": {
-    "path": "assets/cycle52/PROMPTS.md",
-    "sha256": "288ebc0be95cea3e2cb0044b886586869e106e40d5daee5faa571f20af487d51"
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
   },
-  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. Fine gallery railings and vertical shafts separate in the bright falls. The distant lights remain the busiest part of the view.",
-  "artReviewer": "scene637b",
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/cycle52/scene.png",
+      "sha256": "749b153a560cc3f0d73c801e9c0a1ee73c9701b54cac0b141ff698bb2e8d3af9"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to cycle52/scene at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
   "sourceGate": {
-    "verdict": "accepted",
-    "findings": "Retained plate and processed native crop inspected. Fine gallery railings and vertical shafts separate in the bright falls. The distant lights remain the busiest part of the view."
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
   },
   "runtimeGate": {
-    "verdict": "accepted",
-    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. Fine gallery railings and vertical shafts separate in the bright falls. The distant lights remain the busiest part of the view."
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
   },
   "aestheticGate": {
-    "verdict": "accepted",
-    "findings": "Fine gallery railings and vertical shafts separate in the bright falls. The distant lights remain the busiest part of the view."
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
   },
   "views": [
     {
@@ -39,8 +49,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/0-1-entry.png",
-        "sha256": "f1717337c95051e4b8d3b29374015ac5144d26e31e275bbdff720eae17268544"
+        "path": "config/art-reviews/assets/palette-c/0-1.png",
+        "sha256": "74b002b3028c08125795830be900d1068f0ede5d867d2a0678e8284122cb802b"
       },
       "draws": [
         {
@@ -61,39 +71,8 @@
     },
     {
       "camera": {
-        "x": 0,
-        "y": 618,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
-        "look": 0
-      },
-      "mobile": true,
-      "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/0-1.5-entry.png",
-        "sha256": "eff8e7d0a687886b89eedf4146fe32c5fe0213aaa281b152a0fc8afe1bfd6261"
-      },
-      "draws": [
-        {
-          "asset": "assets/cycle52/scene.png",
-          "crop": [
-            0,
-            0,
-            1066,
-            600
-          ],
-          "dest": [
-            1066,
-            600
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 0,
-        "y": 692,
+        "x": 48,
+        "y": 698,
         "width": 702,
         "height": 395,
         "zoom": 2,
@@ -101,8 +80,39 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/0-2-entry.png",
-        "sha256": "24875633447901227bdeb01f478c402f31d1ee0a43bdc9a58aa72f37e587b5f5"
+        "path": "config/art-reviews/assets/palette-c/0-2.png",
+        "sha256": "83485663a4662d0583056a010624b401976072ddf7d786d21ff44db066a2f8d0"
+      },
+      "draws": [
+        {
+          "asset": "assets/cycle52/scene.png",
+          "crop": [
+            0,
+            0,
+            1066,
+            600
+          ],
+          "dest": [
+            1066,
+            600
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 632,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/0-1.5.png",
+        "sha256": "ece721eafacaaa6bc100b7fb54e9ae6f6ae33c573a3bb891ef4c6c18e43df80c"
       },
       "draws": [
         {

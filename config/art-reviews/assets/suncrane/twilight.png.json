@@ -3,34 +3,44 @@
   "kind": "scenery",
   "captureSkin": "imagegen90",
   "preparation": "native",
-  "sha256": "4d79a785e911e5a55ed9d060c2affcfce83a6910bc0a2d84d989385a584e2f88",
+  "sha256": "e7459cf4f501ffe9fda53f49ad63ff917432908b27e38e1ac6a5f953218b87a6",
   "publicationAllowed": true,
   "raw": {
-    "path": "assets/concepts/suncrane/horizon.png",
-    "sha256": "7eaa47b62a40711b84d74d1e0eb91d1f3bafa874a282cffdf6f23c6cf350657b"
+    "path": "assets/palette-source/suncrane/twilight.png",
+    "sha256": "4d79a785e911e5a55ed9d060c2affcfce83a6910bc0a2d84d989385a584e2f88"
   },
   "prompt": {
-    "path": "assets/concepts/suncrane/horizon.txt",
-    "sha256": "48311d9ae21eeb45d51fe85c7a403003ffefc2b9447e6b708367650678aca880"
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
   },
-  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. The cooler field uses the same recovered cloud contours and stays registered with the daylight horizon.",
-  "artReviewer": "planes637",
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/suncrane/twilight.png",
+      "sha256": "4d79a785e911e5a55ed9d060c2affcfce83a6910bc0a2d84d989385a584e2f88"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to suncrane/twilight at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
   "sourceGate": {
-    "verdict": "accepted",
-    "findings": "Retained plate and processed native crop inspected. The cooler field uses the same recovered cloud contours and stays registered with the daylight horizon."
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
   },
   "runtimeGate": {
-    "verdict": "accepted",
-    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. The cooler field uses the same recovered cloud contours and stays registered with the daylight horizon."
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
   },
   "aestheticGate": {
-    "verdict": "accepted",
-    "findings": "The cooler field uses the same recovered cloud contours and stays registered with the daylight horizon."
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
   },
   "views": [
     {
       "camera": {
-        "x": 92,
+        "x": 124,
         "y": 0,
         "width": 1404,
         "height": 790,
@@ -39,8 +49,8 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/18-1-high.png",
-        "sha256": "4d1802a5d4ecc83b8717112b90e32ad04979d2b7e010a9ded94f5cdb0c311bdb"
+        "path": "config/art-reviews/assets/palette-c/sunfield-1.png",
+        "sha256": "323908e5ab475f7fcfa3bf512063ed0d44684bf64a6b089219eb9b813c69fc95"
       },
       "draws": [
         {
@@ -61,39 +71,8 @@
     },
     {
       "camera": {
-        "x": 224,
-        "y": 78,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
-        "look": 0
-      },
-      "mobile": true,
-      "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/18-1.5-high.png",
-        "sha256": "d1fe34b76b1950a731fb19c68a99318500c9e833cedcc4365e7b43488c87f584"
-      },
-      "draws": [
-        {
-          "asset": "assets/suncrane/twilight.png",
-          "crop": [
-            0,
-            0,
-            960,
-            640
-          ],
-          "dest": [
-            960,
-            640
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 442,
-        "y": 152,
+        "x": 476,
+        "y": 162,
         "width": 702,
         "height": 395,
         "zoom": 2,
@@ -101,8 +80,39 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/18-2-high.png",
-        "sha256": "8cf71e5564ab5753b1191f32ad8302ba1fec494aa63c6383b0b660e3e5563527"
+        "path": "config/art-reviews/assets/palette-c/sunfield-2.png",
+        "sha256": "7093969c6fcb7b6df462c1eed000e16ee259d4b9a07a336ce3c4a0317f832c69"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/twilight.png",
+          "crop": [
+            0,
+            0,
+            960,
+            640
+          ],
+          "dest": [
+            960,
+            640
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 256,
+        "y": 96,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/sunfield-1.5.png",
+        "sha256": "00fd4590cf4b0ec6491d72f248bbf06dcb2704292adb98ddfc9c3bf0c12931f6"
       },
       "draws": [
         {

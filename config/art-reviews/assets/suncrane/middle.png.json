@@ -3,29 +3,39 @@
   "kind": "scenery",
   "captureSkin": "imagegen90",
   "preparation": "native",
-  "sha256": "8f33c3e6a87f34c4b0731ddf72d47354851ce2bf3e72901608bf52b25fa78936",
+  "sha256": "3f930e045d654c6aeefa0a5289a04b64a52cafe8846782450daa5d1f40347035",
   "publicationAllowed": true,
   "raw": {
-    "path": "assets/concepts/suncrane/sky.png",
-    "sha256": "6885c385185e8096d354c246b1bae6e45c746bdd32b44b1cdb755f897464e6d3"
+    "path": "assets/palette-source/suncrane/middle.png",
+    "sha256": "8f33c3e6a87f34c4b0731ddf72d47354851ce2bf3e72901608bf52b25fa78936"
   },
   "prompt": {
-    "path": "assets/concepts/suncrane/sky.txt",
-    "sha256": "db71076b8642f912314de1286be287422c5ddeae74c8b935a79e16c12c242ac9"
+    "path": "docs/standards/FALL-PALETTE.md",
+    "sha256": "c5064a87fbfd14d1c60971b06fdd95985ca43c2f54a17bc3993bf9eed688922f"
   },
-  "comparison": "Compared against 63707a2 and the framing of Ember Freight and Inside the Clockwork. Violet scaffold joints resolve separately from foreground timber. Thin hoist cables retain the connection to each load.",
-  "artReviewer": "planes637",
+  "origin": {
+    "raw": {
+      "path": "assets/palette-source/suncrane/middle.png",
+      "sha256": "8f33c3e6a87f34c4b0731ddf72d47354851ce2bf3e72901608bf52b25fa78936"
+    },
+    "prompt": {
+      "path": "docs/standards/FALL-PALETTE.md",
+      "sha256": "9dcce48536b2bfa549ef4f7945f1631fa5266e8c967f77e390778a476b8e6d87"
+    }
+  },
+  "comparison": "User-selected C applied to suncrane/middle at unchanged native size. Compared with the full-color baseline and the freight roof and clockwork hall. See FALL-PALETTE.md for room readings.",
+  "artReviewer": "palette_read",
   "sourceGate": {
-    "verdict": "accepted",
-    "findings": "Retained plate and processed native crop inspected. Violet scaffold joints resolve separately from foreground timber. Thin hoist cables retain the connection to each load."
+    "findings": "Native source, alpha and panel boundaries preserved. Each processed region has at most 64 visible colors.",
+    "verdict": "accepted"
   },
   "runtimeGate": {
-    "verdict": "accepted",
-    "findings": "Native raster draws at 1x, 1.5x touch and 2x with smoothing off. Violet scaffold joints resolve separately from foreground timber. Thin hoist cables retain the connection to each load."
+    "findings": "Camera and native draws verified at three zoom settings.",
+    "verdict": "accepted"
   },
   "aestheticGate": {
-    "verdict": "accepted",
-    "findings": "Violet scaffold joints resolve separately from foreground timber. Thin hoist cables retain the connection to each load."
+    "findings": "No new readability objections in the matched gameplay comparison.",
+    "verdict": "accepted"
   },
   "views": [
     {
@@ -39,8 +49,39 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/18-1-entry.png",
-        "sha256": "cf6036a1b43d68f36c9bb80c980af3e3c2113b2560ff34b9d84ce6590801af0c"
+        "path": "config/art-reviews/assets/palette-c/18-1.png",
+        "sha256": "1e1276a815ef5bc5840a8c6ec3c19f3afb0d85bfa7c36300a713ca8ba411028e"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/middle.png",
+          "crop": [
+            0,
+            0,
+            960,
+            300
+          ],
+          "dest": [
+            960,
+            300
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 148,
+        "y": 1058,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/palette-c/18-2.png",
+        "sha256": "5799567c023215866bf6239be933d2a4ba4c350f6470ac3db0a2354ebe902c57"
       },
       "draws": [
         {
@@ -70,39 +111,8 @@
       },
       "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/18-1.5-entry.png",
-        "sha256": "4867d65b9203b084b3280d3d5cdfa22697e8cd5d8e6710841cbe390507e54bea"
-      },
-      "draws": [
-        {
-          "asset": "assets/suncrane/middle.png",
-          "crop": [
-            0,
-            0,
-            960,
-            300
-          ],
-          "dest": [
-            960,
-            300
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 0,
-        "y": 1052,
-        "width": 702,
-        "height": 395,
-        "zoom": 2,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/plane-recovery/18-2-entry.png",
-        "sha256": "a7857ef61bf1d040b9c95bc4c64abc054e29180d46881a226187709e16d31ec4"
+        "path": "config/art-reviews/assets/palette-c/18-1.5.png",
+        "sha256": "40279a5db2ffa298b3a010d97debaeb9b37157409ffc03d65e68769fdf4dc6d4"
       },
       "draws": [
         {

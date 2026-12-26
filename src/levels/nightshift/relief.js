@@ -6,7 +6,7 @@ import {roof,plate,well,pivot,docked,travel} from './campaign.js';
 export const trial=typeof location!=='undefined'&&new URLSearchParams(location.search).has('relief');
 let enabled=trial&&new URLSearchParams(location.search).get('relief')!=='0';
 let atlas,active,overlay,buffer,packed;
-export const settings={strength:200,fill:55,heroes:150};
+export const settings={strength:200,fill:55,heroes:150,heroFill:55};
 const frames=new WeakMap();
 export function setLighting(on){enabled=!!on}
 export function lightingEnabled(){return enabled}
@@ -159,7 +159,7 @@ export function litSprite(ctx,image,u,v,w,h,x,y,dw,dh){
  const {blocks,hero}=frame;
  const gain=settings.strength*.01*(hero?settings.heroes*.01:1);
  if(!gain)return;
- const fill=settings.fill*.01;
+ const fill=(hero?settings.heroFill:settings.fill)*.01;
  packed.fill(0,0,128*h);
  let changed=false;
  const lights=[];

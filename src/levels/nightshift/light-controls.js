@@ -40,9 +40,16 @@ export function installLighting(draw){
  const refresh=[];
  let saved;
  try{saved=JSON.parse(localStorage.getItem('night-light-settings'))}catch{}
- for(const [key,name,max] of [['strength','Strength',500],['fill','Interior',100],['heroes','Vikings',300]]){
+ // Preserve the previous shared interior setting until the player separates them.
+ if(Number.isFinite(saved?.fill)&&!Number.isFinite(saved.heroFill))saved.heroFill=saved.fill;
+ for(const [key,name,max,step] of [
+  ['strength','Overall strength',500,5],
+  ['fill','Environment interior',100,1],
+  ['heroes','Viking strength',300,5],
+  ['heroFill','Viking interior',100,1]
+ ]){
   const label=document.createElement('label');
-  label.innerHTML=`<span>${name}</span><input type="range" aria-label="${name}" id="light-${key}" min="0" max="${max}" step="5"><output></output>`;
+  label.innerHTML=`<span>${name}</span><input type="range" aria-label="${name}" id="light-${key}" min="0" max="${max}" step="${step}"><output></output>`;
   const input=label.querySelector('input');
   const display=()=>{input.value=settings[key];label.lastElementChild.value=settings[key]+'%'};
   if(Number.isFinite(saved?.[key]))settings[key]=Math.max(0,Math.min(max,saved[key]));

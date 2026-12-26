@@ -68,7 +68,20 @@ try{
      await p.locator('#light-'+id).fill(String(value));
      return PNG.sync.read(Buffer.from((await p.evaluate(()=>window.capture())).split(',')[1],'base64'));
     };
+    const rimHeroes=await slider('heroFill',0);
+    const bothRim=await slider('fill',0);
+    const rimWorld=await slider('heroFill',55);
+    assert.ok(!rimHeroes.data.equals(b.data));
+    assert.ok(!rimWorld.data.equals(b.data));
+    for(let i=0;i<b.data.length;i+=4){
+     const full=b.data.readUInt32BE(i),hero=rimHeroes.data.readUInt32BE(i);
+     const world=rimWorld.data.readUInt32BE(i);
+     if(hero!==full&&world!==full)assert.fail('Both interior sliders changed the same pixel');
+     if(bothRim.data.readUInt32BE(i)!==(hero===full?world:hero))assert.fail('Coupled interior lighting');
+    }
+    await slider('fill',55);
     const environment=await slider('heroes',0);
+    assert.ok((await slider('heroFill',17)).data.equals(environment.data));
     const counts=await p.evaluate(()=>{
      const {heroes,camera}=document.querySelector('#game').dataset;
      const cam=JSON.parse(camera);
@@ -112,10 +125,18 @@ try{
  await reviewNavigate(p,origin);
  assert.equal(await p.locator('#light-trial').count(),0);
  assert.equal(requests.length,0);
+ await p.evaluate(()=>localStorage.setItem('night-light-settings',JSON.stringify({fill:35})));
  await reviewNavigate(p,origin+'?relief=1');
  await p.waitForFunction(()=>document.querySelector('#game').dataset.transition==='idle'&&!document.querySelector('#light-trial').disabled);
  assert.equal(await p.locator('#game').getAttribute('data-round'),'19');
  assert.equal(requests.length,1);
+ await p.locator('#light-adjust').click();
+ assert.equal(await p.locator('#light-heroFill').inputValue(),'35');
+ await p.locator('#light-heroFill').fill('13');
+ await p.reload();
+ await p.waitForFunction(()=>document.querySelector('#light-trial')?.disabled===false);
+ assert.equal(await p.locator('#light-fill').inputValue(),'35');
+ assert.equal(await p.locator('#light-heroFill').inputValue(),'13');
  await p.keyboard.press('l');
  assert.equal(await p.locator('#light-trial').getAttribute('aria-pressed'),'false');
  await p.locator('#light-trial').click();

@@ -8,9 +8,13 @@ its header. Values persist locally. Reset restores the following defaults.
 
 | Control | Default | Range | Purpose |
 | --- | --- | --- | --- |
-| Strength | 200% | 0–500% | Gain for all new directional lighting |
-| Interior | 55% | 0–100% | Start at contours only, then bring out bevels and lit faces |
-| Vikings | 150% | 0–300% | Extra multiplier on the current Viking sheets |
+| Overall strength | 200% | 0–500% | Gain for all new directional lighting |
+| Environment interior | 55% | 0–100% | Extend edge light onto machinery and scenery |
+| Viking strength | 150% | 0–300% | Extra multiplier on the current Viking sheets |
+| Viking interior | 55% | 0–100% | Extend edge light onto Viking bodies and equipment |
+
+Both interior sliders use 1% steps and inherit the old shared interior value.
+At zero, only the corresponding group's rim pixels receive highlights.
 
 Changing a slider enables lighting. Setting Strength to zero restores the
 original scene with its existing glows. Viking gain does not affect other

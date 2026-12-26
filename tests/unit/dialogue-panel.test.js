@@ -17,3 +17,20 @@ test('split dialogue wraps the body alone and stays clear of the picker',()=>{
   }
  }
 });
+
+test('panels move in full world cells across zoom and fractional density changes',()=>{
+ for(const [width,height] of [[430,780],[844,390],[1280,720],[2080,720]]){
+  for(const zoom of [1,1.5,2])for(const dpr of [1,1.25,1.5,2,3]){
+   const scale=height/Math.round(790/zoom),view={width,height};
+   for(const x of [1,width/2,width-1]){
+    const p=dialogueLayout({t:'There you are. I got the fire right.',insetTop:84},{x,y:height*.4},view,scale,dpr);
+    for(const extent of [p.x,p.y,p.w,p.h]){
+     const cells=extent/(2*scale);
+     assert.ok(Math.abs(cells-Math.round(cells))<1e-6);
+    }
+    assert.ok(p.x+p.w<=width&&p.y+p.h<=height);
+    assert.ok(Number.isInteger(p.cells.step));
+   }
+  }
+ }
+});

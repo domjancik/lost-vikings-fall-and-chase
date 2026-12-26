@@ -19,7 +19,7 @@ export function speechLabelLayout(label,camera,scale,view,measure,cameraY=0){
  const lines=rows.map((t,n)=>({text:t,x:x+padding,y:y+padding+p.fontSize+n*lineHeight,width:measure(t,p.fontSize)}));
  return{x,y,w,h,padding,lineHeight,fontSize:p.fontSize,lines,anchor:{x:p.x,y:p.y},tail:{x:Math.max(x+padding,Math.min(x+w-padding,p.x)),y:p.y<y?y:y+h}};
 }
-export function drawLabels(canvas,labels,camera,scale,dpr=1,cameraY=0,reveal){
+export function drawLabels(canvas,labels,camera,scale,dpr=1,cameraY=0,reveal,screen){
  const width=canvas.clientWidth,height=canvas.clientHeight,g=canvas.getContext('2d');
  const w=Math.round(width*dpr),h=Math.round(height*dpr);if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,width,height);g.textAlign='center';g.lineJoin='round';
@@ -28,7 +28,7 @@ export function drawLabels(canvas,labels,camera,scale,dpr=1,cameraY=0,reveal){
   if(label.kind==='speech'){
    const count=reveal?.(label)??label.t.length;
    if(label.speaker){
-    const bubble=drawConversation(g,label,p,{width:Math.min(width,label.rightLimit??width),height},scale,count,dpr);
+    const bubble=drawConversation(g,label,p,{width:Math.min(width,label.rightLimit??width),height},scale,count,dpr,screen);
     if(bubble){
      visible.push({text:label.t,shown:label.t.slice(0,count),speaker:label.speaker,priority:label.priority||0,kind:'speech',...bubble});
      continue;

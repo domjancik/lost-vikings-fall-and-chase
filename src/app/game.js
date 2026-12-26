@@ -242,7 +242,7 @@ function draw(){
   return rollDialogue(s,label,(name,pitch)=>{
    if(!paused&&!document.hidden)audio.play(name,{pitch,pan:((label.x-camera)/viewWidth-.5)*.7});
   });
- });
+ },screen);
  if(!talking)rollDialogue(s,null);
 }
 function toast(t){document.querySelector('#toast').textContent=t;document.querySelector('#toast').classList.add('show');document.querySelector('#message-label').textContent='MESSAGE';if(hintsVisible)document.querySelector('#clue').classList.add('new-clue');toastUntil=performance.now()+5500;}

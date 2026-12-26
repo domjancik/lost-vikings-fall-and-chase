@@ -36,10 +36,16 @@ function lettering(g,s,x,y,k,color){
  }
 }
 
-export function dialogueLayout(label,p,view,scale){
- const k=view.height>=520&&view.width>=620?2:1;
- const font=k===2?1:2,padding=8,max=Math.floor((view.width-16)/k);
- const nameW=54,limit=Math.min(max,k===2?220:366)-nameW-padding*2;
+// Frame cells follow the game raster. Text cells must also have a whole
+// physical pixel pitch at fractional browser zoom and display densities.
+export function dialogueLayout(label,p,view,scale,dpr=1){
+ const stride=scale>1.25||view.width<310*scale||view.height<240*scale?2:1;
+ const k=scale*2/stride;
+ const round=n=>Math.round(n/stride)*stride,up=n=>Math.ceil(n/stride)*stride;
+ const step=Math.max(1,Math.round(dpr*Math.min(2.5,Math.max(1.8,k))));
+ const font=step/(dpr*k),padding=8,margin=Math.ceil(8/k);
+ const max=Math.floor(view.width/k)-2*margin;
+ const nameW=54,limit=Math.max(6*font,Math.min(max,Math.ceil(70+161*font))-nameW-padding*2);
  const rows=[];
  let at=label.prefix||0,start=at,w=0,space=-1;
  while(at<label.t.length){
@@ -52,24 +58,26 @@ export function dialogueLayout(label,p,view,scale){
   }else{w+=advance(c)*font;at++;}
  }
  rows.push({start,text:label.t.slice(start)});
- const lineHeight=11*font;
- const width=nameW+padding*2+Math.max(46,...rows.map(l=>measure(l.text)*font));
- const height=Math.max(58,rows.length*lineHeight+padding*2-2*font);
- const x=Math.round(Math.max(8,Math.min(view.width-width*k-8,p.x-width*k/2)));
- const top=Math.ceil(Math.max(8,(label.insetTop??42)*scale)),gap=8*k;
- const below=p.y-gap-height*k<top&&p.y+gap+height*k<=view.height-8;
- const y=Math.round(Math.max(top,Math.min(view.height-height*k-8,below?p.y+gap:p.y-gap-height*k)));
- const tailX=Math.max(10,Math.min(width-11,Math.round((p.x-x)/k)));
+ const lineHeight=Math.ceil(11*font);
+ const width=up(nameW+padding*2+Math.max(46,...rows.map(l=>measure(l.text)*font)));
+ const height=up(Math.max(58,rows.length*lineHeight+padding*2-2*font));
+ const left=Math.max(up(margin),Math.min(-up(width-max-margin),round(p.x/k-width/2)));
+ const top=up(Math.max(8,(label.insetTop??42)*scale)/k),gap=8;
+ const bottom=-up(height+margin-view.height/k);
+ // Keep the panel above the cast when its tail can still point down.
+ const below=p.y/k<top+height*.55&&p.y/k+gap<=bottom;
+ const row=Math.max(0,Math.min(bottom,Math.max(top,round(p.y/k)+(below?gap:-gap-height))));
+ const tailX=Math.max(10,Math.min(width-11,Math.round(p.x/k)-left));
  const first=Math.floor((height-rows.length*lineHeight+2*font)/2);
- const lines=rows.map((l,i)=>({...l,x:x+(nameW+padding)*k,y:y+(first+i*lineHeight)*k,width:measure(l.text)*font*k}));
- return {x,y,w:width*k,h:height*k,k,padding:padding*k,lineHeight:lineHeight*k,fontSize:7*font*k,lines,anchor:{x:p.x,y:p.y},tail:{x:x+tailX*k,y:below?y:y+height*k}};
+ const x=left*k,y=row*k;
+ const lines=rows.map((l,i)=>({...l,x:x+(nameW+padding)*k,y:y+(first+i*lineHeight)*k,width:measure(l.text)*step/dpr}));
+ return {x,y,w:width*k,h:height*k,k,padding:padding*k,lineHeight:lineHeight*k,fontSize:7*step/dpr,lines,anchor:{x:p.x,y:p.y},tail:{x:(left+tailX)*k,y:below?y:y+height*k},
+  cells:{left,row,width,height,above:below,tx:tailX,step}};
 }
 
-// Rasterize the joined frame once per change of line, reveal or tail position.
+// The cloth, portrait and tail stay fixed through the entire line reveal.
 const cache=new Map();
-function sprite(panel,id,count){
- const {x,y,k,tail,lines}=panel,w=panel.w/k,h=panel.h/k;
- const above=tail.y===y,tx=(tail.x-x)/k;
+function sprite({width:w,height:h,above,tx},id){
  const layer=document.createElement('canvas');layer.width=w;layer.height=h+8;
  const g=layer.getContext('2d'),[well,cloth]=dyes[id];
  g.imageSmoothingEnabled=false;
@@ -100,27 +108,41 @@ function sprite(panel,id,count){
   if(i<6){g.fillStyle=tx<51?well:cloth;g.fillRect(tx-5+i,dy,11-i*2,1);}
  }
  g.drawImage(atlas,id%5*40,Math.floor(id/5)*40,40,40,7,mid,40,40);
- const name=cast[id];
- lettering(g,name,Math.round(27-measure(name)/2),mid+41,1,'#ffdc89');
- for(const line of lines){
-  const part=line.text.slice(0,Math.max(0,count-line.start));
-  lettering(g,part,(line.x-x)/k,(line.y-y)/k,2/k,'#fff2cf');
- }
  return layer;
 }
 
-export function drawConversation(g,label,p,view,scale,count,dpr){
+export function drawConversation(g,label,p,view,scale,count,dpr,screen){
  const id=cast.indexOf(label.speaker);
  if(id<0||!imageReady(atlas))return null;
- const panel=dialogueLayout(label,p,view,scale);
- const {x,y,w,h,k,tail}=panel;
- const key=JSON.stringify([id,label.t,count,w,h,k,tail.x-x,tail.y-y]);
+ const panel=dialogueLayout(label,p,view,scale,dpr);
+ const {k,cells,lines}=panel;
+ const {left,row,width,height,above,tx,step}=cells;
+ const key=[id,width,height,above,tx].join('/');
  if(!cache.has(key)){
   if(cache.size>=4)cache.delete(cache.keys().next().value);
-  cache.set(key,sprite(panel,id,count));
+  cache.set(key,sprite(cells,id));
  }
- g.save();g.resetTransform();g.imageSmoothingEnabled=false;
- g.drawImage(cache.get(key),Math.round(x*dpr),Math.round((y-(tail.y===y?8*k:0))*dpr),Math.round(w*dpr),Math.round((h+8*k)*dpr));
+ const frame=screen||g,pitch=screen?Math.round(k/scale):k*dpr;
+ frame.save();frame.resetTransform();frame.imageSmoothingEnabled=false;
+ frame.drawImage(cache.get(key),left*pitch,(row-(above?8:0))*pitch,width*pitch,(height+8)*pitch);
+ frame.restore();
+ const px=screen?pitch*g.canvas.width/screen.canvas.width:k*dpr;
+ const py=screen?pitch*g.canvas.height/screen.canvas.height:k*dpr;
+ const name=cast[id],mid=Math.floor((height-52)/2);
+ const nameStep=Math.max(1,Math.floor(Math.min(44*px/measure(name),10*py/7,px+.5)));
+ g.save();g.resetTransform();
+ // Lower priority labels live on this overlay, above the world framebuffer.
+ // Keep them behind the panel while preserving the rounded corners.
+ if(screen){
+  g.clearRect(Math.round((left+6)*px),Math.round(row*py),Math.round((width-12)*px),Math.round(height*py));
+  g.clearRect(Math.round(left*px),Math.round((row+6)*py),Math.round(width*px),Math.round((height-12)*py));
+ }
+ lettering(g,name,Math.round((left+27)*px-measure(name)*nameStep/2),
+  Math.round((row+mid+44.5)*py-3.5*nameStep),nameStep,'#ffdc89');
+ for(const line of lines){
+  const part=line.text.slice(0,Math.max(0,count-line.start));
+  lettering(g,part,Math.round(line.x/k*px),Math.round(line.y/k*py),step,'#fff2cf');
+ }
  g.restore();
  return panel;
 }

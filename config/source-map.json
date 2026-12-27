@@ -320,6 +320,8 @@
   "FOURFOLD-WARDEN-CONCEPT.md": "docs/history/FOURFOLD-WARDEN-CONCEPT.md",
   "FOURFOLD-WARDEN-IMAGE-PROMPT.txt": "docs/history/prompts/FOURFOLD-WARDEN-IMAGE-PROMPT.txt",
   "game-feel.test.js": "tests/unit/game-feel.test.js",
+  "debug-stages.js": "src/app/debug-stages.js",
+  "debug-routes.js": "src/app/debug-routes.js",
   "game.js": "src/app/game.js",
   "GATE61-REVIEW.md": "docs/history/GATE61-REVIEW.md",
   "ghost-layout.js": "src/render/ghost-layout.js",

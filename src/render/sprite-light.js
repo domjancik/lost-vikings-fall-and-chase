@@ -44,7 +44,7 @@ export async function selectLighting(room){
  if(id!==request)return false;
  atlas=next;frames=new WeakMap();loaded=room;
  const canvas=document.createElement('canvas');canvas.width=canvas.height=MAX_NATIVE;
- overlay=canvas.getContext('2d');buffer=overlay.createImageData(MAX_NATIVE,MAX_NATIVE);
+ overlay=canvas.getContext('2d',{willReadFrequently:true});buffer=overlay.createImageData(MAX_NATIVE,MAX_NATIVE);
  packed=new Uint32Array(buffer.data.buffer);
  atlas.colors=atlas.palette.map(rgb=>new Uint32Array(new Uint8Array([...rgb,255]).buffer)[0]);
  return true;
@@ -134,7 +134,8 @@ export function withNativeLights(parent,g,x,y,degrees,pivot,draw){
  try{return draw()}finally{active=pass}
 }
 
-export function registerRotation(frame,image,cx,cy,px,py,degrees,crop){
+export function registerRotation(frame,image,cx,cy,px,py,degrees,crop,rgba){
+ if(trial&&rgba)rotationMasks.set(frame,rgba);
  sources.set(frame,{image,cx,cy,px,py,degrees,crop});
  return frame;
 }
@@ -215,6 +216,19 @@ export function drawWorldSprite(ctx,image,u,v,w,h,x,y,dw,dh){
  ctx.drawImage(image,u,v,w,h,x,y,dw,dh);
  shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh);
 }
+// Keep CPU-written highlight stamps small. Repainting one maximum-size
+// canvas per tiny crop forces the browser to preserve all its old pixels.
+const stamps=new Map();
+function upload(w,h){
+ const size=Math.max(16,2**Math.ceil(Math.log2(Math.max(w,h))));
+ if(size>=MAX_NATIVE)return overlay;
+ if(!stamps.has(size)){
+  const c=document.createElement('canvas');
+  c.width=c.height=size;
+  stamps.set(size,c.getContext('2d',{willReadFrequently:true}));
+ }
+ return stamps.get(size);
+}
 export function shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh,output){
  image=surfaces.get(image)||image;
  if(!active||active.ctx!==ctx||ctx.globalAlpha!==1||(!image.src&&!assemblies.has(image))||w>MAX_NATIVE||h>MAX_NATIVE||!Number.isInteger(w)||!Number.isInteger(h)||dw!==2*w||dh!==2*h)return;
@@ -283,8 +297,9 @@ export function shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh,output){
  }
  if(changed){
   if(output)return output(packed,MAX_NATIVE);
-  overlay.putImageData(buffer,0,0,0,0,w,h);
-  ctx.drawImage(overlay.canvas,0,0,w,h,x,y,dw,dh);
+  const stamp=upload(w,h);
+  stamp.putImageData(buffer,0,0,0,0,w,h);
+  ctx.drawImage(stamp.canvas,0,0,w,h,x,y,dw,dh);
  }
 }
 
@@ -328,7 +343,7 @@ function paintCrop(g,image,u,v,w,h,a,b,painted){
 // Cache source texel indices alongside each immutable rotated frame.
 // The lighting changes independently of the cached pose. Clip to the
 // actual alpha mask, including occlusion by fixed fan housings.
-const samples=new WeakMap();
+const samples=new WeakMap(),rotationMasks=new WeakMap();
 let rasterBuffer,rasterPixels;
 function litRaster(ctx,frame,image,x,y,cx,cy,px,py,degrees,crop){
  const {width,height}=frame;
@@ -339,29 +354,45 @@ function litRaster(ctx,frame,image,x,y,cx,cy,px,py,degrees,crop){
  ctx.save();
  ctx.translate(x+2*cx,y+2*cy);ctx.rotate(degrees*Math.PI/180);
  try{
-  shadeSprite(ctx,image,u,v,w,h,-2*px,-2*py,w*2,h*2,(colors,stride)=>{
+  const apply=(colors,stride)=>{
    let map=samples.get(frame);
    if(!map){
-    map=new Int32Array(width*height).fill(-1);
     const sample=nativeRotation(width,height,cx,cy,degrees/5);
-    const mask=frame.getContext('2d').getImageData(0,0,width,height).data;
-    for(let i=0;i<map.length;i++){
-     if(mask[i*4+3]!==255)continue;
-     const source=sample(i%width,Math.floor(i/width));
+    // Both rotation producers already own the post-mask pixels. Preserve
+    // occlusion without synchronizing the canvas back to the CPU.
+    const mask=rotationMasks.get(frame)??frame.getContext('2d').getImageData(0,0,width,height).data;
+    rotationMasks.delete(frame);
+    const pairs=[];
+    let left=width,top=height,right=-1,bottom=-1;
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+     if(mask[(y*width+x)*4+3]!==255)continue;
+     const source=sample(x,y);
      if(source<0)continue;
      const sx=source%width-cx+px,sy=Math.floor(source/width)-cy+py;
-     if(sx>=0&&sx<w&&sy>=0&&sy<h)map[i]=sy*stride+sx;
+     if(sx<0||sx>=w||sy<0||sy>=h)continue;
+     pairs.push(y*stride+x,sy*stride+sx);
+     left=Math.min(left,x);right=Math.max(right,x);
+     top=Math.min(top,y);bottom=Math.max(bottom,y);
     }
+    map={pairs:Uint32Array.from(pairs),left,top,right,bottom};
     samples.set(frame,map);
    }
    if(!rasterBuffer){
     rasterBuffer=overlay.createImageData(MAX_NATIVE,MAX_NATIVE);
     rasterPixels=new Uint32Array(rasterBuffer.data.buffer);
    }
-   for(let i=0;i<map.length;i++)rasterPixels[Math.floor(i/width)*stride+i%width]=map[i]<0?0:colors[map[i]];
-   overlay.putImageData(rasterBuffer,0,0,0,0,width,height);
+   const {pairs,left,top,right,bottom}=map;
+   if(!pairs.length)return;
+   for(let y=top;y<=bottom;y++)rasterPixels.fill(0,y*stride+left,y*stride+right+1);
+   for(let i=0;i<pairs.length;i+=2)rasterPixels[pairs[i]]=colors[pairs[i+1]];
+   overlay.putImageData(rasterBuffer,0,0,left,top,right-left+1,bottom-top+1);
    painted=true;
-  });
+  };
+  shadeSprite(ctx,image,u,v,w,h,-2*px,-2*py,w*2,h*2,apply);
  }finally{ctx.restore()}
- if(painted)ctx.drawImage(overlay.canvas,0,0,width,height,x,y,width*2,height*2);
+ if(painted){
+  const {left,top,right,bottom}=samples.get(frame);
+  const w=right-left+1,h=bottom-top+1;
+  ctx.drawImage(overlay.canvas,left,top,w,h,x+2*left,y+2*top,w*2,h*2);
+ }
 }

@@ -177,6 +177,14 @@
       "output": "fullscreen.js"
     },
     {
+      "source": "src/app/debug-stages.js",
+      "output": "debug-stages.js"
+    },
+    {
+      "source": "src/app/debug-routes.js",
+      "output": "debug-routes.js"
+    },
+    {
       "source": "src/app/game.js",
       "output": "game.js"
     },

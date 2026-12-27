@@ -17,5 +17,5 @@ export function orbitRaster(image,angle,{size,pivotX,pivotY,crop,brightness=1}={
  const pixels=rotateNativeRaster(entry.data.data,size,size,size/2,size/2,phase/5);
  if(brightness!==1)for(let i=0;i<pixels.length;i+=4)for(let k=0;k<3;k++)pixels[i+k]=Math.round(pixels[i+k]*brightness);
  g.putImageData(new ImageData(pixels,size,size),0,0);
- if(entry.frames.size>=8)entry.frames.delete(entry.frames.keys().next().value);entry.frames.set(phase,c);return registerRotation(c,image,size/2,size/2,pivotX,pivotY,phase,crop);
+ if(entry.frames.size>=8)entry.frames.delete(entry.frames.keys().next().value);entry.frames.set(phase,c);return registerRotation(c,image,size/2,size/2,pivotX,pivotY,phase,crop,pixels);
 }

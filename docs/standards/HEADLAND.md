@@ -37,6 +37,14 @@ ImageGen prompts, the rejected first pass and the selected raw sheet are in [con
 - Runtime gate **accepted**. The [receipt](../../config/art-reviews/assets/headland/works.png.json) records native crops, camera geometry and hashes. See [mobile stair](../reviews/headland/water-1.5-out.png), [split rim](../reviews/headland/momentum-race-2.png) and [sorting field](../reviews/headland/sorting-1.png).
 - Whole scenes **accepted** after independent rechecks by relief_rooms_review. Move the rack clear of the ladder and both entry crowns, retain open sky under the truss, separate the two pump lines, and check the [three actors at Lode](../reviews/headland/lode-2-out.png). The reviewer assessed stills. Automation checks sequencing separately.
 
+## Momentum Works timing lane
+
+Run `node tests/browser/momentum-perf.mjs` with commit `191774f` available. The test alternates old and current renderers at 844 × 390, samples three zooms and checks that a distant beam and fireball never clear a full rail buffer. Use `--profile` to measure the original passes individually. The timings are draw costs with one readback per batch of twelve. They exclude simulation and display waits.
+
+Keep the original raster origin for angled rail pieces. Cropping before they rotate altered edge pixels. Measure the occupied area once, test the light radius against that rectangle and crop the completed image when reusing its pixels. Only static scenery receives a cached brightness pass.
+
+Source and native art remain unchanged. The runtime comparison matched 72 frames. Independent scene review passed at all three zooms. Sixty additional samples matched across Momentum, Clockwork, Freight and Warden, including normal route completion checks.
+
 ## Graybox decision
 
 Open `?overload=1` for the experiment. It borrows the Nursery slot for a session and leaves the player's saved chapter alone. Normal play retains the Nursery. The third graybox uses the ordinary 1×, 1.5× and 2× camera throughout. The grid, color blocks, language and trajectory are diagnostic aids.

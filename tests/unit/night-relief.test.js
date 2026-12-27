@@ -12,7 +12,7 @@ test('foreground art uses the shared world sprite path',()=>{
  // Raw copies are restricted to scenery, optics, emissive flashes,
  // source extraction and already shaded buffers.
  const copies={
-  'momentum/render.js':['scene'],
+  'momentum/render.js':['scene','scenery()'],
   'warden/cart-art.js':['image','image'],
   'warden/combat-refraction.js':['b','c.canvas'],
   'warden/render.js':['entry.image','grade(scene)','image','raw'],

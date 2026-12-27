@@ -545,6 +545,7 @@
   "terrain-art.test.js": "tests/unit/terrain-art.test.js",
   "terrain-layout.js": "src/render/terrain-layout.js",
   "terrain-layout.test.js": "tests/unit/terrain-layout.test.js",
+  "world-visibility.js": "src/render/world-visibility.js",
   "terrain-render.js": "src/render/terrain-render.js",
   "TERRAIN-SETS.md": "docs/history/TERRAIN-SETS.md",
   "text-render.js": "src/render/text-render.js",

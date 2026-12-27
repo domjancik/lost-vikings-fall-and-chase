@@ -429,6 +429,10 @@
       "output": "terrain-layout.js"
     },
     {
+      "source": "src/render/world-visibility.js",
+      "output": "world-visibility.js"
+    },
+    {
       "source": "src/render/terrain-render.js",
       "output": "terrain-render.js"
     },

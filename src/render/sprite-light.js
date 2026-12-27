@@ -148,12 +148,35 @@ export function nativeComposite(width,height,compose){
   g.save();g.translate(x,y);g.rotate(angle);
   paintCrop(g,image,u,v,w,h,-w/2,-h/2,false);g.restore();
  });
- sources.set(canvas,{parts});
+ // Include a pixel of guard space around every rotated component.
+ const box={l:width,t:height,r:0,b:0};
+ for(const p of parts){
+  const radius=Math.hypot(p.w,p.h)/2+1;
+  box.l=Math.max(0,Math.min(box.l,Math.floor(p.x-radius)));
+  box.t=Math.max(0,Math.min(box.t,Math.floor(p.y-radius)));
+  box.r=Math.min(width,Math.max(box.r,Math.ceil(p.x+radius)));
+  box.b=Math.min(height,Math.max(box.b,Math.ceil(p.y+radius)));
+ }
+ sources.set(canvas,{parts,box});
  return canvas;
 }
 // Resolve angled parts on their native grid before the camera samples them.
 // Reuse one scratch surface per frame size, even across animation states.
 const scratch=new Map();
+// A circle around a long thin assembly can include lights hundreds of
+// pixels beyond its ends. Test in local world units, including mirrored
+// and rotated draws. Fall back conservatively for scaled transforms.
+function touchesComposite(ctx,x,y,w,h){
+ const m=active.world.multiply(ctx.getTransform());
+ if(Math.abs(m.a*m.a+m.b*m.b-1)>1e-6||Math.abs(m.c*m.c+m.d*m.d-1)>1e-6||
+    Math.abs(m.a*m.c+m.b*m.d)>1e-6)return true;
+ return active.lights.some(([lx,ly,r])=>{
+  const dx=lx-m.e,dy=ly-m.f;
+  const u=dx*m.a+dy*m.b-x,v=dx*m.c+dy*m.d-y;
+  const a=Math.max(0,-u,u-w),b=Math.max(0,-v,v-h);
+  return a*a+b*b<r*r;
+ });
+}
 function drawComposite(ctx,frame,parts,x,y){
  const {width,height}=frame,key=width+'x'+height;
  let g=scratch.get(key);
@@ -173,10 +196,17 @@ function drawComposite(ctx,frame,parts,x,y){
  ctx.drawImage(g.canvas,x,y,width*2,height*2);
 }
 export function drawWorldSprite(ctx,image,u,v,w,h,x,y,dw,dh){
- if(active?.ctx===ctx&&arguments.length===6&&w===2*image.width&&h===2*image.height){
+ if(arguments.length===6&&w===2*image.width&&h===2*image.height){
   const source=sources.get(image);
-  if(source?.parts&&lightsNear(ctx,u+w/2,v+h/2,Math.hypot(w,h)/2))return drawComposite(ctx,image,source.parts,u,v);
-  if(source?.image)return litRaster(ctx,image,source.image,u,v,source.cx,source.cy,source.px,source.py,source.degrees,source.crop);
+  if(source?.parts){
+   const {l,t,r,b}=source.box;
+   const x=u+2*l,y=v+2*t,width=r-l,height=b-t;
+   if(width<=0||height<=0)return;
+   if(active?.ctx===ctx&&touchesComposite(ctx,x,y,width*2,height*2))
+    return drawComposite(ctx,image,source.parts,u,v);
+   return ctx.drawImage(image,l,t,width,height,x,y,width*2,height*2);
+  }
+  if(active?.ctx===ctx&&source?.image)return litRaster(ctx,image,source.image,u,v,source.cx,source.cy,source.px,source.py,source.degrees,source.crop);
  }
  if(arguments.length===6){
   ctx.drawImage(image,u,v,w,h);

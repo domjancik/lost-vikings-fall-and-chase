@@ -1,4 +1,69 @@
-import {settings,lightRooms,selectLighting,unloadLighting,lightingEnabled,setLighting} from '../../render/sprite-light.js';
+import {settings,lightRooms,selectLighting,unloadLighting,lightingEnabled,lightingActive,setLighting,
+ gpuStatus,rendererMode,setRendererMode} from '../../render/sprite-light.js';
+
+// Sample the game's animation loop only. A benchmark can draw several poses per tick.
+let sample;
+export function updateRendererHUD(now){sample?.(now)}
+
+function installRenderer(panel,draw){
+ const controls=document.createElement('div');
+ controls.id='light-renderer';
+ controls.setAttribute('role','group');
+ controls.setAttribute('aria-label','Lighting renderer');
+ controls.innerHTML=`Renderer <button data-mode="auto">Auto</button><button data-mode="canvas">Canvas</button><button data-mode="webgpu">WebGPU</button>`;
+ const status=document.createElement('div');
+ status.id='light-status';
+ panel.append(controls,status);
+ const strip=document.createElement('div');
+ strip.id='light-strip';
+ const hud=document.createElement('span');
+ hud.id='renderer-hud';
+ strip.append(hud);
+ panel.before(strip);
+ const flag=new URLSearchParams(location.search).get('gpu');
+ hud.hidden=flag!=='bench'&&flag!=='1'&&rendererMode()==='auto';
+ const buttons=controls.querySelectorAll('button');
+ function sync(){
+  for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.mode===rendererMode()));
+ }
+ let start,frames,hits;
+ function report(fps,used){
+  const {room,eligible,selected,error,backend}=gpuStatus;
+  let name='Canvas',reason='';
+  if(!lightingActive())name='Lighting off';
+  else if(!room)reason='Loading lights';
+  else if(!eligible)reason='Canvas only in this room';
+  else if(error&&rendererMode()!=='canvas')reason='WebGPU unavailable';
+  else if(selected){
+   if(backend!=='webgpu')reason='Preparing WebGPU';
+   else if(used)name=gpuStatus.resident?'WebGPU scene':'WebGPU';
+   else reason='No GPU draws';
+  }
+  hud.textContent=name+' · '+fps+' FPS';
+  status.textContent=hud.textContent+(reason?' · '+reason:'');
+ }
+ sample=now=>{
+  if(strip.hidden||document.hidden){start=undefined;return}
+  if(start===undefined){
+   start=now;frames=0;hits=gpuStatus.hits;report('–',false);
+   return;
+  }
+  frames++;
+  if(now-start>=500){
+   report(Math.round(frames*1000/(now-start)),gpuStatus.active&&gpuStatus.hits>hits);
+   start=now;frames=0;hits=gpuStatus.hits;
+  }
+ };
+ document.addEventListener('visibilitychange',()=>{start=undefined});
+ for(const button of buttons)button.onclick=()=>{
+  setRendererMode(button.dataset.mode);
+  hud.hidden=false;
+  start=undefined;
+  sync();draw();button.blur();
+ };
+ sync();
+ return strip;
+}
 
 export function installLighting(draw){
  const timer=document.querySelector('#timer');
@@ -18,6 +83,7 @@ export function installLighting(draw){
  panel.setAttribute('aria-label','Lighting settings');
  panel.innerHTML=`<header>SPRITE LIGHTING <button id="light-compare" type="button"></button><button type="button" aria-label="Close lighting">×</button></header>`;
  timer.closest('.game-shell').append(panel);
+ const strip=installRenderer(panel,draw);
  const compare=panel.querySelector('#light-compare');
  compare.onclick=()=>toggle.click();
  const defaults={...settings};
@@ -102,7 +168,7 @@ export function installLighting(draw){
    });
   }
   if(!!timer.hidden===here)return;
-  toggle.hidden=adjust.hidden=!here;
+  strip.hidden=toggle.hidden=adjust.hidden=!here;
   timer.hidden=here;
   if(!here)open(false);
  };

@@ -1,3 +1,5 @@
+import {retainRaster} from './native-upload.js';
+import {profile} from './frame-profile.js';
 import {nativeRotation} from '../levels/freight/rotor.js?v=orbit113';
 // Opt-in native palette lighting. Load only the current room's normal maps.
 const mode=typeof location==='undefined'?null:new URLSearchParams(location.search).get('relief');
@@ -17,21 +19,60 @@ export const gpuStatus={backend:'canvas',hits:0,batches:0};
 const flag=trial&&new URLSearchParams(location.search).get('gpu');
 // Unrestricted comparison is limited to the local regression harness.
 const probe=flag==='probe'&&location.hostname==='localhost';
-const experiment=flag==='1'||flag==='bench'||probe;
+const residentRequested=trial&&(flag==='resident'||new URLSearchParams(location.search).get('resident')==='1');
+const autoKey=room=>'fall-auto-'+(residentRequested?'resident-':'')+room;
 const verified=new Set(['momentum','warden','orbit','observatory','freight','clockwork']);
-const choices=new Map();
-let initializing;
-export function chooseGPU(on,room=loaded){choices.set(room,on)}
-export function finishGPU(on,room){
- chooseGPU(on,room);
- if(!on&&room===loaded)gpu?.release();
+const choices=new Map(),temporary=new Map();
+const modes=['auto','canvas','webgpu'],storageKey='fall-renderer-mode';
+let initializing,preference='auto',resident=false;
+if(trial)try{
+ const saved=localStorage.getItem(storageKey);
+ if(modes.includes(saved))preference=saved;
+ for(const room of verified){
+  const choice=sessionStorage.getItem(autoKey(room));
+  if(choice!==null)choices.set(room,choice==='gpu');
+ }
+}catch{}
+if(flag==='1'||probe||flag==='resident')preference='webgpu';
+const allowed=room=>trial&&(probe||verified.has(room));
+const selected=room=>allowed(room)&&(temporary.get(room)??(preference==='webgpu'||preference==='auto'&&!!choices.get(room)));
+function syncMode(){
+ gpuStatus.eligible=allowed(loaded);
+ gpuStatus.selected=selected(loaded);
+ if(!gpuStatus.selected)gpuStatus.active=false;
 }
-const allowed=room=>experiment&&(probe||verified.has(room));
-const selected=room=>allowed(room)&&(choices.get(room)??flag!=='bench');
+export function rendererMode(){return preference}
+export function setRendererMode(mode){
+ if(!modes.includes(mode))throw Error('Invalid renderer');
+ preference=mode;
+ if(trial)try{
+  localStorage.setItem(storageKey,mode);
+  const url=new URL(location.href);
+  if(['1','resident'].includes(url.searchParams.get('gpu'))){
+   url.searchParams.set('gpu','bench');history.replaceState(null,'',url);
+  }
+ }catch{}
+ syncMode();
+ if(gpuStatus.selected)prepareGPU().catch(()=>{});
+ else gpu?.release();
+}
+export function chooseGPU(on,room=loaded){
+ if(on===null)temporary.delete(room);else temporary.set(room,on);
+ syncMode();
+}
+export function finishGPU(on,room){
+ temporary.delete(room);
+ if(typeof on==='boolean'&&verified.has(room)){
+  choices.set(room,on);
+  try{sessionStorage.setItem(autoKey(room),on?'gpu':'canvas')}catch{}
+ }
+ syncMode();
+ if(!gpuStatus.selected&&room===loaded)gpu?.release();
+}
 export async function prepareGPU(room=loaded){
  if(!allowed(room))throw Error('Canvas only in this room');
  if(!initializing)initializing=import('./light-gpu.js').then(async module=>{
-  gpu=await module.openLightingGPU(gpuStatus);
+  gpu=await module.openLightingGPU(gpuStatus,residentRequested);
   gpuStatus.backend='webgpu';
  }).catch(e=>{gpuStatus.error=String(e);console.warn(e)});
  await initializing;
@@ -39,12 +80,19 @@ export async function prepareGPU(room=loaded){
  if(gpuStatus.backend!=='webgpu')throw Error(gpuStatus.error||'WebGPU unavailable');
 }
 export function beginLighting(lights){
- gpuStatus.active=false;
+ gpuStatus.active=false;gpuStatus.resident=false;resident=false;
  if(!gpu||!atlas||!loaded||!selected(loaded)||gpuStatus.backend!=='webgpu')return;
  try{
-  gpu.begin(atlas,lights,settings);
+  gpuStatus.resident=resident=residentRequested&&(loaded==='orbit'||loaded==='freight');
+  if(profile)profile.measure('lightPrep',()=>gpu.begin(atlas,lights,settings,resident));
+  else gpu.begin(atlas,lights,settings,resident);
   gpuStatus.active=!!lights?.length;
  }catch(e){gpu.stop(e)}
+}
+export function lightingScene(ctx,room,draw,lights){
+ const scene=c=>withLights(c,room,()=>draw(c),lights);
+ if(!resident||!gpuStatus.active)return scene(ctx);
+ return gpu.scene(ctx,scene);
 }
 export function setLighting(on){enabled=!!on}
 export function lightingEnabled(){return enabled}
@@ -72,7 +120,7 @@ export function unloadLighting(){
  gpuStatus.active=false;
  gpuStatus.room=null;
  gpu?.release();
- loaded=null;atlas=null;frames=new WeakMap();
+ loaded=null;atlas=null;frames=new WeakMap();syncMode();
 }
 export async function selectLighting(room){
  unloadLighting();
@@ -84,7 +132,7 @@ export async function selectLighting(room){
 
  const next=unpack(new Uint8Array(await new Response(stream).arrayBuffer()));
  if(id!==request)return false;
- atlas=next;loaded=room;gpuStatus.room=room;
+ atlas=next;loaded=room;gpuStatus.room=room;syncMode();
  // Start asynchronously. Canvas lighting already works while the driver compiles.
  if(selected(room))prepareGPU(room).catch(()=>{});
  const canvas=document.createElement('canvas');canvas.width=canvas.height=MAX_NATIVE;
@@ -179,6 +227,7 @@ export function withNativeLights(parent,g,x,y,degrees,pivot,draw){
 }
 
 export function registerRotation(frame,image,cx,cy,px,py,degrees,crop,rgba){
+ if(residentRequested)retainRaster(frame,rgba);
  if(trial&&rgba)rotationMasks.set(frame,rgba);
  sources.set(frame,{image,cx,cy,px,py,degrees,crop});
  return frame;
@@ -231,6 +280,10 @@ export function drawWorldSprite(ctx,image,u,v,w,h,x,y,dw,dh){
  shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh);
 }
 export function shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh,output){
+ if(profile)return profile.measure('shade',()=>shade(ctx,image,u,v,w,h,x,y,dw,dh,output));
+ return shade(ctx,image,u,v,w,h,x,y,dw,dh,output);
+}
+function shade(ctx,image,u,v,w,h,x,y,dw,dh,output){
  image=surfaces.get(image)||image;
  if(!active||active.ctx!==ctx||ctx.globalAlpha!==1||(!image.src&&!assemblies.has(image))||w>MAX_NATIVE||h>MAX_NATIVE||!Number.isInteger(w)||!Number.isInteger(h)||dw!==2*w||dh!==2*h)return;
  const transform=ctx.getTransform();
@@ -240,7 +293,7 @@ export function shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh,output){
  const m=active.world.multiply(transform);
  // A prepared crop has already been culled against this exact light list.
  // On a miss leave the lazy CPU point construction behind the distance check.
- const fast=gpuStatus.active&&!output&&m.a===1&&m.d===1&&!m.b&&!m.c;
+ const fast=!resident&&gpuStatus.active&&!output&&m.a===1&&m.d===1&&!m.b&&!m.c;
  if(fast){
   const cached=frames.get(image)?.cache.get(((v*1024+u)*512+w)*512+h);
   if(cached)try{
@@ -261,6 +314,9 @@ export function shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh,output){
  if(!nearby.length)return;
  const frame=points(image,u,v,w,h);
  if(!frame)return;
+ if(resident&&gpuStatus.active&&(!output||output.degrees!==undefined)){
+  if(gpu.shade(ctx,frame,m,nearby,x,y,w,h,output))return;
+ }
  if(fast&&gpuStatus.active){
   try{if(gpu.paint(ctx,frame,m,active.lights,x,y,w,h))return}
   catch(e){gpu.stop(e);gpuStatus.active=false}
@@ -367,7 +423,7 @@ function litRaster(ctx,frame,image,x,y,cx,cy,px,py,degrees,crop){
  ctx.save();
  ctx.translate(x+2*cx,y+2*cy);ctx.rotate(degrees*Math.PI/180);
  try{
-  shadeSprite(ctx,image,u,v,w,h,-2*px,-2*py,w*2,h*2,(colors,stride)=>{
+  const apply=(colors,stride)=>{
    let map=samples.get(frame);
    if(!map){
     const sample=nativeRotation(width,height,cx,cy,degrees/5);
@@ -400,7 +456,9 @@ function litRaster(ctx,frame,image,x,y,cx,cy,px,py,degrees,crop){
    for(let i=0;i<pairs.length;i+=2)rasterPixels[pairs[i]]=colors[pairs[i+1]];
    overlay.putImageData(rasterBuffer,0,0,left,top,right-left+1,bottom-top+1);
    painted=true;
-  });
+  };
+  if(resident)Object.assign(apply,{cx,cy,px,py,degrees,width,height,x,y});
+  shadeSprite(ctx,image,u,v,w,h,-2*px,-2*py,w*2,h*2,apply);
  }finally{ctx.restore()}
  if(painted){
   const {left,top,right,bottom}=samples.get(frame);

@@ -77,7 +77,7 @@ try{
  for(const [room,commands] of Object.entries(routes)){
   if(process.argv.length>2&&!process.argv.slice(2).includes(room))continue;
   console.log('loading',room);
-  await reviewNavigate(p,origin+'?relief='+room+(process.env.WEBGPU?'&gpu=1':''));
+  await reviewNavigate(p,origin+'?relief='+room+(process.env.WEBGPU==='resident'?'&gpu=resident':process.env.WEBGPU?'&gpu=1':''));
   await p.waitForFunction(()=>{
    window.runInputs([]);
    const d=document.querySelector('#game').dataset;
@@ -94,6 +94,11 @@ try{
    assert.deepEqual(await p.evaluate(()=>[...window.unlit||[]]),[],room+' missing lighting sources');
    assert.equal(result.room,room);
    assert.ok(result.lit&&!result.failed);
+   if(process.env.WEBGPU==='resident'&&i===stops-1){
+    const stats=await p.evaluate(()=>window.gpuStats);
+    console.log(stats);
+    assert.ok(stats.residentSprites>0);
+   }
    if(process.env.WEBGPU&&i===stops-1){
     assert.equal(result.hits>0,supported,room+' unexpected lighting backend');
    }

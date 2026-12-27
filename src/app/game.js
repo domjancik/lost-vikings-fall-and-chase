@@ -1,5 +1,6 @@
-import {installLighting} from '../levels/nightshift/light-controls.js';
-import {trial,trialRoom,lightRooms,withLights,lightingEnabled,lightingActive,beginLighting} from '../render/sprite-light.js';
+import {profile} from '../render/frame-profile.js';
+import {installLighting,updateRendererHUD} from '../levels/nightshift/light-controls.js';
+import {trial,trialRoom,lightRooms,withLights,lightingEnabled,lightingActive,beginLighting,lightingScene} from '../render/sprite-light.js';
 import {roomLights} from '../render/room-lights.js';
 let lights;
 import {createDetails} from '../audio/details.js';
@@ -130,7 +131,10 @@ function hero(g,h,x,y,scale=1){
  if(scale===1&&s.level.mechanic==='echo')return echoHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,scale));
  const sweep=s.level.mechanic==='sewer'?sweptHeroPose(h,s.machine.captured[h.id]?s.machine.escapeTravel[h.id]:null):null;if(scale===1&&sweep)drawMagneticHero(g,{...h,...sweep,skin:selectedSkin},sweep.scale??1);else if(scale===1&&h.magnetSole&&!h.dead)drawMagneticHero(g,{...h,skin:selectedSkin});else if(scale===1&&s.level.mechanic==='orchard')orchardHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,scale));else if(scale===1&&s.level.mechanic==='nursery')nurseryHero(g,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,scale));else drawSprite(g,{...h,skin:selectedSkin},x,y,scale);}
 for(const card of document.querySelectorAll('.hero-card')){const info=card.querySelector('div');info.classList.add('hero-info');const bag=document.createElement('span');bag.className='hud-bag';bag.setAttribute('role','group');bag.setAttribute('aria-label','Carried items');for(let slot=0;slot<4;slot++){const icon=document.createElement('canvas');icon.width=16;icon.height=16;icon.dataset.slot=String(slot);icon.setAttribute('role','img');bag.append(icon);}info.append(bag);mountHeroResource(card);}
-function updateHudBag(h,card){let badge=card.querySelector('.magnet-status');if(!badge){badge=document.createElement('span');badge.className='magnet-status';card.append(badge);}badge.hidden=!h.inventory.includes('magneticShoes');badge.textContent=h.boots?'MAG ON':'MAG OFF';badge.classList.toggle('on',!!h.boots);badge.title=h.boots?'Magnetic shoes engaged. Use their inventory slot to release.':'Use magnetic shoes from their inventory slot to engage.';const icons=card.querySelectorAll('.hud-bag canvas');icons.forEach((icon,slot)=>{const type=h.inventory[slot],selected=slot===h.itemSlot,label=(type?itemTypes[type].name:'Empty')+(selected?' · selected':'')+(type==='magneticShoes'&&h.boots?' · equipped':'');icon.dataset.item=type||'';icon.classList.toggle('selected',selected);icon.setAttribute('aria-label','Slot '+(slot+1)+': '+label);icon.title=label;const key=campaign+':'+(type||'empty')+(type==='magneticShoes'?String(!!h.boots):'');if(icon.dataset.painted!==key){const g=icon.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,16,16);if(!type||(campaign==='story'?drawStoryItem(g,type,8,14,12,12):drawItemSprite(g,itemTypes[type].icon,8,14,12,12))){icon.dataset.painted=key;if(type==='magneticShoes'&&h.boots){g.fillStyle='#8edee5';g.fillRect(1,15,14,1);g.fillRect(1,14,1,1);g.fillRect(14,14,1,1);}}}});}
+function updateHudBag(h,card){
+ const keyState=campaign+'|'+h.inventory.join(',')+'|'+h.itemSlot+'|'+!!h.boots;
+ if(card.hudBagState===keyState)return;
+ card.hudBagState=keyState;let badge=card.querySelector('.magnet-status');if(!badge){badge=document.createElement('span');badge.className='magnet-status';card.append(badge);}badge.hidden=!h.inventory.includes('magneticShoes');badge.textContent=h.boots?'MAG ON':'MAG OFF';badge.classList.toggle('on',!!h.boots);badge.title=h.boots?'Magnetic shoes engaged. Use their inventory slot to release.':'Use magnetic shoes from their inventory slot to engage.';const icons=card.querySelectorAll('.hud-bag canvas');icons.forEach((icon,slot)=>{const type=h.inventory[slot],selected=slot===h.itemSlot,label=(type?itemTypes[type].name:'Empty')+(selected?' · selected':'')+(type==='magneticShoes'&&h.boots?' · equipped':'');icon.dataset.item=type||'';icon.classList.toggle('selected',selected);icon.setAttribute('aria-label','Slot '+(slot+1)+': '+label);icon.title=label;const key=campaign+':'+(type||'empty')+(type==='magneticShoes'?String(!!h.boots):'');if(icon.dataset.painted!==key){const g=icon.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,16,16);if(!type||(campaign==='story'?drawStoryItem(g,type,8,14,12,12):drawItemSprite(g,itemTypes[type].icon,8,14,12,12))){icon.dataset.painted=key;if(type==='magneticShoes'&&h.boots){g.fillStyle='#8edee5';g.fillRect(1,15,14,1);g.fillRect(1,14,1,1);g.fillRect(14,14,1,1);}}else{delete icon.dataset.painted;card.hudBagState=null;}}});}
 let orchardFaces='';
 function paintPortraits(){for(let i=0;i<3;i++){const portrait=document.querySelector('#portrait'+i);
  const wire=(s.level.mechanic==='observatory'||s.level.mechanic==='overload'&&s.heroes[i].field==='space')&&s.heroes[i].form===i;
@@ -151,13 +155,15 @@ function paintPortraits(){for(let i=0;i<3;i++){const portrait=document.querySele
  hero(g,{id:i,face:1,shield:i===2,shieldUp:false,ground:true},32,25,.7);}}
 whenHeroesReady().then(paintPortraits).catch(console.error);
 function platform(p){box('#101621',p.x,p.y,p.w,18);box('#896751',p.x,p.y,p.w,5);box('#c39366',p.x,p.y,p.w,2);for(let i=p.x+8;i<p.x+p.w;i+=28)box('#44382f',i,p.y+7,3,10);}
+const params=new URLSearchParams(location.search);
+const diagnostic=params.has('diagnostics')?params.get('diagnostics')!=='0':/(^|\.)localhost$|^127\.0\.0\.1$/.test(location.hostname);
 const lightControls=trial?installLighting(draw):null;
 function draw(){
  lightControls?.(s.level.mechanic);
  const cinematic=cinematicHudHidden(s,arrival,completion);
  if(document.body.classList.contains('cinematic')!==cinematic){controls.clear();syncCinematicHud(document.body,cinematic);}
  canvas.dataset.cinematic=String(cinematic);
- const pauseButton=document.querySelector('#pause');pauseButton.setAttribute('aria-pressed',String(paused));pauseButton.textContent=paused?'▶':'Ⅱ';pauseButton.title=paused?'Resume':'Pause';
+ const pauseButton=document.querySelector('#pause');if(pauseButton.getAttribute('aria-pressed')!==String(paused)){pauseButton.setAttribute('aria-pressed',String(paused));pauseButton.textContent=paused?'▶':'Ⅱ';pauseButton.title=paused?'Resume':'Pause';}
  syncHeroArt();
  labelQueue=[];
  const finale=s.level.mechanic==='chair'&&s.machine.phase==='dawn';
@@ -201,7 +207,7 @@ function draw(){
   }
   actor.x=x;actor.y=y;
  }
- canvas.dataset.camera=JSON.stringify({x:camera,y:vertical,width:viewWidth,height:sceneHeight,zoom,look});ctx.clearRect(0,0,canvas.width,sceneHeight);ctx.save();ctx.translate(-camera,-vertical);canvas.dataset.heroArt=JSON.stringify({ready:!!heroesReady(),release:63});canvas.dataset.campaign=campaign;canvas.dataset.paused=String(paused);canvas.dataset.simTime=String(s.time);canvas.dataset.enemies=JSON.stringify(s.enemies||[]);canvas.dataset.activeHero=String(s.active);canvas.dataset.won=String(s.won);canvas.dataset.failed=String(s.failed);canvas.dataset.items=JSON.stringify(s.items);canvas.dataset.bombs=JSON.stringify(s.bombs);canvas.dataset.round=String(s.round);canvas.dataset.speed=String(Math.round(s.heroes[s.active].vx));canvas.dataset.pose=animationFor(s.heroes[s.active]).pose;canvas.dataset.frame=String(animationFor(s.heroes[s.active]).frame);canvas.dataset.heroes=JSON.stringify(s.heroes.map(h=>({id:h.id,form:h.form,skin:h.skin,shieldArtPose:h.shieldArtPose,rotation:h.rotation,magnet:h.magnet,magnetSole:h.magnetSole,magV:h.magV,boots:h.boots,x:h.x,y:h.y,vx:h.vx,vy:h.vy,ground:h.ground,hp:h.hp,dead:!!h.dead,inventory:h.inventory,itemSlot:h.itemSlot,shieldUp:h.shieldUp,shield:h.shield,face:h.face,support:h.support,climbing:!!h.climbing,air:h.air,underwater:h.underwater,inAirPocket:h.inAirPocket,swimming:h.swimming,swimDistance:h.swimDistance,waterFloat:h.waterFloat,sweptAway:!!h.sweptAway})));canvas.dataset.puzzle=JSON.stringify({crate:s.crate,fuse:s.fuse,key:s.key,power:s.power,latch:s.latch,bridge:s.bridge,relay:s.relay,runeA:s.runeA,runeB:s.runeB,altar:s.altar,turret:s.turret,machine:s.machine});
+ canvas.dataset.camera=JSON.stringify({x:camera,y:vertical,width:viewWidth,height:sceneHeight,zoom,look});ctx.clearRect(0,0,canvas.width,sceneHeight);ctx.save();ctx.translate(-camera,-vertical);canvas.dataset.heroArt=JSON.stringify({ready:!!heroesReady(),release:63});canvas.dataset.campaign=campaign;canvas.dataset.paused=String(paused);canvas.dataset.simTime=String(s.time);if(diagnostic){canvas.dataset.enemies=JSON.stringify(s.enemies||[]);canvas.dataset.activeHero=String(s.active);canvas.dataset.won=String(s.won);canvas.dataset.failed=String(s.failed);canvas.dataset.items=JSON.stringify(s.items);canvas.dataset.bombs=JSON.stringify(s.bombs);canvas.dataset.round=String(s.round);canvas.dataset.speed=String(Math.round(s.heroes[s.active].vx));canvas.dataset.pose=animationFor(s.heroes[s.active]).pose;canvas.dataset.frame=String(animationFor(s.heroes[s.active]).frame);canvas.dataset.heroes=JSON.stringify(s.heroes.map(h=>({id:h.id,form:h.form,skin:h.skin,shieldArtPose:h.shieldArtPose,rotation:h.rotation,magnet:h.magnet,magnetSole:h.magnetSole,magV:h.magV,boots:h.boots,x:h.x,y:h.y,vx:h.vx,vy:h.vy,ground:h.ground,hp:h.hp,dead:!!h.dead,inventory:h.inventory,itemSlot:h.itemSlot,shieldUp:h.shieldUp,shield:h.shield,face:h.face,support:h.support,climbing:!!h.climbing,air:h.air,underwater:h.underwater,inAirPocket:h.inAirPocket,swimming:h.swimming,swimDistance:h.swimDistance,waterFloat:h.waterFloat,sweptAway:!!h.sweptAway})));canvas.dataset.puzzle=JSON.stringify({crate:s.crate,fuse:s.fuse,key:s.key,power:s.power,latch:s.latch,bridge:s.bridge,relay:s.relay,runeA:s.runeA,runeB:s.runeB,altar:s.altar,turret:s.turret,machine:s.machine});}
  const faces=['overload','orchard','echo','observatory','suncrane','nightshift','chair'].includes(s.level.mechanic)?s.round+':'+s.heroes.map(h=>h.field||h.form).join(','):'';
  if(s.machine?.spark)document.querySelector('#portrait2').style.opacity=String(.55+.4*Math.sin(s.time*8));
  else if(faces!==orchardFaces)document.querySelector('#portrait2').style.opacity='';
@@ -210,10 +216,11 @@ function draw(){
  beginPrintFrame(ctx,campaign==='fall'&&started&&!paused&&!s.failed&&!s.won&&!document.hidden&&audio.enabled);
  lights=trial&&lightingActive()?roomLights(s,renderAlpha):null;
  beginLighting(lights);
- const scene=withLights(ctx,s.level.mechanic,()=>drawScene(ctx,s,{x:camera,y:vertical},viewport,campaignFamily(campaign)==='cycle'?text:worldText),lights);for(const key of ['cycleArt','storyBackground','parallax','backgroundEffects','background']){if(scene[key])canvas.dataset[key]=JSON.stringify(scene[key]);else delete canvas.dataset[key];}
- canvas.dataset.plunger=campaign==='arcade'&&s.round===2?JSON.stringify(plungerPose(s)):'';canvas.dataset.forgeMaterial=campaign==='arcade'&&s.round===5?JSON.stringify(forgeMaterialPose(s)):'';canvas.dataset.environment=JSON.stringify(environmentPose(s));canvas.dataset.animations=JSON.stringify(s.heroes.map(h=>({id:h.id,...animationFor(h)})));canvas.dataset.impact=JSON.stringify(s.impact||null);canvas.dataset.shots=JSON.stringify(s.shots.map(p=>({...projectilePose(p,renderAlpha),kind:p.kind,enemy:!!p.enemy})));for(const p of s.shots)if(p.kind!=='hall-cup'&&(s.level.mechanic!=='momentum'||p.kind!=='fire'))drawProjectile(ctx,p,renderAlpha,s.time);
-
- const shadows=s.heroes.map(h=>h.form===3&&s.machine?.spark||arrival&&arrival.method.kind!=='fall'||h.sweptAway||(s.level.mechanic==='sewer'&&s.machine.captured[h.id])?null:groundShadow(s,{x:(h.prevX??h.x)+(h.x-(h.prevX??h.x))*renderAlpha,y:(h.prevY??h.y)+(h.y-(h.prevY??h.y))*renderAlpha},platforms));canvas.dataset.shadows=JSON.stringify(shadows);
+ const paintRoom=g=>drawScene(g,s,{x:camera,y:vertical},viewport,campaignFamily(campaign)==='cycle'?text:worldText);
+ const scene=profile?profile.measure('scene',()=>lightingScene(ctx,s.level.mechanic,paintRoom,lights)):lightingScene(ctx,s.level.mechanic,paintRoom,lights);if(diagnostic)for(const key of ['cycleArt','storyBackground','parallax','backgroundEffects','background']){if(scene[key])canvas.dataset[key]=JSON.stringify(scene[key]);else delete canvas.dataset[key];}
+ if(diagnostic){canvas.dataset.plunger=campaign==='arcade'&&s.round===2?JSON.stringify(plungerPose(s)):'';canvas.dataset.forgeMaterial=campaign==='arcade'&&s.round===5?JSON.stringify(forgeMaterialPose(s)):'';canvas.dataset.environment=JSON.stringify(environmentPose(s));canvas.dataset.animations=JSON.stringify(s.heroes.map(h=>({id:h.id,...animationFor(h)})));canvas.dataset.impact=JSON.stringify(s.impact||null);canvas.dataset.shots=JSON.stringify(s.shots.map(p=>({...projectilePose(p,renderAlpha),kind:p.kind,enemy:!!p.enemy})));}
+ for(const p of s.shots)if(p.kind!=='hall-cup'&&(s.level.mechanic!=='momentum'||p.kind!=='fire'))drawProjectile(ctx,p,renderAlpha,s.time);
+ const shadows=s.heroes.map(h=>h.form===3&&s.machine?.spark||arrival&&arrival.method.kind!=='fall'||h.sweptAway||(s.level.mechanic==='sewer'&&s.machine.captured[h.id])?null:groundShadow(s,{x:(h.prevX??h.x)+(h.x-(h.prevX??h.x))*renderAlpha,y:(h.prevY??h.y)+(h.y-(h.prevY??h.y))*renderAlpha},platforms));if(diagnostic)canvas.dataset.shadows=JSON.stringify(shadows);
  for(const shadow of shadows){if(!shadow)continue;ctx.fillStyle=`rgba(6,10,17,${shadow.opacity})`;ctx.beginPath();ctx.ellipse(snapPixel(shadow.x),snapPixel(shadow.y-1),snapPixel(shadow.radius),4,0,0,Math.PI*2);ctx.fill();}
  const attraction=drawMagneticAttraction(ctx,s);if(attraction)canvas.dataset.magneticAttraction=JSON.stringify(attraction);else delete canvas.dataset.magneticAttraction;
  for(const h of heroDrawOrder(painted.heroes)){if(h.sweptAway||arrival&&arrival.method.kind!=='fall'||s.won&&completion&&!['alehall','chair'].includes(s.level.mechanic))continue;ctx.save();if(h.dead){ctx.translate(snapPixel(h.x),snapPixel(h.y+44));ctx.rotate(-Math.PI/2);hero(ctx,h,-22,-22);text('FALLEN',h.x,h.y-25,'#ff8d7f',12);}else{if(h.transferred)ctx.globalAlpha=.3;else if(h.hurt>0&&Math.floor(s.time*16)%2)ctx.globalAlpha=.4;withLights(ctx,s.level.mechanic,()=>hero(ctx,h,h.x,h.y),lights);}ctx.restore();}
@@ -316,7 +323,7 @@ function playWorldSounds(){
   if(e.name==='orbWork'&&Math.abs(options.pan)>1.25)continue;
   if(audio.play(e.name,options)&&campaign==='fall'&&Math.abs(options.pan)<=1)score.warn(s,e.name);
  }
- canvas.dataset.audio=JSON.stringify(audio.diagnostics);
+ if(diagnostic)canvas.dataset.audio=JSON.stringify(audio.diagnostics);
 }
 for(const event of ['pointerdown','keydown'])document.addEventListener(event,()=>{if(sound)audio.unlock();},{capture:true});
 document.addEventListener('click',e=>{if(!sound||!e.target.closest('button')||e.target.closest('#sound,#mute-all,#bag,#pause'))return;audio.unlock().then(()=>audio.play(e.target.closest('#play,#restart,#retry-death,#next-round')?'start':'click'));});
@@ -359,6 +366,9 @@ const hintDialog=document.querySelector('#hint-dialog');document.querySelector('
 const inventoryDialog=document.querySelector('#inventory-dialog');
 function updateItemAction(){
  const h=s.heroes[s.active],slot=h.itemSlot||0,type=h.inventory[slot],button=document.querySelector('[data-key=item]'),name=type?itemTypes[type].name:'EMPTY',key=campaign+':'+(type||'')+':'+slot;
+ const stateKey=key+':'+!!h.boots+':'+!!h.dead+':'+!!s.failed;
+ if(button.itemState===stateKey&&button.dataset.painted===key)return;
+ button.itemState=stateKey;
  button.disabled=!type||h.dead||s.failed;button.dataset.item=type||'';button.dataset.slot=String(slot);button.classList.toggle('equipped',type==='magneticShoes'&&!!h.boots);
  button.setAttribute('aria-label','Use '+name+', slot '+(slot+1)+' of 4 (Q)');button.title=type?name+' · selected slot '+(slot+1)+' · Q':'Slot '+(slot+1)+' is empty. Tap the active Viking to select the next slot.';
  if(button.dataset.painted===key)return;button.querySelector('.item-action-slot').textContent=String(slot+1);button.querySelector('.item-action-name').textContent=name;
@@ -398,15 +408,31 @@ canvas.addEventListener('pointerdown',()=>{
 function consumeGameControls(){if(sewerGlobeIntro(s)){sewerWatching=true;return{};}if(sewerWatching){controls.clear();sewerWatching=false;}if(arrival)return{};const i=controls.consume(s.active);
  if(s.machine?.phase==='dawn'&&s.machine.tapHome){s.machine.tapHome=false;return {...i,interact:true}}
  if(['echo','observatory','overload'].includes(s.level.mechanic))i.altHeld=controls.has("secondary");if(s.level.mechanic==="orbit"&&s.machine.operator===s.active)return {...i,action:i.jump||i.sword,sword:i.action,jump:false};return i;}
+function writeHud(selector,value){
+ const el=document.querySelector(selector);
+ if(el.textContent!==value)el.textContent=value;
+}
 function loop(now){
+ profile?.start(now);
+ updateRendererHUD(now);
  if(paused||s.failed||s.won||document.hidden)audio.stopLoops();
  score.sync(campaign,s,started&&(!paused||mixer.open)&&!s.failed&&!s.won&&!document.hidden);
  if(canvas.dataset.music!==score.playing){
   canvas.dataset.music=score.playing;
   trackName.textContent=themeNames[score.playing]||'';
  }
+ if(profile)profile.measure('simulation',()=>simulate(now));else simulate(now);
+ if(profile){
+  profile.measure('hud',()=>updateHUD(now));profile.measure('draw',draw);
+  profile.measure('transit',()=>updatePortalTransit(now));profile.end();
+ }else{updateHUD(now);draw();updatePortalTransit(now)}
+ requestAnimationFrame(loop);
+}
+function simulate(now){
  const dt=last?Math.min((now-last)/1000,.05):0;last=now;advanceLevelTransitions(dt);if(started&&!paused&&!s.won&&!s.failed&&(!arrival||arrival.method.kind==='fall')){const prev={fuse:s.fuse,power:s.power,latch:s.latch,turret:s.turret,feedback:s.feedback?.sequence||0,bash:s.heroes[0].bash||0,impact:s.impact?.time};accumulator+=dt;while(accumulator>=SIM_STEP&&!s.won&&!s.failed){syncHeroArt();step(s,consumeGameControls(),SIM_STEP);if(sewerWatching&&!sewerGlobeIntro(s)){controls.clear();sewerWatching=false;}if(s.level.mechanic==='sewer'&&s.heroes[s.active].sweptAway){const free=s.heroes.find(h=>!s.machine.captured[h.id]&&!h.dead);if(free)select(free.id);}playWorldSounds();elapsed+=SIM_STEP;accumulator-=SIM_STEP;controls.discard();}renderAlpha=accumulator/SIM_STEP;if(s.feedback?.sequence!==prev.feedback&&s.feedback)toast(s.feedback.message);if(!prev.fuse&&s.fuse){toast('Spare fuse found! Take it to the panel downstairs.');}if(!prev.power&&s.power){toast(objective(s));}if(campaign==='arcade'&&s.round===0&&!prev.latch&&s.latch){toast('Bridge locked open! Everyone can cross now.');}if(campaign==='arcade'&&s.round===0&&prev.turret&&!s.turret){toast('Arcade shut down. Get all three Vikings to the exit!');}if(s.won){const finale=s.level.mechanic==='chair';if(finale){controls.clear();completion={phase:'wait',done:true,method:departureMethod(s)};canvas.dataset.transition='complete';}else beginPortalTransit(now);document.querySelector('#win').hidden=!finale;document.querySelector('#win h2').textContent=finale?'Four cups.':s.level.mechanic==='sewer'?'All three swept into the deep works.':campaignFamily(campaign)==='cycle'?s.level.name+' — crew reunited.':lastRound()?'You escaped the arcade!':campaign==='story'?s.level.subtitle:round===0?'The door becomes a portal…':'Round cleared. Crew intact.';document.querySelector('#win p').textContent=campaignFamily(campaign)==='cycle'?(finale?'By morning, there was a path from their door to the first new light.':lastRound()?'The works are quiet. The crew is together.':`Next: ${nextLevel().name}`):lastRound()?campaign==='story'?'Three brass bodies. An unfinished archive. Real rain.':'Eleven worlds. Three Vikings. Everyone made it home.':`Next: ${nextLevel().name} — ${nextLevel().subtitle}`;document.querySelector('#next-round').textContent=lastRound()?'PLAY THE CAMPAIGN AGAIN ↻':s.level.mechanic==='sewer'?'FOLLOW THE CURRENT →':'ENTER NEXT GAME →';}}
- if(s.failed){document.querySelector('#death').hidden=false;document.querySelector('#death-reason').textContent=s.failure;}if(!started||paused||s.won||s.failed||arrival&&arrival.method.kind!=='fall'){accumulator=0;controls.discard();}document.querySelector('#timer').textContent=`${String(Math.floor(elapsed/60)).padStart(2,'0')}:${String(Math.floor(elapsed%60)).padStart(2,'0')}`;document.querySelector('#mission').textContent=objective(s);updateActionLabels();updateItemAction();const nearby=nearbyInteraction(s),use=document.querySelector('[data-key=interact]');use.innerHTML='USE<small>'+ (nearby?.done?'ACTIVE ✓':'E / S')+'</small>';use.classList.toggle('available',!!nearby);document.querySelector('[data-key=secondary]').classList.toggle('available',s.active===0&&s.heroes[0].ground&&Math.abs(s.heroes[0].vx)>=130);if(now>toastUntil){document.querySelector('#toast').classList.remove('show');document.querySelector('#message-label').textContent='QUEST';}document.querySelectorAll('.hero-card').forEach((el,i)=>{updateHudBag(s.heroes[i],el);updateHeroResource(s,i,el);el.classList.toggle('dead',!!s.heroes[i].dead);el.querySelector('.hud-health').setAttribute('aria-label',s.heroes[i].hp+' health');el.querySelectorAll('.hud-health i').forEach((pip,n)=>pip.classList.toggle('spent',n>=s.heroes[i].hp));});draw();updatePortalTransit(now);requestAnimationFrame(loop);}
+}
+function updateHUD(now){
+ if(s.failed){document.querySelector('#death').hidden=false;document.querySelector('#death-reason').textContent=s.failure;}if(!started||paused||s.won||s.failed||arrival&&arrival.method.kind!=='fall'){accumulator=0;controls.discard();}writeHud('#timer',`${String(Math.floor(elapsed/60)).padStart(2,'0')}:${String(Math.floor(elapsed%60)).padStart(2,'0')}`);writeHud('#mission',objective(s));updateActionLabels();updateItemAction();const nearby=nearbyInteraction(s),use=document.querySelector('[data-key=interact]');if(use.done!==!!nearby?.done){use.done=!!nearby?.done;use.innerHTML='USE<small>'+ (nearby?.done?'ACTIVE ✓':'E / S')+'</small>';}use.classList.toggle('available',!!nearby);document.querySelector('[data-key=secondary]').classList.toggle('available',s.active===0&&s.heroes[0].ground&&Math.abs(s.heroes[0].vx)>=130);if(now>toastUntil){document.querySelector('#toast').classList.remove('show');writeHud('#message-label','QUEST');}document.querySelectorAll('.hero-card').forEach((el,i)=>{updateHudBag(s.heroes[i],el);updateHeroResource(s,i,el);el.classList.toggle('dead',!!s.heroes[i].dead);if(el.lastHp===s.heroes[i].hp)return;el.lastHp=s.heroes[i].hp;el.querySelector('.hud-health').setAttribute('aria-label',s.heroes[i].hp+' health');el.querySelectorAll('.hud-health i').forEach((pip,n)=>pip.classList.toggle('spent',n>=s.heroes[i].hp));});}
 document.querySelector('#rounds').textContent=`${roundPosition()+1}/${campaignOrder(campaign,levels.length).length} · ${s.level.name}`;
 select(s.active);
 requestAnimationFrame(loop);
@@ -423,7 +449,7 @@ const roundMenu=campaignMenu(document.querySelector('#round-picker'),{campaign,o
 document.querySelector('#start-picker [aria-pressed="true"]').focus({preventScroll:true});
 document.body.classList.toggle('has-ladders',campaignFamily(campaign)==='cycle');
 
-if(trial&&new URLSearchParams(location.search).get('gpu')==='bench'){
+if(trial&&['bench','1','resident'].includes(params.get('gpu'))){
  import('./light-bench.js').then(({installBench})=>installBench({
   render(){const lastTime=cameraTime;cameraTime=0;draw();cameraTime=lastTime},
   read(){return new Uint32Array(ctx.getImageData(0,0,surface.width,surface.height).data.buffer)}

@@ -1,19 +1,45 @@
+import {createResidentRenderer} from './resident-gpu.js';
 // Experimental native-pixel lighting. Use a single batch of overlays so
 // Canvas2D still owns the exact sprite order, occlusion, masks and refraction.
 // Last frame predicts *where* to shade, never which lights or colors to use.
 // A prediction miss uses the existing synchronous path for the current draw.
 const size=1024, capacity=2048, maxLights=16384, texels=2**21;
+const lightingWGSL=`struct Light { pos:vec4f, beam:vec4f }
+@group(0) @binding(1) var<storage,read> lights:array<Light>;
+@group(0) @binding(2) var<storage,read> normals:array<vec2u>;
+@group(0) @binding(3) var<storage,read> colors:array<u32>;
+fn shade(n:vec2u,xy:vec2u,gain:vec2f,first:u32,count:u32,basis:vec4f)->vec4f{
+ let zone=n.x>>24;
+ if(zone==0u){return vec4f(0);}
+ let norm=vec3f(vec3u(n.x,n.x>>8,n.x>>16)&vec3u(255))-127.5;
+ let fill=gain.y;
+ let weight=select(select(fill,min(1.,1.7*fill),zone==2u),1.,zone==1u);
+ var best=0.15;
+ var tone=0u;
+ for(var k=first;k<first+count;k++){
+  let l=lights[k];
+  let d=l.pos.xy-2.*vec2f(xy);
+  let d2=dot(d,d);
+  let fall=1.-d2*l.pos.z;
+  let lum=dot(norm.xy,d)+norm.z*55.*fill;
+  if(fall<=0.||lum<=0.){continue;}
+  let ray=d.x*basis.xy+d.y*basis.zw;
+  if(l.beam.y!=0.&& (ray.x*l.beam.y>0.||abs(ray.y-ray.x*l.beam.z)>abs(ray.x)*.36+14.)){continue;}
+  let value=gain.x*weight*lum*l.pos.w*fall*fall/sqrt(d2+3025.);
+  if(value>best){best=value;tone=u32(l.beam.x);}
+ }
+ if(best<=.15){return vec4f(0);}
+ let index=select(select(select(3u,2u,best<1.4),1u,best<.82),0u,best<.42);
+ return unpack4x8unorm(colors[n.y+tone*2u+index]);
+}`;
 const shader=`
 struct Job {
  box:vec4u, // atlas x,y,w,h
  data:vec4u, // source, first light, count, unused
  gain:vec4f,
 }
-struct Light { pos:vec4f, beam:vec4f }
 @group(0) @binding(0) var<storage,read> jobs:array<Job>;
-@group(0) @binding(1) var<storage,read> lights:array<Light>;
-@group(0) @binding(2) var<storage,read> normals:array<vec2u>;
-@group(0) @binding(3) var<storage,read> colors:array<u32>;
+${lightingWGSL}
 struct Out { @builtin(position) pos:vec4f, @location(0) @interpolate(flat) id:u32 }
 @vertex fn vs(@builtin(vertex_index) v:u32,@builtin(instance_index) i:u32)->Out{
  let uv=array<vec2u,6>(vec2u(0,0),vec2u(1,0),vec2u(0,1),vec2u(0,1),vec2u(1,0),vec2u(1,1));
@@ -25,30 +51,12 @@ struct Out { @builtin(position) pos:vec4f, @location(0) @interpolate(flat) id:u3
  let j=jobs[in.id];
  let xy=vec2u(in.pos.xy)-j.box.xy;
  let n=normals[j.data.x+xy.x+xy.y*j.box.z];
- let zone=n.x>>24;
- if(zone==0u){discard;}
- let norm=vec3f(vec3u(n.x,n.x>>8,n.x>>16)&vec3u(255))-127.5;
- let fill=j.gain.y;
- let weight=select(select(fill,min(1.,1.7*fill),zone==2u),1.,zone==1u);
- var best=0.15;
- var tone=0u;
- for(var k=j.data.y;k<j.data.y+j.data.z;k++){
-  let l=lights[k];
-  let d=l.pos.xy-2.*vec2f(xy);
-  let d2=dot(d,d);
-  let fall=1.-d2*l.pos.z;
-  let lum=dot(norm.xy,d)+norm.z*55.*fill;
-  if(fall<=0.||lum<=0.){continue;}
-  if(l.beam.y!=0.&& (d.x*l.beam.y>0.||abs(d.y-d.x*l.beam.z)>abs(d.x)*.36+14.)){continue;}
-  let value=j.gain.x*weight*lum*l.pos.w*fall*fall/sqrt(d2+3025.);
-  if(value>best){best=value;tone=u32(l.beam.x);}
- }
- if(best<=.15){discard;}
- let index=select(select(select(3u,2u,best<1.4),1u,best<.82),0u,best<.42);
- return unpack4x8unorm(colors[n.y+tone*2u+index]);
+ let c=shade(n,xy,j.gain.xy,j.data.y,j.data.z,vec4f(1,0,0,1));
+ if(c.a==0.){discard;}
+ return c;
 }`;
 
-export async function openLightingGPU(status){
+export async function openLightingGPU(status,resident=false){
  const adapter=await navigator.gpu?.requestAdapter();
  if(!adapter||adapter.info?.isFallbackAdapter)throw Error('No hardware WebGPU adapter');
  status.adapter=[adapter.info?.vendor,adapter.info?.architecture].filter(Boolean).join(' ');
@@ -73,10 +81,13 @@ export async function openLightingGPU(status){
  const jobs=store(jobData.byteLength),lights=store(params.byteLength);
  let normals;
  let palette,group,atlas,offset=0,cache=new WeakMap(),pending=new Map(),ready=new Map(),current;
+ const renderer=resident?await createResidentRenderer(device,format,status,lightingWGSL,lights,params,
+  (frame,w,h)=>cache.get(frame)??upload(frame,w,h),stop):null;
  function stop(reason){status.active=false;status.error=String(reason);status.backend='canvas';current=null}
  device.lost.then(info=>stop(info.message||'Device lost'));
  device.addEventListener('uncapturederror',e=>stop(e.error.message));
  function release(){
+  renderer?.release();
   palette?.destroy();normals?.destroy();
   palette=normals=group=atlas=current=null;
   pending.clear();ready.clear();cache=new WeakMap();
@@ -90,6 +101,7 @@ export async function openLightingGPU(status){
   const colors=Uint32Array.from(atlas.ramps,i=>i===255?0:atlas.colors[i]);
   palette?.destroy();palette=store(colors.byteLength);
   device.queue.writeBuffer(palette,0,colors);
+  renderer?.reset(normals,palette);
   group=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),
    entries:[jobs,lights,normals,palette].map((buffer,binding)=>({binding,resource:{buffer}}))});
  }
@@ -106,10 +118,11 @@ export async function openLightingGPU(status){
   device.queue.writeBuffer(normals,offset*8,data);
   const start=offset;offset+=w*h;cache.set(frame,start);return start;
  }
- function begin(next,points,settings){
+ function begin(next,points,settings,useResident=false){
   current=null;
   if(status.backend!=='webgpu'||!points?.length)return;
   if(next!==atlas)reset(next);
+  if(renderer&&useResident){renderer.begin(settings);return}
   current=points;
   ready.clear();
   // Compact shelves for small views. Fall back to full width when they
@@ -180,6 +193,6 @@ export async function openLightingGPU(status){
   if(lookup)status.fast=(status.fast||0)+1;
   status.hits++;return true;
  }
- return {begin,paint,stop,release};
+ return {begin,paint,stop,release,scene:renderer?.scene,shade:renderer?.shade};
 }
 

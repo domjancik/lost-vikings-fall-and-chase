@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {createDevServer} from '../../tools/dev/server.mjs';
+import {reviewNavigate} from './review-skin.mjs';
+
+const {chromium}=createRequire(process.env.PLAYWRIGHT_PACKAGE||'C:/Users/magne/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json')('playwright');
+const server=await createDevServer({built:process.argv.includes('--dist')});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+const origin='http://127.0.0.1:'+server.address().port+'/';
+try{
+ const p=await browser.newPage({viewport:{width:844,height:390},isMobile:true,hasTouch:true});
+ const errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ await p.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}));
+ const open=async query=>{
+  await reviewNavigate(p,origin+query);
+  await p.waitForSelector('#light-trial:enabled');
+ };
+ const tap=selector=>p.locator(selector).tap();
+ const selected=()=>p.locator('#light-renderer [aria-pressed=true]').getAttribute('data-mode');
+ const fps=()=>p.waitForFunction(()=>/^Canvas · [1-9]\d* FPS$/.test(document.querySelector('#renderer-hud').innerText));
+ await open('?relief=orbit');
+ assert.equal(await p.locator('#renderer-hud').isVisible(),false);
+ assert.equal(await p.locator('#gpu-bench').count(),0);
+ await tap('#light-adjust');
+ await tap('[data-mode=canvas]');
+ assert.equal(await selected(),'canvas');
+ await fps();
+ await open('?relief=orbit&gpu=bench');
+ assert.equal(await selected(),'canvas');
+ await fps();
+ await tap('#gpu-bench');
+ await p.waitForSelector('#gpu-bench[data-result]:enabled');
+ assert.match(await p.locator('#gpu-bench').innerText(),/No hardware WebGPU/);
+ assert.equal(await selected(),'canvas');
+ await tap('#gpu-bench');
+ await tap('#light-adjust');
+ await tap('[data-mode=webgpu]');
+ await p.waitForFunction(()=>document.querySelector('#light-status').innerText.includes('WebGPU unavailable'));
+ await fps();
+ await open('?relief=nightshift&gpu=1');
+ await p.waitForSelector('#gpu-bench');
+ await p.setViewportSize({width:320,height:568});
+ await tap('#light-adjust');
+ await p.waitForFunction(()=>document.querySelector('#light-status').innerText.includes('Canvas only'));
+ await tap('[data-mode=auto]');
+ assert.equal(await selected(),'auto');
+ assert.ok(await p.locator('#light-panel').evaluate(el=>el.scrollWidth<=el.clientWidth));
+ await tap('#light-compare');
+ await p.waitForFunction(()=>document.querySelector('#renderer-hud').innerText.startsWith('Lighting off'));
+ assert.deepEqual(errors,[]);
+ console.log('Renderer selection, mobile FPS, persistence and fallback passed.');
+}finally{await browser.close();server.close()}

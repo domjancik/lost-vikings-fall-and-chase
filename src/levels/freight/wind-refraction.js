@@ -1,3 +1,4 @@
+import {profile} from '../../render/frame-profile.js';
 const q=n=>Math.round(n/2)*2;
 export function freightWindRegions(s,view){
  const result=[];
@@ -10,10 +11,18 @@ export function freightWindRegions(s,view){
 }
 const buffers=new WeakMap();
 export function drawFreightWindRefraction(ctx,s,view){
+ return profile?profile.measure('distortion',()=>renderEffect(ctx,s,view)):renderEffect(ctx,s,view);
+}
+function renderEffect(ctx,s,view){
  const transform=ctx.getTransform();
  view={x:-transform.e/transform.a,y:-transform.f/transform.d,width:ctx.canvas.width/transform.a,height:ctx.canvas.height/transform.d};
  const regions=freightWindRegions(s,view);let copiedPixels=0,strips=0;
  if(!regions.length)return{regions,copiedPixels,strips};
+ if(ctx.refract){
+  const bands=[];
+  for(const r of regions)visit(r,s.time,(x,sourceX,y,w,h)=>bands.push({x,sourceX,y,w,h}));
+  if(ctx.refract(bands))return{regions,copiedPixels:regions.reduce((sum,r)=>sum+r.w*r.h/4,0),strips:bands.length};
+ }
  let buffer=buffers.get(ctx.canvas);if(!buffer){buffer=document.createElement('canvas');buffers.set(ctx.canvas,buffer);}
  const native=buffer.getContext('2d');
  for(const region of regions){
@@ -24,12 +33,18 @@ export function drawFreightWindRefraction(ctx,s,view){
   native.clearRect(0,0,w,h);
   native.drawImage(ctx.canvas,(region.x-view.x)*transform.a,(region.y-view.y)*transform.d,w,h,0,0,w,h);
   copiedPixels+=w*h;
+  visit(region,s.time,(x,sourceX,y,width,height)=>{
+   ctx.drawImage(buffer,(sourceX-region.x)*transform.a,(y-region.y)*transform.d,width*transform.a,height*transform.d,x,y,width,height);strips++;
+  });
+ }return{regions,copiedPixels,strips};
+}
+
+function visit(region,time,draw){
   for(let y=region.y;y<region.y+region.h;y+=8){
    const envelope=Math.sin(Math.min(1,Math.max(0,(y-region.top)/(region.floor-56-region.top)))*Math.PI);
-   const offset=q(Math.sin(y*.06+s.time*12)*3*region.power*envelope),width=region.w-Math.abs(offset),height=Math.min(8,region.y+region.h-y);
+   const offset=q(Math.sin(y*.06+time*12)*3*region.power*envelope),width=region.w-Math.abs(offset),height=Math.min(8,region.y+region.h-y);
    if(offset===0||width<=0)continue;
    const sourceX=Math.max(0,offset),destinationX=region.x+Math.max(0,-offset);
-   ctx.drawImage(buffer,sourceX*transform.a,(y-region.y)*transform.d,width*transform.a,height*transform.d,destinationX,y,width,height);strips++;
+   draw(destinationX,region.x+sourceX,y,width,height);
   }
- }return{regions,copiedPixels,strips};
 }

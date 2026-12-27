@@ -5,7 +5,8 @@ import {nativeComposite,drawWorldSprite,registerRotation} from '../../render/spr
 import {loadImage} from '../../render/image-loader.js';
 import {createAtlas} from '../../render/sprite-atlas.js?v=freight109';
 import {snapPixel as q} from '../../render/pixel-grid.js?v=freight109';
-import {drawTerrain} from '../../render/terrain-render.js?v=depth146';
+import {worldVisibility} from '../../render/world-visibility.js';
+import {drawTerrainSurface} from '../../render/terrain-render.js?v=depth146';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js?v=connections53';
 import {FREIGHT_ART as ART,inspectorArtFrame} from './art-layout.js?v=freight109';
 import {drawFreightFan,drawFreightBurner,freightHardwareReady} from './hardware-render.js?v=orbit113';
@@ -17,13 +18,13 @@ const parts=createAtlas('assets/freight109/machines-native.png?v=freight109',4,4
 const legacy=createAtlas('assets/level96/parts-native.png?v=freight109',5,3),portal=createAtlas('assets/gate61/gate.png?v=freight109',1,1);
 function machine(ctx,n,x,floor){parts.draw(ctx,n,q(x-64),q(floor-ART.machines[n]*2),128,128);}
 function crop(ctx,n,sx,sy,w,h,x,y){if(parts.image.complete&&parts.image.naturalWidth)drawWorldSprite(ctx,parts.image,n%4*64+sx,Math.floor(n/4)*64+sy,w,h,q(x),q(y),w*2,h*2);}
-function pier(ctx,x,top,bottom){
- if(bottom<=top)return;
+function pier(ctx,visible,x,top,bottom){
+ if(bottom<=top||!visible(x-20,top-16,40,bottom-top+34))return;
  crop(ctx,14,22,0,20,9,x-20,top);
- for(let y=top+18;y<bottom-16;y+=48){const h=Math.min(48,bottom-16-y);crop(ctx,14,25,12,14,h/2,x-14,y);}
+ for(let y=top+18;y<bottom-16;y+=48){const h=Math.min(48,bottom-16-y);if(visible(x-14,y,28,h))crop(ctx,14,25,12,14,h/2,x-14,y);}
  crop(ctx,14,22,45,20,8,x-20,bottom-16);
 }
-function ladderSection(ctx,l){if(!ladder.complete||!ladder.naturalWidth)return;for(let y=l.top;y<l.bottom;y+=26){const h=Math.min(26,l.bottom-y);drawWorldSprite(ctx,ladder,0,0,24,h/2,q(l.x-24),q(y),48,h);}}
+function ladderSection(ctx,l,visible){if(!visible(l.x-24,l.top,48,l.bottom-l.top)||!ladder.complete||!ladder.naturalWidth)return;for(let y=l.top;y<l.bottom;y+=26){const h=Math.min(26,l.bottom-y);if(visible(l.x-24,y,48,h))drawWorldSprite(ctx,ladder,0,0,24,h/2,q(l.x-24),q(y),48,h);}}
 const rolling=new Map();let cartPixels=null;
 const spoolFrames=new Map();
 function spoolRaster(phase){
@@ -54,14 +55,14 @@ function brick(ctx,x,floor,pose){
  if(pose>.18&&pose<.72){ctx.save();ctx.translate(q(x),q(floor));ctx.rotate((Math.floor(pose*6)%2?1:-1)*.015);machine(ctx,n,0,0);ctx.restore();}
  else machine(ctx,n,x,floor);
 }
-function draft(ctx,s,x,floor,target,enabled){
- const contact=drawFreightFan(ctx,s,x,floor,enabled);
- if(enabled>.05)for(let n=0;n<20;n++){
+function draft(ctx,s,visible,x,floor,target,enabled){
+ const contact=drawFreightFan(ctx,s,x,floor,enabled,visible);
+ if(enabled>.05&&visible(x-24,target-2,56,floor-target))for(let n=0;n<20;n++){
   const y=floor-48-((s.time*150+n*23)%(floor-target-46)),xx=x+Math.sin(n*4+s.time*1.5)*24;
   ctx.fillStyle=n%3?'#5f8a92':'#abd2ce';ctx.fillRect(q(xx),q(y),n%3?4:8,6);
  }return contact;
 }
-export function drawFreightWorld(ctx,s,camera,view){const g=s.machine,contacts=[],surfaces=[...s.level.floors,...s.level.platforms];
+export function drawFreightWorld(ctx,s,camera,view){const visible=worldVisibility(ctx),g=s.machine,contacts=[],surfaces=[...s.level.floors,...s.level.platforms];
  ctx.fillStyle='#0b192b';ctx.fillRect(camera.x,camera.y,view.width,view.height);
  const farX=q(camera.x*.82),farY=q(30+camera.y*.62),[middleX,middleY]=freightMiddle(camera);
  if(far.complete&&far.naturalWidth)for(let x=farX-1536;x<camera.x+view.width;x+=1536)ctx.drawImage(far,x,farY,1536,1024);
@@ -76,28 +77,28 @@ export function drawFreightWorld(ctx,s,camera,view){const g=s.machine,contacts=[
   if(bottom){
    if(p===stepPost&&x===sharedX)continue;
    const top=p.y+(s.level.floors.includes(p)?64:24);
-   pier(ctx,x,top,bottom);contacts.push({kind:'pier',x,top,bottom});
+   pier(ctx,visible,x,top,bottom);contacts.push({kind:'pier',x,top,bottom});
   }
  }
  // Rail has actual generated material top at720, matching visible tire soles.
- const rail=drawConnection(ctx,[[832,726],[1620,726]],'rail');
+ const rail=drawConnection(ctx,[[832,726],[1620,726]],'rail',{visible});
  // Deck columns at 1020 and 1360 already carry the rail.
- for(const x of [sharedX,1190,1530]){pier(ctx,x,732,1080);contacts.push({kind:'rail-pier',x,bottom:1080});}
- for(const p of s.level.floors)drawTerrain(ctx,{campaign:'story',round:5},p.x,p.y,p.w,p.y===1080?100:64);
- for(const p of s.level.platforms)drawTerrain(ctx,{campaign:'story',round:5},p.x,p.y,p.w,24);
- const c=g.cart,raster=cartFrame((c.x-840)/22);
+ for(const x of [sharedX,1190,1530]){pier(ctx,visible,x,732,1080);contacts.push({kind:'rail-pier',x,bottom:1080});}
+ for(const p of s.level.floors)drawTerrainSurface(ctx,p,p.y===1080?100:64,5,visible);
+ for(const p of s.level.platforms)drawTerrainSurface(ctx,p,24,5,visible);
+ const c=g.cart,raster=visible(c.x-64,528,384,256)&&cartFrame((c.x-840)/22);
  if(raster)drawWorldSprite(ctx,raster,q(c.x-64),528,384,256);
  contacts.push({kind:'trolley',x:c.x,deck:c.y,width:c.w,artDeck:528+56*2,sole:528+96*2,railTop:720});
  // Seat the connection in the measured copper inlet, behind both housings.
- const feed=drawConnection(ctx,freightFanFeedRoute(),'pipe',{time:s.time,phase:g.secondDraft*4});
- contacts.push(draft(ctx,s,480,940,490,g.ventPose),draft(ctx,s,1660,640,215,g.secondDraft));
+ const feed=drawConnection(ctx,freightFanFeedRoute(),'pipe',{visible,time:s.time,phase:g.secondDraft*4});
+ contacts.push(draft(ctx,s,visible,480,940,490,g.ventPose),draft(ctx,s,visible,1660,640,215,g.secondDraft));
  brick(ctx,480,940,g.ventPose);brick(ctx,2300,200,g.exhaustPose);
  for(const [n,x,y]of [[0,620,640],[1,1840,360]]){
-  const p=legacy.placement(7,{x:x-96,y:y-192,w:192,h:192},surfaces),spool=spoolRaster(g.rescuePose[n]);const ladderX=[900,1880][n];
+  const p=legacy.placement(7,{x:x-96,y:y-192,w:192,h:192},surfaces),spool=p&&visible(p.x,p.y,p.w,p.h)&&spoolRaster(g.rescuePose[n]);const ladderX=[900,1880][n];
   if(p&&spool)drawWorldSprite(ctx,spool,p.x,p.y,p.w,p.h);
   // Cut cable ends remain attached to their own anchors while the spool pays out.
-  if(!g.rescue[n])drawConnection(ctx,[[x-22,y-34],[x-22,y-66],[ladderX,y-66],[ladderX,y]],'cable');
-  else{drawConnection(ctx,[[x-22,y-16],[x-22,y-48]],'cable');drawConnection(ctx,[[x-22,y-66],[ladderX,y-66],[ladderX,y]],'cable');}
+  if(!g.rescue[n])drawConnection(ctx,[[x-22,y-34],[x-22,y-66],[ladderX,y-66],[ladderX,y]],'cable',{visible});
+  else{drawConnection(ctx,[[x-22,y-16],[x-22,y-48]],'cable',{visible});drawConnection(ctx,[[x-22,y-66],[ladderX,y-66],[ladderX,y]],'cable',{visible});}
   if(p)contacts.push({kind:'winch',x,bottom:p.visibleBottom,surface:p.surface.y,pose:g.rescuePose[n]});
  }
  const receiverState=g.cellInstalled?4:3;machine(ctx,receiverState,1580,640);
@@ -109,14 +110,14 @@ export function drawFreightWorld(ctx,s,camera,view){const g=s.machine,contacts=[
   ctx.save();ctx.translate(q(e.x),e.floor);if(e.direction===1)ctx.scale(-1,1);inspectors.draw(ctx,frame,-48,-sole*2,96,128);ctx.restore();
   contacts.push({kind:'inspector',id:e.id,frame,nativeSole:sole,artSole:q(e.floor-sole*2)+sole*2,sole:e.floor,surface:e.floor,phase:e.phase,hp:e.hp});
  }
- const burnerFeed=drawConnection(ctx,freightBurnerFeedRoute(),'pipe',{time:s.time,phase:g.purge*6});
+ const burnerFeed=drawConnection(ctx,freightBurnerFeedRoute(),'pipe',{visible,time:s.time,phase:g.purge*6});
  for(const {x,warn,fire} of freightBurners(g)){
   contacts.push(drawFreightBurner(ctx,s,x,360,warn,fire));
  }
  if(g.exhaustOpen&&g.purge<1)for(let n=0;n<12;n++){ctx.fillStyle=n%3?'#647d87':'#aac1bf';ctx.fillRect(q(2300+Math.sin(n*3)*18),q(160-((s.time*80+n*10)%100)),6,8);}
  // The second fan shares this access bay. Its climbable rail is in front of the
  // equipment, never hidden by the rotor housing or the receiver feed pipe.
- for(const l of s.level.ladders)ladderSection(ctx,l);
+ for(const l of s.level.ladders)ladderSection(ctx,l,visible);
  ctx.save();ctx.beginPath();ctx.rect(2626,254,128,106);ctx.clip();machine(ctx,13,2690,360-g.shutter*100);ctx.restore();machine(ctx,12,2690,360);
  contacts.push({kind:'shutter',bottom:360,travel:g.shutter*100,frameBottom:360});
  headland(ctx,s);

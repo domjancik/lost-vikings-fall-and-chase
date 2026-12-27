@@ -1,3 +1,4 @@
+import {profile} from './frame-profile.js';
 import {snapPixel as q,animationTime} from './pixel-grid.js';
 
 // In world units. Clip the sampling rectangle, not the wave's origin, as
@@ -24,7 +25,10 @@ export function heatGeometry(bounds,view,time,phase=0,strength=1){
 const buffers=new WeakMap();
 // Call on the emitting layer, before the next depth pass. Only copy the
 // visible native patch. Reuse storage across differently sized sources.
-export function drawHeat(c,time,x,base,width,height,phase=0,strength=1){
+export function drawHeat(c,time,x,base,width,height,phase,strength){
+ return profile?profile.measure('distortion',()=>renderEffect(c,time,x,base,width,height,phase,strength)):renderEffect(c,time,x,base,width,height,phase,strength);
+}
+function renderEffect(c,time,x,base,width,height,phase=0,strength=1){
  const t=c.getTransform?.();
  if(!t||t.a<=0||t.d<=0||t.b||t.c||strength<=0)return null;
  const view={x:-t.e/t.a,y:-t.f/t.d,width:c.canvas.width/t.a,height:c.canvas.height/t.d};
@@ -32,6 +36,8 @@ export function drawHeat(c,time,x,base,width,height,phase=0,strength=1){
  const heat=heatGeometry(bounds,view,time,phase,strength);
  if(!heat?.strips.length)return heat;
  const {region:r,strips}=heat,w=r.w/2,h=r.h/2;
+ if(c.refract?.(strips.map(({y,h,offset})=>({x:r.x+Math.max(0,-offset),sourceX:r.x+Math.max(0,offset),y,h,w:r.w-Math.abs(offset)}))))
+  return {...heat,copiedPixels:w*h,drawnStrips:strips.length};
  let buffer=buffers.get(c.canvas);
  if(!buffer){
   buffer=document.createElement('canvas');

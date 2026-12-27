@@ -1,4 +1,4 @@
-import {gpuStatus,chooseGPU,lightingActive,prepareGPU,finishGPU} from '../render/sprite-light.js';
+import {gpuStatus,chooseGPU,lightingActive,prepareGPU,finishGPU,rendererMode} from '../render/sprite-light.js';
 
 // Deliberately opt-in. Time identical poses at intervals during live play,
 // one readback per batch. This is draw time, not a device refresh-rate test.
@@ -6,8 +6,7 @@ export function installBench({render,read}){
  const button=document.createElement('button');
  button.id='gpu-bench';
  button.textContent='Test GPU';
- button.style.cssText='position:fixed;z-index:1000;top:14%;left:1%;padding:6px 9px;background:#141d2b;color:#ffd990;border:2px solid #af8056;font: bold 12px monospace;white-space:pre-line;text-align:left;touch-action:manipulation';
- document.body.append(button);
+ document.querySelector('#light-strip').append(button);
  const tick=()=>new Promise(resolve=>setTimeout(resolve,350));
  button.onclick=async()=>{
   if(button.disabled)return;
@@ -19,7 +18,7 @@ export function installBench({render,read}){
   button.disabled=true;
   button.dataset.result='1';
   const room=gpuStatus.room;
-  let keep=false;
+  let keep;
   try{
    if(!lightingActive())throw Error('Turn lighting on first');
    button.textContent='Preparing GPU…';
@@ -27,6 +26,7 @@ export function installBench({render,read}){
 
    chooseGPU(true);render();
    if(!gpuStatus.active)throw Error('Canvas only in this room');
+   chooseGPU(null,room);
    const runs=[[],[]],frames=3;
    let covered=0;
    for(let i=0;i<26;i++){
@@ -46,9 +46,13 @@ export function installBench({render,read}){
      const elapsed=(performance.now()-start)/frames;
      if(id&&i&&gpuStatus.hits>hits)covered++;
      if(i)runs[id].push(elapsed);
-     if(pixels&&!data.every((value,k)=>value===pixels[k]))throw Error('Pixels differ. Using Canvas.');
+     if(pixels&&!data.every((value,k)=>value===pixels[k])){
+      keep=false;
+      throw Error('Pixels differ. Auto prefers Canvas.');
+     }
      pixels=data;
     }
+    chooseGPU(null,room);
    }
    if(covered<15)throw Error('Too few lit views. Try closer to a light.');
    const wins=runs[1].filter((ms,i)=>ms<runs[0][i]).length;
@@ -60,11 +64,14 @@ export function installBench({render,read}){
    keep=gpu.median<=cpu.median-Math.max(.15,.07*cpu.median)&&gpu.tail<=cpu.tail*1.05&&wins>=17;
    const result=t=>t.median.toFixed(2)+' / '+t.tail.toFixed(2);
    button.textContent=[room+' · median / p95 ms','Canvas '+result(cpu),'WebGPU '+result(gpu),
-    'Pixels match · '+(keep?'WebGPU':'Canvas')+' selected','Tap to dismiss'].join('\n');
+    'Pixels match · Auto picks '+(keep?'WebGPU':'Canvas'),
+    ...(rendererMode()==='auto'?[]:['Manual mode unchanged']),'Tap to dismiss'].join('\n');
   }catch(e){
    button.textContent=e.message+'\nTap to dismiss';
   }finally{
-   finishGPU(keep,room);button.disabled=false;
+   // Interrupted measurements release the test resources without changing Auto.
+   finishGPU(keep,room);
+   button.disabled=false;
   }
  };
 }

@@ -1,3 +1,4 @@
+import {profile} from '../../render/frame-profile.js';
 import {magneticRails,railContact} from './magnetic.js?v=orbit120';
 import {magneticSoles} from './hero-indicator.js?v=orbit117';
 const q=n=>Math.round(n/2)*2;
@@ -16,6 +17,9 @@ export function magneticRefractionBands(s,view){
 }
 const buffers=new WeakMap();
 export function drawMagneticRefraction(c,s){
+ return profile?profile.measure('distortion',()=>renderEffect(c,s)):renderEffect(c,s);
+}
+function renderEffect(c,s){
  if(s.level.mechanic!=='orbit')return null;
  return drawBands(c,magneticRefractionBands(s,canvasView(c)));
 }
@@ -23,6 +27,7 @@ const canvasView=c=>{const t=c.getTransform();return{x:-t.e/t.a,y:-t.f/t.d,width
 function drawBands(c,bands){
  const t=c.getTransform(),view=canvasView(c);if(!bands.length)return{strips:0,copiedPixels:0};
  const left=Math.min(...bands.map(b=>Math.min(b.x,b.sourceX))),right=Math.max(...bands.map(b=>Math.max(b.x,b.sourceX)+b.w)),top=Math.min(...bands.map(b=>b.y)),bottom=Math.max(...bands.map(b=>b.y+b.h)),w=(right-left)*t.a,h=(bottom-top)*t.d;
+ if(c.refract?.(bands))return{strips:bands.length,copiedPixels:w*h};
  let buffer=buffers.get(c.canvas);if(!buffer){buffer=document.createElement('canvas');buffers.set(c.canvas,buffer);}if(buffer.width<w)buffer.width=Math.ceil(w/32)*32;if(buffer.height<h)buffer.height=Math.ceil(h/32)*32;const ctx=buffer.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,w,h);ctx.drawImage(c.canvas,(left-view.x)*t.a,(top-view.y)*t.d,w,h,0,0,w,h);
  for(const b of bands)c.drawImage(buffer,(b.sourceX-left)*t.a,(b.y-top)*t.d,b.w*t.a,b.h*t.d,b.x,b.y,b.w,b.h);
  return{strips:bands.length,copiedPixels:w*h};

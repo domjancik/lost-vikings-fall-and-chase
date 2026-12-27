@@ -23,7 +23,9 @@ async function scene(room,x,y,source,gpu=false){
   await p.addInitScript(()=>localStorage.setItem('last-call-zoom',location.search.includes('phone')?'1.5':'1'));
   if(source==='previous'){
    for(const file of ['render/light-gpu.js','render/sprite-light.js','levels/orbit/raster.js','levels/freight/hardware-render.js','levels/nightshift/light-controls.js']){
-    const body=execFileSync('git',['show','09ed8e2:src/'+file],{encoding:'utf8'});
+    let body=execFileSync('git',['show','09ed8e2:src/'+file],{encoding:'utf8'});
+    if(file==='render/sprite-light.js')body+='\nexport function lightingScene(c,room,draw,lights){return withLights(c,room,()=>draw(c),lights)}';
+    if(file.endsWith('light-controls.js'))body+='\nexport function updateRendererHUD(){}';
     await p.route('**/src/'+file+'*',r=>r.fulfill({contentType:'text/javascript',body}));
    }
   }else if(source){
@@ -59,7 +61,7 @@ async function scene(room,x,y,source,gpu=false){
     window.flush=()=>ctx.getImageData(0,0,surface.width,surface.height).data;
     draw();
   `}));
-  await reviewNavigate(p,origin+'?relief='+room+(gpu?'&gpu=probe':'')+(phone?'&phone':''));
+  await reviewNavigate(p,origin+'?relief='+room+(gpu?(process.argv.includes('--resident')?'&gpu=resident':'&gpu=probe'):'')+(phone?'&phone':''));
   await p.waitForFunction(()=>{window.frame(0);const d=document.querySelector('#game').dataset;return !document.querySelector('#light-trial').disabled&&JSON.parse(d.heroArt).ready&&JSON.parse(d.cycleArt).ready},null,{timeout:12000});
 
   await p.evaluate(async()=>{

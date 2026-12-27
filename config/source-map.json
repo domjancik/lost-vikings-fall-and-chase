@@ -1,4 +1,8 @@
 {
+  "frame-profile.js": "src/render/frame-profile.js",
+  "resident-gpu.js": "src/render/resident-gpu.js",
+  "native-upload.js": "src/render/native-upload.js",
+  "world-visibility.js": "src/render/world-visibility.js",
   "add-bash.mjs": "archive/scripts/add-bash.mjs",
   "add-creative-world.mjs": "archive/scripts/add-creative-world.mjs",
   "add-debug.mjs": "archive/scripts/add-debug.mjs",

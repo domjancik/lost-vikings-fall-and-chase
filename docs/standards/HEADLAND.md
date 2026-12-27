@@ -29,7 +29,7 @@ ImageGen prompts, the rejected first pass and the selected raw sheet are in [con
 
 ## Graybox decision
 
-Open `?overload=1` for the experiment. It borrows the Nursery slot for a session and leaves the player's saved chapter alone. Normal play retains the Nursery. The overview shows the whole mechanism. 2× returns to a close camera. The grid, color blocks, language and trajectory are diagnostic aids.
+Open `?overload=1` for the experiment. It borrows the Nursery slot for a session and leaves the player's saved chapter alone. Normal play retains the Nursery. The third graybox uses the ordinary 1×, 1.5× and 2× camera throughout. The grid, color blocks, language and trajectory are diagnostic aids.
 
 ### Second graybox
 
@@ -52,6 +52,19 @@ Independent first reading identified the counterweight, lens, hanging drain and 
 - Recovery. Check the solo early launch, walking onto the spring, spilling a catch, repeating an obsolete aim, releasing the upper brake, missing the ride and firing too low. No claim of exhaustive path coverage.
 
 Independent verdict after the second pass **accepted for graybox testing**. The brake and lens labels were moved clear of the actor and phone controls. Browser replays use the control mapper on desktop and a touch viewport. They do not assess physical thumb reach. This remains a prototype. The return feed, energy source, projectile interactions, cargo and full layered artwork still need a production pass.
+
+### Third graybox · the foundry
+
+The second layout failed the scale and traversal review. Keep the old shots above as a record of that iteration. The current 5100 × 1900 layout wraps two traversals around the same hoist.
+
+- Leaving the brake exposes the blocked return line. Follow it east, time the [kiln jumps](../reviews/headland/1x-overload-kilns.png), and descend into the [jammed pit](../reviews/headland/phone-overload-pit.png). A clean bow shot from the landing can bypass the last jet. The load starts the released return lift. Walking back across the grate now takes you over the recovery deck.
+- Hold the catch, move the projection, tumble and aim again. Ride the same machinery upward and cut the tie [from the shield](../reviews/headland/phone-overload-upper.png). The inset shows a remote change and its direction.
+- Position the shield before sending the [freight car](../reviews/headland/2x-overload-ride.png). Either terminal can recall it. The [cam crossing](../reviews/headland/phone-overload-cam.png) has a moving takeoff, separate steam timing and a landing tread that deploys the reunion ladder.
+- Misses have climbable return paths. Death retries restore the released grate, west tram or east tram once earned. Restart clears all progress.
+
+Independent first reading identified the return jam, catch, shared ride and cam. The phone review caught stale action labels and obscured grip and marker positions. The second reading passed diagnostic play. Moved the jam label and reunion pad away from the picker after that reading. Scene verdict applies to graybox testing only. No new sprite art or production approval. Recheck discovery without guide text before commissioning art.
+
+The simulation replays at 60, 120 and 240 Hz. The browser harness runs the inputs through the game bindings and samples settled views. Use --zoom=1 or --zoom=2 for additional scales. It does not test finger input or camera interpolation on hardware.
 
 ## Reproduction
 

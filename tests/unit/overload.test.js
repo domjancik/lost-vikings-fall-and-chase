@@ -110,3 +110,55 @@ test('Shooting directly from the stalled platform misses the upper tie',()=>{
  for(let i=0;i<100;i++)step(s,{},1/120);
  assert.ok(m.tie);
 });
+
+import {retryFoundry} from '../../src/levels/overload/campaign.js';
+import {jets} from '../../src/levels/overload/foundry.js';
+
+test('Steam signals the safe interval, scalds on contact and vents after the cut',()=>{
+ const s=room(),h=s.heroes[0];
+ s.time=3.6;
+ assert.ok(jets(s)[0].warning&&!jets(s)[0].h);
+ Object.assign(h,{x:2340,y:884});
+ s.time=4.5;
+ step(s,{},1/120);
+ assert.equal(h.hp,2);
+ s.machine.cleared=true;
+ assert.ok(jets(s).slice(0,3).every(j=>!j.h&&!j.warning));
+});
+
+test('A high shield leaves the crew exposed on the tram. A forward shield keeps everyone alive',()=>{
+ for(const raised of [true,false]){
+  const s=room();retryFoundry(s,2);
+  s.heroes[2].shieldUp=raised;
+  step(s,{interact:true},1/120);
+  for(let n=0;n<1200&&!s.failed;n++)step(s,{},1/120);
+  assert.equal(!!s.failed,raised);
+  if(!raised){
+   assert.ok(s.machine.blocks>=3&&s.machine.station===3);
+   assert.ok(s.heroes.every(h=>h.hp===3));
+  }
+ }
+});
+
+test('The last catch floor returns to the takeoff without unlocking the exit',()=>{
+ const s=room();retryFoundry(s,3);
+ const h=s.heroes[0];
+ Object.assign(h,{x:4060,y:349,support:null,ground:false});
+ for(let i=0;i<120;i++)step(s,{},1/120);
+ assert.equal(h.y,536);
+ while(h.x>3836&&s.time<4)step(s,{left:true},1/120);
+ for(let i=0;i<280;i++)step(s,{up:true},1/120);
+ assert.equal(h.y,330);
+ assert.ok(!s.machine.landed&&!s.power);
+});
+
+test('Lower maintenance deck has a way back even before the grate deploys',()=>{
+ const s=room(),h=s.heroes[1];s.active=1;
+ Object.assign(h,{x:2140,y:1200,ground:false});
+ for(let i=0;i<120;i++)step(s,{},1/120);
+ assert.equal(h.y,1346);
+ while(h.x>1994&&s.time<4)step(s,{left:true},1/120);
+ for(let i=0;i<380;i++)step(s,{up:true},1/120);
+ assert.equal(h.y,1056);
+ assert.ok(!s.machine.cleared);
+});

@@ -1,3 +1,4 @@
+import {shop,startWorks,worksFloors,access,moveWorks,hazards,pitWall,divider} from './foundry.js';
 import {advance,steerSaucer,steerShip,forms,names} from '../observatory/campaign.js';
 import {prepareTravellers,labels,echoes} from '../echo/travellers.js';
 import {grip} from '../echo/gardens.js';
@@ -13,6 +14,7 @@ export const guestNames=h=>h.field==='space'?names:['PRINCE','DIZZY','LEMMING'];
 // A field is a volume. The occupant only determines which member of its cast appears.
 export function fields(m){
  return [
+  ['garden',1920,484,1096,980],['garden',3780,40,910,650],
   ['garden',650,490,260,610],['garden',1480,580,450,520],
   ['garden',912,48,404,352],
   ['space',m.lens-150,400,300,460+150*m.rope],['space',930,1010,510,50]
@@ -23,20 +25,30 @@ export function fieldAt(m,x,y){
 }
 const floor=1100;
 const level={name:'PATTERN OVERLOAD · GRAYBOX',mechanic:'overload',echo:1,
- subtitle:'Free the feed. Raise the cradle. Take it through the roof.',
- hint:'Raise the shield to reach the chain brake. Shoot the sling from the service ladder. Hang from the drain handle, slide the lens under the shot, then tumble onto the brass tread. Watch where the second shot lands. Board by the unrolling ladder. Fly through the top of the well to the second handle. Cut the red tie from the rising carriage.',
- worldWidth:2030,worldTop:0,worldBottom:1270,deathY:1400,
- floors:[{x:0,y:floor,w:2030}],platforms:[{x:70,y:924,w:184,support:'brake'},{x:424,y:924,w:84},
- {x:270,y:800,w:310},{x:270,y:410,w:310},{x:880,y:374,w:416}],exit:{x:375,y:410,w:190}};
+ subtitle:'Below the casting line, a jammed return. Above it, the last freight car.',
+ hint:'Raise the shield to reach the chain brake. Shoot the sling from the service ladder. Tumble over the furnaces to the east and shoot the deep return rope. Ride the counterweight home. Hang from the drain handle, slide the lens under the shot, then tumble onto the brass tread. Watch where the second shot lands. Board by the unrolling ladder. Fly through the top of the well to the second handle. Cut the red tie from the rising carriage. Board the high car with Olaf facing the bolts. Tumble onto the final tread.',
+ worldWidth:5100,worldTop:0,worldBottom:1900,deathY:1820,
+ floors:[{x:0,y:floor,w:2030}],platforms:[...shop,{x:70,y:924,w:184,support:'brake'},{x:424,y:924,w:84},
+ {x:270,y:800,w:310},{x:270,y:410,w:310},{x:880,y:374,w:416}],exit:{x:4810,y:158,w:200}};
 export function setup(s){
  s.level={...level,ladders:[]};s.items=[];s.enemies=[];s.shots=[];s.turret=s.crate=false;
- s.machine={shots:[],brake:0,cut:false,wind:0,upper:{latch:false},tie:true,lens:1080,count:0,travel:0,latch:false,locked:false,returning:[],misses:0,
+ s.machine={...startWorks(),shots:[],brake:0,cut:false,wind:0,upper:{latch:false},tie:true,lens:1080,count:0,travel:0,latch:false,locked:false,returning:[],misses:0,
   demo:0,spring:0,release:false,rope:0};
  for(const h of s.heroes)Object.assign(h,{x:304+h.id*66,angle:0,field:null,form:-1,y:floor-44,ground:true,tool:0});
 }
+// Rebuild from stable machinery detents only. Never revive into live hazards.
+export function retryFoundry(s,station){
+ if(!station||s.level.mechanic!=='overload')return;
+ const m=s.machine;
+ Object.assign(m,{station,brake:1,cut:true,cutAt:-1,cleared:true,demo:1,chain:1});
+ if(station===1)return;
+ const car=station===2?1296:3180;
+ Object.assign(m,{wind:390,travel:2,locked:true,release:true,tie:false,tieAt:-1,rope:1,escape:1,car,to:car});
+ for(const h of s.heroes)Object.assign(h,{x:car+80+80*h.id,y:330,support:'train',face:1});
+}
 export const rim=m=>890+70*Math.min(m.travel,1.6);
 export const deck=m=>floor-150*m.travel-m.wind;
-export const floors=s=>[...s.level.floors,...s.level.platforms,{x:580,w:300,y:deck(s.machine),support:'load'}];
+export const floors=s=>[...s.level.floors,...s.level.platforms,...worksFloors(s.machine),{x:580,w:300,y:deck(s.machine),support:'load'}];
 const approach=(v,t,d)=>v+Math.max(-d,Math.min(d,t-v));
 const round=()=>({x:640,y:360,vx:900,vy:0});
 function fly(p,m,dt){
@@ -48,7 +60,7 @@ export function trajectory(m){
  return path;
 }
 function strike(m){
- if(!m.cut||m.shot||m.locked||m.spring>0||m.travel!==m.count)return;
+ if(!m.cleared||m.shot||m.locked||m.spring>0||m.travel!==m.count)return;
  m.shot=round();m.spring=.22;
 }
 function spill(m){
@@ -75,7 +87,8 @@ function feed(m,dt){
 }
 export function stepRoom(s,input,dt){
  const m=s.machine,[prince,,pilot]=s.heroes,a=s.heroes[s.active];
- s.time+=dt;
+ if(m.reveal?.kind==='aim'&&(s.active===0||pilot.field!=='space'))m.reveal=null;
+ s.time+=dt;moveWorks(s,input,dt);
  const before=deck(m);
  if(!m.latch&&!m.locked&&m.count)spill(m);
  m.travel=approach(m.travel,m.locked?2:m.count,dt*1.12);
@@ -91,13 +104,13 @@ export function stepRoom(s,input,dt){
   const target=m.upper.latch||m.wind===390?(m.tie?210:390):0;
   m.wind=approach(m.wind,target,dt*104);
  }
- if(m.cut&&m.demo<1){
+ if(m.cleared&&m.demo<1){
   m.demo=Math.min(1,m.demo+dt*1.98);
   if(m.demo===1)strike(m);
  }
  if(m.locked)m.release=true;
  if(m.release)m.rope=Math.min(1,m.rope+dt*1.4);
- s.level.ladders=[{x:1040,top:1050,bottom:1100}];
+ s.level.ladders=[...access(m),{x:1040,top:1050,bottom:1100}];
  if(m.brake>0)s.level.ladders.push({x:466,top:924,bottom:924+176*m.brake});
  if(m.rope)s.level.ladders.push({x:534,top:800,bottom:800+300*m.rope});
  if(m.wind===390){
@@ -121,7 +134,7 @@ export function stepRoom(s,input,dt){
   }
  }
  const falling=s.heroes.map(h=>h.vy);
- integrateMotion(s,floors(s),[],dt);
+ integrateMotion(s,floors(s),[pitWall,divider(m)],dt);
  for(const {h,x,y} of climbs)finishClimb(s,h,x,y,input);
  for(const h of s.heroes){
   if(h.y<8){h.y=8;h.vy=Math.max(0,h.vy)}
@@ -135,7 +148,7 @@ export function stepRoom(s,input,dt){
  }
  if(prince.field==='garden'){
   const high=prince.y<400;
-  grip(prince,high?m.upper:m,a===prince?input:{},dt,high?1100:1710,high?184:rim(m),false);
+  grip(prince,high?m.upper:m,a===prince?input:{},dt,high?960:1710,high?184:rim(m),false);
  }
  // Only actual arrows intersect the two lengths of rope. A missed shot leaves the room.
  for(const shot of s.shots)if(shot.kind==='arrow'){
@@ -144,10 +157,10 @@ export function stepRoom(s,input,dt){
   if(m.tie&&crosses(210)&&shot.y>=438&&shot.y<=482){m.tie=false;m.tieAt=s.time;shot.life=0}
  }
  for(const shot of m.shots)advance(shot,m,dt,(x,y)=>fieldAt(m,x,y)==='space');
- m.shots=m.shots.filter(p=>p.x>0&&p.y>0&&p.x<2030&&p.y<1100);
+ m.shots=m.shots.filter(p=>p.x>0&&p.y>0&&p.x<5100&&p.y<1800);
  const carrying=pilot.field==='space'&&pilot.y+22>=1010&&Math.abs(pilot.x-m.lens)<76;
  m.lens=approach(m.lens,carrying?Math.min(1384,Math.max(1080,pilot.x)):1080,dt*(carrying?320:150));
- feed(m,dt);
- s.power=m.wind===390;
- s.won=s.power&&s.heroes.every(h=>h.ground&&Math.abs(h.x-375)<95&&Math.abs(h.y+44-410)<3);
+ feed(m,dt);hazards(s,dt,falling);
+ s.power=m.wind===390&&m.hatch===1;
+ s.won=!s.failed&&s.power&&s.heroes.every(h=>h.ground&&Math.abs(h.x-4810)<95&&Math.abs(h.y+44-158)<3);
 }

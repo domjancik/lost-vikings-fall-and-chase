@@ -1,0 +1,107 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createRequire} from 'node:module';
+import {createDevServer} from '../../tools/dev/server.mjs';
+import {reviewNavigate} from './review-skin.mjs';
+
+const {chromium}=createRequire(process.env.PLAYWRIGHT_PACKAGE||'C:/Users/magne/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json')('playwright');
+const server=await createDevServer();
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+const origin='http://localhost:'+server.address().port+'/';
+const game=fs.readFileSync('src/app/game.js','utf8')
+ .replace('function loop(now){','function loop(now){return;')
+ .replace('const camera=cameraAxis(cameraX,0,right),vertical=cameraAxis(cameraY,top,bottom);',
+ 'const camera=cameraAxis(window.focusX-viewWidth/2,0,right),vertical=cameraAxis(window.focusY-sceneHeight/2,top,bottom);cameraX=camera;cameraY=vertical;');
+async function scene(room,x,y,source){
+  const p=await browser.newPage({viewport:{width:1404,height:790}});
+  p.on('pageerror',e=>console.error(e.message));
+  await p.addInitScript(()=>localStorage.setItem('last-call-zoom','1'));
+  if(source){
+   let body=fs.readFileSync(source,'utf8');
+   // Pre-optimization modules used the toggle for this nonzero gain check.
+   if(!body.includes('lightingActive'))body+='\nexport {lightingEnabled as lightingActive};';
+   await p.route('**/sprite-light.js*',r=>r.fulfill({contentType:'text/javascript',body}));
+  }
+  await p.route('**/game.js*',r=>r.fulfill({contentType:'text/javascript',body:game+`
+    window.focusX=${x};window.focusY=${y};
+    advanceLevelTransitions(ENTRY_DURATION);
+    const m=s.machine;
+    switch(s.level.mechanic){
+     case 'nightshift':Object.assign(m,{broken:true,live:true,turn:1,east:true});break;
+     case 'warden':
+      m.laser={phase:'fire',age:.12,target:{x:1490,y:940}};
+      m.waves=[{x:1360,dir:-1,age:.24}];break;
+     case 'orbit':Object.assign(m.plates[0],{x:1120,y:674,angle:.42,phase:'orbit',charge:1});break;
+     case 'sewer':
+      m.introTime=10;s.heroes[0].inventory[0]='inspectionLamp';
+      Object.assign(s.heroes[0],{x:2050,y:716,face:1,ground:true});
+      m.hatch.open=true;m.hatch.pose=1;m.lamp.lit=true;break;
+    }
+    window.frame=i=>{
+     s.time=10+i/60;
+     if(s.level.mechanic==='freight')s.shots=[{kind:'fire',enemy:true,x:1710-i*4,y:480,v:-240,life:3}];
+     if(s.level.mechanic==='sewer')s.heroes[0].x=2050+i%80;
+     if(s.level.mechanic==='orbit')m.plates[0].angle=.42+i*.01;
+     draw();
+    };
+    window.lightingEnabled=lightingEnabled;
+    window.flush=()=>ctx.getImageData(0,0,surface.width,surface.height).data;
+    draw();
+  `}));
+  await reviewNavigate(p,origin+'?relief='+room);
+  await p.waitForFunction(()=>{window.frame(0);const d=document.querySelector('#game').dataset;return !document.querySelector('#light-trial').disabled&&JSON.parse(d.heroArt).ready&&JSON.parse(d.cycleArt).ready},null,{timeout:12000});
+
+  await p.evaluate(async()=>{
+   const {setLighting,settings}=await import('/src/render/sprite-light.js');
+   window.runBatch=(enabled,batch)=>{
+    setLighting(enabled);
+    if(window.lightingEnabled()!==enabled)throw Error('Lighting toggle mismatch');
+    const start=performance.now();
+    for(let i=0;i<12;i++)window.frame(batch*12+i);
+    window.flush();
+    return (performance.now()-start)/12;
+   };
+   window.samples=async()=>{
+    setLighting(true);
+    const samples=[];
+    for(const [i,strength,fill,heroes,heroFill] of [[0,100,22,200,15],[15,100,22,200,15],[80,100,22,200,15],[30,500,100,300,100],[64,85,0,150,0]]){
+     Object.assign(settings,{strength,fill,heroes,heroFill});
+     window.frame(i);
+     samples.push(Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',window.flush()))));
+    }
+    return samples;
+   };
+   for(let i=0;i<2;i++)window.runBatch(true,i);
+  });
+  return p;
+}
+// RELIEF_BASELINE optionally supplies the older sprite-light.js for a matched
+// comparison. Alternate the order of timed batches to reduce scheduling bias.
+// Report median milliseconds per draw over 11 batches of 12 real scene draws.
+// One readback per batch flushes the native surface. No simulation or vsync.
+try{
+ for(const [room,x,y] of [['freight',1510,480],['nightshift',1030,1060],['alehall',1166,704],['warden',1590,740],['orbit',1110,674],['sewer',2050,716]]){
+  if(process.argv.length>2&&!process.argv.slice(2).includes(room))continue;
+
+  const current=await scene(room,x,y);
+  const old=process.env.RELIEF_BASELINE&&await scene(room,x,y,process.env.RELIEF_BASELINE);
+  const runs=[['off',current],['lit',current]];
+  if(old)runs.push(['baseline',old]);
+  const results={};
+  for(let i=-2;i<11;i++){
+   for(const [name,page] of runs){
+    const ms=await page.evaluate(([enabled,batch])=>window.runBatch(enabled,batch),[name!=='off',Math.max(0,i)]);
+    if(i>=0)(results[name]??=[]).push(ms);
+   }
+   runs.reverse();
+  }
+  for(const key in results)results[key]=+results[key].sort((a,b)=>a-b)[5].toFixed(3);
+  if(old){
+   assert.deepEqual(await current.evaluate(()=>window.samples()),await old.evaluate(()=>window.samples()),room+' lighting drift');
+   await old.close();
+  }
+  console.log(room,results);
+  await current.close();
+ }
+}finally{await browser.close();server.close()}

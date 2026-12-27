@@ -1,5 +1,5 @@
 import {installLighting} from '../levels/nightshift/light-controls.js';
-import {trial,trialRoom,lightRooms,withLights,lightingEnabled} from '../render/sprite-light.js';
+import {trial,trialRoom,lightRooms,withLights,lightingEnabled,lightingActive} from '../render/sprite-light.js';
 import {roomLights} from '../render/room-lights.js';
 let lights;
 import {createDetails} from '../audio/details.js';
@@ -75,7 +75,7 @@ import {drawBashEffects} from '../core/bash.js?v=arc46';
 import {drawMechanismInset} from '../render/mechanism-inset.js';
 import {followMechanism} from '../campaigns/machines/cycle-reveals.js';
 function drawRemoteRoom(c,state,focus,view){
- const scene=withLights(c,state.level.mechanic,()=>drawScene(c,state,focus,view),trial&&lightingEnabled()?roomLights(state,renderAlpha):null);
+ const scene=withLights(c,state.level.mechanic,()=>drawScene(c,state,focus,view),trial&&lightingActive()?roomLights(state,renderAlpha):null);
  if(['nightshift','chair','overload'].includes(state.level.mechanic)){
   for(const h of heroDrawOrder(state.heroes)){
    if(h.x<focus.x-60||h.x>focus.x+view.width+60||h.y<focus.y-60||h.y>focus.y+view.height+60)continue;
@@ -208,7 +208,7 @@ function draw(){
  if(faces!==orchardFaces){orchardFaces=faces;paintPortraits()}
  document.body.classList.toggle('orchard-exit',!!faces&&focus.x>1270);
  beginPrintFrame(ctx,campaign==='fall'&&started&&!paused&&!s.failed&&!s.won&&!document.hidden&&audio.enabled);
- lights=trial&&lightingEnabled()?roomLights(s,renderAlpha):null;
+ lights=trial&&lightingActive()?roomLights(s,renderAlpha):null;
  const scene=withLights(ctx,s.level.mechanic,()=>drawScene(ctx,s,{x:camera,y:vertical},viewport,campaignFamily(campaign)==='cycle'?text:worldText),lights);for(const key of ['cycleArt','storyBackground','parallax','backgroundEffects','background']){if(scene[key])canvas.dataset[key]=JSON.stringify(scene[key]);else delete canvas.dataset[key];}
  canvas.dataset.plunger=campaign==='arcade'&&s.round===2?JSON.stringify(plungerPose(s)):'';canvas.dataset.forgeMaterial=campaign==='arcade'&&s.round===5?JSON.stringify(forgeMaterialPose(s)):'';canvas.dataset.environment=JSON.stringify(environmentPose(s));canvas.dataset.animations=JSON.stringify(s.heroes.map(h=>({id:h.id,...animationFor(h)})));canvas.dataset.impact=JSON.stringify(s.impact||null);canvas.dataset.shots=JSON.stringify(s.shots.map(p=>({...projectilePose(p,renderAlpha),kind:p.kind,enemy:!!p.enemy})));for(const p of s.shots)if(p.kind!=='hall-cup'&&(s.level.mechanic!=='momentum'||p.kind!=='fire'))drawProjectile(ctx,p,renderAlpha,s.time);
 

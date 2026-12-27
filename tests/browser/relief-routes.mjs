@@ -6,7 +6,10 @@ import {createDevServer} from '../../tools/dev/server.mjs';
 import {reviewNavigate} from './review-skin.mjs';
 
 const {chromium}=createRequire(process.env.PLAYWRIGHT_PACKAGE||'C:/Users/magne/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json')('playwright');
-const dir='output/night-relief/';
+// Optional deterministic native-frame captures for before/after renderer checks.
+const samples=process.env.RELIEF_SAMPLES;
+if(samples&&!/^[a-z0-9_-]+$/i.test(samples))throw Error('Expected a short capture name');
+const dir='output/night-relief/'+(samples?samples+'/':'');
 fs.mkdirSync(dir,{recursive:true});
 const server=await createDevServer({built:true});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -54,8 +57,10 @@ try{
  await p.route('**/game.js*',route=>route.fulfill({contentType:'text/javascript',body:fs.readFileSync('dist/game.js','utf8')
   .replace('function loop(now){','function loop(now){if(window.frozen)return;')+`
   window.frozen=true;
+  window.snap=z=>{zoom=z;cameraTime=0;draw();return surface.toDataURL()};
   advanceLevelTransitions(ENTRY_DURATION);
   window.runInputs=commands=>{
+   if(!commands.length){cameraTime=0;cameraX=0;cameraY=0;}
    let i=0;
    for(const {id,slot,...input} of commands){
     s.active=id;
@@ -63,7 +68,7 @@ try{
     step(s,input,SIM_STEP);
     if(++i%36===0){cameraTime=performance.now()-50;draw()}
    }
-   draw();
+   cameraTime=0;draw();
    return {won:s.won,failed:s.failed,room:s.level.mechanic,lit:lightingEnabled()};
   };
   draw();
@@ -77,14 +82,24 @@ try{
    const d=document.querySelector('#game').dataset;
    return !document.querySelector('#light-trial').disabled&&JSON.parse(d.heroArt).ready&&JSON.parse(d.cycleArt).ready;
   });
-  for(let i=0;i<4;i++){
-   const batch=commands.slice(Math.floor(i*commands.length/4),Math.floor((i+1)*commands.length/4));
+  await p.evaluate(()=>window.runInputs([]));
+  const stops=samples?6:4;
+  for(let i=0;i<stops;i++){
+   const batch=commands.slice(Math.floor(i*commands.length/stops),Math.floor((i+1)*commands.length/stops));
    const result=await p.evaluate(batch=>window.runInputs(batch),batch);
    console.log(room,i,result);
    assert.deepEqual(await p.evaluate(()=>[...window.unlit||[]]),[],room+' missing lighting sources');
    assert.equal(result.room,room);
    assert.ok(result.lit&&!result.failed);
-   if(i===3)assert.ok(result.won);
+   if(i===stops-1)assert.ok(result.won);
+   else if(samples){
+    if(i===2)await p.screenshot({path:dir+room+'-route-'+i+'.png'});
+    for(const zoom of [1,1.5,2]){
+     const data=await p.evaluate(z=>window.snap(z),zoom);
+     fs.writeFileSync(dir+room+'-'+i+'-'+zoom+'.png',Buffer.from(data.split(',')[1],'base64'));
+    }
+    await p.evaluate(()=>window.snap(1.5));
+   }
    else await p.screenshot({path:dir+room+'-route-'+i+'.png'});
   }
  }

@@ -1,4 +1,4 @@
-import {shadeSprite,lightingEnabled,lightsNear} from './sprite-light.js';
+import {shadeSprite,lightingActive,lightsNear} from './sprite-light.js';
 import {terrainPlan,terrainMaterial} from './terrain-layout.js?v=terrain48';
 import {loadImage} from './image-loader.js';
 const image=loadImage('assets/terrain48/terrain.png?v=terrain48');
@@ -14,7 +14,7 @@ export function drawTerrain(ctx,s,x,y,w,h){
   const u=t.column*32+t.sx,v=row*32+t.sy;
   ctx.drawImage(image,u,v,t.sw,t.sh,t.x,t.y,t.w,t.h);
   // Only the exposed tread catches light. The recessed web stays under the lip.
-  if(t.role==='top'&&lightingEnabled())shadeSprite(ctx,image,u,v,t.sw,4,t.x,t.y,t.w,8);
+  if(t.role==='top'&&lightingActive())shadeSprite(ctx,image,u,v,t.sw,4,t.x,t.y,t.w,8);
  }
  ctx.restore();return {ready:image.complete&&!!image.naturalWidth,row,...plan};
 }

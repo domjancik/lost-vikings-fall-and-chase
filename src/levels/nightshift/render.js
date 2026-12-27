@@ -1,5 +1,5 @@
 import {paletteGlow} from '../../render/palette-light.js';
-import {drawWorldSprite,lightingEnabled,trial} from '../../render/sprite-light.js';
+import {drawWorldSprite,lightingActive,trial} from '../../render/sprite-light.js';
 import {lamps,pulseStart,circuitPaths,windows,liftDots} from './relief.js';
 import {drawHeat} from '../../render/heat.js';
 import {printFront} from '../nursery/field-optics.js';
@@ -160,7 +160,7 @@ function column(c,x,start,end){
 function lamp(c,x,y,t){
  drawConnection(c,[[x,0],[x,y-74]],'cable');fitting(c,10,x,y-44);drawHeat(c,t,x,y-12,14,30,x);
  // In the lighting trial, the nearby metal carries the light beyond the wick.
- const radius=trial&&lightingEnabled()?34:118;
+ const radius=trial&&lightingActive()?34:118;
  glow(c,x,y-32,radius*(1+.068*Math.sin(7*t+x)),'#ff812074');
 }
 function stone(c,s){

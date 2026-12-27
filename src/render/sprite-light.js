@@ -6,11 +6,16 @@ export const lightRooms={nightshift:19,sewer:10,freight:7,clockwork:3,momentum:2
 export const trialRoom=Object.hasOwn(lightRooms,mode)?mode:'nightshift';
 let enabled=trial&&mode!=='0',loaded,request=0;
 const MAX_NATIVE=384;
+// A 16x16 native tile spans 32 world units. Round its half-diagonal up
+// and leave a small rounding margin when rejecting a whole group.
+const TILE_RADIUS=23,MIN_LIGHT=.15,CULL_LIMIT=MIN_LIGHT-1e-6;
 let atlas,active,overlay,buffer,packed;
 export const settings={strength:100,fill:22,heroes:200,heroFill:15};
 let frames=new WeakMap();
 export function setLighting(on){enabled=!!on}
 export function lightingEnabled(){return enabled}
+// The UI remembers the toggle even when the gain slider is at zero.
+export function lightingActive(){return enabled&&settings.strength>0}
 export function sheetKey(src){
  return new URL(src).pathname.split('/assets/').pop();
 }
@@ -92,12 +97,16 @@ function points(image,u,v,w,h){
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const i=6*((v+y)*width+u+x);
   if(!data[i+3])continue;
-  const tile=(y>>4)*32+(x>>4);
-  (tiles[tile]??=[]).push(x,y,data[i]-127.5,data[i+1]-127.5,data[i+2]-127.5,data[i+3],(data[i+4]+256*data[i+5])*8);
+  const zone=data[i+3],tile=((y>>4)*32+(x>>4))*3+zone-1;
+  const nx=data[i]-127.5,ny=data[i+1]-127.5,nz=data[i+2]-127.5;
+  const block=tiles[tile]??={x:(x&~15)*2+16,y:(y&~15)*2+16,zone,list:[],side:0,front:0};
+  block.side=Math.max(block.side,nx*nx+ny*ny);
+  block.front=Math.max(block.front,nz*nz);
+  block.list.push(x,y,nx,ny,nz,(data[i+4]+256*data[i+5])*8);
  }
  // Compact native 16px tiles so distant pulses never visit the inner loop.
  const blocks=[];
- tiles.forEach((list,i)=>blocks.push({x:(i%32)*32+16,y:(i>>5)*32+16,list:new Float32Array(list)}));
+ tiles.forEach(block=>{block.list=new Float32Array(block.list);blocks.push(block)});
  const result={blocks,hero:entry.sheet.hero};
  entry.cache.set(key,result);
  return result;
@@ -190,7 +199,10 @@ export function shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh,output){
   const dx=lx-m.e,dy=ly-m.f;
   const sx=dx*m.a+dy*m.b-x,sy=dx*m.c+dy*m.d-y;
   const gapX=Math.max(0,Math.abs(sx-w)-w),gapY=Math.max(0,Math.abs(sy-h)-h);
-  if(gapX*gapX+gapY*gapY<radius*radius)nearby.push([sx-1,sy-1,1/(radius*radius),power/127.5,tint,radius,cone]);
+  // Keep numeric fields separate from the optional beam object in the hot loop.
+  if(gapX*gapX+gapY*gapY<radius*radius)nearby.push({
+   x:sx-1,y:sy-1,falloff:1/(radius*radius),power:power/127.5,tint,reach:(radius+TILE_RADIUS)**2,cone
+  });
  }
  if(!nearby.length)return;
  const frame=points(image,u,v,w,h);
@@ -199,36 +211,42 @@ export function shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh,output){
  const gain=settings.strength*.01*(hero?settings.heroes*.01:1);
  if(!gain)return;
  const fill=(hero?settings.heroFill:settings.fill)*.01;
- packed.fill(0,0,MAX_NATIVE*h);
+ for(let y=0;y<h;y++)packed.fill(0,y*MAX_NATIVE,y*MAX_NATIVE+w);
  let changed=false;
  const lights=[];
- for(const {x:tx,y:ty,list} of blocks){
+ for(const {x:tx,y:ty,list,zone,side,front:high} of blocks){
+  const weight=zone===1?1:zone===2?Math.min(1,1.7*fill):fill;
+  if(!weight)continue;
+  // Cauchy-Schwarz bounds the normalized dot by the longest adjusted
+  // normal. Even its best possible angle must clear the first palette step.
+  const scale=gain*weight,limit=scale*Math.sqrt(side+high*fill*fill);
   lights.length=0;
   for(const light of nearby){
-   const dx=light[0]+1-tx,dy=light[1]+1-ty;
-   if(dx*dx+dy*dy<(light[5]+23)**2)lights.push(light);
+   const dx=light.x+1-tx,dy=light.y+1-ty;
+   const d2=dx*dx+dy*dy;
+   if(d2>=light.reach||limit*light.power<CULL_LIMIT)continue;
+   const nearest=Math.max(0,Math.sqrt(d2)-TILE_RADIUS);
+   const fall=1-nearest*nearest*light.falloff;
+   if(limit*light.power*fall*fall>=CULL_LIMIT)lights.push(light);
   }
   if(!lights.length)continue;
-  for(let i=0;i<list.length;i+=7){
+  for(let i=0;i<list.length;i+=6){
    const a=list[i],b=list[i+1],nx=list[i+2],ny=list[i+3];
-   const zone=list[i+5];
-   const weight=zone===1?1:zone===2?Math.min(1,1.7*fill):fill;
-   if(!weight)continue;
    const front=list[i+4]*55*fill;
-   let best=.15,tone=-1;
+   let best=MIN_LIGHT,tone=-1;
    for(let j=0;j<lights.length;j++){
-    const l=lights[j],dx=l[0]-2*a,dy=l[1]-2*b,d2=dx*dx+dy*dy;
-    const fall=1-d2*l[2],dot=nx*dx+ny*dy+front;
+    const l=lights[j],dx=l.x-2*a,dy=l.y-2*b,d2=dx*dx+dy*dy;
+    const fall=1-d2*l.falloff,dot=nx*dx+ny*dy+front;
     if(fall<=0||dot<=0)continue;
-    if(l[6]){
-     const beam=l[6],rx=-dx*m.a-dy*m.c,ry=-dx*m.b-dy*m.d;
+    if(l.cone){
+     const beam=l.cone,rx=-dx*m.a-dy*m.c,ry=-dx*m.b-dy*m.d;
      if(rx*beam.face<0||Math.abs(ry-rx*(beam.aimSlope||0))>Math.abs(rx)*.36+14)continue;
     }
-    const strength=gain*weight*dot*l[3]*fall*fall/Math.sqrt(d2+3025);
-    if(strength>best){best=strength;tone=l[4]}
+    const strength=scale*dot*l.power*fall*fall/Math.sqrt(d2+3025);
+    if(strength>best){best=strength;tone=l.tint}
    }
    if(tone<0)continue;
-   const color=atlas.ramps[list[i+6]+tone*2+(best<.42?0:best<.82?1:best<1.4?2:3)];
+   const color=atlas.ramps[list[i+5]+tone*2+(best<.42?0:best<.82?1:best<1.4?2:3)];
    if(color===255)continue;
    packed[MAX_NATIVE*b+a]=atlas.colors[color];changed=true;
   }

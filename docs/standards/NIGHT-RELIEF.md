@@ -146,3 +146,32 @@ The Drowned Regulator stays outside the trial. The same four controls apply thro
 Use `registerAssembly` for exact unscaled native source strips that will be rotated later. Use `registerSurface` for a graded copy with identical coordinates. Wrap camera-relative set dressing in `withoutLights` when it calls foreground helpers. Cache pose geometry independently from moving illumination. Fixed scenery caches can call `lightCachedTread` for just the exposed floor edge.
 
 Source review passed on unchanged native sprites and seven new SpriteFusion maps. The palette test resolves reused metal against the original sheet's build palette. Runtime review passed in `node tests/browser/campaign-light.mjs` at 1×, 1.5× touch emulation and 2×. These matched captures stage specific mechanisms. The separate input replays in `node tests/browser/relief-routes.mjs` cover progression and atlas loading. Independent whole-scene review passed all seven rooms, including the intended opaque star fields in the observatory.
+
+## Lighting performance and fidelity
+
+Each native 16 × 16 tile stores separate edge, crease and interior groups. For each group the renderer bounds the brightest possible contribution using the largest lateral and front components of its normals, current slider gains and closest possible distance to a light. Only groups that cannot clear the first palette step are rejected. Surviving pixels retain the original cone, falloff, palette thresholds and winner selection. The light toggle remains independent from the gain slider. Zero overall gain skips gathering sources and restores the ordinary wick glow.
+
+For a matched A/B run in PowerShell, start from the repository root with a clean local Chrome workload.
+
+```powershell
+New-Item -ItemType Directory -Force output/night-relief | Out-Null
+git show 924652d:src/render/sprite-light.js | Set-Content -Encoding utf8 output/night-relief/before.js
+$env:RELIEF_BASELINE='output/night-relief/before.js'
+node tests/browser/relief-perf.mjs
+Remove-Item Env:RELIEF_BASELINE
+```
+
+The benchmark alternates warmed batches and verifies native frame digests. Median milliseconds per scene draw on the development machine in local Chrome, at 1404 × 790 and 1×, include one native readback per 12 draws. These are renderer measurements, excluding game simulation, display timing and device-specific thermal limits.
+
+| Scene | Lighting off | Before | Optimized |
+| --- | ---: | ---: | ---: |
+| Ember Freight | 2.092 | 3.742 | 3.575 |
+| One More Thing | 3.208 | 12.642 | 9.583 |
+| Tavern | 2.550 | 8.275 | 6.675 |
+| Fourfold Warden | 1.867 | 6.092 | 5.567 |
+| Scrap Orbit | 4.442 | 10.033 | 9.250 |
+| The Last Lamplighter | 6.617 | 12.617 | 11.017 |
+
+The optimization review matched all 30 benchmark frames, including moving light, edge-only and maximum slider cases. All 165 sampled route frames matched pixel for pixel at normal gain. The zero-gain comparison in night-relief.mjs also passed. No new art or room layouts were introduced.
+
+To check full routes, run `npm run build`, set `$env:RELIEF_SAMPLES='before'` and run `node tests/browser/relief-routes.mjs`. Rebuild after the change and repeat with `after`. Compare decoded native PNG pixels under `output/night-relief/{before,after}` at five points in each of eleven routes and three zoom settings. Files containing `-route-` are additional full HUD screenshots. Clear the environment variable to restore the ordinary four-stop route run.

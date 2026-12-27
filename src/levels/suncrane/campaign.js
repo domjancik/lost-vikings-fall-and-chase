@@ -18,8 +18,8 @@ export const halo=Array.from({length:236},(_,i)=>{
 });
 export const level={
  name:'THE UNFINISHED KINGDOM',mechanic:'suncrane',worldWidth:3072,worldTop:0,worldBottom:1460,deathY:1600,
- subtitle:'He built the wings twice. The little voice was still inside the scaffolding.',
- story:['He built the wings twice. The little voice was still inside the scaffolding.'],
+ subtitle:'Two sets of wings. A little voice inside the scaffolding.',
+ story:['Two sets of wings. A little voice inside the scaffolding.'],
  hint:'Push the cart with a forward shield until the cage sits below the blue bird. Shoot its red tether from the gallery. Take the cage under the first wall. Jump across to the high ladder. Run and press Down over the wheel. Right winds up, Left lowers, Alt releases. Carry the spark to the hollow eagle.',
  floors:[{x:0,y:1300,w:3072}],
  platforms:[{x:54,y:840,w:396},{x:530,y:760,w:158},{x:494,y:400,w:230},

@@ -29,6 +29,7 @@ import {drawAlehallOverlay} from '../levels/pub/render.js?v=pub154';
 import {createAlehallSounds} from '../levels/pub/audio.js?v=pub151';
 import {fullscreenMode,toggleGameFullscreen} from './fullscreen.js?v=ios131';
 import {departureMethod,departureAnchor,arrivalMethod,ENTRY_DURATION,arrivalSpawns,canAdvance,createTravelKeys} from '../render/level-transition.js?v=alehall135';
+import {passageDeck} from '../render/headland.js';
 import {drawTransitionWarp,drawLevelTransition} from '../render/transition-render.js?v=sewer150';
 import {worldSoundOptions} from '../audio/event-options.js?v=sewer125';
 import {campaignOrder,campaignPosition,campaignNext,campaignPrevious} from '../campaigns/machines/cycle-order.js?v=campaign137';
@@ -212,7 +213,7 @@ function draw(){
  const scene=withLights(ctx,s.level.mechanic,()=>drawScene(ctx,s,{x:camera,y:vertical},viewport,campaignFamily(campaign)==='cycle'?text:worldText),lights);for(const key of ['cycleArt','storyBackground','parallax','backgroundEffects','background']){if(scene[key])canvas.dataset[key]=JSON.stringify(scene[key]);else delete canvas.dataset[key];}
  canvas.dataset.plunger=campaign==='arcade'&&s.round===2?JSON.stringify(plungerPose(s)):'';canvas.dataset.forgeMaterial=campaign==='arcade'&&s.round===5?JSON.stringify(forgeMaterialPose(s)):'';canvas.dataset.environment=JSON.stringify(environmentPose(s));canvas.dataset.animations=JSON.stringify(s.heroes.map(h=>({id:h.id,...animationFor(h)})));canvas.dataset.impact=JSON.stringify(s.impact||null);canvas.dataset.shots=JSON.stringify(s.shots.map(p=>({...projectilePose(p,renderAlpha),kind:p.kind,enemy:!!p.enemy})));for(const p of s.shots)if(p.kind!=='hall-cup'&&(s.level.mechanic!=='momentum'||p.kind!=='fire'))drawProjectile(ctx,p,renderAlpha,s.time);
 
- const shadows=s.heroes.map(h=>h.form===3&&s.machine?.spark||arrival&&arrival.method.kind!=='fall'||h.sweptAway||(s.level.mechanic==='sewer'&&s.machine.captured[h.id])?null:groundShadow(s,{x:(h.prevX??h.x)+(h.x-(h.prevX??h.x))*renderAlpha,y:(h.prevY??h.y)+(h.y-(h.prevY??h.y))*renderAlpha},platforms));canvas.dataset.shadows=JSON.stringify(shadows);
+ const shadows=s.heroes.map(h=>completion?.method?.art!==undefined||h.form===3&&s.machine?.spark||arrival&&arrival.method.kind!=='fall'||h.sweptAway||(s.level.mechanic==='sewer'&&s.machine.captured[h.id])?null:groundShadow(s,{x:(h.prevX??h.x)+(h.x-(h.prevX??h.x))*renderAlpha,y:(h.prevY??h.y)+(h.y-(h.prevY??h.y))*renderAlpha},platforms));canvas.dataset.shadows=JSON.stringify(shadows);
  for(const shadow of shadows){if(!shadow)continue;ctx.fillStyle=`rgba(6,10,17,${shadow.opacity})`;ctx.beginPath();ctx.ellipse(snapPixel(shadow.x),snapPixel(shadow.y-1),snapPixel(shadow.radius),4,0,0,Math.PI*2);ctx.fill();}
  const attraction=drawMagneticAttraction(ctx,s);if(attraction)canvas.dataset.magneticAttraction=JSON.stringify(attraction);else delete canvas.dataset.magneticAttraction;
  for(const h of heroDrawOrder(painted.heroes)){if(h.sweptAway||arrival&&arrival.method.kind!=='fall'||s.won&&completion&&!['alehall','chair'].includes(s.level.mechanic))continue;ctx.save();if(h.dead){ctx.translate(snapPixel(h.x),snapPixel(h.y+44));ctx.rotate(-Math.PI/2);hero(ctx,h,-22,-22);text('FALLEN',h.x,h.y-25,'#ff8d7f',12);}else{if(h.transferred)ctx.globalAlpha=.3;else if(h.hurt>0&&Math.floor(s.time*16)%2)ctx.globalAlpha=.4;withLights(ctx,s.level.mechanic,()=>hero(ctx,h,h.x,h.y),lights);}ctx.restore();}
@@ -377,7 +378,7 @@ function updatePortalTransit(now){
  if(transit.width!==width||transit.height!==height){transit.width=width;transit.height=height;}
  const g=transit.getContext('2d');g.imageSmoothingEnabled=false;const anchor={x:Math.round((current.anchor.x-camera.x)/2),y:Math.round((current.anchor.y-camera.y)/2)};
  const heroes=current.heroes.map(h=>({...h,x:Math.round((h.x-camera.x)/2),y:Math.round((h.y-camera.y)/2)}));
- const pose=drawLevelTransition(g,width,height,current.method,current.phase,current.elapsed,anchor,heroes,transitHero);
+ const pose=drawLevelTransition(g,width,height,current.method,current.phase,current.elapsed,anchor,heroes,transitHero,passageDeck);
  canvas.dataset.transitionDetail=JSON.stringify({method:current.method.kind,color:current.method.color,phase:current.phase,elapsed:current.elapsed,progress:pose.progress??Math.min(1,current.elapsed/1.7),anchor,native:[width,height]});
  canvas.dataset.transition=current.phase==='entry'?'arriving':pose.done?'complete':current.method.kind==='water'?'downstream':pose.travel>.1?'tunnel':'entering';
  if(current.phase==='exit'&&pose.done){current.done=true;current.phase='wait';if(['alehall','sewer'].includes(s.level.mechanic)||current.method.art!==undefined){continueRound();return;}canvas.dataset.transitionDetail=JSON.stringify({...JSON.parse(canvas.dataset.transitionDetail),phase:'wait'});transit.hidden=true;document.body.classList.remove('portal-travel');document.querySelector('#win').hidden=false;canvas.focus({preventScroll:true});audio.play(current.method.kind==='water'?'sewerWater':current.method.kind==='door'?'ambient':current.method.kind==='transfer'?'lens':'arrival');}

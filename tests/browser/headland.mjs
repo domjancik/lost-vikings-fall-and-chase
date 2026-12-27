@@ -6,7 +6,10 @@ import {createDevServer} from '../../tools/dev/server.mjs';
 import {reviewNavigate} from './review-skin.mjs';
 
 const {chromium}=createRequire(process.env.PLAYWRIGHT_PACKAGE||'C:/Users/magne/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/package.json')('playwright');
-const dir='output/headland/';
+const series=process.env.HEADLAND_SERIES||'';
+if(!/^[a-z0-9_-]*$/i.test(series))throw Error('Expected a capture label');
+const dir='output/headland/'+(series?series+'/':'');
+const sequence=process.argv.includes('--sequence');
 fs.mkdirSync(dir,{recursive:true});
 const server=await createDevServer({built:true});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -97,6 +100,9 @@ try{
    await p.evaluate(a=>window.start(...a),[z,ids[i]]);
    await p.waitForFunction(()=>window.ready(),null,{timeout:9000});
    const snap=async(t,label)=>{const round=await p.evaluate(t=>window.frame(t),t);await p.screenshot({path:dir+room+'-'+z+'-'+label+'.png'});return round};
+   if(sequence){
+    await p.screenshot({path:dir+room+'-'+z+'-spawn.png'});
+   }
    if(room==='clockwork'||room==='momentum'){
     await p.evaluate(x=>window.inspect(...x),room==='clockwork'?[1760,940]:[3070,380]);
     await p.screenshot({path:dir+room+'-race-'+z+'.png'});
@@ -117,14 +123,18 @@ try{
    if(i>=2&&i<8){
     const draws=await p.evaluate(()=>window.worksDraws);
     assert.ok(draws.length);
-    for(const d of draws){assert.deepEqual(d.dest,[80,80]);assert.equal(d.smoothing,false)}
+    for(const d of draws){assert.deepEqual(d.dest,d.crop.slice(2));assert.equal(d.smoothing,false)}
     fs.writeFileSync(dir+room+'-'+z+'-out.json',JSON.stringify(draws));
    }
-   if(i===4||i===6)await snap(1.16,'lift');
+   if(sequence&&i>=2&&i<8){
+    for(const t of [.56,1.14,1.4])await snap(t,'exit'+t);
+   }else if(i===4||i===6)await snap(1.16,'lift');
    if(i===8){assert.equal(kind,'portal');continue}
    assert.equal(await p.evaluate(()=>window.frame(1.71)),ids[i+1]);
    await p.waitForFunction(()=>window.ready(),null,{timeout:9000});
+   if(sequence&&i>=2)for(const t of [.19,.38])await snap(t,'entry'+t);
    await snap(.68,'in');
+   if(sequence&&i>=2)await snap(1.16,'settle');
   }
  }
  assert.deepEqual(errors,[]);

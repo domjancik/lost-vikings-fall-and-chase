@@ -9,8 +9,8 @@ const approach=(x,y,d)=>x+clamp(y-x,-d,d);
 export const plunger={x:1590,width:164,top:210,base:240,travel:14};
 export const level={
  name:'THE WEIGHT OF NOTHING',mechanic:'observatory',worldWidth:2880,worldTop:0,worldBottom:1760,deathY:1850,
- subtitle:'He has drawn a place where even weight can be erased.',
- story:['He has drawn a place where even weight can be erased.'],
+ subtitle:'Someone drew a world here, then rubbed out its weight.',
+ story:['Someone drew a world here, then rubbed out its weight.'],
  hint:'Climb to the hanging rock with Baleog. Lift the projector on Olaf’s saucer. Jump into the left well. Turn with Left and Right. Hold Alt to thrust, release to coast. Turn around and thrust to slow down. Face right and fire through the barrel. Shift the window to bend the path. Take the small passage, then launch through the open roof. Steer right onto the switch and return through the hatch.',
  floors:[{x:0,w:2880,y:1540}],platforms:[{x:1760,w:128,y:690},{x:1510,w:540,y:948}],
  ladders:[{x:824,top:1434,bottom:1540},{x:1650,top:948,bottom:1540},{x:1340,top:1240,bottom:1540}],

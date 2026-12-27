@@ -19,6 +19,20 @@ export function passageFrame(c,id,x,floor){
  if(id!==2){c.fillStyle='#0d1015';c.fillRect(-22,-50,44,48);}
  object(c,id,0,0);c.restore();
 }
+// Native overlay, in screen pixels. Keep the fixed stops, drum and jambs
+// on the world layer. The moving crosspiece rides the two existing guides.
+export function passageDeck(c,id,x,floor,rise,foreground=false){
+ if(!worksReady())return;
+ if(foreground){
+  // Riders pass behind the winding drum. Its top and bearings stay fixed.
+  c.drawImage(image,id*80,0,80,32,x-40,floor-80,80,32);
+  return;
+ }
+ if(!rise)return;
+ const chain=id===3;
+ const left=chain?12:15,top=chain?73:76,w=chain?56:50,h=chain?6:4;
+ c.drawImage(image,id*80+left,top,w,h,x-40+left,floor-rise,w,h);
+}
 // The ceramic jacket is visible throughout. The water rises inside the glass.
 function jacket(c,x,y,charge,t){
  object(c,4,x,y);
@@ -35,9 +49,9 @@ function jacket(c,x,y,charge,t){
  }
 }
 // Use the same six-foot rig, including its planted-foot stride. The sewer
-// animation has a local floor at 760. Invert the local plane under a trolley.
-function runner(c,s,x,floor,distance,inverted=false){
- c.save();c.translate(q(x),q(floor));if(inverted)c.scale(1,-1);c.translate(0,-760);
+// animation has a local floor at 760.
+function runner(c,s,x,floor,distance){
+ c.save();c.translate(q(x),q(floor)-760);
  const globe={x:0,y:716,legs:1,phase:distance===0?'settle':'run',distance,phaseTime:s.time};
  drawSewerGlobe(c,{machine:{globe},time:s.time});c.restore();
 }
@@ -64,12 +78,6 @@ export function headland(c,s){
    c.save();c.beginPath();c.rect(2708,280,420,80);c.clip();
    runner(c,s,2700+g.glintTravel,360,g.glintTravel);c.restore();
   }
-
- }else if(name==='clockwork'){
-  const car=g.carrier;
-  c.save();c.filter='brightness(1.38)';
-  runner(c,s,car.x+car.w*.6,car.y+30,0,true);
-  c.restore();
  }else if(name==='warden'){
   // A small visitor can duck beneath the intake. The crew need the lift.
   const d=Math.max(0,s.time-.5)*194;
@@ -78,8 +86,6 @@ export function headland(c,s){
    c.save();c.beginPath();c.rect(180,850,324,90);c.clip();
    runner(c,s,232+d,940,d);c.restore();
   }
- }else if(name==='orbit'){
-  for(const x of [568,680,800])runner(c,s,x,1000,0);
  }else if(name==='lode'){
   // Two rigid service runs disappear behind the fixed generator housing.
   for(const [x,id] of [[552,5],[688,6]]){

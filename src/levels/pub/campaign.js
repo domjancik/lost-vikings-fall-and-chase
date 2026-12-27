@@ -19,7 +19,8 @@ export function setupAlehall(s){
  s.campaign='cycle';s.round=11;s.level=alehallLevel;s.crate=false;s.turret=false;s.enemies=[];s.shots=[];s.items=[{id:'hall-key',type:'hallKey',x:730,y:566}];
  for(const h of s.heroes)Object.assign(h,{x:[620,690,ALEHALL_CASK.start+80][h.id],y:716,ground:true,vx:0,vy:0,support:null,rotation:0,boots:false,magnet:null});
  Object.assign(s.heroes[2],{face:-1,shield:true,shieldUp:false});
- s.machine={phase:'play',factory:createCupFactory(),invitations:{},bashHit:false,bashAt:-10,bashPose:0,defense:{phase:'idle',at:0},defenseBlocks:0,cart:{x:ALEHALL_CASK.start,y:ALEHALL_CASK.top,w:ALEHALL_CASK.w,parked:false},door:{open:false,pose:0},cups:{mode:'empty',at:0},served:false,targetHit:false,targetPose:0,wrapCut:false,wrapPose:0,inspectClock:0,crackTime:0,fallTime:0,bend:0,events:[],eventSerial:0,dialogue:{speaker:'ASTRID',text:'You know where the cask belongs, Olaf. Your places are still warm.',x:1040,until:6,kind:'opener'}};
+ s.machine={phase:'play',factory:createCupFactory(),invitations:{},bashHit:false,bashAt:-10,bashPose:0,defense:{phase:'idle',at:0},defenseBlocks:0,cart:{x:ALEHALL_CASK.start,y:ALEHALL_CASK.top,w:ALEHALL_CASK.w,parked:false},door:{open:false,pose:0},cups:{mode:'empty',at:0},served:false,targetHit:false,targetPose:0,wrapCut:false,wrapPose:0,inspectClock:0,crackTime:0,fallTime:0,bend:0,events:[],eventSerial:0,dialogue:null};
+ say(s,'ERIK','Been months since Knut had a drink with us.',620,6,'opener');
  s.itemAction=(type,h,slot)=>{if(type!=='hallKey'||Math.abs(h.x-1730)>85||Math.abs(h.y-716)>50)return false;s.machine.door.open=true;h.inventory[slot]=null;emit(s,'door',1730);say(s,'ASTRID','The fishers left their find in the back. Mind the cups underfoot.',1730,5);return true;};
 }
 export function alehallObjects(s){const g=s.machine;return[

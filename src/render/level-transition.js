@@ -51,16 +51,55 @@ export function createTravelKeys(){
  return{blocked,press(code,entering=false){held.add(code);if(entering)blocked.add(code);return blocked.has(code);},beginEntry(){for(const code of held)blocked.add(code);},release(code){held.delete(code);blocked.delete(code);},clear(){held.clear();blocked.clear();}};
 }
 
+// Native coordinates. The entire crew boards before either winch takes
+// tension. The far landing pays out the rope before anyone walks off.
+export function passageMotion(kind,phase,time){
+ const entry=phase==='entry',chain=kind==='rail'||kind==='salvage';
+ const ride=chain||kind==='lift'||kind==='cradle';
+ const depth=entry?1-smooth(time/.34):smooth((time-.74)/.91);
+ const rise=ride?Math.round((chain?19:24)*depth):0;
+ const cover=entry?1-smooth(time/.32):smooth((time-1.12)/.58);
+ return {ride,depth,rise,cover};
+}
+
+// A short acceleration, a constant stride and a short braking phase. A
+// whole-interval ease would make the long leftward exits sprint then slide.
+function stride(t){
+ const u=clamp(t),r=.15;
+ return u<r?u*u/(2*r*(1-r)):u>1-r?1-(1-u)**2/(2*r*(1-r)):(u-r/2)/(1-r);
+}
+function passagePose(kind,entry,time,h,anchor){
+ const {ride,rise}=passageMotion(kind,entry?'entry':'exit',time);
+ const rank=h.rank??h.id,side=anchor.x>h.x?-1:1;
+ const stop=anchor.x+(rank-1)*(ride?15:13);
+ const order=entry?(side<0?rank:2-rank):2-rank;
+ // Stair treads are at rows 75, 71 and 67 of the 80px arch. The bridge
+ // runs into depth, with its back edge at row 69. Walk the tread centres.
+ const stepTime=entry?1-clamp((time-order*.047)/.31):clamp((time-.72-order*.09)/.61);
+ const steps=kind==='stair'?3:2;
+ const step=stepTime*steps,index=Math.floor(step);
+ const depth=ride?0:(index+smooth((step-index-.2)/.65))/steps;
+ const climb=Math.round(depth*(kind==='stair'?13:11));
+ const start=entry?(ride?.34:.31)+order*.047:order*.045;
+ const duration=entry?1.20-start:.68-start;
+ const u=stride((time-start)/duration),dx=entry?h.x-stop:stop-h.x;
+ const along=dx*u;
+ const x=(entry?stop:h.x)+along;
+ const distance=Math.abs(along)+(ride?0:(entry?1-stepTime:stepTime)*32);
+ const walking=u>0&&u<1&&Math.abs(dx)>1;
+ const stepping=!ride&&stepTime>0&&stepTime<1;
+ const face=walking?Math.sign(dx):entry&&u===1?h.face||1:entry?side:1;
+ const floor=entry?h.y:anchor.y+5;
+ return {x:Math.round(x),y:Math.round(entry?floor:h.y+(floor-h.y)*u)-rise-climb,
+  scale:1,alpha:1,face,vx:walking?2*dx/duration:stepping?face*90:0,
+  walk:(entry?0:h.walk||0)+distance*2/9,
+  land:ride&&entry&&time>=.27?Math.max(0,.39-time):0};
+}
+
 export function transitionHeroPose(kind,phase,elapsed,h,anchor){
  if(kind==='fall'||kind==='water'&&phase==='exit')return null;
  const t=phase==='entry'?smooth((elapsed-h.id*.07)/.9):smooth((elapsed-h.id*.06)/.7),entry=phase==='entry';
- if(physical(kind)){
-  const rank=h.rank??h.id,stop=anchor.x+(rank-1)*13;
-  const u=entry?smooth((elapsed-.34-(anchor.x>h.x?rank:2-rank)*.045)/.8):smooth((elapsed-rank*.05)/.82);
-  const d=entry?u:1-u;
-  return{x:Math.round(stop+(h.x-stop)*d),y:h.y,scale:1,alpha:1,
-   vx:u>0&&u<1?(entry?1:-1)*(h.x-stop)*3:0};
- }
+ if(physical(kind))return passagePose(kind,entry,elapsed,h,anchor);
  if(kind==='portal')return{x:Math.round(entry?anchor.x+(h.x-anchor.x)*t:h.x+(anchor.x-h.x)*t),y:Math.round(entry?anchor.y+(h.y-anchor.y)*t:h.y+(anchor.y-h.y)*t),scale:entry?Math.max(.05,Math.round(t*12)/12):Math.max(.02,Math.round((1-t)*12)/12),alpha:entry?t:1-t*.6};
  if(kind==='water')return{x:Math.round(h.x-110*(1-t)),y:Math.round(h.y-28*(1-t)),scale:1,alpha:t,rotation:(1-t)*.6};
  if(kind==='door')return{x:Math.round(h.x+(entry?-52*(1-t):t*80)),y:h.y,scale:1,alpha:entry?t:1-t};

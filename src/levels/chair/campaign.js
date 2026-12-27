@@ -380,7 +380,7 @@ export function stepRoom(s,input,dt){
  for(const {h:a,x,y} of climbs)finishClimb(s,a,x,y,a===h?input:{});
  applyForms(s,m.hits&&!m.broken?contour:null);
  if(!energy&&input.interact&&near(h,m.phase==='rest'?m.friend:seat)){
-  if(m.phase==='welcome'){phase(m,'rise');cue(s,'lift');show(s,'rise',seat,ground-110,3)}
+  if(m.phase==='welcome'){m.knocker=h.id;phase(m,'rise');cue(s,'lift');show(s,'rise',seat,ground-110,3)}
   else if(m.phase==='rest'&&near(h,m.friend)){phase(m,'walk');cue(s,'bell');show(s,'quay',2480,1270)}
  }
  circuit(s,energy?input:{},dt);

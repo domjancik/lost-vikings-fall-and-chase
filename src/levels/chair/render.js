@@ -615,7 +615,7 @@ function patrol(c,s){
 }
 function words(c,s,cam,v,text){
  const m=s.machine,h=s.heroes[s.active],a=m.age;
- const say=(line,x,y,speaker='KNUT')=>text(line,x,Math.max(y,cam.y+108),'#fff1c7',13,0,100,{kind:'speech',speaker,maxWidth:248,insetTop:84});
+ const say=(line,x,y,speaker=m.phase==='welcome'?'VOICE':'KNUT')=>text(line,x,Math.max(y,cam.y+108),'#fff1c7',13,0,100,{kind:'speech',speaker,maxWidth:248,insetTop:84});
  if(m.phase==='welcome'){
   if(h.x<940){
    const beat=s.time%28;
@@ -638,7 +638,7 @@ function words(c,s,cam,v,text){
   else if(h.x>980)say('Wait. The handle’s crooked.',seat,1086);
  }
  if(m.phase==='rise'){
-  if(a<1.15)say('Knut? It’s us.',seat-30,1180,'ERIK');
+  if(a<1.25)say('That voice… Knut?',s.heroes[m.knocker].x,1180,['ERIK','BALEOG','OLAF'][m.knocker]);
   else say('One more. Then I’ll come.',seat+108,1160);
  }
  fuseText(s,text);

@@ -77,7 +77,7 @@ export function dialogueLayout(label,p,view,scale,dpr=1){
 
 // The cloth, portrait and tail stay fixed through the entire line reveal.
 const cache=new Map();
-function sprite({width:w,height:h,above,tx},id){
+function sprite({width:w,height:h,above,tx},id,anonymous){
  const layer=document.createElement('canvas');layer.width=w;layer.height=h+8;
  const g=layer.getContext('2d'),[well,cloth]=dyes[id];
  g.imageSmoothingEnabled=false;
@@ -107,20 +107,22 @@ function sprite({width:w,height:h,above,tx},id){
   if(i<7){g.fillStyle=gold;g.fillRect(tx-6+i,dy,13-i*2,1);}
   if(i<6){g.fillStyle=tx<51?well:cloth;g.fillRect(tx-5+i,dy,11-i*2,1);}
  }
- g.drawImage(atlas,id%5*40,Math.floor(id/5)*40,40,40,7,mid,40,40);
+ if(anonymous)lettering(g,'?',17,mid+6,4,'#ffdc89');
+ else g.drawImage(atlas,id%5*40,Math.floor(id/5)*40,40,40,7,mid,40,40);
  return layer;
 }
 
 export function drawConversation(g,label,p,view,scale,count,dpr,screen){
- const id=cast.indexOf(label.speaker);
+ const anonymous=label.speaker==='VOICE';
+ const id=cast.indexOf(anonymous?'KNUT':label.speaker);
  if(id<0||!imageReady(atlas))return null;
  const panel=dialogueLayout(label,p,view,scale,dpr);
  const {k,cells,lines}=panel;
  const {left,row,width,height,above,tx,step}=cells;
- const key=[id,width,height,above,tx].join('/');
+ const key=[label.speaker,width,height,above,tx].join('/');
  if(!cache.has(key)){
   if(cache.size>=4)cache.delete(cache.keys().next().value);
-  cache.set(key,sprite(cells,id));
+  cache.set(key,sprite(cells,id,anonymous));
  }
  const frame=screen||g,pitch=screen?Math.round(k/scale):k*dpr;
  frame.save();frame.resetTransform();frame.imageSmoothingEnabled=false;
@@ -128,7 +130,7 @@ export function drawConversation(g,label,p,view,scale,count,dpr,screen){
  frame.restore();
  const px=screen?pitch*g.canvas.width/screen.canvas.width:k*dpr;
  const py=screen?pitch*g.canvas.height/screen.canvas.height:k*dpr;
- const name=cast[id],mid=Math.floor((height-52)/2);
+ const name=label.speaker,mid=Math.floor((height-52)/2);
  const nameStep=Math.max(1,Math.floor(Math.min(44*px/measure(name),10*py/7,px+.5)));
  g.save();g.resetTransform();
  // Lower priority labels live on this overlay, above the world framebuffer.

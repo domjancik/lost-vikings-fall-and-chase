@@ -10,13 +10,23 @@ The [route](../FALL-AND-CHASE-ROUTE.md) is the larger design. This pass keeps th
 | Drain to bay | The current carries the party through the outfall into the flooded bay with no score card. |
 | Regulator to Works | Cranking the drain fills the blue sight glass by the masonry stair. The casing and stair reappear at the head of the climb. |
 | Works to Clockwork | A suspended upper rim moves on the line over the gear doors. The next machine needs a matching split rim. |
-| Clockwork to Freight | A maker clings under the travelling car. The crew ride through the drum doorway into the depot. |
+| Clockwork to Freight | The crew board the lift, rise behind its lintel and disembark in the depot. Leave the underside of the car clear. |
 | Freight to Warden | A maker runs ahead after the roof shutter opens. The exposed lamp truss keeps the sky visible. |
-| Warden to Orbit | The maker slips into the machinery while the large service passage needs the defeated guard. More makers wait beyond the wall. |
+| Warden to Orbit | The maker slips into the machinery while the large service passage needs the defeated guard. They descend to the sorting floor. The scrap is the next clue. |
 | Orbit to Engine | Sorted material and the chained gear doorway lead to the generator. The blue jacket and pump return beside the stator. |
 | Engine to Orchard | The live opening shows an apple rolling uphill. A gathering step separates actors standing on the same pixel. |
 
 The cooling connection is visual. Reloading a later chapter directly remains supported. There is no persistent fluid simulation, new valve prerequisite, continuous exterior map or skyline rebuild. The two sides use separate cameras with a brief full-scene cover. The gate bar and lift sill move independently of the fixed lintel.
+
+## Crossing checks
+
+Run `node tests/browser/headland.mjs --sequence` after building. Repeat with `--mobile` for the intermediate zoom and `--motion` for the automatic handoff test. Set HEADLAND_SERIES to a unique directory label for each run. Check all three pairs of feet on the moving sill, boarding before lift-off, occlusion behind the fixed drum, landing before dispersal and the last step into player control. Keep the rail, stair, bridge and lift visually distinct. Any maker visible during the chase must have a route that lets it get away from the crew.
+
+### Chase continuity review
+
+Source and native gates retained for the existing works atlas. The new moving sill and foreground drum use unscaled crops. Runtime and independent scene review passed on all six physical crossings at 1× and 2× desktop and 1.5× phone size. Compare the prior and final sequence captures in local output/headland. The fixed drum now covers the riders as the sill rises. The crew bunches briefly on the narrow stair. At Lode the touch pad can still obscure Erik at spawn, also present in the baseline.
+
+The dialogue check covers the initial absence, two anonymous speeches and the knock. Keep the speaker and portrait tied to whoever knocks before showing the reply. Run `node tests/browser/dialogue-roll.mjs` and repeat with `--matrix` after rebuilding.
 
 ## Art decision
 
@@ -24,7 +34,7 @@ ImageGen prompts, the rejected first pass and the selected raw sheet are in [con
 
 - Source gate **accepted** after the second sheet. Minor metal grain remains. The first treatment had excess texture at the target size.
 - Native and aesthetic gates **accepted**. The top margin of the second row was contaminated by the first. The extraction now drops that stray row and removes the inner black matte on the open bridge. The unused extra winch and ball obscured ladders and were removed from play.
-- Runtime gate **accepted**. The [receipt](../../config/art-reviews/assets/headland/works.png.json) records native crops, camera geometry and hashes. See [mobile stair](../reviews/headland/water-1.5-out.png), [split rim](../reviews/headland/momentum-race-2.png), [under the car](../reviews/headland/clockwork-race-2.png) and [sorting field](../reviews/headland/sorting-1.png).
+- Runtime gate **accepted**. The [receipt](../../config/art-reviews/assets/headland/works.png.json) records native crops, camera geometry and hashes. See [mobile stair](../reviews/headland/water-1.5-out.png), [split rim](../reviews/headland/momentum-race-2.png) and [sorting field](../reviews/headland/sorting-1.png).
 - Whole scenes **accepted** after independent rechecks by relief_rooms_review. Move the rack clear of the ladder and both entry crowns, retain open sky under the truss, separate the two pump lines, and check the [three actors at Lode](../reviews/headland/lode-2-out.png). The reviewer assessed stills. Automation checks sequencing separately.
 
 ## Graybox decision

@@ -58,10 +58,27 @@ try {
    await page.screenshot({path:out+'-baseline.png'});
   }
   const draws=await page.evaluate(()=>window.readArtDraws());
-  assert.ok(last.speaker&&draws.length);
+  assert.equal(last.speaker,id===11?'ERIK':'VOICE');
+  if(id===11){
+   assert.match(last.text,/Knut/);
+   assert.ok(draws.length);
+  }else assert.ok(!draws.some(({crop})=>crop[0]===120&&crop[1]===0),'No Knut portrait before recognition');
   assert.doesNotMatch(last.text,/^[“"]|[”"]$/);
   assert.ok(draws.every(d=>!d.smoothing&&d.dest.every((v,i)=>v===d.crop[i+2])));
   fs.writeFileSync(out+'-draws.json',JSON.stringify(draws));
+  if(id===20&&!matrix){
+   await page.keyboard.press('3');
+   await page.keyboard.down('ArrowRight');
+   await page.waitForFunction(()=>JSON.parse(document.querySelector('#game').dataset.heroes)[2].x>=1440);
+   await page.keyboard.up('ArrowRight');
+   await page.keyboard.press('e');
+   await page.waitForFunction(()=>window.readLine()?.shown==='That voice… Knut?');
+   assert.equal(await page.evaluate(()=>window.readLine().speaker),'OLAF');
+   await page.screenshot({path:out+'-recognition.png'});
+   await page.waitForFunction(()=>window.readLine()?.speaker==='KNUT'&&window.readLine().shown===window.readLine().text);
+   assert.ok(await page.evaluate(()=>window.readArtDraws().some(({crop})=>crop[0]===120&&crop[1]===0)));
+   await page.screenshot({path:out+'-reply.png'});
+  }
   if(id===11&&zoom===1){
    const gallery=await page.evaluate(async()=>{
     const {drawLabels}=await import('/text-render.js?v=pub151');

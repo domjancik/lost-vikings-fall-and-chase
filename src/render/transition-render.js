@@ -1,4 +1,4 @@
-import {transitionPose,transitionHeroPose,distortionBands} from './level-transition.js?v=alehall135';
+import {transitionPose,transitionHeroPose,distortionBands,passageMotion} from './level-transition.js?v=alehall135';
 import {drawTransit,drawPortal} from './portal-effects.js?v=transitions126';
 import {drawWaterTransit} from '../levels/sewer/water-transit.js?v=sewer150';
 let scratch;
@@ -16,7 +16,19 @@ export function drawTransitionWarp(ctx,source,method,phase,elapsed,anchor){
 }
 function actors(ctx,method,phase,time,anchor,heroes,drawHero){
  for(const h of heroes){const p=transitionHeroPose(method.kind,phase,time,h,anchor);if(!p||p.alpha<=0)continue;
-  const gait=method.art!==undefined?{ground:true,climbing:false,face:p.vx<0?-1:1,vx:p.vx,vy:0,walk:Math.abs(p.x-h.x)*.23,animTime:time}:method.kind==='door'?{ground:true,climbing:false,face:1,vx:90,vy:0,walk:time*10,animTime:time}:{};
+  if(method.art!==undefined){
+   ctx.fillStyle='rgba(6,10,17,.38)';
+   ctx.fillRect(p.x-8,p.y+21,16,2);
+  }
+  const gait=method.art!==undefined?{ground:true,climbing:false,swimming:false,turn:0,
+   bash:0,swing:0,bow:0,hurt:0,hit:0,land:p.land,face:p.face,vx:p.vx,vy:0,
+   walk:p.walk,animTime:phase==='entry'?0:time+(h.animTime||0)}:method.kind==='door'?{ground:true,climbing:false,face:1,vx:90,vy:0,walk:time*10,animTime:time}:{};
+  // Clear the lintel while boarding. Use the usual shield lowering frames
+  // on the travel copy so that the room's final simulation stays untouched.
+  if(method.art!==undefined&&phase==='exit'&&h.id===2&&h.shield){
+   gait.shieldUp=false;
+   gait.shieldPose=Math.max(.4,(h.shieldPose??.4)-time*4);
+  }
   ctx.save();ctx.globalAlpha=p.alpha;drawHero(ctx,{...h,...gait,entryTilt:p.rotation||0},p.x,p.y,p.scale);ctx.restore();
  }
 }
@@ -27,23 +39,30 @@ function waterArrival(ctx,width,height,time,cover){
  for(let n=0;n<60;n++){const x=Math.floor((n*71+time*180)%(width+80)-40),y=Math.floor((n*37+time*24)%height);ctx.fillStyle=['#16434a','#23545a','#40777a','#82a9a0'][n%4];ctx.fillRect(x,y,12+n%5*8,1+n%2);}
  for(let y=0;y<height;y+=5){ctx.fillStyle=y%3?'#23545a':'#82a9a0';ctx.fillRect(left-2-Math.round(Math.sin(y*.1-time*10)*2),y,5,2);}ctx.restore();
 }
-export function drawLevelTransition(ctx,width,height,method,phase,time,anchor,heroes,drawHero){
+// Close the view around the moving sill, then open on its counterpart.
+// Preserve the full brightness of the opening right up to the cut.
+function passageCover(ctx,w,h,x,y,cover){
+ if(!cover)return;
+ ctx.fillStyle='#090e14';
+ for(const margin of [0,.08,.16]){
+  const k=1-Math.pow(cover,2+margin*6);
+  const left=Math.round(x*(1-k)),right=Math.round(x+(w-x)*k);
+  const top=Math.round(y*(1-k)),bottom=Math.round(y+(h-y)*k);
+  ctx.globalAlpha=margin===0?.35:margin===.08?.6:1;
+  ctx.fillRect(0,0,w,top);ctx.fillRect(0,bottom,w,h-bottom);
+  ctx.fillRect(0,top,left,bottom-top);ctx.fillRect(right,top,w-right,bottom-top);
+ }
+}
+export function drawLevelTransition(ctx,width,height,method,phase,time,anchor,heroes,drawHero,drawDeck){
  const p=transitionPose(method.kind,phase,time);ctx.clearRect(0,0,width,height);ctx.save();ctx.imageSmoothingEnabled=false;
  if(method.art!==undefined){
   const entering=phase==='entry',crew=[...heroes].sort((a,b)=>a.x-b.x).map((h,rank)=>({...h,rank}));
-  const ride=method.art===1;
-  // The drum stays bolted to the lintel. Only the ropes and sill rise.
-  const lift=ride?Math.round((entering?-1:1)*58*Math.pow(Math.max(0,entering?1-time/.36:(time-.92)/.78),2)):0;
-  if(lift){
-   const y=crew[0].y+22-lift;
-   ctx.fillStyle='#191b21';ctx.fillRect(anchor.x-30,y,60,5);
-   ctx.fillStyle='#b58547';ctx.fillRect(anchor.x-30,y,60,1);
-   for(const dx of [-28,28])ctx.fillRect(anchor.x+dx,y,1,-height);
-  }
-  actors(ctx,method,phase,time,anchor,crew.map(h=>({...h,y:h.y-lift})),drawHero);
-  // Pass behind the near wall. Keep the party solid and at walking scale.
-  const t=Math.max(0,Math.min(1,entering?1-time/.54:(time-.86)/.78));
-  ctx.fillStyle='#090e14';ctx.globalAlpha=t*t*(3-2*t);ctx.fillRect(0,0,width,height);
+  const {ride,rise,cover}=passageMotion(method.kind,phase,time);
+  const floor=entering?crew[0].y+22:anchor.y+27;
+  if(ride)drawDeck(ctx,method.art,anchor.x,floor,rise);
+  actors(ctx,method,phase,time,anchor,crew,drawHero);
+  if(ride)drawDeck(ctx,method.art,anchor.x,floor,rise,true);
+  passageCover(ctx,width,height,anchor.x,floor-rise-16,cover);
   ctx.restore();return p;
  }
  if(phase==='exit'&&method.kind==='portal'){

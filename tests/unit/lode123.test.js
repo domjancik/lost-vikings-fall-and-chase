@@ -1,8 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {cameraTarget} from '../../src/render/view-camera.js';
 import {createState,step} from '../../src/core/engine.js';
 import {lodeControl,lodeBallastPoint,lodeRequestBridge} from '../../src/levels/lode/campaign.js';
 const run=(s,input={},seconds=1)=>{for(let n=0;n<seconds*120;n++)step(s,input,1/120);};
+
+test('Lode landing clearance eases away on the approach to the stator',()=>{
+ const {level,heroes}=createState(9,'cycle');
+ for(const height of [395,527,790]){
+  const view={width:height*2,height},touch={...level,normalBottom:level.worldBottom,worldBottom:level.touchFloor+Math.ceil(height*.33)};
+  const camera=(x,l)=>cameraTarget({...heroes[0],x},view,l).y;
+  assert.ok(camera(100,touch)>camera(100,level));
+  let last=camera(100,touch);
+  for(let x=102;x<=750;x+=2){
+   const y=camera(x,touch);
+   assert.ok(y<=last&&last-y<=2);
+   last=y;
+  }
+  assert.equal(last,camera(750,level));
+ }
+});
 
 test('second magnetic level has distinct stator, hinged crossing and counterweight lift',()=>{
  const s=createState(9,'cycle');assert.equal(s.level.mechanic,'lode');

@@ -51,7 +51,7 @@ export function drawLodeWorld(c,s,camera,view){const g=s.machine,contacts=[];c.i
  // Guarded counterweight shaft is behind the walk plane, not an invisible obstacle.
  c.fillStyle='#12232a';c.fillRect(3100,580,120,650);for(let y=600;y<1230;y+=32){c.fillStyle='#2e4145';c.fillRect(3100,y,120,4);}pier(c,3090,548,1260);pier(c,3230,548,1260);
  const ballast=lodeBallastPoint(s);chain(c,[[3040,g.plates[2].y-24],[3040,200],[3160,200],[3160,240],[ballast.x,240],[ballast.x,ballast.y+12]]);
- for(const f of s.level.floors)drawTerrain(c,{campaign:'story',round:5},f.x,f.y,f.w,f.y===1260?80:48);
+ for(const f of s.level.floors)drawTerrain(c,{campaign:'story',round:5},f.x,f.y,f.w,f.y===s.level.touchFloor?(view.floorBottom??s.level.worldBottom)-f.y:48);
  // Large service drum is one uniformly normalized native source, never stretched.
  beam(c,890,1110,1238);if(ready(stator))drawWorldSprite(c,stator,700,678,600,600);contacts.push({kind:'stator',body:[720,700,560,556],foundation:1260});
  for(const p of g.plates.slice(1)){const source=railArt(p),size=p.w===440?256:384;const b=source&&orbitRaster(source,p.angle,{size,pivotX:size/2,pivotY:size/2});if(b)drawWorldSprite(c,b,q(p.x-size),q(p.y-size),size*2,size*2);contacts.push({kind:'rail',id:p.id,x:p.x,y:p.y,w:p.w,h:p.h,angle:p.angle,nativePixel:2});}

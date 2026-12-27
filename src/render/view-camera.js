@@ -8,7 +8,15 @@ export function cameraLookDirection(s,input,paused=false,previousLook=0){
  if(h.swimming||h.climbing||h.dead||ladderAtHero(s.level,h))return 0;
  return Number(!!input.down)-Number(!!input.up);
 }
-export function cameraTarget(hero,view,level={},look=0){const width=level.worldWidth??1440;return {x:view.width>width?(width-view.width)/2:Math.max(0,Math.min(width-view.width,hero.x+(hero.vx||0)*.12-view.width/2)),y:Math.max(level.worldTop??0,Math.min((level.worldBottom??790)-view.height,hero.y+22-view.height*.57+look*Math.min(180,view.height*.45)))};}
+export function cameraTarget(hero,view,level={},look=0){const width=level.worldWidth??1440;
+ let bottom=level.worldBottom??790;
+ if(level.normalBottom!==undefined){
+  // Restore the full view of the machinery once clear of the left thumb.
+  // Only ease the target. Keep the actual camera bounds steady on hero swaps.
+  const t=Math.max(0,Math.min(1,(hero.x/view.height-.42)/.5));
+  bottom+=(level.normalBottom-bottom)*t*t*(3-2*t);
+ }
+ return {x:view.width>width?(width-view.width)/2:Math.max(0,Math.min(width-view.width,hero.x+(hero.vx||0)*.12-view.width/2)),y:Math.max(level.worldTop??0,Math.min(bottom-view.height,hero.y+22-view.height*.57+look*Math.min(180,view.height*.45)))};}
 export function parallaxOffsets(camera){return [.22,.55,.82].map((speed,i)=>({layer:i,speed,x:snapPixel(-Math.max(0,camera.x)*speed),y:snapPixel(-camera.y*speed)}));}
 
 // The world follows the continuous camera alone. A held animation frame

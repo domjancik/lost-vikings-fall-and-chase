@@ -8,7 +8,7 @@ import {magneticMotion,magneticPoint,magneticRails,railContact,railLength,resolv
 
 const approach=(a,b,d)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),d);
 const floor=(x,y,w)=>({x,y,w});
-export const lodeLevel={name:'THE LODE ENGINE',subtitle:'The weight below is the way above.',mechanic:'lode',worldWidth:4200,worldTop:0,worldBottom:1340,deathY:1380,
+export const lodeLevel={name:'THE LODE ENGINE',subtitle:'The weight below is the way above.',mechanic:'lode',worldWidth:4200,worldTop:0,worldBottom:1340,touchFloor:1260,deathY:1380,
  story:['Beyond the scrap field, a cathedral of iron balances the weight of abandoned machines.','Its maintenance routes cling to the stator. Bank a discarded core and let its fall lift the crew.'],
  hint:'Wear magnetic shoes to climb around the stator. Step on the gallery pedal to lower the recovery ladder. Cut the hinge brake cable; Erik can jump onto the folded bridge and reach its winding wheel. Cross to the ballast gallery. Olaf pushes the hanging runner into the fixed receiver. Board the lift, round its free right end, and return left along the top to the exit. The ground call lever retrieves a missed lift.',
  floors:[floor(0,1260,4200),floor(1000,700,880),floor(2320,700,680),floor(2340,316,370)],platforms:[],ladders:[],exit:{x:2480,y:316,w:160}};

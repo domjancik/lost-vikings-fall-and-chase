@@ -24,7 +24,7 @@ Run `node tests/browser/headland.mjs --sequence` after building. Repeat with `--
 
 ### Chase continuity review
 
-Source and native gates retained for the existing works atlas. The new moving sill and foreground drum use unscaled crops. Runtime and independent scene review passed on all six physical crossings at 1× and 2× desktop and 1.5× phone size. Compare the prior and final sequence captures in local output/headland. The fixed drum now covers the riders as the sill rises. The crew bunches briefly on the narrow stair. At Lode the touch pad can still obscure Erik at spawn, also present in the baseline.
+Source and native gates retained for the existing works atlas. The new moving sill and foreground drum use unscaled crops. Runtime and independent scene review passed on all six physical crossings at 1× and 2× desktop and 1.5× phone size. Compare the prior and final sequence captures in local output/headland. The fixed drum now covers the riders as the sill rises. The crew bunches briefly on the narrow stair. The Lode landing now reserves space for the touch pad. Run `node tests/browser/headland.mjs --mobile --sequence --all-zooms orbit lode` to check the landing and verify the crew clears the pad at every zoom. The normal view returns as the active Viking approaches the stator.
 
 The dialogue check covers the initial absence, two anonymous speeches and the knock. Keep the speaker and portrait tied to whoever knocks before showing the reply. Run `node tests/browser/dialogue-roll.mjs` and repeat with `--matrix` after rebuilding.
 

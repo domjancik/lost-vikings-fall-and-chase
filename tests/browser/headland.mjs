@@ -92,13 +92,23 @@ try{
  `}));
  await reviewNavigate(p,origin+'?relief=momentum');
  const ids=[11,10,4,2,3,7,5,8,9,13];
- for(const z of mobile?[1.5]:[1,2]){
+ for(const z of mobile?(process.argv.includes('--all-zooms')?[1,1.5,2]:[1.5]):[1,2]){
   for(const [i,room] of ['alehall','sewer','water','momentum','clockwork','freight','warden','orbit','lode'].entries()){
    const selected=process.argv.slice(2).filter(a=>!a.startsWith('--'));
    if(selected.length&&!selected.includes(room))continue;
    console.log(z,room);
    await p.evaluate(a=>window.start(...a),[z,ids[i]]);
    await p.waitForFunction(()=>window.ready(),null,{timeout:9000});
+   if(room==='lode'&&mobile){
+    const gap=await p.evaluate(()=>{
+     const canvas=document.querySelector('#game'),box=canvas.getBoundingClientRect();
+     const cam=JSON.parse(canvas.dataset.camera);
+     const feet=Math.max(...JSON.parse(canvas.dataset.heroes).map(h=>h.y+44));
+     return document.querySelector('.movement-pad').getBoundingClientRect().top-
+      (box.top+(feet-cam.y)*box.height/cam.height);
+    });
+    assert.ok(gap>=4,'Lode crew must clear the movement pad by at least 4px, got '+gap);
+   }
    const snap=async(t,label)=>{const round=await p.evaluate(t=>window.frame(t),t);await p.screenshot({path:dir+room+'-'+z+'-'+label+'.png'});return round};
    if(sequence){
     await p.screenshot({path:dir+room+'-'+z+'-spawn.png'});

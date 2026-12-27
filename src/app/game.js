@@ -398,9 +398,7 @@ canvas.addEventListener('pointerdown',()=>{
 function consumeGameControls(){if(sewerGlobeIntro(s)){sewerWatching=true;return{};}if(sewerWatching){controls.clear();sewerWatching=false;}if(arrival)return{};const i=controls.consume(s.active);
  if(s.machine?.phase==='dawn'&&s.machine.tapHome){s.machine.tapHome=false;return {...i,interact:true}}
  if(['echo','observatory','overload'].includes(s.level.mechanic))i.altHeld=controls.has("secondary");if(s.level.mechanic==="orbit"&&s.machine.operator===s.active)return {...i,action:i.jump||i.sword,sword:i.action,jump:false};return i;}
-let testingGPU=false;
 function loop(now){
- if(testingGPU){last=now;requestAnimationFrame(loop);return}
  if(paused||s.failed||s.won||document.hidden)audio.stopLoops();
  score.sync(campaign,s,started&&(!paused||mixer.open)&&!s.failed&&!s.won&&!document.hidden);
  if(canvas.dataset.music!==score.playing){
@@ -427,8 +425,7 @@ document.body.classList.toggle('has-ladders',campaignFamily(campaign)==='cycle')
 
 if(trial&&new URLSearchParams(location.search).get('gpu')==='bench'){
  import('./light-bench.js').then(({installBench})=>installBench({
-  freeze(on){testingGPU=on;controls.clear();if(on)audio.stopLoops()},
-  render(){cameraTime=0;draw()},
+  render(){const lastTime=cameraTime;cameraTime=0;draw();cameraTime=lastTime},
   read(){return new Uint32Array(ctx.getImageData(0,0,surface.width,surface.height).data.buffer)}
  }));
 }

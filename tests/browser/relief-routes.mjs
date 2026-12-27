@@ -57,7 +57,7 @@ try{
  await p.route('**/game.js*',route=>route.fulfill({contentType:'text/javascript',body:fs.readFileSync('dist/game.js','utf8')
   .replace('withLights,lightingEnabled,lightingActive','gpuStatus,withLights,lightingEnabled,lightingActive')
   .replace('function loop(now){','function loop(now){if(window.frozen)return;')+`
-  window.frozen=true;
+  window.frozen=true;window.gpuStats=gpuStatus;
   window.snap=z=>{zoom=z;cameraTime=0;draw();return surface.toDataURL()};
   advanceLevelTransitions(ENTRY_DURATION);
   window.runInputs=commands=>{
@@ -83,6 +83,8 @@ try{
    const d=document.querySelector('#game').dataset;
    return !document.querySelector('#light-trial').disabled&&JSON.parse(d.heroArt).ready&&JSON.parse(d.cycleArt).ready;
   });
+  const supported=['momentum','warden','orbit','observatory','freight','clockwork'].includes(room);
+  if(process.env.WEBGPU&&supported)await p.waitForFunction(()=>window.gpuStats.backend==='webgpu');
   await p.evaluate(()=>window.runInputs([]));
   const stops=samples?6:4;
   for(let i=0;i<stops;i++){
@@ -93,7 +95,6 @@ try{
    assert.equal(result.room,room);
    assert.ok(result.lit&&!result.failed);
    if(process.env.WEBGPU&&i===stops-1){
-    const supported=['momentum','warden','orbit','observatory','freight','clockwork'].includes(room);
     assert.equal(result.hits>0,supported,room+' unexpected lighting backend');
    }
    if(i===stops-1)assert.ok(result.won);

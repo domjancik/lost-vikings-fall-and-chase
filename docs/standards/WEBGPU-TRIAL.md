@@ -1,14 +1,28 @@
 # WebGPU lighting experiment
 
-On the experiment branch, open `/?relief=orbit&gpu=bench` over HTTPS. At a lit location tap **Test GPU**. The game holds the current camera and compares two renderers in alternating order. A warm-up pair precedes nine measured pairs of five draws each. One synchronous native readback per batch counts toward the time. The button reports median milliseconds per draw. It selects WebGPU for that session only if it was faster and those samples matched exactly. Tap to dismiss and test another view. Compare the same position, slider values and zoom. This is a stationary draw comparison, excluding simulation and screen refresh. Test moving gameplay separately.
+Open `/?relief=orbit&gpu=bench` over HTTPS and tap **Test GPU** near a light. Keep playing. The tool draws the same pose with both backends about every 350 ms, in alternating order. It measures 25 pairs after warmup, with three draws and one native readback per batch. The button reports median and p95 batch-averaged milliseconds per draw. The extra draws can briefly affect play while measuring. This excludes simulation and display timing.
+
+The session remembers the choice separately for each room. GPU requires identical pixels in every pair, at least 15 views with real GPU hits, 17 paired wins, a median improvement of at least 7% and 0.15 ms, and p95 within 5% of Canvas or better. Otherwise the room uses Canvas. Tap to dismiss and retest after changing zoom, sliders or device power mode.
 
 - `gpu=1` forces the experimental path in eligible rooms. Omitting the option uses the production renderer.
 - Chrome with an NVIDIA Lovelace adapter was tested. Phone dimensions on a laptop do not measure Android or iOS GPU performance. For a physical-device result, record device, browser, zoom, scene, both timings and the match verdict. Check after sustained play for thermal throttling.
 - This is a hybrid. Each frame uses the previous visible crop list as a prediction. A single instanced WebGPU pass shades those crops with **current** sources and slider values. Four storage buffers hold draw jobs, local lights, normals and packed palette ramps. Canvas draws the original sprites and composites the native highlights in order. The GPU canvas is staged into a 2D atlas once per batch. Copying each crop directly across contexts was significantly slower.
-- New, displaced, mirrored, rotated or composited crops, extra cameras and over-budget draws use the existing code. A device loss or missing adapter leaves the game playable. Normal storage is capped at 16 MiB plus staging canvases and job buffers. The extra allocation applies only to the opt-in experiment.
+- New, displaced, mirrored, rotated or composited crops, extra cameras and over-budget draws use the existing code. A device loss or missing adapter leaves the game playable. Normal storage is capped at 16 MiB plus staging canvases and job buffers. Benchmark mode defers driver initialization until the first tap. Switching rooms or rejecting WebGPU releases the normal buffer, palette and atlas references. GPU startup does not block Canvas. The staging surfaces use power-of-two buckets and transfer only the bounding rectangle of the occupied shelves. Prepared hits skip the JavaScript light scan. Orbit and Freight pass their final masked pixels directly to the rotation sampler, which caches opaque index pairs and updates only their bounding rectangle.
 - WGSL single precision and browser compositing can differ from JavaScript and Canvas. Unrestricted comparisons differed in 16 of 165 native route frames. Keep the tavern, sewer, Lode Engine, One More Thing and Fourth Chair on Canvas. Do not promote them on a favorable timing alone. The guarded run matched all 165 samples, including the 90 from the six eligible rooms. This is sampled evidence, not a guarantee across arbitrary hardware or future frames.
 
-## Local measurements
+## Paired optimization pass
+
+Local Chrome, NVIDIA Lovelace. Each cell lists median draw times in milliseconds in the order Canvas / GPU at `09ed8e2` / updated GPU. The timing harness interleaves all three plus lights-off. All 30 test frames matched. These are phone dimensions on desktop hardware.
+
+| Room | 844 × 390 | 1404 × 790 |
+| --- | --- | --- |
+| Ember Freight | 2.025 / 1.850 / 1.992 | 2.275 / 2.108 / 2.258 |
+| Fourfold Warden | 3.258 / 2.833 / 2.825 | 3.675 / 3.208 / 3.250 |
+| Scrap Orbit | 6.083 / 5.158 / 5.150 | 6.392 / 5.500 / 5.333 |
+
+The transfer uses about 45%, 44% and 50% of the full-width copy at the same packed heights respectively. Staging fewer pixels did not produce a uniform speedup over the earlier GPU path. In particular, Freight regressed versus the earlier GPU path. Keep the per-room margin and measure on real phones.
+
+## Initial local measurements
 
 Chrome on NVIDIA Lovelace. Each column gives median ms per scene draw with identical settings. Eleven timed batches of twelve draws per backend alternate order after warmup. A moving shot, Warden attack and moving plate exercise changing light positions. All five comparison frames in each row matched, including edge-only and maximum gains.
 
@@ -26,8 +40,9 @@ Run from the root with local Chrome. The timing harness deliberately probes all 
 
 ```powershell
 npm run build
-node tests/browser/relief-perf.mjs --gpu --phone freight warden orbit
-node tests/browser/relief-perf.mjs --gpu freight warden orbit
+node tests/browser/relief-lifecycle.mjs
+node tests/browser/relief-perf.mjs --gpu --previous --phone freight warden orbit
+node tests/browser/relief-perf.mjs --gpu --previous freight warden orbit
 $env:RELIEF_SAMPLES='canvas'
 node tests/browser/relief-routes.mjs
 $env:RELIEF_SAMPLES='gpu'

@@ -18,7 +18,7 @@ struct Out { @builtin(position) pos:vec4f, @location(0) @interpolate(flat) id:u3
 @vertex fn vs(@builtin(vertex_index) v:u32,@builtin(instance_index) i:u32)->Out{
  let uv=array<vec2u,6>(vec2u(0,0),vec2u(1,0),vec2u(0,1),vec2u(0,1),vec2u(1,0),vec2u(1,1));
  let b=jobs[i].box;
- let p=vec2f(b.xy+uv[v]*b.zw)/${size}.0;
+ let p=vec2f(b.xy+uv[v]*b.zw)/jobs[i].gain.zw;
  return Out(vec4f(p*vec2f(2,-2)+vec2f(-1,1),0,1),i);
 }
 @fragment fn fs(in:Out)->@location(0) vec4f{
@@ -54,9 +54,9 @@ export async function openLightingGPU(status){
  status.adapter=[adapter.info?.vendor,adapter.info?.architecture].filter(Boolean).join(' ');
  const device=await adapter.requestDevice();
  const surface=document.createElement('canvas');
- surface.width=surface.height=size;
+ surface.width=surface.height=1;
  const copy=document.createElement('canvas');
- copy.width=copy.height=size;
+ copy.width=copy.height=1;
  // Crossing from the WebGPU canvas for every sprite overwhelms the gain.
  // Stage the occupied rows once, then draw all crops from that snapshot.
  const blit=copy.getContext('2d',{willReadFrequently:true});
@@ -70,12 +70,22 @@ export async function openLightingGPU(status){
  const jobData=new Uint32Array(capacity*12),gains=new Float32Array(jobData.buffer);
  const params=new Float32Array(maxLights*8);
  const store=bytes=>device.createBuffer({size:bytes,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_DST});
- const jobs=store(jobData.byteLength),lights=store(params.byteLength),normals=store(texels*8);
+ const jobs=store(jobData.byteLength),lights=store(params.byteLength);
+ let normals;
  let palette,group,atlas,offset=0,cache=new WeakMap(),pending=new Map(),ready=new Map(),current;
  function stop(reason){status.active=false;status.error=String(reason);status.backend='canvas';current=null}
  device.lost.then(info=>stop(info.message||'Device lost'));
  device.addEventListener('uncapturederror',e=>stop(e.error.message));
+ function release(){
+  palette?.destroy();normals?.destroy();
+  palette=normals=group=atlas=current=null;
+  pending.clear();ready.clear();cache=new WeakMap();
+  surface.width=surface.height=copy.width=copy.height=1;
+  status.normalBytes=0;
+ }
  function reset(next){
+  if(atlas)release();
+  normals=store(texels*8);status.normalBytes=texels*8;
   atlas=next;offset=0;cache=new WeakMap();pending.clear();ready.clear();
   const colors=Uint32Array.from(atlas.ramps,i=>i===255?0:atlas.colors[i]);
   palette?.destroy();palette=store(colors.byteLength);
@@ -102,7 +112,16 @@ export async function openLightingGPU(status){
   if(next!==atlas)reset(next);
   current=points;
   ready.clear();
-  let x=0,y=0,row=0,count=0,n=0;
+  // Compact shelves for small views. Fall back to full width when they
+  // would overflow. Buckets amortize resizing as lights enter and leave.
+  let shelf=512,x=0,y=0,row=0,count=0,n=0;
+  for(const {w,h} of pending.values()){
+   if(x+w>shelf){x=0;y+=row;row=0}
+   x+=w;row=Math.max(row,h);
+   if(y+row>size){shelf=size;break}
+  }
+  x=y=row=0;
+  let used=0;
   for(const [key,draw] of pending){
    const {w,h,ox,oy,source,hero}=draw;
    if(count>=capacity||n+points.length>maxLights)break;
@@ -116,7 +135,7 @@ export async function openLightingGPU(status){
     params[a+4]=tint;params[a+5]=cone?.face||0;params[a+6]=cone?.aimSlope||0;
    }
    if(n===first)continue;
-   if(x+w>size){x=0;y+=row;row=0}
+   if(x+w>shelf){x=0;y+=row;row=0}
    if(y+h>size)break;
    const j=count++*12;
    jobData[j]=x;jobData[j+1]=y;jobData[j+2]=w;jobData[j+3]=h;
@@ -124,10 +143,17 @@ export async function openLightingGPU(status){
    gains[j+8]=settings.strength*.01*(hero?settings.heroes*.01:1);
    gains[j+9]=(hero?settings.heroFill:settings.fill)*.01;
    draw.x=x;draw.y=y;ready.set(key,draw);
-   x+=w;row=Math.max(row,h);
+   x+=w;used=Math.max(used,x);row=Math.max(row,h);
   }
   pending.clear();
   if(!count)return;
+  const bucket=n=>2**Math.ceil(Math.log2(Math.max(128,n)));
+  const width=bucket(used),height=bucket(y+row);
+  if(surface.width!==width||surface.height!==height){
+   surface.width=copy.width=width;surface.height=copy.height=height;
+   blit.globalCompositeOperation='copy';
+  }
+  for(let j=0;j<count*12;j+=12){gains[j+10]=width;gains[j+11]=height}
   device.queue.writeBuffer(jobs,0,jobData,0,count*12);
   device.queue.writeBuffer(lights,0,params,0,n*8);
   const encoder=device.createCommandEncoder();
@@ -135,20 +161,25 @@ export async function openLightingGPU(status){
     clearValue:[0,0,0,0],loadOp:'clear',storeOp:'store'}]});
   pass.setPipeline(pipeline);pass.setBindGroup(0,group);pass.draw(6,count);pass.end();
   device.queue.submit([encoder.finish()]);
-  blit.drawImage(surface,0,0,size,y+row,0,0,size,y+row);
+  blit.drawImage(surface,0,0,used,y+row,0,0,used,y+row);
+  status.staged=(status.staged||0)+used*(y+row);
+  status.fullWidth=(status.fullWidth||0)+size*(y+row);
+  status.jobs=(status.jobs||0)+count;
   status.batches++;
  }
- function paint(c,frame,m,points,x,y,w,h){
+ function paint(c,frame,m,points,x,y,w,h,lookup=false){
   if(points!==current||m.a!==1||m.d!==1||m.b||m.c)return false;
-  const source=cache.get(frame)??upload(frame,w,h);
+  const source=cache.get(frame)??(lookup?null:upload(frame,w,h));
   if(source===null)return false;
   const ox=m.e+x,oy=m.f+y,key=source+'@'+ox+','+oy;
   const hit=ready.get(key);
+  if(!hit&&lookup)return false;
   pending.set(key,hit||{w,h,ox,oy,source,hero:frame.hero});
   if(!hit)return false;
   c.drawImage(copy,hit.x,hit.y,w,h,x,y,w*2,h*2);
+  if(lookup)status.fast=(status.fast||0)+1;
   status.hits++;return true;
  }
- return {begin,paint,stop};
+ return {begin,paint,stop,release};
 }
 

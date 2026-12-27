@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {createDevServer} from '../../tools/dev/server.mjs';
 import {reviewNavigate} from './review-skin.mjs';
@@ -20,7 +21,12 @@ async function scene(room,x,y,source,gpu=false){
   const p=await browser.newPage(phone?{viewport:{width:844,height:390},isMobile:true,hasTouch:true}:{viewport:{width:1404,height:790}});
   p.on('pageerror',e=>console.error(e.message));
   await p.addInitScript(()=>localStorage.setItem('last-call-zoom',location.search.includes('phone')?'1.5':'1'));
-  if(source){
+  if(source==='previous'){
+   for(const file of ['render/light-gpu.js','render/sprite-light.js','levels/orbit/raster.js','levels/freight/hardware-render.js','levels/nightshift/light-controls.js']){
+    const body=execFileSync('git',['show','09ed8e2:src/'+file],{encoding:'utf8'});
+    await p.route('**/src/'+file+'*',r=>r.fulfill({contentType:'text/javascript',body}));
+   }
+  }else if(source){
    let body=fs.readFileSync(source,'utf8');
    // Pre-optimization modules used the toggle for this nonzero gain check.
    if(!body.includes('lightingActive'))body+='\nexport {lightingEnabled as lightingActive};';
@@ -81,6 +87,7 @@ async function scene(room,x,y,source,gpu=false){
    };
    for(let i=0;i<2;i++)window.runBatch(true,i);
   });
+  if(gpu)await p.waitForFunction(()=>window.stats.backend==='webgpu'||window.stats.error);
   return p;
 }
 // RELIEF_BASELINE optionally supplies the older sprite-light.js for a matched
@@ -99,8 +106,10 @@ try{
    console.log(room,stats);
    assert.equal(stats.backend,'webgpu',stats.error);
   }
+  const previous=process.argv.includes('--previous')&&await scene(room,x,y,'previous',true);
   const runs=[['off',current],['lit',current]];
   if(compare)runs.push(['gpu',candidate]);
+  if(previous)runs.push(['previousGPU',previous]);
   if(old)runs.push(['baseline',old]);
   const results={};
   for(let i=-2;i<11;i++){
@@ -110,10 +119,18 @@ try{
    }
    runs.reverse();
   }
-  for(const key in results)results[key]=+results[key].sort((a,b)=>a-b)[5].toFixed(3);
+  for(const key of Object.keys(results)){
+   const times=results[key].sort((a,b)=>a-b);
+   results[key]=+times[5].toFixed(3);
+   results[key+'Worst']=+times[10].toFixed(3);
+  }
   if(old){
    assert.deepEqual(await current.evaluate(()=>window.samples()),await old.evaluate(()=>window.samples()),room+' lighting drift');
    await old.close();
+  }
+  if(previous){
+   assert.deepEqual(await current.evaluate(()=>window.samples()),await previous.evaluate(()=>window.samples()),room+' old branch drift');
+   await previous.close();
   }
   if(candidate){
    const a=await current.evaluate(()=>window.samples()),b=await candidate.evaluate(()=>window.samples());
@@ -125,6 +142,7 @@ try{
      for(const [key,url] of Object.entries({a,b}))fs.writeFileSync('output/night-relief/'+room+key+i+'.png',Buffer.from(url.split(',')[1],'base64'));
     }
    }
+   if(previous)assert.ok(results.matches.every(Boolean),room+' GPU pixel mismatch');
    assert.ok(stats.hits>0&&stats.backend==='webgpu','GPU batch did not run');
    console.log(stats);
    await candidate.close();

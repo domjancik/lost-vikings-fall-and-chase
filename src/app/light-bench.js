@@ -1,14 +1,14 @@
-import {gpuStatus,chooseGPU,lightingActive} from '../render/sprite-light.js';
+import {gpuStatus,chooseGPU,lightingActive,prepareGPU,finishGPU} from '../render/sprite-light.js';
 
-// Deliberately opt-in. Time identical stationary frames with interleaved order,
+// Deliberately opt-in. Time identical poses at intervals during live play,
 // one readback per batch. This is draw time, not a device refresh-rate test.
-export function installBench({freeze,render,read}){
+export function installBench({render,read}){
  const button=document.createElement('button');
  button.id='gpu-bench';
  button.textContent='Test GPU';
  button.style.cssText='position:fixed;z-index:1000;top:14%;left:1%;padding:6px 9px;background:#141d2b;color:#ffd990;border:2px solid #af8056;font: bold 12px monospace;white-space:pre-line;text-align:left;touch-action:manipulation';
  document.body.append(button);
- const tick=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+ const tick=()=>new Promise(resolve=>setTimeout(resolve,350));
  button.onclick=async()=>{
   if(button.disabled)return;
   if(button.dataset.result){
@@ -18,18 +18,24 @@ export function installBench({freeze,render,read}){
   }
   button.disabled=true;
   button.dataset.result='1';
+  const room=gpuStatus.room;
   let keep=false;
   try{
    if(!lightingActive())throw Error('Turn lighting on first');
-   if(gpuStatus.backend!=='webgpu')throw Error(gpuStatus.error||'WebGPU unavailable or loading');
-   freeze(true);
+   button.textContent='Preparing GPU…';
+   await prepareGPU(room);
+
    chooseGPU(true);render();
    if(!gpuStatus.active)throw Error('Canvas only in this room');
-   const runs=[[],[]],frames=5;
-   for(let i=0;i<10;i++){
-    button.textContent='Testing '+(i+1)+'/10';
+   const runs=[[],[]],frames=3;
+   let covered=0;
+   for(let i=0;i<26;i++){
+    button.textContent='Testing '+(i+1)+'/26';
     await tick();
+    if(document.hidden)throw Error('Test interrupted. Try again.');
+    if(gpuStatus.room!==room||!lightingActive())throw Error('Lighting changed. Try again.');
     let pixels;
+    // No simulation tick or camera advance between the paired measurements.
     for(const id of [i%2,1-i%2]){
      chooseGPU(!!id);
      render();
@@ -38,20 +44,27 @@ export function installBench({freeze,render,read}){
      for(let n=0;n<frames;n++)render();
      const data=read();
      const elapsed=(performance.now()-start)/frames;
-     if(id&&gpuStatus.hits===hits)throw Error('No lit GPU crops here. Move closer to a light.');
+     if(id&&i&&gpuStatus.hits>hits)covered++;
      if(i)runs[id].push(elapsed);
      if(pixels&&!data.every((value,k)=>value===pixels[k]))throw Error('Pixels differ. Using Canvas.');
      pixels=data;
     }
    }
-   const [cpu,gpu]=runs.map(times=>times.sort((a,b)=>a-b)[4]);
-   keep=gpu<cpu;
-   button.textContent=[gpuStatus.room+' · ms/draw','Canvas '+cpu.toFixed(2),'WebGPU '+gpu.toFixed(2),
+   if(covered<15)throw Error('Too few lit views. Try closer to a light.');
+   const wins=runs[1].filter((ms,i)=>ms<runs[0][i]).length;
+   const [cpu,gpu]=runs.map(times=>{
+    times.sort((a,b)=>a-b);
+    return {median:times[12],tail:times[23]};
+   });
+   // A marginal median win or frequent long batches are bad reasons to switch.
+   keep=gpu.median<=cpu.median-Math.max(.15,.07*cpu.median)&&gpu.tail<=cpu.tail*1.05&&wins>=17;
+   const result=t=>t.median.toFixed(2)+' / '+t.tail.toFixed(2);
+   button.textContent=[room+' · median / p95 ms','Canvas '+result(cpu),'WebGPU '+result(gpu),
     'Pixels match · '+(keep?'WebGPU':'Canvas')+' selected','Tap to dismiss'].join('\n');
   }catch(e){
    button.textContent=e.message+'\nTap to dismiss';
   }finally{
-   chooseGPU(keep);freeze(false);button.disabled=false;
+   finishGPU(keep,room);button.disabled=false;
   }
  };
 }

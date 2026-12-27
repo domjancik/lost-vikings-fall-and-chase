@@ -13,7 +13,7 @@ function rotorFrame(frame){
  const a=ART.fan,data=rotateNativeRaster(rotorData,64,64,...a.seat,frame);
  // Blades behind the fixed iron aperture are occluded on the native raster.
  for(let y=0;y<64;y++)for(let x=0;x<64;x++)if((x-a.seat[0])**2+(y-a.seat[1])**2>a.radius**2)data[(y*64+x)*4+3]=0;
- const result=document.createElement('canvas');result.width=result.height=64;result.getContext('2d').putImageData(new ImageData(data,64,64),0,0);registerRotation(result,rotor,...a.seat,...a.seat,frame*5);rotorFrames.set(frame,result);return result;
+ const result=document.createElement('canvas');result.width=result.height=64;result.getContext('2d').putImageData(new ImageData(data,64,64),0,0);registerRotation(result,rotor,...a.seat,...a.seat,frame*5,undefined,data);rotorFrames.set(frame,result);return result;
 }
 export function drawFreightFan(ctx,s,x,floor,power){
  ctx.imageSmoothingEnabled=false;

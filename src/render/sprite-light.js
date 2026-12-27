@@ -19,18 +19,32 @@ const flag=trial&&new URLSearchParams(location.search).get('gpu');
 const probe=flag==='probe'&&location.hostname==='localhost';
 const experiment=flag==='1'||flag==='bench'||probe;
 const verified=new Set(['momentum','warden','orbit','observatory','freight','clockwork']);
-let useGPU=flag!=='bench';
-export function chooseGPU(on){useGPU=on}
-const initialized=experiment?import('./light-gpu.js').then(async module=>{
- gpu=await module.openLightingGPU(gpuStatus);
- gpuStatus.backend='webgpu';
-}).catch(e=>{gpuStatus.error=String(e);console.warn(e)}):null;
+const choices=new Map();
+let initializing;
+export function chooseGPU(on,room=loaded){choices.set(room,on)}
+export function finishGPU(on,room){
+ chooseGPU(on,room);
+ if(!on&&room===loaded)gpu?.release();
+}
+const allowed=room=>experiment&&(probe||verified.has(room));
+const selected=room=>allowed(room)&&(choices.get(room)??flag!=='bench');
+export async function prepareGPU(room=loaded){
+ if(!allowed(room))throw Error('Canvas only in this room');
+ if(!initializing)initializing=import('./light-gpu.js').then(async module=>{
+  gpu=await module.openLightingGPU(gpuStatus);
+  gpuStatus.backend='webgpu';
+ }).catch(e=>{gpuStatus.error=String(e);console.warn(e)});
+ await initializing;
+ if(room!==loaded)throw Error('Room changed during test');
+ if(gpuStatus.backend!=='webgpu')throw Error(gpuStatus.error||'WebGPU unavailable');
+}
 export function beginLighting(lights){
- if(!gpu||!atlas)return;
- const allow=useGPU&&(probe||verified.has(loaded));
- gpuStatus.room=loaded;
- gpuStatus.active=allow&&gpuStatus.backend==='webgpu';
- try{gpu.begin(atlas,allow?lights:null,settings)}catch(e){gpu.stop(e)}
+ gpuStatus.active=false;
+ if(!gpu||!atlas||!loaded||!selected(loaded)||gpuStatus.backend!=='webgpu')return;
+ try{
+  gpu.begin(atlas,lights,settings);
+  gpuStatus.active=!!lights?.length;
+ }catch(e){gpu.stop(e)}
 }
 export function setLighting(on){enabled=!!on}
 export function lightingEnabled(){return enabled}
@@ -53,17 +67,26 @@ export function unpack(bytes){
  if(offset!==bytes.length||palette.length!==128)throw Error('Bad relief data');
  return {sheets,palette,ramps:Uint8Array.from(colors.flat())};
 }
+export function unloadLighting(){
+ request++;
+ gpuStatus.active=false;
+ gpuStatus.room=null;
+ gpu?.release();
+ loaded=null;atlas=null;frames=new WeakMap();
+}
 export async function selectLighting(room){
- const id=++request;
- loaded=null;
+ unloadLighting();
+ const id=request;
  try{
  const response=await fetch('assets/'+room+'/relief.bin');
  if(!response.ok)throw Error('Relief data unavailable');
  const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
- if(initialized)await initialized;
+
  const next=unpack(new Uint8Array(await new Response(stream).arrayBuffer()));
  if(id!==request)return false;
- atlas=next;frames=new WeakMap();loaded=room;
+ atlas=next;loaded=room;gpuStatus.room=room;
+ // Start asynchronously. Canvas lighting already works while the driver compiles.
+ if(selected(room))prepareGPU(room).catch(()=>{});
  const canvas=document.createElement('canvas');canvas.width=canvas.height=MAX_NATIVE;
  overlay=canvas.getContext('2d');buffer=overlay.createImageData(MAX_NATIVE,MAX_NATIVE);
  packed=new Uint32Array(buffer.data.buffer);
@@ -155,7 +178,8 @@ export function withNativeLights(parent,g,x,y,degrees,pivot,draw){
  try{return draw()}finally{active=pass}
 }
 
-export function registerRotation(frame,image,cx,cy,px,py,degrees,crop){
+export function registerRotation(frame,image,cx,cy,px,py,degrees,crop,rgba){
+ if(trial&&rgba)rotationMasks.set(frame,rgba);
  sources.set(frame,{image,cx,cy,px,py,degrees,crop});
  return frame;
 }
@@ -214,6 +238,15 @@ export function shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh,output){
  const px=transform.a*cx+transform.c*cy+transform.e,py=transform.b*cx+transform.d*cy+transform.f;
  if(px< -r||py< -r||px>ctx.canvas.width+r||py>ctx.canvas.height+r)return;
  const m=active.world.multiply(transform);
+ // A prepared crop has already been culled against this exact light list.
+ // On a miss leave the lazy CPU point construction behind the distance check.
+ const fast=gpuStatus.active&&!output&&m.a===1&&m.d===1&&!m.b&&!m.c;
+ if(fast){
+  const cached=frames.get(image)?.cache.get(((v*1024+u)*512+w)*512+h);
+  if(cached)try{
+   if(gpu.paint(ctx,cached,m,active.lights,x,y,w,h,true))return;
+  }catch(e){gpu.stop(e)}
+ }
  const nearby=[];
  for(const [lx,ly,radius,power,tint,cone] of active.lights){
   // Only rigid world transforms here. Transpose also handles a mirrored walk.
@@ -228,7 +261,7 @@ export function shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh,output){
  if(!nearby.length)return;
  const frame=points(image,u,v,w,h);
  if(!frame)return;
- if(gpuStatus.active&&!output){
+ if(fast&&gpuStatus.active){
   try{if(gpu.paint(ctx,frame,m,active.lights,x,y,w,h))return}
   catch(e){gpu.stop(e);gpuStatus.active=false}
  }
@@ -323,7 +356,7 @@ function paintCrop(g,image,u,v,w,h,a,b,painted){
 // Cache source texel indices alongside each immutable rotated frame.
 // The lighting changes independently of the cached pose. Clip to the
 // actual alpha mask, including occlusion by fixed fan housings.
-const samples=new WeakMap();
+const samples=new WeakMap(),rotationMasks=new WeakMap();
 let rasterBuffer,rasterPixels;
 function litRaster(ctx,frame,image,x,y,cx,cy,px,py,degrees,crop){
  const {width,height}=frame;
@@ -337,26 +370,41 @@ function litRaster(ctx,frame,image,x,y,cx,cy,px,py,degrees,crop){
   shadeSprite(ctx,image,u,v,w,h,-2*px,-2*py,w*2,h*2,(colors,stride)=>{
    let map=samples.get(frame);
    if(!map){
-    map=new Int32Array(width*height).fill(-1);
     const sample=nativeRotation(width,height,cx,cy,degrees/5);
-    const mask=frame.getContext('2d').getImageData(0,0,width,height).data;
-    for(let i=0;i<map.length;i++){
-     if(mask[i*4+3]!==255)continue;
-     const source=sample(i%width,Math.floor(i/width));
+    // Both rotation producers already own the post-mask pixels. Preserve
+    // occlusion without synchronizing the canvas back to the CPU.
+    const mask=rotationMasks.get(frame)??frame.getContext('2d').getImageData(0,0,width,height).data;
+    rotationMasks.delete(frame);
+    const pairs=[];
+    let left=width,top=height,right=-1,bottom=-1;
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+     if(mask[(y*width+x)*4+3]!==255)continue;
+     const source=sample(x,y);
      if(source<0)continue;
      const sx=source%width-cx+px,sy=Math.floor(source/width)-cy+py;
-     if(sx>=0&&sx<w&&sy>=0&&sy<h)map[i]=sy*stride+sx;
+     if(sx<0||sx>=w||sy<0||sy>=h)continue;
+     pairs.push(y*stride+x,sy*stride+sx);
+     left=Math.min(left,x);right=Math.max(right,x);
+     top=Math.min(top,y);bottom=Math.max(bottom,y);
     }
+    map={pairs:Uint32Array.from(pairs),left,top,right,bottom};
     samples.set(frame,map);
    }
    if(!rasterBuffer){
     rasterBuffer=overlay.createImageData(MAX_NATIVE,MAX_NATIVE);
     rasterPixels=new Uint32Array(rasterBuffer.data.buffer);
    }
-   for(let i=0;i<map.length;i++)rasterPixels[Math.floor(i/width)*stride+i%width]=map[i]<0?0:colors[map[i]];
-   overlay.putImageData(rasterBuffer,0,0,0,0,width,height);
+   const {pairs,left,top,right,bottom}=map;
+   if(!pairs.length)return;
+   for(let y=top;y<=bottom;y++)rasterPixels.fill(0,y*stride+left,y*stride+right+1);
+   for(let i=0;i<pairs.length;i+=2)rasterPixels[pairs[i]]=colors[pairs[i+1]];
+   overlay.putImageData(rasterBuffer,0,0,left,top,right-left+1,bottom-top+1);
    painted=true;
   });
  }finally{ctx.restore()}
- if(painted)ctx.drawImage(overlay.canvas,0,0,width,height,x,y,width*2,height*2);
+ if(painted){
+  const {left,top,right,bottom}=samples.get(frame);
+  const w=right-left+1,h=bottom-top+1;
+  ctx.drawImage(overlay.canvas,left,top,w,h,x+2*left,y+2*top,w*2,h*2);
+ }
 }

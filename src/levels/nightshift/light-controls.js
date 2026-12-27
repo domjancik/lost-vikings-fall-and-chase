@@ -1,4 +1,4 @@
-import {settings,lightRooms,selectLighting,lightingEnabled,setLighting} from '../../render/sprite-light.js';
+import {settings,lightRooms,selectLighting,unloadLighting,lightingEnabled,setLighting} from '../../render/sprite-light.js';
 
 export function installLighting(draw){
  const timer=document.querySelector('#timer');
@@ -93,6 +93,7 @@ export function installLighting(draw){
  let current;
  return room=>{
   const here=Object.hasOwn(lightRooms,room);
+  if(!here&&current){unloadLighting();current=null}
   if(here&&current!==room){
    current=room;toggle.disabled=true;toggle.textContent='…';
    selectLighting(room).then(ok=>{

@@ -12,6 +12,26 @@ const TILE_RADIUS=23,MIN_LIGHT=.15,CULL_LIMIT=MIN_LIGHT-1e-6;
 let atlas,active,overlay,buffer,packed;
 export const settings={strength:100,fill:22,heroes:200,heroFill:15};
 let frames=new WeakMap();
+let gpu;
+export const gpuStatus={backend:'canvas',hits:0,batches:0};
+const flag=trial&&new URLSearchParams(location.search).get('gpu');
+// Unrestricted comparison is limited to the local regression harness.
+const probe=flag==='probe'&&location.hostname==='localhost';
+const experiment=flag==='1'||flag==='bench'||probe;
+const verified=new Set(['momentum','warden','orbit','observatory','freight','clockwork']);
+let useGPU=flag!=='bench';
+export function chooseGPU(on){useGPU=on}
+const initialized=experiment?import('./light-gpu.js').then(async module=>{
+ gpu=await module.openLightingGPU(gpuStatus);
+ gpuStatus.backend='webgpu';
+}).catch(e=>{gpuStatus.error=String(e);console.warn(e)}):null;
+export function beginLighting(lights){
+ if(!gpu||!atlas)return;
+ const allow=useGPU&&(probe||verified.has(loaded));
+ gpuStatus.room=loaded;
+ gpuStatus.active=allow&&gpuStatus.backend==='webgpu';
+ try{gpu.begin(atlas,allow?lights:null,settings)}catch(e){gpu.stop(e)}
+}
 export function setLighting(on){enabled=!!on}
 export function lightingEnabled(){return enabled}
 // The UI remembers the toggle even when the gain slider is at zero.
@@ -40,6 +60,7 @@ export async function selectLighting(room){
  const response=await fetch('assets/'+room+'/relief.bin');
  if(!response.ok)throw Error('Relief data unavailable');
  const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
+ if(initialized)await initialized;
  const next=unpack(new Uint8Array(await new Response(stream).arrayBuffer()));
  if(id!==request)return false;
  atlas=next;frames=new WeakMap();loaded=room;
@@ -207,6 +228,10 @@ export function shadeSprite(ctx,image,u,v,w,h,x,y,dw,dh,output){
  if(!nearby.length)return;
  const frame=points(image,u,v,w,h);
  if(!frame)return;
+ if(gpuStatus.active&&!output){
+  try{if(gpu.paint(ctx,frame,m,active.lights,x,y,w,h))return}
+  catch(e){gpu.stop(e);gpuStatus.active=false}
+ }
  const {blocks,hero}=frame;
  const gain=settings.strength*.01*(hero?settings.heroes*.01:1);
  if(!gain)return;

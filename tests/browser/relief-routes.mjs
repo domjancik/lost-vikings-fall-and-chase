@@ -55,6 +55,7 @@ try{
    if(!sheet||image.width!==sheet.width||image.height!==sheet.height)(window.unlit??=new Set()).add(sheetKey(image.src));`)}));
  p.on('pageerror',e=>{console.error(e.message);errors.push(e.message)});
  await p.route('**/game.js*',route=>route.fulfill({contentType:'text/javascript',body:fs.readFileSync('dist/game.js','utf8')
+  .replace('withLights,lightingEnabled,lightingActive','gpuStatus,withLights,lightingEnabled,lightingActive')
   .replace('function loop(now){','function loop(now){if(window.frozen)return;')+`
   window.frozen=true;
   window.snap=z=>{zoom=z;cameraTime=0;draw();return surface.toDataURL()};
@@ -69,14 +70,14 @@ try{
     if(++i%36===0){cameraTime=performance.now()-50;draw()}
    }
    cameraTime=0;draw();
-   return {won:s.won,failed:s.failed,room:s.level.mechanic,lit:lightingEnabled()};
+   return {won:s.won,failed:s.failed,room:s.level.mechanic,lit:lightingEnabled(),gpu:gpuStatus.active,hits:gpuStatus.hits};
   };
   draw();
  `}));
  for(const [room,commands] of Object.entries(routes)){
   if(process.argv.length>2&&!process.argv.slice(2).includes(room))continue;
   console.log('loading',room);
-  await reviewNavigate(p,origin+'?relief='+room);
+  await reviewNavigate(p,origin+'?relief='+room+(process.env.WEBGPU?'&gpu=1':''));
   await p.waitForFunction(()=>{
    window.runInputs([]);
    const d=document.querySelector('#game').dataset;
@@ -91,6 +92,10 @@ try{
    assert.deepEqual(await p.evaluate(()=>[...window.unlit||[]]),[],room+' missing lighting sources');
    assert.equal(result.room,room);
    assert.ok(result.lit&&!result.failed);
+   if(process.env.WEBGPU&&i===stops-1){
+    const supported=['momentum','warden','orbit','observatory','freight','clockwork'].includes(room);
+    assert.equal(result.hits>0,supported,room+' unexpected lighting backend');
+   }
    if(i===stops-1)assert.ok(result.won);
    else if(samples){
     if(i===2)await p.screenshot({path:dir+room+'-route-'+i+'.png'});

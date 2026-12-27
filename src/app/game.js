@@ -1,5 +1,5 @@
 import {installLighting} from '../levels/nightshift/light-controls.js';
-import {trial,trialRoom,lightRooms,withLights,lightingEnabled,lightingActive} from '../render/sprite-light.js';
+import {trial,trialRoom,lightRooms,withLights,lightingEnabled,lightingActive,beginLighting} from '../render/sprite-light.js';
 import {roomLights} from '../render/room-lights.js';
 let lights;
 import {createDetails} from '../audio/details.js';
@@ -209,6 +209,7 @@ function draw(){
  document.body.classList.toggle('orchard-exit',!!faces&&focus.x>1270);
  beginPrintFrame(ctx,campaign==='fall'&&started&&!paused&&!s.failed&&!s.won&&!document.hidden&&audio.enabled);
  lights=trial&&lightingActive()?roomLights(s,renderAlpha):null;
+ beginLighting(lights);
  const scene=withLights(ctx,s.level.mechanic,()=>drawScene(ctx,s,{x:camera,y:vertical},viewport,campaignFamily(campaign)==='cycle'?text:worldText),lights);for(const key of ['cycleArt','storyBackground','parallax','backgroundEffects','background']){if(scene[key])canvas.dataset[key]=JSON.stringify(scene[key]);else delete canvas.dataset[key];}
  canvas.dataset.plunger=campaign==='arcade'&&s.round===2?JSON.stringify(plungerPose(s)):'';canvas.dataset.forgeMaterial=campaign==='arcade'&&s.round===5?JSON.stringify(forgeMaterialPose(s)):'';canvas.dataset.environment=JSON.stringify(environmentPose(s));canvas.dataset.animations=JSON.stringify(s.heroes.map(h=>({id:h.id,...animationFor(h)})));canvas.dataset.impact=JSON.stringify(s.impact||null);canvas.dataset.shots=JSON.stringify(s.shots.map(p=>({...projectilePose(p,renderAlpha),kind:p.kind,enemy:!!p.enemy})));for(const p of s.shots)if(p.kind!=='hall-cup'&&(s.level.mechanic!=='momentum'||p.kind!=='fire'))drawProjectile(ctx,p,renderAlpha,s.time);
 
@@ -397,7 +398,9 @@ canvas.addEventListener('pointerdown',()=>{
 function consumeGameControls(){if(sewerGlobeIntro(s)){sewerWatching=true;return{};}if(sewerWatching){controls.clear();sewerWatching=false;}if(arrival)return{};const i=controls.consume(s.active);
  if(s.machine?.phase==='dawn'&&s.machine.tapHome){s.machine.tapHome=false;return {...i,interact:true}}
  if(['echo','observatory','overload'].includes(s.level.mechanic))i.altHeld=controls.has("secondary");if(s.level.mechanic==="orbit"&&s.machine.operator===s.active)return {...i,action:i.jump||i.sword,sword:i.action,jump:false};return i;}
+let testingGPU=false;
 function loop(now){
+ if(testingGPU){last=now;requestAnimationFrame(loop);return}
  if(paused||s.failed||s.won||document.hidden)audio.stopLoops();
  score.sync(campaign,s,started&&(!paused||mixer.open)&&!s.failed&&!s.won&&!document.hidden);
  if(canvas.dataset.music!==score.playing){
@@ -422,4 +425,11 @@ const roundMenu=campaignMenu(document.querySelector('#round-picker'),{campaign,o
 document.querySelector('#start-picker [aria-pressed="true"]').focus({preventScroll:true});
 document.body.classList.toggle('has-ladders',campaignFamily(campaign)==='cycle');
 
+if(trial&&new URLSearchParams(location.search).get('gpu')==='bench'){
+ import('./light-bench.js').then(({installBench})=>installBench({
+  freeze(on){testingGPU=on;controls.clear();if(on)audio.stopLoops()},
+  render(){cameraTime=0;draw()},
+  read(){return new Uint32Array(ctx.getImageData(0,0,surface.width,surface.height).data.buffer)}
+ }));
+}
 if(overloadTrial)loadLevel('fall',12);else if(trial)loadLevel('fall',lightRooms[trialRoom]);

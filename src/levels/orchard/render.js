@@ -2,7 +2,7 @@ import {loadImage} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {crossContour,tearContour} from '../nursery/field-optics.js';
 import {drawTerrain,terrainReady} from '../../render/terrain-render.js';
-import {orchardLayers,deck,axle,ladder,orchardRows,scoop,streamX} from './campaign.js';
+import {orchardLayers,landing,cheeks,knotY,liftTravel,ringDuration,deck,axle,ladder,orchardRows,scoop,streamX} from './campaign.js';
 const [valley,aqueduct,masonry,garden,wheel,poses,parts]=['valley','aqueduct','masonry','garden','native-wheel','native-poses','native-parts'].map(n=>loadImage('assets/orchard/'+n+'.png'));
 const climb=loadImage('assets/orchard/climb.png');
 const exterior=loadImage('assets/nightshift/sky.png');
@@ -22,8 +22,9 @@ export function outsideField(c,rows,camera,view){
  c.restore();
 }
 const vault=loadImage('assets/orchard/vault.png');
+const hoist=loadImage('assets/orchard/hoist.png');
 const rails=loadImage('assets/platform56/ladder.png');
-const ready=()=>terrainReady()&&[exterior,climb,valley,aqueduct,masonry,garden,vault,wheel,poses,parts,rails].every(i=>i.complete&&i.naturalWidth);
+const ready=()=>terrainReady()&&[hoist,exterior,climb,valley,aqueduct,masonry,garden,vault,wheel,poses,parts,rails].every(i=>i.complete&&i.naturalWidth);
 function crop(c,im,x,y,w,h,u,v){
  c.drawImage(im,x,y,w,h,q(u),q(v),2*w,2*h);
 }
@@ -85,13 +86,15 @@ export function cable(c,x,y,u,v,red=false){
 }
 function water(c,s){
  const m=s.machine;
- if(!m.water)return;
- let bottom=Math.min(deck,181+(s.time-m.water)*1050);
+ if(!m.water&&(!m.dry||s.time-m.dry>.6))return;
+ const tail=m.water?182:q(182+(s.time-m.dry)*1050);
+ let bottom=m.water?Math.min(deck,181+(s.time-m.water)*1050):deck;
  for(let i=0;i<8;i++){
   const p=scoop(m,i);
-  if(p.y<bottom&&Math.abs(p.x-streamX(p.y))<52)bottom=p.y;
+  if(p.y>=tail&&p.y<bottom&&Math.abs(p.x-streamX(p.y))<52)bottom=p.y;
  }
- for(let y=182;y<bottom;y+=2){
+ if(tail>=bottom)return;
+ for(let y=tail;y<bottom;y+=2){
   const x=q(streamX(y)),wave=Math.round(2*Math.sin(y*.08-s.time*14));
   c.fillStyle='#15658e';c.fillRect(x-12,y,26,2);
   c.fillStyle='#57d1e9';c.fillRect(x-8+wave*2,y,16,2);
@@ -111,37 +114,87 @@ function bell(c,s){
  }else if(m.bell==='shrine'){
   const f=Math.min(1,(s.time-m.hung)*4);x=m.from+(1062-m.from)*f;y=724-164*f;
  }
+ if(m.bell==='shrine'&&s.time-m.hung>.25){
+  const reach=Math.max(0,1-(s.time-m.struck)/.18)||0;
+  const out=m.pendingRing||reach>0;
+  const pinY=q(614-reach*24);
+  crop(c,parts,26,165,out?24:11,6,out?1000:1026,pinY);
+  crop(c,hoist,82,1,7,7,out?996:1020,pinY-2);
+ }
  c.save();c.translate(q(x),q(y));
  if(m.wind)c.rotate(Math.sin(s.time*11)*.42*Math.min(1,m.wind));
  crop(c,parts,5,110,29,42,-28,-5);c.restore();
  if(m.wind)for(let i=0;i<4;i++){
-  const f=((8-m.wind)*1.4+i*.25)%1;
+  const f=((ringDuration-m.wind)*1.4+i*.25)%1;
   c.strokeStyle='rgba(255,232,152,'+(.85*(1-f))+')';c.lineWidth=4;
   c.beginPath();c.arc(1062,608,q(20+220*f),0,2*Math.PI);c.stroke();
  }
 }
+function sluice(c,s){
+ const m=s.machine;
+ // The left upright extends into the ceiling. Two short yokes seat
+ // the service planks and the removable plug on the watercourse.
+ crop(c,hoist,64,0,14,76,cheeks[0].x,0);
+ const throwY=q((1-m.valve)*14);
+ crop(c,parts,24,165,78,10,194,landing.y);
+ // Hinged board, pivot and geared slide. With the operator off the
+ // board the iron shutter rises from its guide, sealing the channel.
+ c.save();c.translate(222,landing.y);c.rotate(-Math.atan2(throwY,124));
+ crop(c,parts,26,165,62,9,0,0);
+ c.restore();
+ crop(c,hoist,82,1,7,7,220,154);
+ crop(c,hoist,64,80,64,16,336,198);
+ crop(c,hoist,64,46,14,30,cheeks[1].x,cheeks[1].top);
+ for(let y=ladder.top;y<deck;y+=26)
+  crop(c,rails,0,0,24,Math.min(13,(deck-y)/2),ladder.x-24,y);
+ // Show water behind the progressively crumbling plug. The lip and
+ // the mouth of the channel stay fixed while loose gravel drops.
+ if(m.water){
+  for(let row=0;row<23;row++){
+   const y=156+2*row;
+   const w=50+Math.floor(Math.min(11,Math.sqrt(row)*2.5));
+   crop(c,masonry,68-Math.floor((s.time*16+row*.08)%12),76+row,w,1,346,y);
+   const glint=q((s.time*118+row*37)%95);
+   c.fillStyle=row<6?'#ddffe6':'#80e0db';
+   c.fillRect(346+glint,y,2+2*(row%4),2);
+  }
+ }
+ if(!m.cleared||s.time-m.cleared<.26){
+  const i=Math.min(2,m.dig);
+  crop(c,parts,[68,112,157][i],111,[43,44,44][i],39,344,130+(m.cleared?500*(s.time-m.cleared)**2:0));
+ }
+ const shutter=q((1-m.valve)*46);
+ if(shutter)crop(c,hoist,80,19,48,shutter/2,348,198-shutter);
+}
 function gate(c,s){
- const m=s.machine,lift=q(282*m.gate);
+ const m=s.machine,lift=q(liftTravel*m.gate);
  // Cut the lintels from the bolted oak rails at their authored pitch.
  function timber(x,y,h){
   c.save();c.translate(x,y);c.rotate(Math.PI/2);crop(c,parts,24,165,h/2,10,0,-10);c.restore();
  }
  timber(1428,106,252);timber(1598,106,232);
- crop(c,parts,23,165,202,10,1236,104);
- cable(c,1284,304+lift,1284,158);cable(c,1284,158,1554,158);cable(c,1554,158,1554,488);
- for(const x of [1284,1554])crop(c,parts,246,109,31,41,x-30,100);
- crop(c,wheel,397,260,96,162,1188,198+lift);
+ crop(c,parts,23,165,186,10,1236,104);
+ // The haul line leaves the sheaves tangentially. The gate-side
+ // return disappears into the stone socket above the arch.
+ cable(c,1284,216+lift,1284,152);cable(c,1304,132,1534,132);
+ cable(c,1554,152,1554,338);
+ crop(c,hoist,64,46,14,12,1540,326);
+ for(const x of [1304,1534])crop(c,parts,246,109,31,41,x-30,100);
+ crop(c,hoist,0,0,64,120,1220,198+lift);
  c.save();c.beginPath();c.moveTo(1450,deck);c.lineTo(1450,560);c.quadraticCurveTo(1554,440,1658,560);c.lineTo(1658,deck);c.clip();
  crop(c,wheel,384,78,126,178,1428,446-lift);c.restore();
+ const y=knotY(m);
  if(!m.cut){
-  cable(c,1458,686-lift,1402,686-lift,true);cable(c,1402,686-lift,1402,deck,true);
-  c.save();c.translate(1402,740-lift/2);c.rotate(Math.PI/2);
+  cable(c,1458,y,1402,y,true);cable(c,1402,y,1402,deck,true);
+  c.save();c.translate(1402,y);c.rotate(Math.PI/2);
   crop(c,parts,201,120,44,24,-44,-24);c.restore();
  }else if(s.time-m.sever<.45){
   const f=(s.time-m.sever)/.45;
-  cable(c,1458,686-lift,q(1402+56*f),q(740-54*f-lift),true);
-  cable(c,1402,deck,q(1402-36*f),q(740+54*f),true);
+  cable(c,1458,y,q(1402+56*f),q(y+42*f),true);
+  cable(c,1402,deck,q(1402-28*f),q(m.severY+(deck-m.severY)*f*f),true);
  }
+ crop(c,hoist,80,19,48,29,1370,736);
+ if(!m.cut)cable(c,1402,756,1402,772,true);
 }
 export function drawOrchard(c,s,camera,view,text){
  if(!ready())return {ready:false};
@@ -182,13 +235,10 @@ export function drawOrchard(c,s,camera,view,text){
   const p=scoop(m,i);
   crop(c,parts,m.filled[i]?244:11,60,64,42,p.x-64,p.y-22);
  }
- for(let y=ladder.top;y<deck;y+=26)crop(c,rails,0,0,24,13,ladder.x-24,y);
+ sluice(c,s);
  c.restore();
  crop(c,wheel,399,161,51,6,474,790);
- if(!m.water||s.time-m.water<.26){
-  const i=Math.min(2,m.dig);
-  crop(c,parts,[68,112,157][i],111,[43,44,44][i],39,332,125+(m.water?500*(s.time-m.water)**2:0));
- }
+
  water(c,s);bell(c,s);gate(c,s);
  for(let i=0;i<33;i++){
   c.fillStyle=i%2?'#ffbf58':'#e27328';
@@ -198,7 +248,7 @@ export function drawOrchard(c,s,camera,view,text){
  const h=s.heroes[s.active];
  if(h.form===0&&Number.isInteger(h.scoop)&&h.y+44<366&&h.x>814)
   text('JUMP',h.x,h.y-50,'#ffef9c',14);
- if(m.bell!=='tree'&&Math.abs(h.x-1062)<88&&h.y===750&&(!m.wind||m.bell==='held')&&!s.power)
+ if(!m.pendingRing&&m.bell!=='tree'&&Math.abs(h.x-1062)<88&&h.y===750&&(!m.wind||m.bell==='held')&&!s.power)
   text(m.bell==='held'?'USE · HANG BELL':'USE · RING',1062,540,'#ffef9c',14);
  return {ready:true,layers,forms:s.heroes.map(h=>h.form),dig:m.dig,gate:m.gate,bell:m.bell,ride:s.heroes[0].scoop};
 }

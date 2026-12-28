@@ -85,9 +85,9 @@ const rooms={
   exit(2600,260)
  ],
  orchard:[
-  rule('waterwheel',m=>m.water,at(626,414,288,240)),
-  rule('orchard-gate',m=>m.wind>0,at(1550,706,288,232)),
-  rule('orchard-release',m=>m.gate>.1,at(1550,706,288,232))
+  rule('waterwheel',m=>Math.abs(m.speed)>.55,at(626,414,288,240)),
+  rule('orchard-gate',m=>m.wind>0,at(1440,706,288,232)),
+  rule('orchard-release',m=>m.cut,at(1550,706,288,232))
  ],
  nursery:[
   rule('press',m=>m.press>0,at(494,450),1.5,true),

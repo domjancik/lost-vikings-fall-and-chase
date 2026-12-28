@@ -72,12 +72,20 @@ try{
  }
  await walk(2,252);
  await hold('up',s=>s.h[2].y<450);await shot('ladder');
- await hold('up',s=>s.h[2].y===108);await walk(2,322);
+ await hold('up',s=>s.h[2].y===108);
+ await hold('left',s=>s.h[2].x<=238);await wait(150);await shot('post');
+ assert.equal((await state()).h[2].x,238);
+ await hold('right',s=>s.h[2].x>=330);await wait(150);await shot('cheek');
+ assert.equal((await state()).h[2].x,330);
  const high=await layers();
  assert.ok(start.far.y-high.far.y>start.middle.y-high.middle.y&&start.middle.y>high.middle.y);
  for(let i=1;i<=3;i++){
   await key('item');await until(s=>s.m.dig===i);await shot('dig'+i);await wait(250);
  }
+ await wait(300);await shot('flow');
+ await walk(2,254);await hold('down',s=>s.h[2].y>215);
+ await until(s=>s.m.speed===0);await shot('closed');
+ await hold('up',s=>s.h[2].y===108);await until(s=>s.m.speed<-.5);
  await walk(0,908);await shot('wheel');
  for(let i=0;i<8;i++){
   await key('primary');await wait(200);if(!i)await shot('jump');
@@ -88,7 +96,7 @@ try{
  await until(s=>s.h[0].support==='scoop');await shot('ride');
  await until(s=>s.h[0].y+44<340);await key('primary');await until(s=>s.m.bell==='held');await shot('bell');
  await until(s=>s.h[0].ground);
- await walk(0,1062);await key('interact');await until(s=>s.m.bell==='shrine');await shot('shrine');
+ await walk(0,1062);await key('interact');await until(s=>s.m.bell==='shrine');await shot('shrine');await until(s=>s.m.wind>0);await shot('strike');
  await walk(1,1356);await shot('knot');await key('secondary');await until(s=>s.m.cut);await shot('slash');
  if((await state()).m.gate<=.1){
   await select(0);await key('interact');await until(s=>s.m.wind>0);
@@ -100,7 +108,10 @@ try{
  assert.equal((await state()).h[1].form,-1);
  await walk(0,1540);await walk(2,254);await hold('down',s=>s.h[2].y===750);
  await walk(2,1580);await until(s=>s.won);await shot('won');assert.deepEqual((await state()).h.map(h=>h.form),[-1,-1,-1]);
- fs.writeFileSync(dir+'draws.json',JSON.stringify(await p.evaluate(()=>window.readArtDraws()),null,2));
+ const draws=await p.evaluate(()=>window.readArtDraws());
+ fs.writeFileSync(dir+'draws.json',JSON.stringify(draws,null,2));
+ assert.ok(draws.some(d=>d.asset.endsWith('/hoist.png')));
+ assert.deepEqual(draws.filter(d=>d.smoothing||d.dest.some((n,i)=>n!==d.crop[i+2])),[]);
  await p.locator('#next-round').waitFor({state:'visible'});
  await tap(p.locator('#next-round'));
  await p.waitForFunction(()=>document.querySelector('#game').dataset.round==='15');

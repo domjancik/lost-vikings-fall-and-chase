@@ -32,7 +32,7 @@ export const rooms=[
  [8,native('orbit113','far middle'),['orbit113/parts-native',...native('orbit121','gear hardware plate'),'shoes124/rack-native']],
  [9,native('lode123','far middle'),native('lode123','stator kit')],
  [0,['cycle52/scene'],names('cycle52','carrier machines fan')],
- [13,names('orchard','valley aqueduct'),names('orchard','garden masonry vault native-parts native-wheel')],
+ [13,names('orchard','valley aqueduct'),names('orchard','garden masonry vault native-parts native-wheel hoist')],
  [12,['nursery/grid'],names('nursery','kit carriers')],
  [14,echo,['echo/lock']],[15,echo,['echo/bower']],[16,echo,[]],
  [17,names('observatory','sky arcade'),names('observatory','hardware station')],

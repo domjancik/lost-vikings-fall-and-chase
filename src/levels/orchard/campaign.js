@@ -1,3 +1,4 @@
+import {revealMechanism} from '../../core/mechanism.js';
 import {changeForm} from '../../core/crew.js';
 import {prepareTravellers,orchard,labels} from '../echo/travellers.js';
 import {giveItem,useItem,pickupItem} from '../../core/inventory.js';
@@ -13,13 +14,23 @@ export function orchardLayers({x,y}){
 
 export const orchardForms=labels(orchard);
 export const deck=794, axle={x:628,y:550}, ladder={x:254,top:152,bottom:deck};
+// The maintenance walk ends at the mill post and the sluice cheek.
+// Behind them the exposed aqueduct is scenery, not a second route.
+export const landing={x:222,y:ladder.top,w:124};
+export const cheeks=[{x:landing.x-28,top:0},{x:landing.x+landing.w,top:102}]
+ .map(edge=>({...edge,w:28,bottom:landing.y+12,on:true}));
+const atPlug=h=>h.ground&&h.y===landing.y-44&&h.x>=304&&h.x<=landing.x+landing.w;
+export const ringDuration=10;
+export const liftTravel=282,restrained=68/liftTravel;
+export const knotY=m=>764-snapPixel(liftTravel*m.gate);
+export const exposed=m=>!m.cut&&knotY(m)<=712;
 export const orchardLevel={
  name:'THE CLOCKWORK ORCHARD',mechanic:'orchard',
  subtitle:'The fruit ripens in a single turn.',
  story:['Three reflections move in the glass. None of them are ours.'],
- hint:'Cross the golden edge. Climb as the Lemming and use the Digger item on the clay. Jump onto a rising scoop as Dizzy, then leap for the bell. Use it at the shrine and cut the red knot as the Samurai.',
+ hint:'Cross the golden edge. Climb as the Lemming. Dig out the clay and stay on the treadle to keep water flowing. Jump onto a rising scoop as Dizzy, then leap for the bell. Hang it within reach of the turning scoops and cut the red knot as the Samurai when it rises out of its guard.',
  worldWidth:1672,worldTop:0,worldBottom:940,deathY:1060,
- floors:[{x:0,y:deck,w:1672}],platforms:[{x:28,y:152,w:322}],
+ floors:[{x:0,y:deck,w:1672}],platforms:[landing],
  ladders:[ladder],exit:{x:1554,y:deck,w:164}
 };
 export const orchardRows=Array.from({length:471},(_,i)=>{
@@ -34,13 +45,12 @@ function updateForm(s,h){
 export function setupOrchard(s){
  s.level=orchardLevel;s.enemies=[];s.turret=false;s.active=2;
  giveItem(s.heroes[2],'jobDig');
- s.itemAction=(type,h,slot)=>{
-  if(type!=='jobDig'||h.form!==2||h.y!==108||h.x<304||h.tool)return false;
+ s.itemAction=(type,h)=>{
+  if(type!=='jobDig'||h.form!==2||!atPlug(h)||h.tool||s.machine.water)return false;
   h.tool=.56;h.face=1;
-  if(s.machine.dig===2)h.inventory[slot]=null;
   return true;
  };
- s.machine={angle:Math.PI/2,speed:0,filled:Array(8).fill(false),dig:0,bell:'tree',wind:0,gate:0,cut:false};
+ s.machine={valve:0,angle:Math.PI/2-.4,speed:0,filled:Array(8).fill(false),dig:0,bell:'tree',wind:0,gate:0,cut:false};
  for(const h of s.heroes)Object.assign(h,{x:32+h.id*47,y:deck-44,ground:true,form:-1,tool:0});
 }
 export function scoop(m,i){
@@ -59,22 +69,36 @@ export function orchardObjects(s){
   run(){
    if(m.bell==='held'){m.from=h.x-32;m.hung=s.time;m.bell='shrine'}
    m.pendingRing=true;
+   if(!m.water){revealMechanism(s,'sluice',2,{x:174,y:50,width:330,height:244});return 'The treadle is up. The wheel has stopped.'}
    return m.cut?'The gate is rising.':'The red rope strains against the stone.';
   }}];
 }
 function drive(s,dt){
  const m=s.machine;
- if(m.pendingRing&&s.time-m.hung>=.34){m.wind=8;m.pendingRing=false}
+ // Anyone on the service board can bear the load. The valve closes
+ // progressively and the tail of the released stream continues to fall.
+ const loaded=s.heroes.some(h=>h.ground&&h.y+44===landing.y&&h.x>=landing.x&&h.x<=landing.x+landing.w);
+ m.valve=Math.max(0,Math.min(1,m.valve+dt*(loaded?5:-5)));
+ if(m.dig===3){
+  if(!m.water&&m.valve>.8){m.water=s.time;m.dry=null}
+  if(m.water&&m.valve<.2){m.water=null;m.dry=s.time}
+ }
  m.wind=Math.max(0,m.wind-dt);
- m.speed+=((m.water?-.66:0)-m.speed)*Math.min(1,dt*2);
+ const turning=m.water&&m.filled.some(Boolean);
+ m.speed+=((turning?-.66:0)-m.speed)*Math.min(1,dt*(turning?2:4));
+ if(!turning&&Math.abs(m.speed)<.001)m.speed=0;
  m.angle+=dt*m.speed;
  for(let i=0;i<8;i++){
   const p=scoop(m,i);
+  // An armed striker can only travel when a rising cup engages it.
+  if(m.pendingRing&&s.time-m.hung>=.34&&m.speed<-.25&&p.x>930&&p.y<=614&&p.y-dt*m.speed*(p.x-axle.x)>614){
+   m.wind=ringDuration;m.struck=s.time;m.pendingRing=false;
+  }
   if(p.y>deck)m.filled[i]=false;
   else if(m.water&&Math.abs(p.x-streamX(p.y))<52&&p.y<180+(s.time-m.water)*1050)m.filled[i]=true;
  }
  if(!s.power){
-  m.gate=(m.wind||m.gate>.1)?Math.min(m.cut?1:.1,m.gate+dt*.62):Math.max(0,m.gate-dt*.35);
+  m.gate=(m.wind||m.cut)?Math.min(m.cut?1:restrained,m.gate+dt*.62):Math.max(0,m.gate-dt*.35);
   s.power=m.gate===1;
  }
 }
@@ -85,10 +109,14 @@ function tools(s,h,input,dt){
   if(h.id===1)h.face=h.x>1402?-1:1;
   const contact=h.id===2?.18:.225;
   if(h.tool>contact&&h.tool-dt<=contact){
-   if(h.form===2&&h.y===108&&h.x>=304&&m.dig<3){
-    m.chip=s.time;if(++m.dig===3)m.water=s.time;
+   if(h.form===2&&atPlug(h)&&m.dig<3){
+    const slot=h.inventory.indexOf('jobDig');
+    if(slot>=0){
+     m.chip=s.time;
+     if(++m.dig===3){m.water=s.time;m.cleared=s.time;h.inventory[slot]=null}
+    }
    }
-   if(h.form===1&&Math.abs(h.x-1402)<75&&!m.cut){m.cut=true;m.sever=s.time}
+   if(h.form===1&&Math.abs(h.x-1402)<75&&Math.abs(h.y-knotY(m))<72&&exposed(m)){m.cut=true;m.sever=s.time;m.severY=knotY(m)}
   }
   h.tool=Math.max(0,h.tool-dt);h.vx=h.moveX=0;
  }
@@ -116,7 +144,7 @@ export function orchardStep(s,input,dt){
  if(riding){
   const p=scoop(m,ride);
   if(egg.vy<0){
-   egg.vy+=Math.min(0,m.speed*(old.x-axle.x));egg.scoop=null;
+   egg.vy+=Math.min(0,m.speed*(old.x-axle.x));egg.scoop=null;egg.dropUntil=s.time+.55;
   }else if((a===egg&&input.action)||p.y>=deck){
    egg.scoop=null;egg.dropUntil=s.time+.55;
   }else{
@@ -125,7 +153,7 @@ export function orchardStep(s,input,dt){
   }
  }
 
- integrateMotion(s,orchardSurfaces(s),[{x:1450,w:209,top:476,on:!s.power}],dt);
+ integrateMotion(s,orchardSurfaces(s),[...cheeks,{x:1450,w:209,top:476,on:!s.power}],dt);
  for(const [h,x,y] of climbing){
   finishClimb(s,h,x,y,input);
   if(y===108||y===deck-44){h.climbing=false;h.support=null}
@@ -133,7 +161,7 @@ export function orchardStep(s,input,dt){
  if(Number.isInteger(egg.scoop)){
   egg.y=scoop(m,egg.scoop).y-44;egg.ground=true;egg.vy=0;egg.support='scoop';
   egg.walk=0;
- }else if(egg.form===0&&egg.vy>0&&m.water&&m.bell==='tree'&&s.time>(egg.dropUntil||0)){
+ }else if(egg.form===0&&egg.vy>0&&m.water&&s.time>(egg.dropUntil||0)){
   for(let i=0;i<8;i++){
    const p=scoop(m,i);
    if(p.x>axle.x&&p.y<deck&&Math.abs(egg.x-p.x)<66&&egg.prevY+44<=p.y+4&&egg.y+44>=p.y){
@@ -141,9 +169,10 @@ export function orchardStep(s,input,dt){
    }
   }
  }
+ if(egg.ground&&egg.y===deck-44)egg.dropUntil=0;
  if(egg.y<54){egg.y=54;egg.vy=Math.max(0,egg.vy)}
  if(m.bell==='tree'&&egg.form===0&&!egg.ground&&egg.vy<0&&Math.abs(egg.x-894)<90&&egg.y+44<199){
-  m.bell='held';m.taken=s.time;egg.vy=Math.max(egg.vy,-160);
+  m.bell='held';m.taken=s.time;egg.dropUntil=s.time+2;egg.vy=Math.max(egg.vy,-160);
  }
  for(const h of s.heroes)updateForm(s,h);
  if(input.interact){

@@ -6,7 +6,7 @@ import {cycleLevels} from '../../src/campaigns/machines/cycle-campaign.js';
 import {selectHudHero} from '../../src/app/controls.js';
 import {PNG} from 'pngjs';
 import {readFileSync} from 'node:fs';
-import {scoop,deck,orchardRows,orchardLayers} from '../../src/levels/orchard/campaign.js';
+import {scoop,deck,orchardRows,orchardLayers,landing,ladder} from '../../src/levels/orchard/campaign.js';
 import {objective} from '../../src/core/interactions.js';
 test('Orchard scenery covers the camera and keeps supports independently grounded',()=>{
  const file=name=>readFileSync(new URL('../../'+name,import.meta.url));
@@ -38,10 +38,10 @@ test('Orchard scenery covers the camera and keeps supports independently grounde
  }
 });
 
-function game(){
+function game(hz=120){
  const s=createState(13,'cycle'),m=s.machine;
  const select=i=>selectHudHero(s,i);
- const tick=(k={},n=1)=>{for(let i=0;i<n;i++)step(s,k,1/120)};
+ const tick=(k={},n=1)=>{for(let i=0;i<n;i++)step(s,k,1/hz)};
  const until=(check,k={},limit=1800)=>{
   while(!check()&&limit-->0)tick(k);
   assert.ok(check(),String(check)+' at '+JSON.stringify(s.heroes[s.active]));
@@ -99,22 +99,24 @@ for(const id of [0,1,2])test('Orchard • ladder round trip and midair handoff f
 test('Orchard • early slash and an idle ride cannot skip cooperation',()=>{
  const {s,m,walk,tick,startWheel,board,until}=game();
  walk(1,1358);tick({action:true});tick({},75);
- assert.equal(m.cut,true);assert.equal(s.power,false);
+ assert.equal(m.cut,false);assert.equal(s.power,false);
  startWheel();board();const egg=s.heroes[0];
  until(()=>egg.y<208);assert.equal(egg.y+44,scoop(m,egg.scoop).y);
  until(()=>egg.y===deck-44);assert.equal(m.bell,'tree');
  assert.equal(s.power,false);
 });
-test('Orchard • ordinary actions, expired ring, second pull and group completion',()=>{
- const {s,m,walk,tick,startWheel,board,until,select}=game();
+for(const hz of [120,60,30])test('Orchard • ordinary actions, expired ring, second pull and group completion at '+hz+' Hz',()=>{
+ const {s,m,walk,tick,startWheel,board,until,select}=game(hz);
  startWheel();board();
  until(()=>s.heroes[0].y<290);
  tick({jump:true});until(()=>m.bell==='held');
  until(()=>s.heroes[0].ground);walk(0,1060);tick({interact:true});
  assert.equal(m.bell,'shrine');assert.equal(m.wind,0);
- tick({},1200);assert.equal(m.gate,0);
- walk(1,1356);tick({action:true});tick({},80);assert.equal(m.cut,true);
- select(0);tick({interact:true});until(()=>s.power);
+ tick({},13*hz);assert.equal(m.gate,0);
+ walk(1,1356);tick({action:true});tick({},80);assert.equal(m.cut,false);
+ select(0);tick({interact:true});until(()=>m.gate>.2);
+ select(1);tick({action:true});tick({},80);assert.equal(m.cut,true);
+ until(()=>s.power);
  walk(1,1550);walk(0,1518);assert.equal(s.won,false);
  walk(2,254);until(()=>s.heroes[2].y===750,{down:true});walk(2,1550);
  assert.equal(s.won,true);
@@ -133,4 +135,65 @@ test('Orchard • machine hall coverage matches both transformation edges on eve
    assert.equal(data[4*(y*width+col)+3],x<left||x>=right?255:0);
   }
  }
+});
+
+for(const id of [0,1,2])test('Orchard • upper walk terminates at the two physical stops for form '+id,()=>{
+ const {s,walk,tick,until}=game(),h=s.heroes[id];
+ walk(id,ladder.x);until(()=>h.y+44===ladder.top,{up:true});
+ tick({left:true},180);
+ assert.equal(h.x,landing.x+16);
+ assert.equal(h.y+44,landing.y);
+ assert.equal(h.form,id);
+ tick({right:true},180);
+ assert.equal(h.x,landing.x+landing.w-16);
+ assert.equal(h.y+44,landing.y);
+ if(id===2){
+  tick({item:true});tick({},80);
+  assert.equal(s.machine.dig,1);
+ }
+ walk(id,ladder.x);until(()=>h.y+44===deck,{down:true});
+ assert.equal(h.climbing,false);
+});
+test('Orchard • the workshop to the left of the landing has no invisible floor',()=>{
+ const {s,tick}=game(),h=s.heroes[2];
+ Object.assign(h,{x:104,y:60,ground:false});
+ tick({},150);
+ assert.equal(h.y+44,deck);
+});
+
+test('Orchard • the wheel starts only once the first bucket takes water',()=>{
+ const {s,m,tick,until,walk}=game(),initial=m.angle;
+ walk(2,ladder.x);until(()=>s.heroes[2].y+44===ladder.top,{up:true});walk(2,320);
+ for(let i=0;i<2;i++){tick({item:true});tick({},70)}
+ tick({item:true});until(()=>m.water);
+ until(()=>m.filled.some(Boolean));
+ assert.equal(m.angle,initial);
+ tick({},80);assert.ok(m.speed<0);
+});
+test('Orchard • missing the final dig does not lose the only tool',()=>{
+ const {s,m,tick,walk,until}=game(),h=s.heroes[2];
+ walk(2,ladder.x);until(()=>h.y+44===ladder.top,{up:true});walk(2,320);
+ for(let i=0;i<2;i++){tick({item:true});tick({},70)}
+ tick({item:true});tick({jump:true});tick({},100);
+ assert.equal(m.dig,2);
+ assert.ok(h.inventory.includes('jobDig'));
+ tick({item:true});until(()=>m.water);
+ assert.ok(!h.inventory.includes('jobDig'));
+});
+
+test('Orchard • releasing the sluice stalls the cups and an armed bell, returning resumes the strike',()=>{
+ const {s,m,walk,tick,startWheel,board,until,select}=game();
+ startWheel();board();
+ until(()=>s.heroes[0].y<290);
+ tick({jump:true});until(()=>m.bell==='held');
+ until(()=>s.heroes[0].ground);walk(0,1060);
+ walk(2,254);tick({down:true},300);
+ assert.equal(m.valve,0);assert.equal(m.speed,0);
+ select(0);tick({interact:true});tick({},240);
+ assert.equal(m.bell,'shrine');assert.equal(m.wind,0);assert.equal(m.gate,0);
+ select(2);until(()=>s.heroes[2].y+44===ladder.top,{up:true});
+ until(()=>m.wind>0);until(()=>m.gate>.2);
+ assert.ok(m.filled.some(Boolean));
+ assert.ok(Array.from({length:8},(_,i)=>scoop(m,i)).some(p=>p.x>920&&p.y<614));
+ walk(1,1356);tick({action:true});until(()=>s.power);
 });

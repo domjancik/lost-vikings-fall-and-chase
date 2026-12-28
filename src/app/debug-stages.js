@@ -12,7 +12,7 @@ export const stages={
  5:[[15,'Firing position'],[27,'Hold the foot'],[54,'Spring approach'],[66,'Armour latch'],[78,'Lift cart']],
  8:[[15,'Push the carrier'],[30,'Orbit targets'],[54,'Ceiling walk'],[72,'Second field'],[84,'Crane']],
  9:[[6,'Stator climb'],[30,'Recovery ladder'],[42,'Hinged rail'],[60,'Ballast'],[72,'Counterweight lift']],
- 13:[[6,'Upper branches'],[18,'Orchard floor'],[30,'Return to the scoop'],[42,'Bell platform']],
+ 13:[[6,'Sluice landing'],[12,'Wheel approach'],[15,'Scoop ascent'],[30,'Gate approach'],[39,'Exposed knot']],
  21:[[12,'Casting line'],[32,'Return pit'],[66,'Aim the well'],[93,'Hoist'],[123,'Freight car'],[134,'Cam crossing']],
  14:[[9,'Hook rings'],[18,'Ferry'],[24,'Far bank'],[36,'Gate']],
  15:[[12,'Far garden'],[30,'Moving beds'],[54,'Upper garden'],[78,'Descent']],

@@ -1,0 +1,3048 @@
+{
+  "reviewVersion": 3,
+  "publicationAllowed": true,
+  "captureSkin": "imagegen90",
+  "kind": "sprite",
+  "preparation": "native",
+  "sha256": "fce0f86a58b89fcd611ef17ab18711e6ac9e8936beb487a6f5f6a8c42d7176ff",
+  "raw": {
+    "path": "assets/orchard/hoist.png",
+    "sha256": "fce0f86a58b89fcd611ef17ab18711e6ac9e8936beb487a6f5f6a8c42d7176ff"
+  },
+  "prompt": {
+    "path": "assets/concepts/orchard/hoist.txt",
+    "sha256": "f68dcf34cdcb46b6efe52bbb7247a23318931aba44bde2f3150c2231051bd542"
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-1-post.png",
+        "sha256": "c91af101ecf9f2f546a971a8df1e8e13aa489e09ede2d07d2862f40ede400960"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            0,
+            14,
+            76
+          ],
+          "dest": [
+            14,
+            76
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            82,
+            1,
+            7,
+            7
+          ],
+          "dest": [
+            7,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            80,
+            64,
+            16
+          ],
+          "dest": [
+            64,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            46,
+            14,
+            30
+          ],
+          "dest": [
+            14,
+            30
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-1-flow.png",
+        "sha256": "112931188a65d49e9570e6a9e46f3434025e01fa5fc2ffeaeb1e9294d76fed81"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            0,
+            14,
+            76
+          ],
+          "dest": [
+            14,
+            76
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            82,
+            1,
+            7,
+            7
+          ],
+          "dest": [
+            7,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            80,
+            64,
+            16
+          ],
+          "dest": [
+            64,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            46,
+            14,
+            30
+          ],
+          "dest": [
+            14,
+            30
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-1-closed.png",
+        "sha256": "ecbb15be9e116e3207e112d45c9dba4800529c0eb64062a14b2066be061b4f3d"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            0,
+            14,
+            76
+          ],
+          "dest": [
+            14,
+            76
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            82,
+            1,
+            7,
+            7
+          ],
+          "dest": [
+            7,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            80,
+            64,
+            16
+          ],
+          "dest": [
+            64,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            46,
+            14,
+            30
+          ],
+          "dest": [
+            14,
+            30
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 220,
+        "y": 150,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-1-ride.png",
+        "sha256": "8f8fa019f9f7cfcd89efa61955a8c0f70e0af5066aecda01210a8b275960de5e"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            0,
+            0,
+            64,
+            120
+          ],
+          "dest": [
+            64,
+            120
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 268,
+        "y": 150,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-1-strike.png",
+        "sha256": "f2f0352e7c5e03181914272328510263785827b1741ce224dd5eadc6ab13328b"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            82,
+            1,
+            7,
+            7
+          ],
+          "dest": [
+            7,
+            7
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 268,
+        "y": 150,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-1-knot.png",
+        "sha256": "b6f5bb6f838c4e343ce218fcb56f16d4ce407d661e96f534a68555454ba917f5"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            23
+          ],
+          "dest": [
+            48,
+            23
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            0,
+            0,
+            64,
+            120
+          ],
+          "dest": [
+            64,
+            120
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            29
+          ],
+          "dest": [
+            48,
+            29
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            22
+          ],
+          "dest": [
+            48,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            21
+          ],
+          "dest": [
+            48,
+            21
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            20
+          ],
+          "dest": [
+            48,
+            20
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            18
+          ],
+          "dest": [
+            48,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            17
+          ],
+          "dest": [
+            48,
+            17
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            16
+          ],
+          "dest": [
+            48,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            15
+          ],
+          "dest": [
+            48,
+            15
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            14
+          ],
+          "dest": [
+            48,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            12
+          ],
+          "dest": [
+            48,
+            12
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            11
+          ],
+          "dest": [
+            48,
+            11
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            10
+          ],
+          "dest": [
+            48,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            9
+          ],
+          "dest": [
+            48,
+            9
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            7
+          ],
+          "dest": [
+            48,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            6
+          ],
+          "dest": [
+            48,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            5
+          ],
+          "dest": [
+            48,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            4
+          ],
+          "dest": [
+            48,
+            4
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            3
+          ],
+          "dest": [
+            48,
+            3
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            1
+          ],
+          "dest": [
+            48,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            19
+          ],
+          "dest": [
+            48,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            13
+          ],
+          "dest": [
+            48,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            8
+          ],
+          "dest": [
+            48,
+            8
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            2
+          ],
+          "dest": [
+            48,
+            2
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 268,
+        "y": 150,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-1-open.png",
+        "sha256": "9bd3614d615112686869b7ed9d92f3c928b3aca7d620ef8c4c456f679c868c44"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            23
+          ],
+          "dest": [
+            48,
+            23
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            0,
+            0,
+            64,
+            120
+          ],
+          "dest": [
+            64,
+            120
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            29
+          ],
+          "dest": [
+            48,
+            29
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            22
+          ],
+          "dest": [
+            48,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            21
+          ],
+          "dest": [
+            48,
+            21
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            20
+          ],
+          "dest": [
+            48,
+            20
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            18
+          ],
+          "dest": [
+            48,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            17
+          ],
+          "dest": [
+            48,
+            17
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            16
+          ],
+          "dest": [
+            48,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            15
+          ],
+          "dest": [
+            48,
+            15
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            14
+          ],
+          "dest": [
+            48,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            12
+          ],
+          "dest": [
+            48,
+            12
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            11
+          ],
+          "dest": [
+            48,
+            11
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            10
+          ],
+          "dest": [
+            48,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            9
+          ],
+          "dest": [
+            48,
+            9
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            7
+          ],
+          "dest": [
+            48,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            6
+          ],
+          "dest": [
+            48,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            5
+          ],
+          "dest": [
+            48,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            4
+          ],
+          "dest": [
+            48,
+            4
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            3
+          ],
+          "dest": [
+            48,
+            3
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            1
+          ],
+          "dest": [
+            48,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            19
+          ],
+          "dest": [
+            48,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            13
+          ],
+          "dest": [
+            48,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            8
+          ],
+          "dest": [
+            48,
+            8
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            2
+          ],
+          "dest": [
+            48,
+            2
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-1.5-post.png",
+        "sha256": "a7c4f740f476b1799e8891ab3c70d9b9b29457c5b55e2846ae7d942cee4a05b7"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            0,
+            14,
+            76
+          ],
+          "dest": [
+            14,
+            76
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            82,
+            1,
+            7,
+            7
+          ],
+          "dest": [
+            7,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            80,
+            64,
+            16
+          ],
+          "dest": [
+            64,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            46,
+            14,
+            30
+          ],
+          "dest": [
+            14,
+            30
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-1.5-flow.png",
+        "sha256": "f587e9e90d8d935910ab2a671264dbddd3d60467b75f861febdd5d81c5c7fb85"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            0,
+            14,
+            76
+          ],
+          "dest": [
+            14,
+            76
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            82,
+            1,
+            7,
+            7
+          ],
+          "dest": [
+            7,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            80,
+            64,
+            16
+          ],
+          "dest": [
+            64,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            46,
+            14,
+            30
+          ],
+          "dest": [
+            14,
+            30
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-1.5-closed.png",
+        "sha256": "a373f41c5ff20272cd674d4a1066484cc9bc83bba3b1f45e103cf85ada607210"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            0,
+            14,
+            76
+          ],
+          "dest": [
+            14,
+            76
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            82,
+            1,
+            7,
+            7
+          ],
+          "dest": [
+            7,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            80,
+            64,
+            16
+          ],
+          "dest": [
+            64,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            46,
+            14,
+            30
+          ],
+          "dest": [
+            14,
+            30
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 348,
+        "y": 350,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-1.5-ride.png",
+        "sha256": "fe475ca80a9ad479bc5a1bb935b6dc316dbdaffea517e0fbfb506b55591045ff"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            0,
+            0,
+            64,
+            120
+          ],
+          "dest": [
+            64,
+            120
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 504,
+        "y": 412,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-1.5-strike.png",
+        "sha256": "7f2092693f01ffe713d3bff5da582e50d027cc3ef841bdc4ac5707a7e9682668"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            82,
+            1,
+            7,
+            7
+          ],
+          "dest": [
+            7,
+            7
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 532,
+        "y": 412,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-1.5-knot.png",
+        "sha256": "d3d4f7bd324b8a8885dad90f93b91351f9ac02875ca9da872bd21ac9ec076e42"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            23
+          ],
+          "dest": [
+            48,
+            23
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            0,
+            0,
+            64,
+            120
+          ],
+          "dest": [
+            64,
+            120
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            29
+          ],
+          "dest": [
+            48,
+            29
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            22
+          ],
+          "dest": [
+            48,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            21
+          ],
+          "dest": [
+            48,
+            21
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            20
+          ],
+          "dest": [
+            48,
+            20
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            19
+          ],
+          "dest": [
+            48,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            17
+          ],
+          "dest": [
+            48,
+            17
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            16
+          ],
+          "dest": [
+            48,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            18
+          ],
+          "dest": [
+            48,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            14
+          ],
+          "dest": [
+            48,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            13
+          ],
+          "dest": [
+            48,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            12
+          ],
+          "dest": [
+            48,
+            12
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            11
+          ],
+          "dest": [
+            48,
+            11
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            9
+          ],
+          "dest": [
+            48,
+            9
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            8
+          ],
+          "dest": [
+            48,
+            8
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            7
+          ],
+          "dest": [
+            48,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            6
+          ],
+          "dest": [
+            48,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            5
+          ],
+          "dest": [
+            48,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            3
+          ],
+          "dest": [
+            48,
+            3
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            2
+          ],
+          "dest": [
+            48,
+            2
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            1
+          ],
+          "dest": [
+            48,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            4
+          ],
+          "dest": [
+            48,
+            4
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            10
+          ],
+          "dest": [
+            48,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            15
+          ],
+          "dest": [
+            48,
+            15
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 532,
+        "y": 412,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-1.5-open.png",
+        "sha256": "cac4135d787315a4aa24d2d72318fc7fc0acfa308b623f790f4d89916b98a16b"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            23
+          ],
+          "dest": [
+            48,
+            23
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            0,
+            0,
+            64,
+            120
+          ],
+          "dest": [
+            64,
+            120
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            29
+          ],
+          "dest": [
+            48,
+            29
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            22
+          ],
+          "dest": [
+            48,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            21
+          ],
+          "dest": [
+            48,
+            21
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            20
+          ],
+          "dest": [
+            48,
+            20
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            19
+          ],
+          "dest": [
+            48,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            17
+          ],
+          "dest": [
+            48,
+            17
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            16
+          ],
+          "dest": [
+            48,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            18
+          ],
+          "dest": [
+            48,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            14
+          ],
+          "dest": [
+            48,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            13
+          ],
+          "dest": [
+            48,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            12
+          ],
+          "dest": [
+            48,
+            12
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            11
+          ],
+          "dest": [
+            48,
+            11
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            9
+          ],
+          "dest": [
+            48,
+            9
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            8
+          ],
+          "dest": [
+            48,
+            8
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            7
+          ],
+          "dest": [
+            48,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            6
+          ],
+          "dest": [
+            48,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            5
+          ],
+          "dest": [
+            48,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            3
+          ],
+          "dest": [
+            48,
+            3
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            2
+          ],
+          "dest": [
+            48,
+            2
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            1
+          ],
+          "dest": [
+            48,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            4
+          ],
+          "dest": [
+            48,
+            4
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            10
+          ],
+          "dest": [
+            48,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            15
+          ],
+          "dest": [
+            48,
+            15
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-2-post.png",
+        "sha256": "5002faaca95932e9753a1d223e3ab3c2477aaddf1ebde5b2013afce1af90f15b"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            0,
+            14,
+            76
+          ],
+          "dest": [
+            14,
+            76
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            82,
+            1,
+            7,
+            7
+          ],
+          "dest": [
+            7,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            80,
+            64,
+            16
+          ],
+          "dest": [
+            64,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            46,
+            14,
+            30
+          ],
+          "dest": [
+            14,
+            30
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-2-flow.png",
+        "sha256": "591d84952ae49c0695188b577c83bc03db90ba2157a791977eb890321dad35cf"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            0,
+            14,
+            76
+          ],
+          "dest": [
+            14,
+            76
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            82,
+            1,
+            7,
+            7
+          ],
+          "dest": [
+            7,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            80,
+            64,
+            16
+          ],
+          "dest": [
+            64,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            46,
+            14,
+            30
+          ],
+          "dest": [
+            14,
+            30
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 14,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-2-closed.png",
+        "sha256": "685fd47b74f273b23fa241c757e96a2c7d11706c569a2abba4a40e96c0170c2c"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            0,
+            14,
+            76
+          ],
+          "dest": [
+            14,
+            76
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            82,
+            1,
+            7,
+            7
+          ],
+          "dest": [
+            7,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            80,
+            64,
+            16
+          ],
+          "dest": [
+            64,
+            16
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            64,
+            46,
+            14,
+            30
+          ],
+          "dest": [
+            14,
+            30
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 716,
+        "y": 544,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-2-strike.png",
+        "sha256": "a8e8c5ff60e5839f1031d026ebb30090a6c44c56dbfe5fa8aa3854d48575678b"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            82,
+            1,
+            7,
+            7
+          ],
+          "dest": [
+            7,
+            7
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 970,
+        "y": 544,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-2-knot.png",
+        "sha256": "d3e5eb3623b31480ba4c7d5331a9cd0c53ef531aef3271e57d70ed75ba400e1e"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            23
+          ],
+          "dest": [
+            48,
+            23
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            0,
+            0,
+            64,
+            120
+          ],
+          "dest": [
+            64,
+            120
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            29
+          ],
+          "dest": [
+            48,
+            29
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            22
+          ],
+          "dest": [
+            48,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            21
+          ],
+          "dest": [
+            48,
+            21
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            20
+          ],
+          "dest": [
+            48,
+            20
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            19
+          ],
+          "dest": [
+            48,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            18
+          ],
+          "dest": [
+            48,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            17
+          ],
+          "dest": [
+            48,
+            17
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            15
+          ],
+          "dest": [
+            48,
+            15
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            14
+          ],
+          "dest": [
+            48,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            13
+          ],
+          "dest": [
+            48,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            12
+          ],
+          "dest": [
+            48,
+            12
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            11
+          ],
+          "dest": [
+            48,
+            11
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            10
+          ],
+          "dest": [
+            48,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            9
+          ],
+          "dest": [
+            48,
+            9
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            8
+          ],
+          "dest": [
+            48,
+            8
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            7
+          ],
+          "dest": [
+            48,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            5
+          ],
+          "dest": [
+            48,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            4
+          ],
+          "dest": [
+            48,
+            4
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            3
+          ],
+          "dest": [
+            48,
+            3
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            2
+          ],
+          "dest": [
+            48,
+            2
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            1
+          ],
+          "dest": [
+            48,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            6
+          ],
+          "dest": [
+            48,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            16
+          ],
+          "dest": [
+            48,
+            16
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 970,
+        "y": 544,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/orchard/mill-2-open.png",
+        "sha256": "34e463f4001b269aa7787f952f1a2f56631473e9345c52a02bd7e985d98bcfa9"
+      },
+      "draws": [
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            23
+          ],
+          "dest": [
+            48,
+            23
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            0,
+            0,
+            64,
+            120
+          ],
+          "dest": [
+            64,
+            120
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            29
+          ],
+          "dest": [
+            48,
+            29
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            22
+          ],
+          "dest": [
+            48,
+            22
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            21
+          ],
+          "dest": [
+            48,
+            21
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            20
+          ],
+          "dest": [
+            48,
+            20
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            19
+          ],
+          "dest": [
+            48,
+            19
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            18
+          ],
+          "dest": [
+            48,
+            18
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            17
+          ],
+          "dest": [
+            48,
+            17
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            15
+          ],
+          "dest": [
+            48,
+            15
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            14
+          ],
+          "dest": [
+            48,
+            14
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            13
+          ],
+          "dest": [
+            48,
+            13
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            12
+          ],
+          "dest": [
+            48,
+            12
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            11
+          ],
+          "dest": [
+            48,
+            11
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            10
+          ],
+          "dest": [
+            48,
+            10
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            9
+          ],
+          "dest": [
+            48,
+            9
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            8
+          ],
+          "dest": [
+            48,
+            8
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            7
+          ],
+          "dest": [
+            48,
+            7
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            5
+          ],
+          "dest": [
+            48,
+            5
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            4
+          ],
+          "dest": [
+            48,
+            4
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            3
+          ],
+          "dest": [
+            48,
+            3
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            2
+          ],
+          "dest": [
+            48,
+            2
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            1
+          ],
+          "dest": [
+            48,
+            1
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            6
+          ],
+          "dest": [
+            48,
+            6
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/orchard/hoist.png",
+          "crop": [
+            80,
+            19,
+            48,
+            16
+          ],
+          "dest": [
+            48,
+            16
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ],
+  "sourceGate": {
+    "verdict": "accepted: direct native pixel construction. Stone fractures, double link, strap, bolts and hood drawn at final pitch."
+  },
+  "runtimeGate": {
+    "verdict": "accepted: traced 1:1 native crops, landing limits, exposed rope and raised gate on desktop and touch."
+  },
+  "comparison": "Inspect the old and new counterweight with the riveted fittings of Ember Freight and Inside the Clockwork. Retain sculpted stone under directional highlights.",
+  "aestheticGate": {
+    "verdict": "accepted: fractured faces with deep recesses, brass banding and distinct fasteners. Discarded the early flat rectangular cage."
+  },
+  "sceneGate": {
+    "verdict": "accepted: bounded service walk, textured channel, first loaded cup, rope guard and head clearance during release."
+  },
+  "cooperationGate": {
+    "verdict": "accepted: treadle release stalls the cups and striker, reload resumes both. Premature cuts fail. Ringing lifts the knot into reach, expiry closes the guard, a second ring exposes it again. All three reach the exit."
+  }
+}

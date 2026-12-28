@@ -1,0 +1,685 @@
+{
+  "reviewVersion": 3,
+  "publicationAllowed": true,
+  "captureSkin": "imagegen90",
+  "kind": "scenery",
+  "preparation": "prepareScenePixels",
+  "sha256": "0c21808de06adafe74014adf8e23007fa85f640576b17c38e2d4ce1de9eedbb4",
+  "raw": {
+    "path": "assets/overload/sky.png",
+    "sha256": "736e083cfd5ebc739996c9543cde2389c3106c59ddf8d33558903cd9e063843f"
+  },
+  "prompt": {
+    "path": "assets/overload/sky.txt",
+    "sha256": "06d2eea936e2c89a69b5eb7f2a2ecbccf772b04d84ecc2c29bafc49d47be75af"
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 452,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/1x-overload-brake.png",
+        "sha256": "2ecb97234392c86e772b25bc019f29a6d270441e7d6b8662ba7325f840440a2d"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 2354,
+        "y": 1110,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/1x-overload-pit.png",
+        "sha256": "75be649d3730b211e576586d8c0754d7aef869a87bb4fa13c32d3f9d2e0b9a90"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 628,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/1x-overload-aim.png",
+        "sha256": "57df28561be388f556e6298d78ebafc13abb7150f9eea56a53b16870cae27830"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 628,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/1x-overload-flight.png",
+        "sha256": "ddc41b3e1a7129bee5e4c88ae4e8d9ac2e127e43f0be1649114b3c04372a5980"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 38,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/1x-overload-stop.png",
+        "sha256": "5ec53f898c74564f59f09537661866482479acbde30a841d32701df97ced42aa"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1684,
+        "y": 0,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/1x-overload-ride.png",
+        "sha256": "9c38b0391fe12d7f901d4e579e4df8badfb02b37ec0eb712cfcaa6919aec77a6"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 3544,
+        "y": 0,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/1x-overload-midcam.png",
+        "sha256": "3bc90e12de38d5f999251a1a7f75ccc9d838b857fe02548c6284cf55729e6255"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 676,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/2x-overload-brake.png",
+        "sha256": "15d6d716fb3f652363a3d4403e7b030ce305c1db11d034f2fe30ebdb3a4119cf"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 2738,
+        "y": 1452,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/2x-overload-pit.png",
+        "sha256": "98f9e8675adaf49a8108e310c76b2b1289fb30fe081e7cd7649bcdf43f3f59fc"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 348,
+        "y": 852,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/2x-overload-aim.png",
+        "sha256": "04ce0f51a4f70c15ac231149a18c1ff233663472d5ac8eac1f8eca75d3c07655"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 348,
+        "y": 852,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/2x-overload-flight.png",
+        "sha256": "f21f66d229645d3ad850f2d6f4a6c06b9a2f3e0777ceb92f7fa6a5a03ab9b676"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 224,
+        "y": 262,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/2x-overload-stop.png",
+        "sha256": "8c4b237025596e48830e31e74c07f42231626b7f3473c317ee17ded77cb8199b"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 2068,
+        "y": 126,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/2x-overload-ride.png",
+        "sha256": "8cf1b8753c67a9fcddd71d64de537155295854b08513c4bb141ab77022f526c1"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 3928,
+        "y": 0,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/2x-overload-midcam.png",
+        "sha256": "8464e76060247bcfee8e4e6dc566a8cc9c922c80ddc80dbdd42e4ec893a78904"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 602,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/phone-overload-brake.png",
+        "sha256": "97d3e51bd6703fd82d8c1d1257e67966879061f93f1dfcdffe4be1ef52378e76"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 2552,
+        "y": 1372,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/phone-overload-pit.png",
+        "sha256": "316eec159e7d1971430c43e14431bca5ef02d363f1186efb27df1c21301fce19"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 162,
+        "y": 778,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/phone-overload-aim.png",
+        "sha256": "10a646dbe7f1682b613be1c436f39c6fe276858c71d4dc8506500ff16c2602d6"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 162,
+        "y": 778,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/phone-overload-flight.png",
+        "sha256": "61782e561ae0cd6b268e395c182b2f39eb45c3f52cf9730e1b2bf2741c30a66f"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 38,
+        "y": 188,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/phone-overload-stop.png",
+        "sha256": "2f328220bd9ec075242fe01f67d9ca875626871077a176beec23700b5ed38e70"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1882,
+        "y": 52,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/phone-overload-ride.png",
+        "sha256": "0a551e9f0cc1eddaafb3a9dbce237ccb641f38d3a4eb8c2054610aff19845fd1"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 3742,
+        "y": 0,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/overload/phone-overload-midcam.png",
+        "sha256": "2772a47e0cc368f2e77c650be4643e4861ea179485210ae0b59f1798b93bf09d"
+      },
+      "draws": [
+        {
+          "asset": "assets/overload/distance.png",
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ],
+          "dest": [
+            768,
+            512
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ],
+  "sourceGate": {
+    "verdict": "accepted: native texture and cluster density checked before palette conversion"
+  },
+  "runtimeGate": {
+    "verdict": "accepted: native crops, planted supports and moving grip and catch reviewed on desktop and touch"
+  },
+  "comparison": "Matched config/art-reviews/assets/palette-c/3 and freight at 1, 2 and 1.5. Dark receding architecture, warm brass contact surfaces and separate iron moving parts.",
+  "aestheticGate": {
+    "verdict": "accepted: distinct sunset and night planes, brass highlights and readable contact points"
+  },
+  "sceneGate": {
+    "verdict": "accepted: reviewed revised pit, inset clearance, upper grip, shield crossing and cam"
+  },
+  "cooperationGate": {
+    "verdict": "accepted: full route, omitted roles and resets tested"
+  }
+}

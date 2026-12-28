@@ -47,10 +47,12 @@ try{
  draw();
  `}));
  await reviewNavigate(p,origin+'?overload=1');
+ await p.waitForLoadState('networkidle');
  await p.waitForFunction(()=>{window.batch([]);return JSON.parse(document.querySelector('#game').dataset.heroArt).ready});
  const {commands,marks}=runOverload();
+ Object.assign(marks,{brake:720,open:1000,hold:6380,slide:7200,launch:7980,flight:8153,miss:8520,well:11200,lift:11590,stop:12250,midcam:16203});
  let k=0;
- for(const [label,n] of Object.entries({start:0,...marks,won:commands.length})){
+ for(const [label,n] of Object.entries({start:0,...marks,won:commands.length}).sort((a,b)=>a[1]-b[1])){
   const state=await p.evaluate(cmd=>window.batch(cmd),commands.slice(k,n));k=n;
   console.log(n,state);
   assert.equal(state.room,'overload');

@@ -162,3 +162,23 @@ test('Lower maintenance deck has a way back even before the grate deploys',()=>{
  assert.equal(h.y,1056);
  assert.ok(!s.machine.cleared);
 });
+
+test('The steel slide intercepts a shot from behind until the brake lifts it',()=>{
+ for(const brake of [0,1]){
+  const s=createState(21,'cycle');
+  s.machine.brake=brake;
+  s.shots.push({kind:'arrow',x:552,y:849,prevX:560,prevY:849,vx:-600,vy:0,life:1});
+  step(s,{},1/120);
+  assert.equal(s.machine.cut,!!brake);
+  assert.ok(!s.shots.some(p=>p.life>0));
+ }
+});
+test('The guide ends on the current lip and follows each retarget',async()=>{
+ const {trajectory,rim}=await import('../../src/levels/overload/campaign.js');
+ for(const [travel,lens,hit] of [[0,1200,true],[1,1200,false],[1,1382,true]]){
+  const m={...room().machine,lens,travel};
+  const [x,y]=trajectory(m).at(-1);
+  assert.equal(y,rim(m));
+  assert.equal(Math.abs(x-1605)<=24,hit);
+ }
+});

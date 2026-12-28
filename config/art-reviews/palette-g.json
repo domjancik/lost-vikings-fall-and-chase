@@ -104,6 +104,8 @@
     "assets/water92/machines-native.png": "5c769d2b9fcb3b13f852e9225d8250824a191f297f88709d1f0da2e6fac3f8b7",
     "assets/water92/nozzle-native.png": "1b7ffa5fce6212cc3e3d27692fca497565e388df0536f1216727b2746c27a1ae",
     "assets/water92/scene-native.png": "d8aab787325736fdb568b8e6c544a7942ae703e29a271cb836bd4612813545d6",
-    "assets/water92/terrain-native.png": "39e0ecba8a641f1afd9921859b7895dd615e6bb438094e455d446e176b64fb36"
+    "assets/water92/terrain-native.png": "39e0ecba8a641f1afd9921859b7895dd615e6bb438094e455d446e176b64fb36",
+    "assets/overload/distance.png": "f562dff24f8f09334185832a879aae46cbe9b939188dd85b17ce630ed548d961",
+    "assets/overload/kit.png": "1d31b7722d4a15cd607bd89dc56e8abdade9a6eb0fd1584f02179e2a5153c84b"
   }
 }

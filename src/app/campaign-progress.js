@@ -7,6 +7,7 @@ export function resumeRound(storage,campaign,count){
  const order=campaignOrder(campaign,count);
  try{
   let saved=storage.getItem(campaignRoundKey(campaign));
+  if(campaign==='fall'&&saved==='12'&&order.includes(21))return 21;
   if(campaign==='fall'&&saved==='0'&&order.includes(13))return 13;
   // Older releases stored every machine level together. Migrate only a valid
   // member, and never overwrite a dedicated Fall & Chase save.

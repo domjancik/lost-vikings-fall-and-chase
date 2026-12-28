@@ -40,7 +40,7 @@ export function drawCycleWorld(ctx,s,camera,viewport,text=()=>{}){
  if(s.level.mechanic==='observatory')return drawObservatory(ctx,s,camera,viewport);
  if(s.level.mechanic==='echo')return drawEcho(ctx,s,camera,viewport,text);
  if(s.level.mechanic==='orchard')return drawOrchard(ctx,s,camera,viewport,text);
- if(s.level.mechanic==='overload')return drawOverload(ctx,s,text);
+ if(s.level.mechanic==='overload')return drawOverload(ctx,s,camera,viewport);
  if(s.level.mechanic==='nursery')return drawNursery(ctx,s,camera,viewport);
  if(s.level.mechanic==='alehall')return drawAlehallWorld(ctx,s,camera,viewport);
  if(s.level.mechanic==='sewer')return drawSewerWorld(ctx,s,camera,viewport);

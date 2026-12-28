@@ -126,7 +126,7 @@ function hero(g,h,x,y,scale=1){
   return nightHero(g,s,h,layer=>withLights(layer,s.level.mechanic,()=>drawSprite(layer,{...pose,skin:selectedSkin},x,y,1),lights),s.level.chamber,boundary);
  }
  if(scale===1&&s.level.mechanic==='suncrane')return sunHero(g,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,1));
- if(scale===1&&s.level.mechanic==='overload'&&h.form>=0)return overloadActor(g,s,h);
+ if(scale===1&&s.level.mechanic==='overload')return overloadActor(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,1));
  if(scale===1&&s.level.mechanic==='observatory')return vectorHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,1));
  if(scale===1&&s.level.mechanic==='echo')return echoHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,scale));
  const sweep=s.level.mechanic==='sewer'?sweptHeroPose(h,s.machine.captured[h.id]?s.machine.escapeTravel[h.id]:null):null;if(scale===1&&sweep)drawMagneticHero(g,{...h,...sweep,skin:selectedSkin},sweep.scale??1);else if(scale===1&&h.magnetSole&&!h.dead)drawMagneticHero(g,{...h,skin:selectedSkin});else if(scale===1&&s.level.mechanic==='orchard')orchardHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,scale));else if(scale===1&&s.level.mechanic==='nursery')nurseryHero(g,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,scale));else drawSprite(g,{...h,skin:selectedSkin},x,y,scale);}
@@ -344,7 +344,7 @@ let previewInputs=null,seekVersion=0;
 const stageSelect=document.querySelector('#debug-stage'),progress=document.querySelector('#debug-progress');
 function stageOptions(){
  const id=Number(debugSelect.value);
- const options=campaign==='fall'&&!(overloadTrial&&id===12)&&stages[id];
+ const options=campaign==='fall'&&stages[id];
  document.querySelector('#debug-checkpoints').hidden=!options;
  document.querySelector('#debug-go').textContent='LOAD LEVEL';
  stageSelect.replaceChildren(new Option('Level entrance',''));
@@ -481,4 +481,4 @@ const roundMenu=campaignMenu(document.querySelector('#round-picker'),{campaign,o
 document.querySelector('#start-picker [aria-pressed="true"]').focus({preventScroll:true});
 document.body.classList.toggle('has-ladders',campaignFamily(campaign)==='cycle');
 
-if(overloadTrial)loadLevel('fall',12);else if(trial)loadLevel('fall',lightRooms[trialRoom]);
+if(overloadTrial)loadLevel('fall',21);else if(trial)loadLevel('fall',lightRooms[trialRoom]);

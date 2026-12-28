@@ -12,6 +12,15 @@ function hazardPhase(s){
 }
 function machineEdges(s,g,old,add){
  const room=s.level.mechanic;
+ if(room==='overload'){
+  if(g.cut!==old.cut||g.tie!==old.tie||g.cleared!==old.cleared)add('hallRope',g.cut!==old.cut?550:g.tie!==old.tie?210:3620);
+  if(g.spring>old.spring)add('impact',730);
+  if(g.count>old.count||g.latch!==old.latch)add('gateStop',1605);
+  if(g.blocks>old.blocks)add('shieldHit',g.car+240);
+  if(g.reload>old.reload)add('arrow',3360);
+  if(g.locked!==old.locked||g.wind===390&&old.wind!==390)add('gateStop',730);
+  if(g.speed===0&&old.speed>0)add('gateStop',g.car+160);
+ }
  if(g.hazard!==old.hazard&&g.hazard!=='off'){
   if(room==='momentum')add(g.hazard==='charge'?'laserCharge':'wardenLaser',2160);
   if(room==='clockwork')add(g.hazard==='charge'?'steamCharge':'steamJet',2140);

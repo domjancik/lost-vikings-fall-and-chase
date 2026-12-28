@@ -24,12 +24,31 @@ export function fieldAt(m,x,y){
  return fields(m).find(([,l,t,w,h])=>x>=l&&x<l+w&&y>=t&&y<t+h)?.[0]??null;
 }
 const floor=1100;
-const level={name:'PATTERN OVERLOAD · GRAYBOX',mechanic:'overload',echo:1,
+export const level={name:'PATTERN OVERLOAD',mechanic:'overload',echo:1,
  subtitle:'Below the casting line, a jammed return. Above it, the last freight car.',
  hint:'Raise the shield to reach the chain brake. Shoot the sling from the service ladder. Tumble over the furnaces to the east and shoot the deep return rope. Ride the counterweight home. Hang from the drain handle, slide the lens under the shot, then tumble onto the brass tread. Watch where the second shot lands. Board by the unrolling ladder. Fly through the top of the well to the second handle. Cut the red tie from the rising carriage. Board the high car with Olaf facing the bolts. Tumble onto the final tread.',
  worldWidth:5100,worldTop:0,worldBottom:1900,deathY:1820,
  floors:[{x:0,y:floor,w:2030}],platforms:[...shop,{x:70,y:924,w:184,support:'brake'},{x:424,y:924,w:84},
  {x:270,y:800,w:310},{x:270,y:410,w:310},{x:880,y:374,w:416}],exit:{x:4810,y:158,w:200}};
+export function foundryHint(s){
+ const m=s.machine;
+ if(!m.cut)return m.brake?'Climb the service ladder and shoot the exposed red sling.':'Use Olaf’s raised shield to jump onto the high brass brake at the left.';
+ if(!m.cleared)return 'Tumble east across the burners. Shoot the red cord beneath the jammed return pipe.';
+ if(m.chain<1)return 'Ride the platform under the chain. It draws a walkway back to the launcher.';
+ if(!m.locked){
+  if(!m.latch)return 'The catcher leaks. Jump with the Prince to hang from the brass grip on its right.';
+  const hit=trajectory(m).at(-1)[0];
+  if(Math.abs(hit-1605)>24)return 'Move the saucer along the low star strip until the predicted landing turns green.';
+  return 'Tumble onto the spring below the cannon. Each brass ball lowers the catcher.';
+ }
+ if(m.wind<390){
+  if(!m.upper.latch)return 'Board the lift with two. Launch the ship straight up through the well to reach the high grip.';
+  return 'Stand on the raised shield on the lift and shoot left at the red tie.';
+ }
+ if(m.station<3)return 'Put Olaf at the front with his shield facing right. Use the lever in the car.';
+ return m.landed?'Climb the last ladder and gather at the portal.':'Jump past the burners and land hard on the brass tread to lower the ladder.';
+}
+
 export function setup(s){
  s.level={...level,ladders:[]};s.items=[];s.enemies=[];s.shots=[];s.turret=s.crate=false;
  s.machine={...startWorks(),shots:[],brake:0,cut:false,wind:0,upper:{latch:false},tie:true,lens:1080,count:0,travel:0,latch:false,locked:false,returning:[],misses:0,
@@ -56,7 +75,11 @@ function fly(p,m,dt){
 }
 export function trajectory(m){
  const p=round(),path=[];
- while(p.y<floor){path.push([p.x,p.y]);fly(p,m,1/30)}
+ for(let i=0;p.y<rim(m);i++){
+  if(i%5===0)path.push([p.x,p.y]);
+  const {x,y}=p;fly(p,m,1/120);
+  if(p.y>=rim(m))path.push([x+(p.x-x)*(rim(m)-y)/(p.y-y),rim(m)]);
+ }
  return path;
 }
 function strike(m){
@@ -87,6 +110,7 @@ function feed(m,dt){
 }
 export function stepRoom(s,input,dt){
  const m=s.machine,[prince,,pilot]=s.heroes,a=s.heroes[s.active];
+ if(m.reveal?.kind==='tie'&&(!m.tie||m.wind<210))m.reveal=null;
  if(m.reveal?.kind==='aim'&&(s.active===0||pilot.field!=='space'))m.reveal=null;
  s.time+=dt;moveWorks(s,input,dt);
  const before=deck(m);
@@ -153,7 +177,10 @@ export function stepRoom(s,input,dt){
  // Only actual arrows intersect the two lengths of rope. A missed shot leaves the room.
  for(const shot of s.shots)if(shot.kind==='arrow'){
   const crosses=x=>(shot.prevX-x)*(shot.x-x)<=0;
-  if(!m.cut&&crosses(550)&&shot.y>=840&&shot.y<=900){m.cut=true;m.cutAt=s.time;shot.life=0}
+  if(!m.cut&&crosses(550)&&shot.y>=840&&shot.y<=900){
+   shot.life=0;
+   if(shot.y>906-84*m.brake){m.cut=true;m.cutAt=s.time}
+  }
   if(m.tie&&crosses(210)&&shot.y>=438&&shot.y<=482){m.tie=false;m.tieAt=s.time;shot.life=0}
  }
  for(const shot of m.shots)advance(shot,m,dt,(x,y)=>fieldAt(m,x,y)==='space');

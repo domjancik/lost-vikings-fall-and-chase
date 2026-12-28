@@ -34,7 +34,7 @@ export const cycleLevels=[{
  floors:[floor(0,940,850),floor(1280,940,160),floor(1700,940,350),floor(2210,940,590),floor(0,1120,2800)],
  platforms:[floor(500,500,350),floor(1000,390,180),floor(1460,260,220),floor(2210,260,590)],
  ladders:[{x:650,top:500,bottom:1120}],exit:{x:2600,y:260,w:170}
-},refractionLevel,momentumLevel,clockworkLevel,waterLevel,wardenLevel,loomLevel,freightLevel,orbitLevel,lodeLevel,sewerLevel,alehallLevel,nurseryLevel,orchardLevel,...echoLevels,observatory,sun.level,night.level,chair.level];
+},refractionLevel,momentumLevel,clockworkLevel,waterLevel,wardenLevel,loomLevel,freightLevel,orbitLevel,lodeLevel,sewerLevel,alehallLevel,nurseryLevel,orchardLevel,...echoLevels,observatory,sun.level,night.level,chair.level,overload.level];
 export function setupCycle(s){
  if(s.round===20)return chair.setup(s);
  if(s.round===19)return night.setup(s);
@@ -42,7 +42,8 @@ export function setupCycle(s){
  if(s.round===17)return setupStars(s);
  if(echoLevels[s.round-14])return setupEcho(s);
  if(s.round===13)return setupOrchard(s);
- if(s.round===12)return overload.trial?overload.setup(s):setupNursery(s);
+ if(s.round===21)return overload.setup(s);
+ if(s.round===12)return setupNursery(s);
  if(s.round===11){setupAlehall(s);return;}
  if(s.round===10){setupSewer(s);return;}
  if(s.round===9){setupLode(s);return;}

@@ -1,3 +1,4 @@
+import {foundryHint} from '../levels/overload/campaign.js';
 import {cycleObjects} from '../campaigns/machines/cycle-campaign.js?v=pub154';
 import {storyObjects} from '../campaigns/story/story-campaign.js?v=alehall135';
 import {verticalObjects} from '../campaigns/arcade/vertical-campaign.js?v=vikings70';
@@ -21,7 +22,7 @@ export function interactionObjects(s){
 }
 export function nearbyInteraction(s){const h=s.heroes[s.active];return interactionObjects(s).filter(o=>Math.abs(h.x-o.x)<=o.radius&&Math.abs(h.y-o.y)<66).sort((a,b)=>Math.abs(h.x-a.x)-Math.abs(h.x-b.x))[0]||null;}
 export function useInteraction(s){const o=nearbyInteraction(s);let message;if(!o)message='No interactive object nearby. Follow the current mission, or move beside a marked USE object.';else if(o.done)message='This machine is already active.';else if(!o.ready)message=o.reason;else message=o.run();s.feedback={sequence:(s.feedback?.sequence||0)+1,message,id:o?.id||'none'};}
-export function objective(s){if(s.campaign==='cycle')return s.level.hint;
+export function objective(s){if(s.level.mechanic==='overload')return foundryHint(s);if(s.campaign==='cycle')return s.level.hint;
  if(s.failed)return s.failure;if(s.campaign==='story')return s.won?'All three crossed.':s.power?'Bring everyone to the departure.':s.level.hint;if(s.won)return 'Round complete. Everyone made it.';if(s.round>=6)return s.power?'Bring all three to the exit.':s.level.hint;
  if(s.round===0)return !s.fuse?'Erik: find the spare fuse on the highest shelf.':!s.power?'Use the fuse panel beside the striped gate.':s.turret?'Olaf: front shield RIGHT in the arcade firing lane. Baleog: shoot the rogue arcade from behind.':'Bring all three Vikings to the powered exit.';
  const g=s.machine,m=s.level.mechanic;

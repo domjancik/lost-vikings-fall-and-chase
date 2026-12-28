@@ -36,7 +36,7 @@ for(const [file,fn] of Object.entries({
  'alehall135-route':'simulateAlehallRoute','sewer-route125':'simulateSewerRoute','water-route':'runWaterRoute',
  'momentum-route':'runMomentumRoute','clockwork-route':'runClockworkRoute','freight-route109':'simulateFreightRoute',
  'warden-route':'runWardenRoute','orbit-route113':'simulateOrbitRoute','lode-route123':'simulateLodeRoute',
- observatory:'simulateObservatoryRoute',suncrane:'sunRun',nightshift:'nightRun',chair:'chairRun'
+ overload:'runOverload',observatory:'simulateObservatoryRoute',suncrane:'sunRun',nightshift:'nightRun',chair:'chairRun'
 })){
  const run=await import('../../tests/routes/'+file+'.js');
  run[fn](120);
@@ -45,7 +45,7 @@ for(const suite of ['orchard-campaign','nursery','echo'])await import('../../tes
 process.once('beforeExit',()=>{
  if(process.exitCode)return;
  const lines=[];
- for(const id of campaignOrder('fall',21)){
+ for(const id of campaignOrder('fall',22)){
   const s=createState(id,'cycle'),commands=wins[id],marks=[];
   assert.ok(commands,'Missing playthrough for '+id);
   let n=0,prev;

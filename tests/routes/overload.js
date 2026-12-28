@@ -1,8 +1,8 @@
 import {createState,step} from '../../src/core/engine.js';
-import {setup} from '../../src/levels/overload/campaign.js';
+
 
 export function runOverload(hz=120,reset=false){
- const s=createState(4,'cycle');setup(s);
+ const s=createState(21,'cycle');
  const m=s.machine,commands=[],marks={};
  const mark=name=>marks[name]=commands.length;
  function tick(id,input={},n=1){

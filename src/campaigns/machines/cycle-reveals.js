@@ -8,14 +8,15 @@ const rule=(kind,active,target,duration=2,both=false)=>({kind,active,target,dura
 const exit=(x,y)=>rule('exit',(_,s)=>s.power,at(x,y-64));
 const rooms={
  overload:[
-  rule('feed',m=>m.cut,at(3590,1618,330,220)),
-  rule('return',m=>m.cleared,at(730,1000,320,220)),
-  rule('aim',(m,s)=>!m.locked&&s.active===2&&s.heroes[2].field==='space',m=>at(1605,890+70*m.travel,390,340),30),
-  rule('catch',m=>!!m.shot,m=>at(1605,890+70*m.travel,390,340),1.7),
-  rule('well',m=>m.locked,at(1080,920,440,380)),
-  rule('hoist',m=>m.upper.latch,at(724,650,380,420),2.6,true),
-  rule('rail',m=>m.wind===390,at(1430,320,460,230)),
-  rule('ladder',m=>m.landed,at(4540,410,240,490))
+  rule('feed',m=>m.cut,at(3508,1618,232,188)),
+  rule('return',m=>m.cleared,at(730,1000,224,202)),
+  rule('aim',(m,s)=>!m.locked&&s.active===2&&s.heroes[2].field==='space',m=>at(1638,910+70*m.travel,254,204),30),
+  rule('catch',m=>!!m.shot,m=>at(1638,910+70*m.travel,254,204),1.7),
+  rule('well',m=>m.locked,at(1080,948,248,240)),
+  rule('hoist',m=>m.upper.latch,at(724,650,248,240),2.6,true),
+  rule('tie',m=>m.wind===210&&m.tie,at(210,460,184,160),20),
+  rule('rail',m=>m.wind===390,at(1430,320,244,182)),
+  rule('ladder',m=>m.landed,at(4540,350,220,248))
  ],
  alehall:[
   rule('target',m=>m.targetHit,at(164,720)),

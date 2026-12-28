@@ -117,15 +117,16 @@ function stars(y,w,h){
  return points;
 }
 let buffer;
-function panes(c,s,camera,view){
- const m=c.getTransform(),visible=fields(s.machine).filter(([x,y,w,h])=>x+w>=camera.x-30&&x<=camera.x+view.width+30&&y+h>=camera.y-30&&y<=camera.y+view.height+30);
+export function panes(c,s,camera,view,areas=fields(s.machine),paint=null){
+ const m=c.getTransform(),visible=areas.filter(([x,y,w,h])=>x+w>=camera.x-30&&x<=camera.x+view.width+30&&y+h>=camera.y-30&&y<=camera.y+view.height+30);
  if(!visible.length)return;
  if(!buffer)buffer=document.createElement('canvas');
  if(buffer.width!==c.canvas.width||buffer.height!==c.canvas.height){buffer.width=c.canvas.width;buffer.height=c.canvas.height}
- for(const [u,y,w,h] of visible){
+ for(const [u,y,w,h,kind,extent=h] of visible){
   const x=q(u);
+  if(kind==="garden"){paint(x,y,w,h);continue}
   rect(c,'#000',x,y,w,h);
-  for(const [u,v,color] of stars(y,w,h))rect(c,color,x+2*u,y+2*v,2,2);
+  for(const [u,v,color] of stars(y,w,extent))if(v*2<h)rect(c,color,x+2*u,y+2*v,2,2);
  }
  // Capture both sides, including the void. Pull strips of sky into the
  // field and push black strips out, before drawing machinery or actors.

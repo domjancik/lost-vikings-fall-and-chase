@@ -4,7 +4,7 @@ import {campaignOrder} from '../../src/campaigns/machines/cycle-order.js';
 import {step} from '../../src/core/engine.js';
 import {stages,seekStage} from '../../src/app/debug-stages.js';
 
-for(const id of campaignOrder('fall',21))test('Debug exit reaches real victory for Fall room '+id,async()=>{
+for(const id of campaignOrder('fall',22))test('Debug exit reaches real victory for Fall room '+id,async()=>{
  const {state,preview}=await seekStage(id,'exit');
  assert.equal(state.round,id);
  assert.ok(!state.failed&&!state.won);

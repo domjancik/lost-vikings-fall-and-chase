@@ -36,6 +36,7 @@ export const rooms=[
  [12,['nursery/grid'],names('nursery','kit carriers')],
  [14,echo,['echo/lock']],[15,echo,['echo/bower']],[16,echo,[]],
  [17,names('observatory','sky arcade'),names('observatory','hardware station')],
+ [21,['overload/distance'],['overload/kit']],
  [18,names('suncrane','sky middle twilight'),names('suncrane','hardware stone')],
  [19,night,names('nightshift','hardware fittings workshop')],
  [20,['chair/dawn',...night],['chair/machine']]

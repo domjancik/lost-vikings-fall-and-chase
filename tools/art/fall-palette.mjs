@@ -8,7 +8,7 @@ const full=[
  'alehall135/coast-native','water92/scene-native','momentum68/scene','clockwork69/scene',
  'freight109/far-native','freight109/middle-native','warden89/scene-native',
  'orbit113/far-native','orbit113/middle-native','lode123/far-native','lode123/middle-native',
- 'cycle52/scene','orchard/valley','orchard/aqueduct','observatory/sky','observatory/arcade',
+ 'cycle52/scene','orchard/valley','orchard/aqueduct','overload/distance','observatory/sky','observatory/arcade',
  'suncrane/sky','suncrane/middle','suncrane/twilight',
  'nightshift/sky','nightshift/middle','nightshift/twilight','chair/dawn'
 ];

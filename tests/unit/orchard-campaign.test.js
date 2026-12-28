@@ -72,7 +72,7 @@ test('Orchard • stable chapter 10, reversible individual forms, original contr
  const {s,walk}=game(),count=cycleLevels.length;
  assert.equal(campaignOrder('fall',count)[9],13);
  assert.equal(campaignNext('fall',9,count),13);
- assert.equal(campaignNext('fall',13,count),12);
+ assert.equal(campaignNext('fall',13,count),14);
  assert.match(objective(s),/Lemming/);
  for(const h of s.heroes){
   assert.equal(h.form,-1);walk(h.id,380);assert.equal(h.form,h.id);

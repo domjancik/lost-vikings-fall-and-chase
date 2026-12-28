@@ -72,7 +72,7 @@ export function moveWorks(s,input,dt){
 export function hazards(s,dt,falling){
  const m=s.machine;
  for(const p of s.shots){
-  if(p.kind==='arrow'&&m.cut&&!m.cleared&&segmentHit(p.prevX,p.prevY,p.x,p.y,{x:3610,y:1592,w:16,h:76})){
+  if(p.kind==='arrow'&&m.cut&&!m.cleared&&segmentHit(p.prevX,p.prevY,p.x,p.y,{x:3498,y:1592,w:16,h:76})){
    m.cleared=true;p.life=0;
   }
  }

@@ -17,7 +17,7 @@ export const clockworkLevel={name:'INSIDE THE CLOCKWORK',subtitle:'One runner. T
  mechanic:'clockwork',worldWidth:3300,worldTop:0,worldBottom:1400,deathY:1450,
  floors:[{x:0,y:1260,w:3300}],
  platforms:[{x:0,y:800,w:680},{x:320,y:380,w:240},{x:920,y:650,w:540},{x:1200,y:400,w:200},{x:1720,y:920,w:120},{x:2380,y:920,w:920},{x:2300,y:1002,w:320},{x:2798,y:530,w:502}],
- ladders:[{x:420,top:380,bottom:1260},{x:450,top:300,bottom:380},{x:1320,top:400,bottom:650},{x:1400,top:570,bottom:650},{x:1800,top:920,bottom:1260}],exit:{x:3090,y:530,w:170}};
+ ladders:[{x:420,top:380,bottom:1260},{x:450,top:300,bottom:380,wallMount:true},{x:1320,top:400,bottom:650},{x:1400,top:570,bottom:650,wallMount:true},{x:1800,top:920,bottom:1260}],exit:{x:3090,y:530,w:170}};
 export function clockRail(p){
  if(p<=680)return{y:800,slope:0};if(p>=1640)return{y:920,slope:0};
  if(p>=1050&&p<=1250)return{y:1120,slope:0};

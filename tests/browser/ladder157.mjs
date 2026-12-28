@@ -32,6 +32,9 @@ try{
    localStorage.setItem('last-call-sound','off');
    const proto=CanvasRenderingContext2D.prototype,draw=proto.drawImage;
    proto.drawImage=function(image,...args){
+    if(window.railTrace&&image.width===24&&image.height===23&&args.length===8){
+     window.railTrace.push(args.slice(4));
+    }
     if(window.climbTrace&&image.src?.includes(window.climbName+'-')&&args.length===8){
      const m=this.getTransform();
      window.climbTrace.push([image.src.split('/').pop(),...args.slice(0,4),m.e,m.f,m.a,m.d,...args.slice(4)]);
@@ -50,6 +53,16 @@ try{
   await reviewNavigate(page,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
   await page.locator('#start-picker .level-card[data-round="3"]').click();
   await page.waitForFunction(z=>{const d=document.querySelector('#game').dataset;return window.ladderReview&&d.round==='3'&&d.transition==='idle'&&JSON.parse(d.heroArt||'{}').ready&&JSON.parse(d.cycleArt||'{}').ready&&JSON.parse(d.camera).zoom===z;},zoom);
+  if(!baseline){
+   const ends=await page.evaluate(()=>{
+    window.railTrace=[];ladderReview().draw();
+    const calls=window.railTrace;window.railTrace=null;return calls;
+   });
+   // The adjacent short flight occupies the right side of the first landing.
+   assert.deepEqual(ends.filter(([,y])=>y===334),[[396,334,16,46]]);
+   assert.deepEqual(ends.filter(([,y])=>y===354),[[1296,354,16,46],[1328,354,16,46]]);
+   assert.equal(ends.filter(([,y])=>y===288).length,2,'short wall hooks');
+  }
   const records=[];
   for(const [id,up,label] of [[0,false,'erik'],[1,false,'baleog'],[2,false,'olaf'],[2,true,'olaf-up']]){
    await page.evaluate(({id,up})=>{

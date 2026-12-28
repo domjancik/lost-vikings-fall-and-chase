@@ -1,0 +1,749 @@
+{
+  "reviewVersion": 3,
+  "publicationAllowed": true,
+  "captureSkin": "imagegen90",
+  "kind": "sprite",
+  "preparation": "native",
+  "sha256": "64ead03f0d80cfbd85b6d3bb3f759a7ced1a848048fe67146e3cf3b1f4364173",
+  "raw": {
+    "path": "assets/suncrane/station.png",
+    "sha256": "64ead03f0d80cfbd85b6d3bb3f759a7ced1a848048fe67146e3cf3b1f4364173"
+  },
+  "prompt": {
+    "path": "assets/concepts/suncrane/station.txt",
+    "sha256": "73217a3ef537948fcbb41a3aa9e564bacd87e87166887f08268a1edb4610546e"
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 670,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-1-start.png",
+        "sha256": "da2ac02cab46c660770693f92e6589f28f1ede8db7530ec36a44ac8e573a06bb"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            0,
+            0,
+            96,
+            96
+          ],
+          "dest": [
+            96,
+            96
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            96,
+            0,
+            96,
+            96
+          ],
+          "dest": [
+            96,
+            96
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            0,
+            96,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 274,
+        "y": 670,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-1-organ.png",
+        "sha256": "ff48fd41b901b59ba6cabfed7bfb16876a4faa2cc28e540e1c8faa704a49a16c"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            192,
+            192,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 152,
+        "y": 0,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-1-drum.png",
+        "sha256": "46e5d6019cb84c73037c5f6868ce5b16a018c9b56f084ae1112f64e861db89ff"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            0,
+            192,
+            96,
+            96
+          ],
+          "dest": [
+            96,
+            96
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 492,
+        "y": 670,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-1-catch.png",
+        "sha256": "90460a234703fdb47b1cc0a98203a28a6228808c21630cb0dd9973a270adc236"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            192,
+            0,
+            96,
+            96
+          ],
+          "dest": [
+            96,
+            96
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1500,
+        "y": 670,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-1-choir.png",
+        "sha256": "cd566a497c9e37a9cab977e8111810107a61c859128c93a918d46b61aff21cac"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            96,
+            96,
+            72,
+            72
+          ],
+          "dest": [
+            72,
+            72
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            192,
+            96,
+            72,
+            72
+          ],
+          "dest": [
+            72,
+            72
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1500,
+        "y": 670,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-1-gate.png",
+        "sha256": "4e4e74d8c5703ffe85867844929887a09acfa6847f5fe79beae02589d1b788a6"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            96,
+            96,
+            72,
+            72
+          ],
+          "dest": [
+            72,
+            72
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1500,
+        "y": 670,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-1-answer.png",
+        "sha256": "a6caea3a3a9a50105e4661a085a22ac34b99fd9d5e770b2047f0351924ddde89"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            192,
+            96,
+            72,
+            72
+          ],
+          "dest": [
+            72,
+            72
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 932,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-1.5-start.png",
+        "sha256": "3f65840c925a449697efb5d385757798b0ac84a8ddcc186520381bd0d14941cd"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            0,
+            0,
+            96,
+            96
+          ],
+          "dest": [
+            96,
+            96
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            96,
+            0,
+            96,
+            96
+          ],
+          "dest": [
+            96,
+            96
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            0,
+            96,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 406,
+        "y": 932,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-1.5-organ.png",
+        "sha256": "728eb344e6b4df4b9aa140d0bf69a4358a57ca4c85975c6d0c4f8398f6830e4a"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            192,
+            192,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 284,
+        "y": 78,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-1.5-drum.png",
+        "sha256": "0304deadbdcf360e12f6d37ea07e6f95974e2e00a433711b03784015ab76ee5e"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            0,
+            192,
+            96,
+            96
+          ],
+          "dest": [
+            96,
+            96
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 624,
+        "y": 932,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-1.5-catch.png",
+        "sha256": "015b86de783c6d0011b131ad46606c623f8e8812bf3ef0967d87495ad82b12e1"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            192,
+            0,
+            96,
+            96
+          ],
+          "dest": [
+            96,
+            96
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1632,
+        "y": 932,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-1.5-choir.png",
+        "sha256": "ec2dd9a9d5ce9544467ce05f5689e40e16966148284c2bb91e946171a64b6fe1"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            96,
+            96,
+            72,
+            72
+          ],
+          "dest": [
+            72,
+            72
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            192,
+            96,
+            72,
+            72
+          ],
+          "dest": [
+            72,
+            72
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1632,
+        "y": 932,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-1.5-gate.png",
+        "sha256": "369babbca6b67951c44ca698bfb0d496562a6a09a2be003f77877eb05e2bcf2a"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            96,
+            96,
+            72,
+            72
+          ],
+          "dest": [
+            72,
+            72
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1632,
+        "y": 932,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-1.5-answer.png",
+        "sha256": "a2e942e4202ee9fa6af9791fc1529ee7f384ce8fa8442cf9cba8eac87e263326"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            192,
+            96,
+            72,
+            72
+          ],
+          "dest": [
+            72,
+            72
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 1052,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-2-start.png",
+        "sha256": "ef52be29654521e97df1dc9225d1f7e366c27b39ab888dd3f11a9b1a6d4f7123"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            0,
+            0,
+            96,
+            96
+          ],
+          "dest": [
+            96,
+            96
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            96,
+            0,
+            96,
+            96
+          ],
+          "dest": [
+            96,
+            96
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            0,
+            96,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 624,
+        "y": 1052,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-2-organ.png",
+        "sha256": "2a49b0eab10773f5de0310bea6aea5698e921ed021941e2e7b722c8535022a0b"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            192,
+            192,
+            48,
+            48
+          ],
+          "dest": [
+            48,
+            48
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 502,
+        "y": 154,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-2-drum.png",
+        "sha256": "b0514657fda0ff57ea9c8c7fea0a39bc7b1e59cd92d2f8463f558f19e4262ce5"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            0,
+            192,
+            96,
+            96
+          ],
+          "dest": [
+            96,
+            96
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1850,
+        "y": 1052,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-2-choir.png",
+        "sha256": "251b209a8dc3160d68407e2c3c16c1bd280deb9cc44377af9a0d8d75face38bf"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            96,
+            96,
+            72,
+            72
+          ],
+          "dest": [
+            72,
+            72
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            192,
+            96,
+            72,
+            72
+          ],
+          "dest": [
+            72,
+            72
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1850,
+        "y": 1052,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/suncrane/kingdom-2-answer.png",
+        "sha256": "7bcb3d906b2f03a8f262ddd3c94deaf14f63ec4429f35713bf16c1468f156d7b"
+      },
+      "draws": [
+        {
+          "asset": "assets/suncrane/station.png",
+          "crop": [
+            192,
+            96,
+            72,
+            72
+          ],
+          "dest": [
+            72,
+            72
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ],
+  "sourceGate": {
+    "verdict": "accepted: generated station concept rejected as sprite source. Fresh 1:1 artwork in tools/art/kingdom-station.mjs. Blue birds, brass tread and fitted arches authored on final grids."
+  },
+  "runtimeGate": {
+    "verdict": "accepted: stepped real controls at 1x, 2x and mobile. Checked native pixels, moving tread, seated contacts, arch support and grille."
+  },
+  "comparison": "Compared against Ember Freight and Inside the Clockwork. Keep bright moving contacts distinct from shadowed boxes and layered distant city.",
+  "aestheticGate": {
+    "verdict": "accepted: dark blue seating, receding architectural tiers and contrasting enamel choir silhouettes"
+  },
+  "sceneGate": {
+    "verdict": "accepted: removed loose tools, lifted choir above wagon, connected hanging wall to crossbeam, followed keys and gate in inset"
+  },
+  "cooperationGate": {
+    "verdict": "accepted: role omission, direction reversal, lift stops, fall, repair, choir sequence and full route"
+  }
+}

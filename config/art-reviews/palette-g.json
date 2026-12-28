@@ -88,11 +88,11 @@
     "assets/sewer141/winch-fixed.png": "9a2f5e553cca768ae994f5e2a0260caea8c0dc0334d6c624daefe04f18ab5660",
     "assets/sewer141/winch-rotor.png": "2b279b41650a47758edc4315bd7df34199c13d85951049ab96774f182198b22c",
     "assets/shoes124/rack-native.png": "2979446d027f79c92d8b5a09fc0a70ef304c6f9f1a347fcff0a411d038004f43",
-    "assets/suncrane/hardware.png": "57227d85e580aa7caf8742731f241c629365e9c2026c16d386f146b384308d29",
-    "assets/suncrane/middle.png": "a902a7e7be94d982e62261847158a5051a9f585c5f0b1612c7a58abd209b79fd",
-    "assets/suncrane/sky.png": "8d5e1150aff890fa88ad620ff56701f3f315e9907fd12adbbbef8a4ae5deef1b",
-    "assets/suncrane/stone.png": "95c8a6ee9208c5e262dd38e82df5c29b02b1c321157a076b17d48cb2ae8725b8",
-    "assets/suncrane/twilight.png": "2611b107398fb32c8ec85d3fbe7cfd1db2047db1e176dd17b3b7cecbdc851730",
+    "assets/suncrane/hardware.png": "f09c32667fab8860487ff59ead830f398c3bcea1a2aedd30b50bf41c1b94ce50",
+    "assets/suncrane/middle.png": "77bbaa13583cd40c7c849112f1495658b6dbf8f769ccacdf263361557e48c683",
+    "assets/suncrane/sky.png": "26ef883a33fa3207e6b121f4d20352ebed6fe36ef5cb60afc75a57445a2d42aa",
+    "assets/suncrane/stone.png": "31d0a526a8b50b91a34433e9e65f53f04369043c62337d36a508a71f3ddd7d72",
+    "assets/suncrane/twilight.png": "72049c6a60ad9b6eadd7d46d3648a4e69e54c37ae5cf0553ff9be64671c6760e",
     "assets/terrain48/terrain.png": "a7a694f31ccc248375c99b8e2d15f6027e4dc5540d24fb1690f3218cd2ddf46f",
     "assets/warden105/cart-native.png": "7d8b233432562b502c5b376540a8ae0e89de7af04eaf0f5fb3e85f7b1660ed71",
     "assets/warden89/scene-native.png": "5bda9929944e472dad92fb14d478268085b50face374bb745da236784a7abed5",
@@ -106,6 +106,8 @@
     "assets/water92/scene-native.png": "d8aab787325736fdb568b8e6c544a7942ae703e29a271cb836bd4612813545d6",
     "assets/water92/terrain-native.png": "39e0ecba8a641f1afd9921859b7895dd615e6bb438094e455d446e176b64fb36",
     "assets/overload/distance.png": "f562dff24f8f09334185832a879aae46cbe9b939188dd85b17ce630ed548d961",
-    "assets/overload/kit.png": "1d31b7722d4a15cd607bd89dc56e8abdade9a6eb0fd1584f02179e2a5153c84b"
+    "assets/overload/kit.png": "1d31b7722d4a15cd607bd89dc56e8abdade9a6eb0fd1584f02179e2a5153c84b",
+    "assets/suncrane/palace.png": "a566af4a83970b987dbfd98365710dc9d0e45637950fde354f074e54c731252e",
+    "assets/suncrane/station.png": "04d1c5d63f8fd1e5f35bfdfaa708a77227f3fe2e92f40a03c98cafee1cb1526a"
   }
 }

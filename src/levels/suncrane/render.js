@@ -5,12 +5,12 @@ import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
-import {field,transformed} from '../orchard/render.js';
-import {traveller} from '../echo/render.js';
-import {crossContour} from '../nursery/field-optics.js';
-import {rows,halo,source,stops,dock,low} from './campaign.js';
+import {field} from '../orchard/render.js';
 
-const [sky,twilight,middle,kit]=['sky','twilight','middle','hardware'].map(n=>loadImage('assets/suncrane/'+n+'.png'));
+import {crossContour} from '../nursery/field-optics.js';
+import {calls,halo,source,stops,dock,low} from './campaign.js';
+
+const [sky,middle,kit]=['palace','middle','hardware'].map(n=>loadImage('assets/suncrane/'+n+'.png'));
 const vision=loadImage('assets/chair/dawn.png');
 const stonework=loadImage('assets/suncrane/stone.png');
 const blocks=[[5,40,85,28],[104,24,80,55],[208,4,63,89],[291,3,90,90],
@@ -38,6 +38,7 @@ function part(c,i,x,base){
 // Native axle coordinates are pixel centres. Keep the original shading and
 // silhouette of each housing. Only sample moving material within its race.
 const rotors={
+ runner:{get image(){return station},rect:[0,192,96,96],cx:48,cy:46,radius:37,hub:0},
  hoist:{image:kit,rect:[296,325,47,47],cx:23,cy:26,hub:6,radius:15,strap:6},
  return:{image:stonework,rect:[20,116,57,52],cx:28,cy:25,hub:9,radius:18},
  tread:{image:kit,rect:parts[3],cx:53,cy:53,hub:11,radius:76},
@@ -82,13 +83,6 @@ export function drawRotor(c,name,x,y,angle){
  const r=rotors[name],frame=rotorFrame(r,angle);
  c.drawImage(frame,q(x)-r.cx*2,q(y)-r.cy*2,frame.width*2,frame.height*2);
 }
-export function sunHero(c,h,normal){
- const x=q(h.x),y=q(h.y+44);
- crossContour(c,x,y-34,112,108,normal,g=>h.id===0?traveller(g,h,3,x,y):transformed(g,h,x,y),rows,'#88faff');
-}
-export function sunPortrait(g){
- g.save();g.scale(.5,.5);traveller(g,{face:1,ground:true},3,64,104);g.restore();
-}
 function back(c,s,cam,view){
  const cx=cam.x+view.width/2,cy=cam.y+view.height/2;
  const x=q(cx-960+(1536-cx)*.16),y=q(cy-640+(730-cy)*.15);
@@ -98,14 +92,14 @@ function back(c,s,cam,view){
  }
  c.fillStyle='#bda1cd';c.fillRect(cam.x,cam.y,view.width,view.height);
  horizon(sky);
- for(const band of [rows,halo]){
+ for(const band of [halo]){
   if(cam.y>band.at(-1)[0]||cam.x>band[band.length/2][2]||cam.x+view.width<band[band.length/2][1])continue;
   c.save();c.beginPath();for(const [v,l,r] of band)c.rect(l,v,r-l,2);
   c.clip();
-  // Project the world being built beyond these walls. Both windows
-  // keep the skyline in view even at the limits of vertical travel.
+  // Project the world being built beyond these walls. The window
+  // keeps the skyline in view even at the limits of vertical travel.
   const [cy,cx,end]=band[band.length/2];
-  c.drawImage(band===rows?twilight:vision,q((cx+end)/2-960+(cam.x+view.width/2-(cx+end)/2)*.16),q(cy-762+(cam.y+view.height/2-cy)*.12),1920,1280);
+  c.drawImage(vision,q((cx+end)/2-960+(cam.x+view.width/2-(cx+end)/2)*.16),q(cy-762+(cam.y+view.height/2-cy)*.12),1920,1280);
   c.restore();
 
  }
@@ -115,7 +109,7 @@ function back(c,s,cam,view){
   if(i%2){c.translate(1920,0);c.scale(-1,1)}
   c.drawImage(middle,0,0,1920,600);c.restore();
  }
- for(const band of [rows,halo])field(c,s.time,band);
+ for(const band of [halo])field(c,s.time,band);
 }
 function clip(c,x,y,w,h){
  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
@@ -145,6 +139,97 @@ function line(c,x,y,end,distance,vertical=false){
   c.drawImage(stonework,16,41,8,5,u,-4,16,10);
  c.restore();c.restore();
 }
+// The city and scaffolds pan. The theatre boxes are built into the station.
+const station=loadImage('assets/suncrane/station.png');
+const size=[96,96,96,44,72,72,96,46,48],soles=[86,86,88,37,65,65,89,41,42];
+let galleryArt;
+function recessedBoxes(){
+ if(!galleryArt){
+  galleryArt=document.createElement('canvas');galleryArt.width=192;galleryArt.height=96;
+  const g=galleryArt.getContext('2d');
+  g.imageSmoothingEnabled=false;g.drawImage(station,0,0,192,96,0,0,192,96);g.globalCompositeOperation='source-atop';
+  g.fillStyle='#221a3b75';g.fillRect(0,0,192,96);
+ }
+ return galleryArt;
+}
+function prop(c,id,x,y,flip=false){
+ const n=size[id];
+ c.save();c.translate(q(x),q(y));if(flip)c.scale(-1,1);
+ c.drawImage(id<2?recessedBoxes():station,id%3*96,Math.floor(id/3)*96,n,n,-n,-soles[id]*2,n*2,n*2);
+ c.restore();
+}
+function galleries(c,s){
+ // Empty audience boxes recede into shadow behind the service gallery.
+ c.save();
+ for(const [x,y,count] of [[-22,1092,3],[-22,840,3],[1602,1300,2],[1602,1070,2],[2716,966,2],[2716,740,2]]){
+  const right=x+count*156;
+  stone(c,x,y,right-x,36);
+  for(let i=0;i<count;i++)prop(c,(i+y/2)%3===1?0:1,x+78+156*i,y);
+  if(y<1300)for(const p of [x+14,right-14])pier(c,p,y,1300);
+
+ }
+ c.restore();
+ for(const x of [74,438,762,1808,2784])prop(c,3,x,1300);
+ prop(c,2,724,1300);
+ prop(c,2,1840,896);stone(c,1710,896,204,34);
+ prop(c,3,215,840);
+ prop(c,2,2910,1300);
+ // Dust catches the window light. Leave the working path unobstructed.
+ for(let i=0;i<150;i++){
+  const x=(i*379+12*Math.sin(s.time*.42+i))%3072;
+  const y=110+((i*163+s.time*(5+i%6))%1180);
+  c.fillStyle=i%3?'#ffde9477':'#fff3cfbb';c.fillRect(q(x),q(y),2,2);
+ }
+}
+function consoleBird(c,x,y,age){
+ const active=age>=0&&age<.38;
+ prop(c,4,x,y);
+ // The plinth and pipes are fixed. Register the replacement pose at key height.
+ if(active){
+  clip(c,x-46,y-124,92,84);
+  prop(c,5,x,y);c.restore();
+  light(c,x+38,y-48,56,'#ffd776');
+ }
+ // Silt lies on either side of a single ivory strike point.
+ for(let i=0;i<27;i++){
+  const dx=-46+(i*38)%94;
+  if(Math.abs(dx-38)<7)continue;
+  c.fillStyle=i%2?'#827266':'#ad9c88';c.fillRect(x+dx,y-48-i%3*2,4,2);
+ }
+ c.fillStyle=active?'#fff9bf':'#fff1c4';c.fillRect(x+34,y-46+(active?4:0),8,6);
+}
+function chorus(c,s){
+ const m=s.machine,t=s.time,age=t-m.noteAt;
+ drawConnection(c,[[2258,1050],[2258,966],[2510,966],[2510,1050]],'pipe');
+ drawConnection(c,[[2384,966],[2384,1050]],'pipe');
+ drawConnection(c,[[2510,966],[2910,966],[2910,1220]],'cable',{time:t});
+ stone(c,2192,1118,384,32);
+ for(const x of [2222,2546])pier(c,x,1150,1300);
+ light(c,2910,1200,128,'#ff934944');
+ for(const [delay,x] of calls){
+  const trying=m.noteAt==null&&x===2258;
+  consoleBird(c,x,x===2910?1300:1118,trying?(t+1)%4.3:age-delay);
+ }
+ if(age>=1.65&&age<3.84){
+  const f=(age-1.65)/2.19;
+  const x=2510+Math.min(400,654*f),y=966+Math.max(0,654*f-400);
+  light(c,x,y,30,'#f6a44e');
+  c.fillStyle='#ffe78c';c.fillRect(q(x)-4,q(y)-4,8,8);
+ }
+}
+function wheel(c,s){
+ const m=s.machine;
+ // The wood tread runs counter to the return gear below. Fixed casing outside.
+ drawRotor(c,'runner',826,342,(m.y-low)/58);
+ for(const side of [-1,1]){
+  const x=826+side*74;
+  c.drawImage(kit,6,176,12,19,x-12,362,24,38);
+  c.fillStyle=m.runner?'#ffe578':'#543450';
+  c.fillRect(x-4,m.runner?384:370,8,8);
+ }
+}
+
+
 function architecture(c,s){
  const m=s.machine;
  for(const x of [108,396])pier(c,x,882,1300);
@@ -175,6 +260,14 @@ function architecture(c,s){
  drawConnection(c,[[982,1300],[2570,1300]],'rail');
  // The upper buttress hangs from the truss. The lower one spans a clear cart tunnel.
  const [a,b]=stops;
+ // The loading rack spans the organ. The short gap above it is the path
+ // taken by the basket when the runner takes up slack.
+ beam(c,960,1512,690);
+ beam(c,960,1512,758);
+ for(const x of [1024,1420])drawConnection(c,[[x,176],[x,696]],'cable');
+ prop(c,8,1236,1230);
+ stone(c,1188,1228,94,72);
+
  stone(c,a.left,a.top,a.right-a.left,a.bottom-a.top);
  // Bolt the hanging masonry into the truss through the gap between caps.
  for(const u of [1522,1598])drawConnection(c,[[u,146],[u,224]],'rail');
@@ -197,6 +290,7 @@ function architecture(c,s){
  c.drawImage(stonework,4,218,88,43,894,weight-86,176,86);
  sheave(c,982,514,feed/46);
  drawRotor(c,'tread',826,514,(low-m.y)/106);
+ wheel(c,s);
  // The belt gives the roller a continuous contact across the whole tread.
  drawConnection(c,[[718,410],[934,410]],'rail');
  clip(c,724,400,204,20);
@@ -327,9 +421,11 @@ function eagle(c,m,t){
  block(c,11,2690,1300);
 }
 export function drawSun(c,s,cam,view){
- if(![vision,sky,twilight,middle,kit,ladder,stonework].every(imageReady)||!connectionsReady())return {ready:false};
+ if(![station,vision,sky,middle,kit,ladder,stonework].every(imageReady)||!connectionsReady())return {ready:false};
  c.save();c.imageSmoothingEnabled=false;
  back(c,s,cam,view);
+ galleries(c,s);
+ chorus(c,s);
  maker(c,396,508+Math.sin(s.time)*18,10,s.time,true);
  maker(c,1930,708+12*Math.sin(s.time*1.6),8,s.time);
  maker(c,2560,412+26*Math.cos(s.time),11,s.time,true);

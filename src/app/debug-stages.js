@@ -18,7 +18,7 @@ export const stages={
  15:[[12,'Far garden'],[30,'Moving beds'],[54,'Upper garden'],[78,'Descent']],
  16:[[6,'First crossing'],[18,'Cathedral floor'],[30,'Far gallery']],
  17:[[12,'Projector'],[24,'Upper field'],[36,'Launch'],[54,'Return flight']],
- 18:[[6,'Scaffolding'],[30,'Crane'],[42,'Far tower'],[54,'Lower gallery']],
+ 18:[[6,'Scaffolding'],[16,'Organ stop'],[24,'Runner wheel'],[27,'Loading bay'],[34,'Crane'],[41,'Choir']],
  19:[[9,'Spark chamber'],[15,'Upper conductors'],[30,'Switch gallery'],[42,'Energy network'],[54,'Return well']],
  20:[[9,'The knock'],[15,'First volley'],[42,'Hoist'],[60,'Spark circuit'],[84,'Release'],[102,'Walk together'],[140,'Horizon'],[155,'Homeward']]
 };

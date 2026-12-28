@@ -9,8 +9,6 @@ import {homeFocus} from '../levels/chair/home.js';
 import {dawnView} from '../levels/chair/dawn.js';
 import {nightHero,sparkPortrait} from '../levels/nightshift/render.js';
 import {forms as nightForms} from '../levels/nightshift/campaign.js';
-import {sunHero,sunPortrait} from '../levels/suncrane/render.js';
-import {forms as sunForms} from '../levels/suncrane/campaign.js';
 import {vectorHero,vectorPortrait} from '../levels/observatory/render.js';
 import {forms as starForms,names as starNames,focusShot} from '../levels/observatory/campaign.js';
 import {echoHero,echoPortrait} from '../levels/echo/render.js';
@@ -127,7 +125,6 @@ function hero(g,h,x,y,scale=1){
   const pose=h.id===2&&m.spark&&m.build?{...h,ground:true,shield:true,shieldPose:.4,shieldUp:false,vx:0,vy:0}:h;
   return nightHero(g,s,h,layer=>withLights(layer,s.level.mechanic,()=>drawSprite(layer,{...pose,skin:selectedSkin},x,y,1),lights),s.level.chamber,boundary);
  }
- if(scale===1&&s.level.mechanic==='suncrane')return sunHero(g,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,1));
  if(scale===1&&s.level.mechanic==='overload')return overloadActor(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,1));
  if(scale===1&&s.level.mechanic==='observatory')return vectorHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,1));
  if(scale===1&&s.level.mechanic==='echo')return echoHero(g,s,h,layer=>drawSprite(layer,{...h,skin:selectedSkin},x,y,scale));
@@ -140,13 +137,12 @@ function paintPortraits(){for(let i=0;i<3;i++){const portrait=document.querySele
  const w=wire?portrait.clientWidth||24:64,h=wire?portrait.clientHeight||26:64;
  if(portrait.width!==w||portrait.height!==h){portrait.width=w;portrait.height=h}
  const g=portrait.getContext('2d');g.clearRect(0,0,w,h);g.imageSmoothingEnabled=false;
- const alternate=['overload','orchard','echo','observatory','suncrane','nightshift','chair'].includes(s.level.mechanic)&&s.heroes[i].form===i;
+ const alternate=['overload','orchard','echo','observatory','nightshift','chair'].includes(s.level.mechanic)&&s.heroes[i].form===i;
  const card=document.querySelector('[data-hero="'+i+'"]');
  const energy=i===2&&s.machine?.spark;
- const name=energy?'SPARK':alternate?(s.level.mechanic==='overload'?guestNames(s.heroes[i]):s.level.mechanic==='observatory'?starNames:s.level.mechanic==='suncrane'?['SONIC','SAMURAI','LEMMING']:echoNames[s.level.echo]||['DIZZY','SAMURAI','LEMMING'])[i]:['ERIK','BALEOG','OLAF'][i];
+ const name=energy?'SPARK':alternate?(s.level.mechanic==='overload'?guestNames(s.heroes[i]):s.level.mechanic==='observatory'?starNames:echoNames[s.level.echo]||['DIZZY','SAMURAI','LEMMING'])[i]:['ERIK','BALEOG','OLAF'][i];
  card.querySelector('.hero-name').lastChild.nodeValue=name;
  card.setAttribute('aria-label','Select '+name);
- if(alternate&&s.level.mechanic==='suncrane'&&i===0){sunPortrait(g);continue}
  if(energy){sparkPortrait(g);continue}
  if(wire){vectorPortrait(g,i);continue}
  if(alternate&&['echo','overload'].includes(s.level.mechanic)&&echoPortrait(g,s,i))continue;
@@ -214,7 +210,7 @@ function draw(){
   actor.x=x;actor.y=y;
  }
  canvas.dataset.camera=JSON.stringify({x:camera,y:vertical,width:viewWidth,height:sceneHeight,zoom,look});ctx.clearRect(0,0,canvas.width,sceneHeight);ctx.save();ctx.translate(-camera,-vertical);canvas.dataset.heroArt=JSON.stringify({ready:!!heroesReady(),release:63});canvas.dataset.campaign=campaign;canvas.dataset.paused=String(paused);canvas.dataset.simTime=String(s.time);canvas.dataset.enemies=JSON.stringify(s.enemies||[]);canvas.dataset.activeHero=String(s.active);canvas.dataset.won=String(s.won);canvas.dataset.failed=String(s.failed);canvas.dataset.items=JSON.stringify(s.items);canvas.dataset.bombs=JSON.stringify(s.bombs);canvas.dataset.round=String(s.round);canvas.dataset.speed=String(Math.round(s.heroes[s.active].vx));canvas.dataset.pose=animationFor(s.heroes[s.active]).pose;canvas.dataset.frame=String(animationFor(s.heroes[s.active]).frame);canvas.dataset.heroes=JSON.stringify(s.heroes.map(h=>({id:h.id,form:h.form,skin:h.skin,shieldArtPose:h.shieldArtPose,rotation:h.rotation,magnet:h.magnet,magnetSole:h.magnetSole,magV:h.magV,boots:h.boots,x:h.x,y:h.y,vx:h.vx,vy:h.vy,ground:h.ground,hp:h.hp,dead:!!h.dead,inventory:h.inventory,itemSlot:h.itemSlot,shieldUp:h.shieldUp,shield:h.shield,face:h.face,support:h.support,climbing:!!h.climbing,air:h.air,underwater:h.underwater,inAirPocket:h.inAirPocket,swimming:h.swimming,swimDistance:h.swimDistance,waterFloat:h.waterFloat,sweptAway:!!h.sweptAway})));canvas.dataset.puzzle=JSON.stringify({crate:s.crate,fuse:s.fuse,key:s.key,power:s.power,latch:s.latch,bridge:s.bridge,relay:s.relay,runeA:s.runeA,runeB:s.runeB,altar:s.altar,turret:s.turret,machine:s.machine});
- const faces=['overload','orchard','echo','observatory','suncrane','nightshift','chair'].includes(s.level.mechanic)?s.round+':'+s.heroes.map(h=>h.field||h.form).join(','):'';
+ const faces=['overload','orchard','echo','observatory','nightshift','chair'].includes(s.level.mechanic)?s.round+':'+s.heroes.map(h=>h.field||h.form).join(','):'';
  if(s.machine?.spark)document.querySelector('#portrait2').style.opacity=String(.55+.4*Math.sin(s.time*8));
  else if(faces!==orchardFaces)document.querySelector('#portrait2').style.opacity='';
  if(faces!==orchardFaces){orchardFaces=faces;paintPortraits()}
@@ -441,7 +437,7 @@ function advanceLevelTransitions(dt){
  if(arrival){if(!paused){arrival.elapsed+=dt;if(arrival.elapsed>=ENTRY_DURATION){arrival=null;transit.hidden=true;document.body.classList.remove('level-arrival');controls.clear();accumulator=0;canvas.dataset.transition='idle';delete canvas.dataset.transitionDetail;}}}
  else if(completion?.phase==='exit'){completion.elapsed+=dt;if(s.level.mechanic==='alehall')alehallStep(s,{},dt);}
 }
-let actionLabelMode=null;function updateActionLabels(){const actor=s.heroes[s.active];let form=s.level.mechanic==='overload'?overloadActions(actor):(s.level.mechanic==='observatory'?starForms:s.level.mechanic==='suncrane'?sunForms:s.level.mechanic==='nightshift'||s.level.mechanic==='chair'?nightForms:s.level.mechanic==='echo'?echoForms[s.level.echo]:s.level.mechanic==='orchard'?orchardForms:forms)[actor.form];if(form&&actor.hanging)form=[actor.hanging.ring?'HOLD':'↑ CLIMB','DROP'];else if(form&&actor.crouch)form=['SPIN','BRAKE'];const mode=form?form.join("/"):s.level.mechanic==="orbit"&&s.machine.operator===s.active?"hook":String(s.active);if(mode===actionLabelMode)return;actionLabelMode=mode;if(form){
+let actionLabelMode=null;function updateActionLabels(){const actor=s.heroes[s.active];let form=s.level.mechanic==='overload'?overloadActions(actor):(s.level.mechanic==='observatory'?starForms:s.level.mechanic==='nightshift'||s.level.mechanic==='chair'?nightForms:s.level.mechanic==='echo'?echoForms[s.level.echo]:s.level.mechanic==='orchard'?orchardForms:forms)[actor.form];if(form&&actor.hanging)form=[actor.hanging.ring?'HOLD':'↑ CLIMB','DROP'];else if(form&&actor.crouch)form=['SPIN','BRAKE'];const mode=form?form.join("/"):s.level.mechanic==="orbit"&&s.machine.operator===s.active?"hook":String(s.active);if(mode===actionLabelMode)return;actionLabelMode=mode;if(form){
  document.querySelector('[data-key=primary]').innerHTML='ACTION<small>'+form[0]+' · SPACE/F</small>';
  document.querySelector('[data-key=secondary]').innerHTML='ALT<small>'+form[1]+' · D</small>';
 }else if(s.level.mechanic==="orbit"&&s.machine.operator===s.active){document.querySelector("[data-key=primary]").innerHTML="ACTION<small>CLAMP · SPACE/F</small>";document.querySelector("[data-key=secondary]").innerHTML="ALT<small>RELEASE · D</small>";}else{document.querySelector("[data-key=primary]").innerHTML="ACTION<small>"+["JUMP","SWORD","SHIELD ↑"][s.active]+" · SPACE/F</small>";document.querySelector("[data-key=secondary]").innerHTML="ALT<small>"+["BASH","BOW","SHIELD →"][s.active]+" · D</small>";}}

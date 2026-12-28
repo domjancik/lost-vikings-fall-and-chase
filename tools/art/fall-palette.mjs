@@ -9,7 +9,7 @@ const full=[
  'freight109/far-native','freight109/middle-native','warden89/scene-native',
  'orbit113/far-native','orbit113/middle-native','lode123/far-native','lode123/middle-native',
  'cycle52/scene','orchard/valley','orchard/aqueduct','overload/distance','observatory/sky','observatory/arcade',
- 'suncrane/sky','suncrane/middle','suncrane/twilight',
+ 'suncrane/palace','suncrane/sky','suncrane/middle','suncrane/twilight',
  'nightshift/sky','nightshift/middle','nightshift/twilight','chair/dawn'
 ];
 const regions={

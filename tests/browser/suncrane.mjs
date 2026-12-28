@@ -61,10 +61,10 @@ try{
  // require every fixed pixel to match through a turn and its reversal.
  const proof=await p.evaluate(async()=>{
   const {drawRotor}=await import('/suncrane-render.js');
-  const tests=[['hoist',6,15],['return',9,18],['tread',11,76],['cartLeft',5,11],['cartRight',5,11]];
+  const tests=[['runner',0,37],['hoist',6,15],['return',9,18],['tread',11,76],['cartLeft',5,11],['cartRight',5,11]];
   const canvas=document.createElement('canvas');canvas.width=canvas.height=120;
   const g=canvas.getContext('2d',{willReadFrequently:true});
-  const sheet=document.createElement('canvas');sheet.width=960;sheet.height=600;
+  const sheet=document.createElement('canvas');sheet.width=960;sheet.height=720;
   const preview=sheet.getContext('2d');
   const counts={};
   for(const [row,[name,hub,rim]] of tests.entries()){

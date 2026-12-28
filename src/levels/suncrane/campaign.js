@@ -1,15 +1,9 @@
-import {changeForm} from '../../core/crew.js';
+import {prepareCrew} from '../../core/crew.js';
 import {planClimbs} from '../../core/ladder-context.js';
 import {integrateMotion,finishClimb} from '../../core/movement.js';
 import {revealMechanism} from '../../core/mechanism.js';
-import {prepareTravellers,labels} from '../echo/travellers.js';
-
-const roles=['sonic','samurai','lemming'];
-export const forms=labels(roles);
-export const rows=Array.from({length:126},(_,i)=>{
- const r=2*Math.round(136*Math.sqrt(1-((i-62.5)/63)**2));
- return [204+i*2,826-r,826+r];
-});
+export const axle=826;
+export const calls=[[.52,2258,'pipeNear'],[.96,2384,'pipeMiddle'],[1.53,2510,'pipeFar'],[3.84,2910,'pipeAnswer']];
 // The high projection overlaps the trolley route. The creature becomes
 // current across this contour before meeting the matching empty socket.
 export const halo=Array.from({length:236},(_,i)=>{
@@ -20,7 +14,7 @@ export const level={
  name:'THE UNFINISHED KINGDOM',mechanic:'suncrane',worldWidth:3072,worldTop:0,worldBottom:1460,deathY:1600,
  subtitle:'Two sets of wings. A little voice inside the scaffolding.',
  story:['Two sets of wings. A little voice inside the scaffolding.'],
- hint:'Push the cart with a forward shield until the cage sits below the blue bird. Shoot its red tether from the gallery. Take the cage under the first wall. Jump across to the high ladder. Run and press Down over the wheel. Right winds up, Left lowers, Alt releases. Carry the spark to the hollow eagle.',
+ hint:'Jump across to the high ladder. Run right in the wheel until the basket clears the organ. Left lowers it. Stay planted while Olaf pushes the cart under the bird. Shoot the red sling from the gallery. Push under the arch, then raise the cage to the hollow eagle. Jump out to release.',
  floors:[{x:0,y:1300,w:3072}],
  platforms:[{x:54,y:840,w:396},{x:530,y:760,w:158},{x:494,y:400,w:230},
   {x:724,y:400,w:204,support:'winch'},{x:928,y:400,w:90}],
@@ -29,6 +23,11 @@ export const level={
 };
 export const source=1320, dock=2340, top=480, low=1080;
 export const stops=[{left:1500,right:1620,top:180,bottom:830},{left:2010,right:2200,top:774,bottom:1100}];
+export const foot={left:1190,right:1280,top:1150,bottom:1230};
+// A loading beam over the start bay keeps the open cage under the tether.
+// Its end lies beyond the instrument so the two guides cannot trap a cart.
+export const lintel={left:960,right:1450,top:690,bottom:830};
+const limits=[...stops,foot,lintel];
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 export function setup(s){
  s.level=level;s.enemies=[];s.turret=s.crate=false;
@@ -44,7 +43,7 @@ function show(s,kind,x,y,duration){
 function slide(m,axis,d){
  const before=m[axis];
  m[axis]=axis==='x'?clamp(m.x+d,1060,dock):clamp(m.y+d,top,low);
- for(const a of stops){
+ for(const a of limits){
   if(m.x+70<=a.left||m.x-70>=a.right||m.y-116>=a.bottom||m.y+116<=a.top)continue;
   m[axis]=axis==='x'?(d>0?a.left-70:a.right+70):(d>0?a.top-116:a.bottom+116);
  }
@@ -69,22 +68,28 @@ function drive(s,input,dt){
    if(blocked)o.vx=0;
   }
  }
- if(!locked&&m.y<low&&!(e.roll&&e.ground&&e.support==='winch')){
+ // A runner crossing the low point puts weight on the tread. Jumping
+ // clears the pawl. A stationary runner holds tension during a swap.
+ if(locked||!e.ground||e.support!=='winch')m.runner=false;
+ else if(!m.runner&&e.moveX&&(e.x-axle)*(e.x+e.moveX-axle)<=0){m.runner=true;cue(s,'lever',axle,400)}
+ if(!locked&&m.y<low&&!m.runner){
   m.fall=Math.min(180,(m.fall||0)+320*dt);
   slide(m,'y',m.fall*dt);
  }else m.fall=0;
- const engaged=e.roll&&e.ground&&e.support==='winch'&&!e.chargeSpin;
- if(engaged&&s.active===0){
-  if(dir){
-   const amount=locked?0:slide(m,'y',-dir*210*dt);
+ m.winding=false;
+ if(m.runner){
+  const distance=s.active===0?e.moveX:0;
+  e.moveX=axle-e.x;
+  if(distance){
+   const amount=slide(m,'y',-distance);
    moving=true;blocked=!amount;
-   if(!m.winding)cue(s,'lever',826,440);
+   m.winding=true;
+   if(!blocked)e.walk=(e.walk||0)+Math.abs(amount)/9;
+   else e.vx=0;
   }
-  e.moveX=e.vx=0;
  }
- m.winding=engaged&&s.active===0&&!!dir;
  if(moving&&!locked){
-  if(blocked)m.contact=m.winding?[m.x,m.y-dir*112]:[m.x+dir*68,m.y];
+  if(blocked)m.contact=m.winding?[m.x,m.y-dir*112]:[m.x+dir*68,m.x===foot.left-70?foot.top:m.y];
   if(blocked&&!m.blocked)cue(s,'clang',m.x,m.y);
   if(m.driver!==s.active||m.reveal?.kind!=='basket'||s.time-m.reveal.start>m.reveal.duration)
    show(s,'basket',m.x,m.y,.85);
@@ -133,9 +138,24 @@ function spirit(s,dt){
    m.reveal.focus.y=358-70*Math.sin(Math.PI*m.transfer)-150*m.gate;
   }
   if(m.transfer===1){
+   if(m.noteAt==null){m.noteAt=s.time;cue(s,"birdVoice",2482,486)}
    m.lift=Math.min(1,m.lift+dt/1.45);
    m.gate=m.lift*m.lift*(3-2*m.lift);
-   if(m.lift===1&&!s.power){s.power=true;cue(s,'gate',2690,1200);show(s,'passage',2690,1180,2.2)}
+   const age=s.time-m.noteAt;
+   if(age>=.38&&age-dt<.38){
+    show(s,'passage',2258,1050,3);
+
+   }
+   if(m.reveal?.kind==='passage'){
+    const pan=Math.max(0,Math.min(1,(age-1.55)/.7));
+    m.reveal.focus.x=2128+Math.max(0,Math.min(252,(age-.52)*245))+180*pan;
+    m.reveal.focus.y=928+252*pan;
+   }
+   for(const [delay,x,name] of calls)if(age>=delay&&age-dt<delay){
+    cue(s,name,x,x===2910?1210:1050);
+    if(name==='pipeAnswer')show(s,'workshop',2910,1180,1.32);
+   }
+   if(m.lift===1&&!s.power){s.power=true;cue(s,'gate',2690,1200)}
   }
  }
 }
@@ -143,7 +163,7 @@ export function stepRoom(s,input,dt){
  const m=s.machine;
  s.time+=dt;
  const oldHeight=s.machine.y;
- prepareTravellers(s,input,dt,roles);
+ prepareCrew(s,input,dt);
  const climbs=planClimbs(s,input,dt);
  drive(s,input,dt);
  integrateMotion(s,floors(),[{on:true,x:2660,w:58,top:0,bottom:1300-206*m.gate}],dt);
@@ -152,8 +172,6 @@ export function stepRoom(s,input,dt){
   // Adjacent slabs share a 15-unit sole overlap. The tread takes the
   // load exactly between its end bearings, independent of floor order.
   if(h.ground&&h.y===356&&!h.climbing)h.support=h.x>=724&&h.x<928?'winch':null;
-  const band=rows[Math.round((h.y+10-204)/2)];
-  changeForm(s,h,band&&h.x>=band[1]&&h.x<band[2]?h.id:-1);
  }
  if(s.active===1&&s.heroes[1].y===796&&m.spirit==='bound'&&!m.sighted){
   show(s,'binding',source,824,3);m.sighted=true;

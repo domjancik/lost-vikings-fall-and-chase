@@ -4,7 +4,12 @@ const tone=(frequency,end,duration,volume=.14,type='triangle',delay=0)=>({freque
 const noise=(frequency,end,duration,volume=.16,delay=0)=>tone(frequency,end,duration,volume,'noise',delay);
 const metal=(f=720)=>[noise(2800,500,.045,.13),tone(f,f*.97,.34,.1,'sine'),tone(f*2.71,f*2.68,.2,.04,'sine')];
 const chime=(f=440)=>[tone(f,f,.18,.13,'sine'),tone(f*1.25,f*1.25,.2,.1,'sine',.09),tone(f*1.5,f*1.5,.32,.1,'sine',.18)];
+// Reed chatter and a brief breath of air from each mechanical bird.
+const reed=(f,level,bend)=>[noise(2200,480,.13,.026),tone(f*.91,f,.09,level*.6,'sine'),
+ tone(f,f*bend,.55,level,'sine',.065),tone(f*2.015,f*2,.24,level*.23,'sine',.09)];
 export const effects={
+ birdVoice:reed(784,.19,1.08),pipeNear:reed(660,.14,1.04),pipeMiddle:reed(587,.12,1.04),
+ pipeFar:reed(523,.095,.99),pipeAnswer:reed(784,.14,.91),
  wake:[noise(490,240,1.6,.035),tone(196,196,2,.038,'sine')],
  embers:[noise(630,320,3,.023),noise(1200,650,.13,.05,.8),noise(950,510,.12,.05,2.3)],
  hallDoor:[noise(650,160,.6,.07),tone(130,75,.5,.05,'triangle')],

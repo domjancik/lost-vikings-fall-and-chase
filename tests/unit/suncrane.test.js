@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createState,step} from '../../src/core/engine.js';
 import {sunRun} from '../routes/suncrane.js';
-import {low,top,dock,stops} from '../../src/levels/suncrane/campaign.js';
+import {low,top,dock,stops,foot,lintel} from '../../src/levels/suncrane/campaign.js';
 
 const run=sunRun();
 function hold(s,id,input,count){
@@ -42,13 +42,12 @@ test('A low basket stops at the buttress and rolls back if the shield lifts',()=
 test('Leaving the drum lowers the bird, re-engaging lifts it and clearing the ledge keeps the load safe',()=>{
  const s=at('high'),m=s.machine;
  assert.equal(m.y,top);
- hold(s,0,{action:true},1);hold(s,1,{},540);
+ hold(s,0,{jump:true},1);hold(s,1,{},540);
  assert.equal(m.y,low);
- hold(s,0,{right:true},22);
- hold(s,0,{down:true,right:true},400);
+ hold(s,0,{right:true},420);
  assert.equal(m.y,top);
  hold(s,2,{right:true},150);
- hold(s,0,{action:true},1);hold(s,1,{},250);
+ hold(s,0,{jump:true},1);hold(s,1,{},250);
  assert.equal(m.y,stops[1].top-116);
 });
 test('A high return cannot cut through the suspended wall',()=>{
@@ -57,14 +56,14 @@ test('A high return cannot cut through the suspended wall',()=>{
  assert.equal(m.x,stops[0].right+70);
  assert.equal(m.y,top);
 });
-test('The tread drives on both edges and the centre, in both directions, without snapping',()=>{
- for(const x of [725,826,927])for(const dir of [-1,1]){
-  const s=at('high'),e=s.heroes[0];
-  Object.assign(e,{x,roll:false,vx:dir*190});
-  s.machine.y=600;
-  hold(s,0,{down:true,left:dir<0,right:dir>0},8);
-  assert.equal(e.x,x);assert.equal(s.machine.y,600-dir*14);
- }
+test('Erik runs in place without transforming, and the tread holds on a swap',()=>{
+ const s=at('drum'),e=s.heroes[0],before=e.walk;
+ hold(s,0,{right:true},80);
+ assert.equal(e.x,826);assert.equal(e.form,-1);assert.ok(e.walk>before);
+ const y=s.machine.y;assert.ok(y<low);
+ hold(s,1,{},90);assert.equal(s.machine.y,y);
+ hold(s,0,{left:true},40);assert.ok(s.machine.y>y);
+ hold(s,0,{jump:true},1);assert.equal(s.machine.runner,false);
 });
 test('An empty high trolley cannot restore the eagle',()=>{
  const s=at('high',1);
@@ -92,5 +91,27 @@ test('The subject stays in frame through a missed shot and both catch edges sett
    previous=m.offset;
   }
   assert.ok(Math.abs(previous)<1);
+ }
+});
+
+test('The organ forces a lift and the loading beam holds the basket at catch height',()=>{
+ const m=at('organ').machine;
+ assert.equal(m.x,foot.left-70);
+ assert.equal(m.y,low);
+ const s=at('clearance');
+ assert.equal(s.machine.y,lintel.bottom+116);
+ hold(s,2,{right:true},180);
+ assert.ok(s.machine.x>foot.right);
+});
+test('One wingbeat starts a single response followed by a distinct workshop reply',()=>{
+ for(const hz of [30,60,120]){
+  const s=createState(18,'cycle'),events=[];
+  for(const {id,...input} of sunRun(hz).commands){
+   s.active=id;step(s,input,1/hz);
+   const sound=s.machine.sound;
+   if(sound?.at===s.time&&s.machine.noteAt!=null)events.push(sound);
+  }
+  assert.deepEqual(events.map(e=>e.name),['birdVoice','pipeNear','pipeMiddle','gate','pipeFar','pipeAnswer']);
+  assert.ok(events.at(-1).at-events.at(-2).at>2);
  }
 });

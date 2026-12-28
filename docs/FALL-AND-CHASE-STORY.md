@@ -37,7 +37,7 @@ The creator is trying to recreate the games he loved. Each world should be beaut
 | 14. The Hanging Gardens | Prince of Persia | Dizzy | Lemming | Hang on the brake while Dizzy weighs down one swinging garden. Ride the other into the wind and sail to the counterweight of the palace door. |
 | 15. The Iron Cathedral | Mega Man | Samurai | Lemming | Cut the suspension rope, charge and fire at the lowered furnace, then bash through the softened seam. |
 | 16. The Weight of Nothing | Ship | Rock | Saucer | A moving window takes away weight. The trio learn that a broken body can rejoin its other half. |
-| 17. The Unfinished Kingdom | Sonic | Baleog | Olaf | A voice is caught in the scaffolding and its metal body stands silent. Capture the bird, carry it into a projection and let its spark return to the hollow breast. Its first wingbeat raises the gate. |
+| 17. The Unfinished Kingdom | Erik | Baleog | Olaf | A voice is caught in the scaffolding and its metal body stands silent. Capture the bird, carry it into a projection and let its spark return to the hollow breast. Its first wingbeat raises the gate. Three forgotten pipe birds answer. After a silence, a fourth echoes them from the workshop. |
 | 18. One More Thing | Physical controls | Physical controls | Lemming, then energy | Their friend keeps adjusting one window in a model house. A Bomber tile sends Olaf into the exposed wiring. Olaf drives the lift beneath Erik, Baleog swings the conductor into place and Olaf cuts the workshop feed to power his own reconstruction. |
 | 19. The Fourth Chair | Erik | Baleog | Olaf | Enter together in their own bodies. Recognise the false tavern, reach their friend and bring him out despite his resistance. |
 

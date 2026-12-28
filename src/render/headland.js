@@ -33,20 +33,59 @@ export function passageDeck(c,id,x,floor,rise,foreground=false){
  const left=chain?12:15,top=chain?73:76,w=chain?56:50,h=chain?6:4;
  c.drawImage(image,id*80+left,top,w,h,x-40+left,floor-rise,w,h);
 }
-// The ceramic jacket is visible throughout. The water rises inside the glass.
-function jacket(c,x,y,charge,t){
- object(c,4,x,y);
- const h=Math.round(80*charge);
- if(h){
-  c.save();c.beginPath();c.rect(x-60,y-36-2*h,120,2*h+36);c.clip();
-  object(c,5,x,y);c.restore();
-  for(let i=0;i<4;i++){
-   const rise=Math.floor((t*19+i*6)%21);
-   if(rise>h*.26)continue;
-   c.fillStyle=i%2?'#d9fffd':'#58cad1';
-   c.fillRect(q(x-10+i*6),y-50-rise*2,2,4);
+// Cell 5, columns 35..45 and rows 37..56. Each row stops inside
+// the brass bevel. The stationary glass and both pipes share one housing.
+const inset=[2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,3];
+const waterRamp=['#041016','#072837','#093547','#0d3853','#0a5b82','#027598',
+ '#019cc2','#0ccae0','#00cfe8','#46f0f7','#87f3f5','#d9ffff'];
+const bubbles=[[3,0,2],[7,8,2],[5,17,1],[3,26,1],[7,32,1]];
+let glass,lastFrame,lastLevel;
+function coolant(frame,level){
+ if(glass&&frame===lastFrame&&level===lastLevel)return glass.canvas;
+ lastFrame=frame;lastLevel=level;
+ if(!glass){
+  const layer=document.createElement('canvas');
+  layer.width=11;layer.height=inset.length;
+  glass=layer.getContext('2d');
+ }
+ // Opaque replacement across the entire aperture, including the dry part.
+ const wave=frame*Math.PI/18;
+ const surface=x=>20-level+(level>1&&level<20?Math.round(.65*Math.sin(wave+x*.5)):0);
+ function dot(x,y,tone){
+  if(y<0||y>=20||x<inset[y]||x>=11-inset[y])return;
+  glass.fillStyle=waterRamp[Math.max(0,Math.min(11,tone))];
+  glass.fillRect(x,y,1,1);
+ }
+ for(let x=0;x<11;x++){
+  const top=surface(x);
+  for(let y=0;y<20;y++){
+   const edge=Math.min(x,10-x)-inset[y];
+   const ripple=Math.sin(y*.73+wave*3+x*.45)+.6*Math.sin(x*.9-wave*2+y*.16);
+   const wet=y>=top;
+   let tone=wet?Math.round(2+y*.34+ripple):1+Math.round(y*.07);
+   if(wet&&y===top&&level<20)tone=10;
+   if(edge===0)tone-=2;
+   if(x===2&&y>1&&y<18)tone+=wet?3:2;
+   if((x===3&&y===2)||(x===2&&y===3))tone=wet?11:5;
+   dot(x,y,tone);
   }
  }
+ for(const [lane,offset,speed] of bubbles){
+  const phase=(frame*speed+offset)%36;
+  const x=lane+Math.round(Math.sin(phase*.23+offset)*.8);
+  const y=19-Math.floor(phase*(.42+.005*phase));
+  if(y<surface(x))continue;
+  if(speed===2&&phase>4&&y>surface(x)+1){
+   dot(x,y,3);dot(x-1,y,10);dot(x+1,y,8);
+   dot(x,y-1,11);dot(x,y+1,9);
+  }else dot(x,y,11);
+ }
+ return glass.canvas;
+}
+function jacket(c,x,y,charge,t){
+ object(c,5,x,y);
+ const level=Math.round(charge*20);
+ c.drawImage(coolant(level?Math.floor(t*12)%36:0,level),q(x-10),q(y-86),22,40);
 }
 // Use the same six-foot rig, including its planted-foot stride. The sewer
 // animation has a local floor at 760.

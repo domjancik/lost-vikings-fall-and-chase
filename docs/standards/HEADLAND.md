@@ -84,12 +84,20 @@ Independent first reading identified the return jam, catch, shared ride and cam.
 
 The simulation replays at 60, 120 and 240 Hz. The browser harness runs the inputs through the game bindings and samples settled views. Use --zoom=1 or --zoom=2 for additional scales. It does not test finger input or camera interpolation on hardware.
 
+## Cooling glass
+
+The regulator and generator share the 11 × 20 pixel window in cell 5 of the works atlas. The brass frame stays in place during filling. A separate opaque layer replaces the baked liquid, including its bubbles. Keep the row mask aligned with the bevel if the art changes.
+
+Native source and processed layer pass. The existing atlas is unchanged and the liquid draws at one native pixel per texel. Runtime pass at 1×, 2× and mobile 1.5×. The browser check found 205 moving pixels within the glass and zero outside over 36 phases at five fill levels. Both completion routes passed. Independent whole-scene review passed both rooms. The surface reads against the dark upper glass, with the pipe and footing seated. At the mobile regulator camera sample the HUD masks part of the exit, leaving the glass visible.
+
 ## Reproduction
 
 Run `npm test`, `npm run build`, then `npm run release:check`. With Chrome and Playwright available, run these from the repository root.
 
 ```sh
 node tests/browser/headland.mjs
+node tests/browser/headland.mjs water lode --glass
+node tests/browser/headland.mjs water lode --glass --mobile
 node tests/browser/headland.mjs --mobile water momentum clockwork freight warden orbit
 node tests/browser/headland.mjs --motion --mobile alehall sewer water momentum clockwork freight warden orbit
 node tests/browser/relief-routes.mjs momentum warden orbit lode freight clockwork

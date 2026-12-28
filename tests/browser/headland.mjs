@@ -31,6 +31,41 @@ import {runMomentumRoute} from '../routes/momentum-route.js';
 import {chairRun} from '../routes/chair.js';
 
 import {runWaterRoute} from '../routes/water-route.js';
+// Exercise the actual built renderer on a native 80px cell. Compare every
+// phase to the dry chamber so moving pixels cannot leak onto brass or pipes.
+async function checkGlass(p){
+ const result=await p.evaluate(async()=>{
+  const {headland,worksReady}=await import('/headland.js');
+  for(let i=0;i<180&&!worksReady();i++)await new Promise(requestAnimationFrame);
+  if(!worksReady())throw Error('Missing jacket');
+  const layer=document.createElement('canvas');
+  layer.width=layer.height=80;
+  const c=layer.getContext('2d',{willReadFrequently:true});
+  c.imageSmoothingEnabled=false;c.setTransform(.5,0,0,.5,40-1068,80-270);
+  function render(frame,drainPose){
+   c.clearRect(2056,380,160,160);
+   headland(c,{time:frame/12,level:{mechanic:'water',exit:{x:2400,y:540}},machine:{drainPose}});
+   return new Uint32Array(c.getImageData(0,0,80,80).data.buffer);
+  }
+  const dry=render(0,0),wet=render(0,1),moving=new Set();
+  let leaks=0;
+  for(let f=0;f<36;f++){
+   for(const fill of [0,.25,.5,.75,1]){
+    const pixels=render(f,fill);
+    pixels.forEach((pixel,i)=>{
+     const x=i%80,y=Math.floor(i/80);
+     const pad=y===37?2:y===56?3:y===38||y===55?1:0;
+     if(pixel!==dry[i]&&(!fill||y<37||y>56||x<35+pad||x>45-pad))leaks++;
+     if(fill===1&&pixel!==wet[i])moving.add(i);
+    });
+   }
+  }
+  return {leaks,moving:moving.size};
+ });
+ console.log('glass',result);
+ assert.equal(result.leaks,0);
+ assert.ok(result.moving>150);
+}
 try{
  const clockwork=[],sewer=[];
  runClockworkRoute(120,(s,input)=>clockwork.push({id:s.active,...input}));
@@ -66,6 +101,11 @@ try{
  window.start=(z,id)=>{zoom=z;document.querySelector("#zoom").textContent=z+"×";loadLevel('fall',id);advanceLevelTransitions(ENTRY_DURATION);draw()};
  window.ready=()=>{draw();return JSON.parse(canvas.dataset.cycleArt||'{}').ready&&JSON.parse(canvas.dataset.heroArt).ready};
  window.field=()=>{cameraTime=0;cameraX=1120-surface.width;cameraY=674-surface.height;draw()};
+ window.glass=(t,fill)=>{
+  s.time=t;
+  if(s.level.mechanic==='water')s.machine.drainPose=fill;
+  window.inspect(...(s.level.mechanic==='water'?[2136,474]:[552,1194]));
+ };
  window.inspect=(x,y)=>{cameraTime=0;cameraX=x-surface.width;cameraY=y-surface.height;draw()};
  window.finish=({commands,water})=>{
   if(water) Object.assign(s,water);
@@ -91,6 +131,7 @@ try{
  };
  `}));
  await reviewNavigate(p,origin+'?relief=momentum');
+ if(process.argv.includes('--glass'))await checkGlass(p);
  const ids=[11,10,4,2,3,7,5,8,9,13];
  for(const z of mobile?(process.argv.includes('--all-zooms')?[1,1.5,2]:[1.5]):[1,2]){
   for(const [i,room] of ['alehall','sewer','water','momentum','clockwork','freight','warden','orbit','lode'].entries()){
@@ -99,6 +140,14 @@ try{
    console.log(z,room);
    await p.evaluate(a=>window.start(...a),[z,ids[i]]);
    await p.waitForFunction(()=>window.ready(),null,{timeout:9000});
+   if(process.argv.includes('--glass')){
+    assert.ok(['water','lode'].includes(room));
+    for(const [time,fill] of (room==='water'?[[0,0],[.5,.5]]:[]).concat([[1,1],[1.5,1]])){
+     await p.evaluate(a=>window.glass(...a),[time,fill]);
+     await p.screenshot({path:dir+room+'-'+z+'-glass-'+time+'.png'});
+    }
+    continue;
+   }
    if(room==='lode'&&mobile){
     const gap=await p.evaluate(()=>{
      const canvas=document.querySelector('#game'),box=canvas.getBoundingClientRect();

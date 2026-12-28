@@ -6,7 +6,7 @@ import {patternAt} from '../../src/levels/nursery/campaign.js';
 
 test('Nursery • three teammates complete the carriage by ordinary movement and actions',()=>{
  const s=createState(12,'cycle'),m=s.machine;
- assert.equal(campaignNext('cycle',6,22),12);
+ assert.equal(campaignNext('deleted',0,22),12);
  const tick=(input={},n=1)=>{while(n--)step(s,input,1/120);};
  const h=()=>s.heroes[s.active];
  function walk(id,x){

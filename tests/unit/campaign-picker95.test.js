@@ -4,9 +4,9 @@ import {createState} from '../../src/core/engine.js';
 import {campaignFamily} from '../../src/app/campaign-progress.js';
 import {campaignOrder} from '../../src/campaigns/machines/cycle-order.js';
 const picker=await import('../../src/app/campaign-picker.js').catch(()=>null);
-test('four campaign choices each contain their own levels and bounded static preview frames',()=>{
+test('five campaign choices each contain their own levels and bounded static preview frames',()=>{
  assert.ok(picker?.campaignChoices);
- assert.deepEqual(picker.campaignChoices.map(c=>c.id),['fall','story','cycle','arcade']);
+ assert.deepEqual(picker.campaignChoices.map(c=>c.id),['fall','story','cycle','arcade','deleted']);
  for(const campaign of picker.campaignChoices){
   assert.equal(new Set(campaign.levels.map(l=>l.name)).size,campaign.levels.length);
   for(const round of campaignOrder(campaign.id,campaign.levels.length)){

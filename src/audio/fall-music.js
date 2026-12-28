@@ -3,7 +3,7 @@ const acts = new Map([
   [11,'tumble'],
   ...[10,4].map(id => [id,'sluice']),
   ...[2,3,7,5,8,9,0,13].map(id => [id,'ratchet']),
-  ...[14,15,16,17,21,18,19,20].map(id => [id,'pursuit'])
+  ...[15,17,21,18,19,20].map(id => [id,'pursuit'])
 ]);
 export const themeNames = Object.freeze({
   tumble:'Tavern Tumble', sluice:'Sluice Shuffle', ratchet:'Ratchet',

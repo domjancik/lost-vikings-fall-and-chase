@@ -7,7 +7,7 @@ import {applyColors,trainColors,planes} from '../../tools/art/fall-palette.mjs';
 
 test('G covers each Fall room, each plane and only declared environment assets',()=>{
  const manifest=JSON.parse(readFileSync('config/release-manifest.json'));
- assert.deepEqual(rooms.map(([id])=>id).filter(id=>id!==0&&id!==12),campaignOrder('fall',22));
+ assert.deepEqual(rooms.map(([id])=>id).filter(id=>!campaignOrder('deleted',22).includes(id)),campaignOrder('fall',22));
  assert.deepEqual(new Set(rooms.flatMap(([,sky])=>sky)),new Set(planes.keys()));
  const list=[...planes.keys(),...rooms.flatMap(([,,art])=>art),...common];
  assert.equal(list.length,new Set(list).size);

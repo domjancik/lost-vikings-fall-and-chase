@@ -8,7 +8,7 @@ import {fallCues,clips} from '../../src/audio/fall-sfx.js';
 
 test('detail mixer follows chapter resets and emits playable samples',()=>{
  const observe=createDetails(),events=createSoundEvents();
- for(const id of campaignOrder('fall',21)){
+ for(const id of campaignOrder('fall',22)){
   const s=createState(id,'cycle');
   for(let frame=0;frame<500;frame++){
    step(s,{},1/60);

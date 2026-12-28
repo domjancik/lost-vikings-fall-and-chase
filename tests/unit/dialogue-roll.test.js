@@ -11,7 +11,7 @@ test('the opening mentions an absent friend without identifying the maker in the
  for(let i=0;i<240;i++)step(s,{},1/120);
  const line=dialogueLayout(s,{x:s.heroes[s.active].x-160},{width:320,mobile:true});
  assert.match(line.text,/months since Knut.*drink/);
- for(const id of campaignOrder('fall',21)){
+ for(const id of campaignOrder('fall',22)){
   const {name,story,subtitle,hint}=createState(id,'cycle').level;
   assert.doesNotMatch([name,story,subtitle,hint].join(' '),/Knut/i);
  }

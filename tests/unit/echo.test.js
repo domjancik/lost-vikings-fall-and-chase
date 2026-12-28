@@ -17,7 +17,7 @@ for(const id of [14,15,16])test('Echo chapter '+id+' from arrival to exit',()=>{
   select(i);const h=s.heroes[i],right=h.x<x;
   until(()=>s.won||(h.x-x)*(right?1:-1)>=-8,{left:!right,right});tick({},28);
  }
- assert.equal(campaignNext('fall',id-1,17),id);
+ assert.equal(campaignNext(id===15?'fall':'deleted',id-2,17),id);
  select(2);tick({item:true});assert.ok(o.inventory[0]);
  walk(2,310);assert.equal(o.form,2);
  if(id===14){

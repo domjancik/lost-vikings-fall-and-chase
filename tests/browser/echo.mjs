@@ -28,7 +28,7 @@ async function until(fn,limit=9500){
 }
 async function play(){
  await traceArtwork(p,'/assets/echo/');
- await reviewNavigate(p,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
+ await reviewNavigate(p,'http://127.0.0.1:'+server.address().port+'/?campaign='+([14,16].includes(round)?'deleted':'fall'));
  await p.locator('#start-picker .level-card[data-round="'+round+'" ]').click();
  await p.waitForFunction(()=>document.querySelector('#game').dataset.transition==='idle'&&JSON.parse(document.querySelector('#game').dataset.cycleArt||'{}').ready);
  const tap=async b=>phone?b.tap():b.click();

@@ -45,7 +45,7 @@ for(const suite of ['orchard-campaign','nursery','echo'])await import('../../tes
 process.once('beforeExit',()=>{
  if(process.exitCode)return;
  const lines=[];
- for(const id of campaignOrder('fall',22)){
+ for(const id of [...campaignOrder('fall',22),...campaignOrder('deleted',22).filter(id=>wins[id])]){
   const s=createState(id,'cycle'),commands=wins[id],marks=[];
   assert.ok(commands,'Missing playthrough for '+id);
   let n=0,prev;

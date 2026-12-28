@@ -40,8 +40,9 @@ URLs. No build copies every historical asset or relies on stale output.
 
 `src/campaigns/machines/cycle-order.js` controls campaign membership, menu,
 navigation and continuation order. The Fall & The Chase (`fall`) uses stable IDs
-11,10,4,2,3,7,5,8,9,0,13,12,14,15,16,17,18,19,20. Machine Rooms (`cycle`) retains IDs 1 and 6.
-`src/app/campaign-progress.js` maps both groups to the existing `cycle` simulation
+11,10,4,2,3,7,5,8,9,13,15,17,21,18,19,20. Machine Rooms (`cycle`) retains IDs 1 and 6.
+Deleted Rooms (`deleted`) contains 0,12,14,16.
+`src/app/campaign-progress.js` maps all three groups to the existing `cycle` simulation
 family, gives each its own save key, and migrates valid legacy machine saves.
 Clockwork Orchard (13) uses campaign.js and render.js in src/levels/orchard. Its earlier local prototype entrypoints are excluded from builds. The Nursery (12) shares its contour wipe with the orchard.
 Level arrays remain indexed by stable ID; displayed counts use campaign order

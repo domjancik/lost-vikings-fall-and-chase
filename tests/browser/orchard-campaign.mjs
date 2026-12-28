@@ -103,7 +103,7 @@ try{
  fs.writeFileSync(dir+'draws.json',JSON.stringify(await p.evaluate(()=>window.readArtDraws()),null,2));
  await p.locator('#next-round').waitFor({state:'visible'});
  await tap(p.locator('#next-round'));
- await p.waitForFunction(()=>document.querySelector('#game').dataset.round==='12');
+ await p.waitForFunction(()=>document.querySelector('#game').dataset.round==='15');
  assert.deepEqual(errors,[]);
 } catch(err){await p.screenshot({path:dir+'failed.png'});throw err}
 finally{await browser.close();server.close()}

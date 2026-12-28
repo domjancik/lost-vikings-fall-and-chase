@@ -5,7 +5,8 @@ export const campaignChoices=[
  {id:'fall',name:'The Fall & The Chase',levels:cycleLevels},
  {id:'story',name:'The Return Address',levels:storyLevels},
  {id:'cycle',name:'Machine Rooms',levels:cycleLevels},
- {id:'arcade',name:'Arcade Collection',levels}
+ {id:'arcade',name:'Arcade Collection',levels},
+ {id:'deleted',name:'Deleted Rooms',levels:cycleLevels}
 ];
 const machineViews=[[540,780],[1030,690],[800,920],[1000,800],[1300,780],[1380,650],[1820,830],[1060,700],[1000,780],[1160,950],[420,660],[1080,680],[1000,740],[836,470],[836,470],[836,470],[836,470],[1070,998],[1690,826],[836,960],[1190,970],[966,696]];
 export function previewFrame(s){

@@ -17,7 +17,7 @@ try{
  page.on('pageerror',e=>{if(!errors.length)console.log(e);errors.push(String(e));});
  const audit=process.argv.includes('--art');
  await traceArtwork(page,'/assets/nursery/');
- await reviewNavigate(page,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
+ await reviewNavigate(page,'http://127.0.0.1:'+server.address().port+'/?campaign=deleted');
  await page.locator('#start-picker .level-card[data-round="12"]').click();
  await page.waitForFunction(()=>document.querySelector('#game').dataset.transition==='idle'&&JSON.parse(document.querySelector('#game').dataset.cycleArt||'{}').ready);
  const shot=async name=>{

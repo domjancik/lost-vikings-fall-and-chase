@@ -19,13 +19,15 @@ export function lightingActive(){return enabled&&settings.strength>0}
 export function sheetKey(src){
  return new URL(src).pathname.split('/assets/').pop();
 }
+// Use the same material response when baking relief and applying the sliders.
+export const characterLighting=key=>/^vikings\d+\//.test(key)||key==='regulars/patrons.png';
 export function unpack(bytes){
  const header=bytes.indexOf(10);
  const {sheets,palette,colors}=JSON.parse(new TextDecoder().decode(bytes.subarray(0,header)));
  let offset=header+1;
  for(const [key,sheet] of Object.entries(sheets)){
   // Classify the baked atlas once. The production hostname also starts with "vikings".
-  sheet.hero=/^vikings\d+\//.test(key);
+  sheet.hero=characterLighting(key);
   const end=offset+sheet.width*sheet.height*6;
   sheet.data=bytes.subarray(offset,end);
   offset=end;

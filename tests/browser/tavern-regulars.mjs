@@ -10,7 +10,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
 const mode=process.argv[2]||'after';
 if(!['after','motion','original','handoff'].includes(mode))throw Error('Use after, motion, original or handoff');
-const out='output/regulars/'+mode;
+const out='output/regulars/'+(process.argv[3]||mode);
 fs.mkdirSync(out,{recursive:true});
 try{
  const p=await browser.newPage({viewport:{width:1280,height:720}});
@@ -25,12 +25,13 @@ try{
  await p.route('**/game.js*',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync('dist/game.js','utf8').replace('function loop(now){','function loop(now){return;')+`
  window.shot=async(z,x,t)=>{
   zoom=z;cameraTime=0;
+  if(${process.argv.includes('--unlit')}) (await import('./sprite-light.js')).settings.strength=0;
   if(t<0){
    s=(await seekStage(11,-t)).state;
    const pos=cameraTarget({...s.heroes[0],x,y:760},viewportSize(canvas.clientWidth,canvas.clientHeight,z),cameraBounds(viewport));
    cameraX=pos.x;cameraY=pos.y;syncHeroArt();
   }
-  else if(x===0){const c=await seekStage(20,172.3);s=c.state;round=20;document.querySelector("#rounds").textContent="18/18 · "+s.level.name;syncHeroArt()}
+  else if(x===0){const c=await seekStage(20,172.3);s=c.state;round=20;document.querySelector("#rounds").textContent="16/16 · "+s.level.name;syncHeroArt()}
   else{
    s.time=t;s.machine.dialogue=null;
    const view=viewportSize(canvas.clientWidth,canvas.clientHeight,z);

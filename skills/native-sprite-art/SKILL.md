@@ -164,3 +164,6 @@ Check the same action in two rooms against the [shared mechanic owners](../../do
 ## Axles and rotating assemblies
 
 Separate fixed frame, axle and moving race at native density. Keep axle-crossing straps and supports in front and reconstruct any covered spoke before rotation. Never rotate an entire hoist or duplicate a turning crop over baked-in spokes. Check the rotating hardware veto in docs/standards/VISUAL-REVIEW-GATE.md, including pixel differences at irregular angles, reverse travel and installed views. Record a moving-region result alongside the stationary-region result.
+
+### Character lighting
+Use portraits for identity, materials and costume. Author world characters with neutral shading. Exclude colored edge lights, glow and directional studio rims from the source prompt. Compare the unlit sprites beside the playable crew before baking relief. Verify that recurring NPCs share the Viking normal detail, strength and interior controls in every scene. Capture the same pose with lighting disabled and enabled. Colored highlights must follow a real light source.

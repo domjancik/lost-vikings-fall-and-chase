@@ -1,4 +1,5 @@
 // Bake native sprite normals and legal highlight colors for the lighting trial.
+import {characterLighting} from '../../src/render/sprite-light.js';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {gzipSync} from 'node:zlib';
@@ -78,7 +79,7 @@ function ramps(rgb){
 const blobs=[],sheets={};
 for(const [name,cell] of Object.entries(sources)){
  const input='assets/'+name,output=out+'/'+name.replace('/','-');
- const hero=name.startsWith('vikings');
+ const hero=characterLighting(name+'.png');
  if(!normals.has(name)){
  execFileSync(cli,[input+'.png','-o',output+'.png','--normal-format','directx',
   '--shape-strength','1.5','--detail-strength',hero?'1.4':'3.2','--force',...(cell?['--frame-size',cell]:[])]);

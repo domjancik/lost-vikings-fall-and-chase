@@ -222,3 +222,22 @@ test('hearth, globe and sentries follow the story beats',()=>{
  s.machine.phase='dawn';
  assert.deepEqual(roomLights(s,1),[]);
 });
+
+test('Both regulars sheets respond to Viking lighting controls, props remain scenery',()=>{
+ for(const room of ['chair','alehall']){
+  const {sheets}=unpack(gunzipSync(readFileSync('assets/'+room+'/relief.bin')));
+  assert.equal(sheets['regulars/patrons.png'].hero,true);
+  assert.equal(sheets['alehall135/props-native.png'].hero,false);
+ }
+});
+test('The unlit regulars retain teal cloth without a cyan studio rim',()=>{
+ const {data,width}=PNG.sync.read(readFileSync('assets/regulars/patrons.png'));
+ let teal=0;
+ for(let j=0;j<data.length;j+=4){
+  const [r,g,b,a]=data.subarray(j,j+4);
+  if(!a)continue;
+  assert.ok(!(b>155&&b>r+60&&b>g+10),'baked cyan light at pixel '+j/4);
+  if(Math.floor(j/4/width/56)===2&&g>r+35&&b>r+30)teal++;
+ }
+ assert.ok(teal>200);
+});

@@ -3,7 +3,7 @@
   "publicationAllowed": true,
   "captureSkin": "imagegen90",
   "kind": "animation",
-  "sha256": "c1d2526515a6683201e1f007c808ff799f88071557c02ad00b00fb598ad2cdf5",
+  "sha256": "9228b78e5d350af9e030466576d71c61d51431450c5f0d4ffd389cd3adc4a5a5",
   "artReviewer": "tavern_art",
   "motionReviewer": "tavern_motion",
   "raw": {
@@ -62,11 +62,11 @@
     "verdict": "accepted",
     "evidence": {
       "path": "assets/regulars/practice.gif",
-      "sha256": "907de9dee2ed2efe48b4df025c5e890bd2c643c7c363af7070a5154eeb1a4186"
+      "sha256": "9c803b68bc68bea4aeea03b865c800706fc9fdd0bc039d603b2fa6e2bd56ac37"
     },
     "handoff": {
       "path": "assets/regulars/service.gif",
-      "sha256": "eb77c0bf9b251fa093542b6f46a8d9d2650b194c133604799d87b9ee8da0f1ef"
+      "sha256": "a98bab920c1d0a195166ec5d24fa99b582dde95960faf0cd65071d113cf1a140"
     }
   },
   "comparison": "Before and after capture sets compare with the original four-row alehall135 atlas. Torsten and Hakon now face the target and shield, respectively. Astrid and Halldor frame the seated reunion.",
@@ -83,7 +83,7 @@
       "mobile": false,
       "capture": {
         "path": "assets/regulars/after/1-440.png",
-        "sha256": "584493b6f186b0878621e4ec2488af5e3d868e89c830c7a72c614eac572ade2b"
+        "sha256": "a3dab248074d3f9cec7b162b48802786be6c18026839f8cde7f290b97d05eeac"
       },
       "draws": [
         {
@@ -114,7 +114,7 @@
       "mobile": false,
       "capture": {
         "path": "assets/regulars/after/1-1000.png",
-        "sha256": "e6bc98249f0aafbf32b0b1247a451519c63818623dcfe6fff08d796cab24bda0"
+        "sha256": "2542ecb1d9b7985d2278e5f706bb4e96aa02a1799e7e99dd0116570beee6c163"
       },
       "draws": [
         {
@@ -145,7 +145,7 @@
       "mobile": false,
       "capture": {
         "path": "assets/regulars/after/1-1480.png",
-        "sha256": "9f8e91a818cafd0b6f6db9e0d766fcd70f84038a8a7031f3f4bb02bfb29bfe75"
+        "sha256": "dd1494b16298795335b165a97d0cf8629f70415829c0ad8930a07106ea0d6719"
       },
       "draws": [
         {
@@ -218,7 +218,7 @@
       "mobile": false,
       "capture": {
         "path": "assets/regulars/after/2-440.png",
-        "sha256": "43d3abd0b4c4f7ee07a3e1e76d5c33566577cdb166379ea9a9dc5915655ebf88"
+        "sha256": "a2b3249e2d22290df7a2ae2e5068ba0755436c575e0ed4312d8e0df1dd7e3bfd"
       },
       "draws": [
         {
@@ -249,7 +249,7 @@
       "mobile": false,
       "capture": {
         "path": "assets/regulars/after/2-1000.png",
-        "sha256": "1897148f8ac1f843bbe4623d3c780bdc1cacdee6fb96062a1aff67f8fc023704"
+        "sha256": "7f410a787fca2e17228d27ef49e1e79ec6b31dc90b242ea5923cde54002a2911"
       },
       "draws": [
         {
@@ -280,7 +280,7 @@
       "mobile": false,
       "capture": {
         "path": "assets/regulars/after/2-1480.png",
-        "sha256": "b5541ced8e2e79d51da53b42b368779b965dbde35de5d03ec411f90a9fa9a62a"
+        "sha256": "dc9f25a3b4b9eb93962ed68aca82069dc437cf2e304b10326690c47a04d290dd"
       },
       "draws": [
         {
@@ -353,7 +353,7 @@
       "mobile": true,
       "capture": {
         "path": "assets/regulars/after/1.5-440.png",
-        "sha256": "0d6ce52439e2fc5f38924ea53eac8ed31359b34a8e71463f280272bb6d3a86c5"
+        "sha256": "6d72370c81ed4d0a93efca451aa32a4d7a51b4e191b8da21de8443c3600a4216"
       },
       "draws": [
         {
@@ -384,7 +384,7 @@
       "mobile": true,
       "capture": {
         "path": "assets/regulars/after/1.5-1000.png",
-        "sha256": "f681f7c9cb473ebabe14eed0eb6ce0d96661b52f21405d7d4e958d793ebe7c8e"
+        "sha256": "39655617aeb3358cd5f3f918884e180370f8c657e8ada180644115ebe5d615dc"
       },
       "draws": [
         {
@@ -415,7 +415,7 @@
       "mobile": true,
       "capture": {
         "path": "assets/regulars/after/1.5-1480.png",
-        "sha256": "2cbaf7e6301e073b632361d7d02d96a5fd6e64fabded20d9921b1d3e7409bf26"
+        "sha256": "475a4fd43ea1cf2839fdaedd2e7c9bab2599695f37d94c720da3739281c58d7d"
       },
       "draws": [
         {
@@ -476,5 +476,6 @@
         }
       ]
     }
-  ]
+  ],
+  "lighting": "Neutralized studio cyan on the registered atlas. Verified the same silhouettes at zero strength and Viking gain in the opening. In the reunion dawn disables dynamic lighting for the whole crew. Independent scene and motion review accepted both appearances. Rebuilt both relief maps with Viking normal detail."
 }

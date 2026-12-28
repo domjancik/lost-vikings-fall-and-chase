@@ -69,7 +69,7 @@ export function bashPractice(s,dt,say,emit){
 }
 export function cupPracticeStep(s,dt,say,emit){
  const g=s.machine,d=g.defense;
- if(d.phase==='windup'&&s.time-d.at>=1.2){d.phase='flight';d.at=s.time;s.shots.push({kind:'hall-cup',x:1460,y:726,v:-240,vy:-35,spin:0,life:3});emit(s,'cupThrow',1460);}
+ if(d.phase==='windup'&&s.time-d.at>=1.2){d.phase='flight';d.at=d.released=s.time;s.shots.push({kind:'hall-cup',x:1460,y:726,v:-240,vy:-35,spin:0,life:3});emit(s,'cupThrow',1460);}
  for(const p of s.shots){if(p.kind!=='hall-cup'||p.dead)continue;
   const px=p.x,py=p.y;p.prevX=px;p.prevY=py;p.vy+=180*dt;p.x+=p.v*dt;p.y+=p.vy*dt;p.spin+=dt*8;p.life-=dt;
   if(!p.bounced){

@@ -17,7 +17,7 @@ const shared={'platform56/ladder':null,
 };
 const maker={'alehall135/globe-native':'48x48','sewer136/leg-parts-native':'16x16'};
 const machinery={'terrain48/terrain':'32x32','connections53/connections':'16x16','gate61/gate':null};
-const hall={'alehall135/architecture-native':'64x64','alehall135/props-native':'64x64','alehall135/patrons-native':'56x56','alehall135/globe-native':'48x48','alehall135/cup-native':null};
+const hall={'alehall135/architecture-native':'64x64','alehall135/props-native':'64x64','regulars/patrons':'56x56','alehall135/globe-native':'48x48','alehall135/cup-native':null};
 const passage={...machinery,'headland/works':'80x80'};
 const metal={...passage,'orbit121/hardware-native':'64x64','orbit121/plate-native':null,'shoes124/rack-native':null,'shoes124/boots-native':null};
 const jobs=[

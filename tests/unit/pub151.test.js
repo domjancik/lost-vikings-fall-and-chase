@@ -10,7 +10,7 @@ import {createAlehallSounds} from '../../src/levels/pub/audio.js';
 test('the lute player stays in the dry hall; the yard spectator wears his travelling cloak',()=>{
  const musicians=Object.values(PUB_PEOPLE).filter(p=>p.row===3);
  assert.equal(musicians.length,1);assert.ok(musicians[0].x>560&&musicians[0].x<1680);
- assert.equal(PUB_PEOPLE.TORSTEN.row,1);
+ assert.equal(PUB_PEOPLE.TORSTEN.row,4);
 });
 test('lute sound comes from the actual sheltered musician',()=>{
  const s=createState(11,'cycle'),sounds=createAlehallSounds();sounds(s);s.time=1;
@@ -19,7 +19,7 @@ test('lute sound comes from the actual sheltered musician',()=>{
 test('dialogue requests one coherent text-and-background label',()=>{
  const s=createState(11,'cycle');say(s,'RUNA','We hauled it up in the net.',1620);
  const d=dialogueLayout(s,{x:1200,y:400},{width:600,height:400,mobile:true});
- assert.equal(d.kind,'speech');assert.equal(d.text,'RUNA: We hauled it up in the net.');assert.deepEqual(d.anchor,{x:1620,y:686});
+ assert.equal(d.kind,'speech');assert.equal(d.text,'RUNA: We hauled it up in the net.');assert.deepEqual(d.anchor,{x:1620,y:692});
 });
 test('measured speech panels enclose all glyphs and stay on screen at every gameplay scale',()=>{
  for(const scale of [.35,.586,1,1.5,2,3])for(const width of [430,844,1440]){

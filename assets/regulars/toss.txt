@@ -1,0 +1,5 @@
+Edit this exact 4x4 tiny 16-bit sprite sheet in place. Keep the identical man, laughing face, full honey beard, red tunic and fur collar, same proportions, same planted feet, same chunky 33 native pixels height. Teal opaque backdrop. Four equal columns, four rows. The arm on screen left remains fixed, fist at waist. Change only the arm on SCREEN RIGHT. He makes a little underhand toss to screen right, as if bowling. NO DRINKING.
+Top row: one wooden mug in his hand at waist then lower it toward knee, slight knee bend.
+Second row: hand extends with mug forward RIGHT then extends fully offering it to the RIGHT at chest height.
+Third row: NO MUG anywhere. His screen RIGHT hand open and empty stretched forward toward right at chest height palm UP then raised shoulder height, as if tossing something underhand. The other hand is still by his side.
+Bottom row: NO MUG anywhere, bring empty palm back down to hip by stages. Finish standing upright with both hands resting at his sides. Keep EXACTLY the same game art, with no other objects, text, no motion trails.

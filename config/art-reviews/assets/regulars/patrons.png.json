@@ -1,0 +1,480 @@
+{
+  "reviewVersion": 3,
+  "publicationAllowed": true,
+  "captureSkin": "imagegen90",
+  "kind": "animation",
+  "sha256": "c1d2526515a6683201e1f007c808ff799f88071557c02ad00b00fb598ad2cdf5",
+  "artReviewer": "tavern_art",
+  "motionReviewer": "tavern_motion",
+  "raw": {
+    "path": "assets/regulars/hall2.png",
+    "sha256": "d6dcefe7877b88e0387eafa75e2cde7cacfa282e98b5459e5ef22ec6e985ec44"
+  },
+  "prompt": {
+    "path": "assets/regulars/hall2.txt",
+    "sha256": "734fb6c0387b0a0ec8bd7d7f7ce488b4fc6312874a0172dbfd69d5f129d6baba"
+  },
+  "sources": [
+    {
+      "raw": {
+        "path": "assets/regulars/hall2.png",
+        "sha256": "d6dcefe7877b88e0387eafa75e2cde7cacfa282e98b5459e5ef22ec6e985ec44"
+      },
+      "prompt": {
+        "path": "assets/regulars/hall2.txt",
+        "sha256": "734fb6c0387b0a0ec8bd7d7f7ce488b4fc6312874a0172dbfd69d5f129d6baba"
+      }
+    },
+    {
+      "raw": {
+        "path": "assets/regulars/yard.png",
+        "sha256": "407b94c372d035df1a03c6bf250392e7ba957eb1662cdaffda32d026612d3ca1"
+      },
+      "prompt": {
+        "path": "assets/regulars/yard.txt",
+        "sha256": "eb7003b5f0c73946287e1067d4f4bda2e9cee0941c3d53ed1eca1721615aa971"
+      }
+    },
+    {
+      "raw": {
+        "path": "assets/regulars/toss.png",
+        "sha256": "031a7979e5e279cc47f902795bf94cea63957dc088a20d2369da95d6c6e8e372"
+      },
+      "prompt": {
+        "path": "assets/regulars/toss.txt",
+        "sha256": "7dc302294c6bb7643aa41579f2ca94cf952411ce991934581a3254605c5fdde1"
+      }
+    }
+  ],
+  "sourceGate": {
+    "verdict": "accepted: Native 32–33 pixel figures, 56 pixel cells, single visible sole at row 49. Complete poses only. Exclude the below-floor dip."
+  },
+  "runtimeGate": {
+    "verdict": "accepted: Six distinct grounded silhouettes in play. Corrected the cask and tabletop overlaps. The homecoming uses fixed cinematic framing."
+  },
+  "aestheticGate": {
+    "verdict": "accepted: Faces match the dialogue actors, retaining modeled fur, fabric, bright mugs and a readable lyre."
+  },
+  "sceneGate": {
+    "verdict": "accepted: The Familiar Hearth and The Fourth Chair. Full handoff at phone size, fixed desktop and phone reunion."
+  },
+  "motionGate": {
+    "verdict": "accepted",
+    "evidence": {
+      "path": "assets/regulars/practice.gif",
+      "sha256": "907de9dee2ed2efe48b4df025c5e890bd2c643c7c363af7070a5154eeb1a4186"
+    },
+    "handoff": {
+      "path": "assets/regulars/service.gif",
+      "sha256": "eb77c0bf9b251fa093542b6f46a8d9d2650b194c133604799d87b9ee8da0f1ef"
+    }
+  },
+  "comparison": "Before and after capture sets compare with the original four-row alehall135 atlas. Torsten and Hakon now face the target and shield, respectively. Astrid and Halldor frame the seated reunion.",
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 332,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "assets/regulars/after/1-440.png",
+        "sha256": "584493b6f186b0878621e4ec2488af5e3d868e89c830c7a72c614eac572ade2b"
+      },
+      "draws": [
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            0,
+            224,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 298,
+        "y": 332,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "assets/regulars/after/1-1000.png",
+        "sha256": "e6bc98249f0aafbf32b0b1247a451519c63818623dcfe6fff08d796cab24bda0"
+      },
+      "draws": [
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            56,
+            0,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 778,
+        "y": 332,
+        "width": 1404,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "assets/regulars/after/1-1480.png",
+        "sha256": "9f8e91a818cafd0b6f6db9e0d766fcd70f84038a8a7031f3f4bb02bfb29bfe75"
+      },
+      "draws": [
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            168,
+            56,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            0,
+            336,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            112,
+            168,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            168,
+            112,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 90,
+        "y": 556,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "assets/regulars/after/2-440.png",
+        "sha256": "43d3abd0b4c4f7ee07a3e1e76d5c33566577cdb166379ea9a9dc5915655ebf88"
+      },
+      "draws": [
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            0,
+            224,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 650,
+        "y": 556,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "assets/regulars/after/2-1000.png",
+        "sha256": "1897148f8ac1f843bbe4623d3c780bdc1cacdee6fb96062a1aff67f8fc023704"
+      },
+      "draws": [
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            56,
+            0,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1130,
+        "y": 556,
+        "width": 702,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "assets/regulars/after/2-1480.png",
+        "sha256": "b5541ced8e2e79d51da53b42b368779b965dbde35de5d03ec411f90a9fa9a62a"
+      },
+      "draws": [
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            168,
+            56,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            0,
+            336,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            112,
+            168,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            168,
+            112,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 482,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "assets/regulars/after/1.5-440.png",
+        "sha256": "0d6ce52439e2fc5f38924ea53eac8ed31359b34a8e71463f280272bb6d3a86c5"
+      },
+      "draws": [
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            0,
+            224,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 430,
+        "y": 482,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "assets/regulars/after/1.5-1000.png",
+        "sha256": "f681f7c9cb473ebabe14eed0eb6ce0d96661b52f21405d7d4e958d793ebe7c8e"
+      },
+      "draws": [
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            56,
+            0,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 910,
+        "y": 482,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "assets/regulars/after/1.5-1480.png",
+        "sha256": "2cbaf7e6301e073b632361d7d02d96a5fd6e64fabded20d9921b1d3e7409bf26"
+      },
+      "draws": [
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            168,
+            56,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            0,
+            336,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            112,
+            168,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/regulars/patrons.png",
+          "crop": [
+            168,
+            112,
+            56,
+            56
+          ],
+          "dest": [
+            56,
+            56
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import {ease,homeOffset,homeAt,serveAt,servedAt,closeCup} from './campaign.js';
 
 const hall=n=>'assets/alehall135/'+n+'-native.png';
 const wood=createAtlas(hall('architecture'),4,4),props=createAtlas(hall('props'),4,4);
-const patrons=createAtlas(hall('patrons'),4,4),cup=loadImage(hall('cup'));
+const patrons=createAtlas('assets/regulars/patrons.png',4,10),cup=loadImage(hall('cup'));
 // Extend only the middle plank of the tavern bench. Each leg and
 // end cap keeps its native width.
 export function bench(c,x,y){
@@ -109,7 +109,7 @@ function taproom(c,s,cam,v,sky){
  light(c,2280,y-46,200+Math.sin(t*7)*6,'#ff8e2166');
  set(c,props,11,2906,y);
  const serve=ease((t-serveAt)/(servedAt-serveAt));
- set(c,patrons,serve>0&&serve<1?2:Math.floor(t*.8)%2,2398,y,56);
+ set(c,patrons,20+Math.round(3*Math.sin(Math.PI*serve)),2372,y,56);
  set(c,props,1,2440,y);
  for(const x of [2416,2432,2448])c.drawImage(cup,x-cup.width,y-38-2*cup.height,cup.width*2,cup.height*2);
  set(c,patrons,12+Math.floor(t*3)%4,2802,y,56);
@@ -182,10 +182,10 @@ export function homeWords(s,say){
  for(const [a,b,x,line,speaker] of [
   [19,21.3,2500,'One more thing.'],
   [21.5,23.9,2500,'A door. Just a door.'],
-  [26.7,29.7,2398,'You brought the rain back.','ASTRID'],
+  [26.7,29.7,2372,'You brought the rain back.','ASTRID'],
   [30,33.6,2560,'I used to know every light out there.','OLAF'],
   [34,36.8,2660,'Look. Someone’s home.','ERIK'],
-  [37,39.3,2398,'Three, as usual?','ASTRID'],
+  [37,39.3,2372,'Three, as usual?','ASTRID'],
   [39.5,41.55,2560,'Four.','OLAF'],
   [50.45,53.4,2500,'Tomorrow, let’s go say hello.']
  ])if(t>=a&&t<b)say(line,x-(a>homeAt?homeOffset:0),y-90,speaker);

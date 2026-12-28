@@ -44,7 +44,7 @@ export function dialogueLayout(label,p,view,scale,dpr=1){
  const round=n=>Math.round(n/stride)*stride,up=n=>Math.ceil(n/stride)*stride;
  const step=Math.max(1,Math.round(dpr*Math.min(2.5,Math.max(1.8,k))));
  const font=step/(dpr*k),padding=8,margin=Math.ceil(8/k);
- const max=Math.floor(view.width/k)-2*margin;
+ const max=Math.floor((label.keepRightClear?Math.min(view.width,Math.max(190*k,p.x+16*k)):view.width)/k)-2*margin;
  const nameW=54,limit=Math.max(6*font,Math.min(max,Math.ceil(70+161*font))-nameW-padding*2);
  const rows=[];
  let at=label.prefix||0,start=at,w=0,space=-1;

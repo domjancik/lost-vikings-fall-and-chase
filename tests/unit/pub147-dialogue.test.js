@@ -4,6 +4,7 @@ import {speakerAnchor,formatDialogue,dialogueLayout,PUB_PEOPLE} from '../../src/
 import {ALEHALL_CASK,ALEHALL_DELIVERY_X,alehallDryingCups} from '../../src/levels/pub/layout.js';
 import {pickupItem,dropItem} from '../../src/core/inventory.js';
 import fs from 'node:fs';
+import {PNG} from 'pngjs';
 test('speech follows the actual NPC or Viking, not the location of the task',()=>{
  const s=createState(11,'cycle');say(s,'ASTRID','That delivery is ready.',1550);assert.equal(s.machine.dialogue.x,PUB_PEOPLE.ASTRID.x);
  s.heroes[2].x=2114;s.heroes[2].y=726;assert.deepEqual(speakerAnchor(s,'OLAF'),{x:2114,y:684});
@@ -25,6 +26,20 @@ test('a fetched then dropped key does not revive the loft-jumping lesson',()=>{
  invitePractice(s,()=>assert.fail('key is on the floor, not on the loft'));
 });
 test('speech tails attach just above measured native NPC heads',()=>{
- const registration=JSON.parse(fs.readFileSync('assets/alehall135/registration.json'));
- for(const person of Object.values(PUB_PEOPLE)){const cell=registration.atlases.patrons.cells[person.row*4],head=760-(cell.bottom-cell.bounds[1])*2;assert.equal(person.y,head-2);}
+ const {width,height,data}=PNG.sync.read(fs.readFileSync('assets/regulars/patrons.png'));
+ assert.deepEqual([width,height],[224,560]);
+ assert.equal(new Set(Object.values(PUB_PEOPLE).map(p=>p.row)).size,6);
+ for(const person of Object.values(PUB_PEOPLE)){
+  const start=person.row*56;
+  for(let col=0;col<4;col++){
+   const ys=[];
+   for(let y=0;y<56;y++)for(let x=0;x<56;x++){
+    const alpha=data[4*((y+start)*width+x+col*56)+3];
+    if(alpha){assert.equal(alpha,255);ys.push(y)}
+   }
+   assert.equal(ys.at(-1),49);
+   const head=760-(50-ys[0])*2;
+   assert.equal(person.y,head-2);
+  }
+ }
 });

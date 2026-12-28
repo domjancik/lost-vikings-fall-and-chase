@@ -1,0 +1,9 @@
+# The regulars
+
+The ten dialogue portraits contain six non-playable regulars in addition to the crew and Knut. This atlas covers those six only. The original four-row sheet remains in alehall135 for comparison.
+
+The native atlas uses 56 × 56 cells at 112 × 112 world units. Figures occupy 32–33 pixels, with the last opaque sole pixel on row 49. The initial single-server study changed cup hands. The four-character study here established costumes and poses but was too finely shaded for production. It informed the coarse 180 × 180 guide shown at 4×. ImageGen rendered the full poses again using that guide, the first eight Erik run frames and dialogue/speakers.png as reference. The resulting hall2 sheet is the source for Astrid, Einar, Runa and Halldor. Yard uses hall2 as its guide for Torsten and the empty-handed Astrid. The throw guide repeats the second row of yard. Toss replaces the rejected arm swap in the third row of yard. The lowest dip put the cup below ground and is omitted.
+
+Run node tools/art/tavern-regulars.mjs from the root to register intact poses and remove the teal backing. After building, run node tools/art/night-relief.mjs alehall chair with the SpriteFusion executable, then rebuild. Run node tests/browser/tavern-regulars.mjs with after, motion, handoff or original to capture review views under output/regulars. Original compares the seated homecoming against 6dfdc8c. The cinematic locks its own camera, so desktop captures at different requested zooms show one framing.
+
+Art and motion reviews passed independently. The first scene review caught the keeper behind the barrel and a cropped shield landing. The corrected before and after sets show the opening and the seated reunion. service.gif shows the corrected dialogue clearance and practice.gif shows the throw. The release receipt records the final atlas and evidence hashes.

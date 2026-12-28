@@ -1,11 +1,11 @@
 import {snapPixel as q} from '../../render/pixel-grid.js';
 export const PUB_PEOPLE={
- ASTRID:{x:1040,y:684,row:0,phase:.1},
- EINAR:{x:1350,y:684,row:1,phase:1.7},
- HAKON:{x:1460,y:684,row:1,phase:3.2},
- RUNA:{x:1620,y:686,row:2,phase:2.3},
- TORSTEN:{x:440,y:684,row:1,phase:4.4},
- HALLDOR:{x:1540,y:684,row:3,phase:4.4}
+ ASTRID:{x:954,y:694,row:0,phase:.1},
+ EINAR:{x:1330,y:692,row:1,phase:1.7},
+ HAKON:{x:1488,y:692,row:6,phase:3.2},
+ RUNA:{x:1620,y:692,row:2,phase:2.3},
+ TORSTEN:{x:440,y:694,row:4,phase:4.4},
+ HALLDOR:{x:1540,y:692,row:3,phase:4.4}
 };
 export function speakerAnchor(s,name){
  const id=['ERIK','BALEOG','OLAF'].indexOf(name);
@@ -19,5 +19,7 @@ export function formatDialogue(text,mobile=false){
 export function dialogueLayout(s,camera,view){
  const d=s.machine.dialogue;if(!d||s.time>=d.until)return null;
  const anchor=speakerAnchor(s,d.speaker);if(!anchor||anchor.x<camera.x-20||anchor.x>camera.x+view.width+20)return null;
- return{kind:'speech',anchor,text:d.speaker+': '+formatDialogue(d.text,!!view.mobile),size:10,maxWidth:270,insetTop:view.insetTop??42};
+ // Leave the shield and its three cups visible throughout the handoff.
+ const handoff=d.speaker==='ASTRID'&&['loading','carried'].includes(s.machine.cups.mode);
+ return{kind:'speech',anchor,handoff,text:d.speaker+': '+formatDialogue(d.text,!!view.mobile),size:10,maxWidth:270,insetTop:view.insetTop??42};
 }

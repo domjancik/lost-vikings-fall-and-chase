@@ -11,7 +11,23 @@ import {ALEHALL_DELIVERY_X,ALEHALL_LOFT,ALEHALL_DRYER,alehallDryingCups} from '.
 import {ALEHALL_WINDOWS,ALEHALL_ROOM_LIGHTING,alehallRoomLights,alehallCoastPlacement,drawAlehallSky,drawAlehallWindowScenery,alehallLoftBacking,alehallRoomPartition,alehallRoomShade} from './scenery.js?v=pub154';
 const architecture=createAtlas('assets/alehall135/architecture-native.png',4,4);
 const props=createAtlas('assets/alehall135/props-native.png',4,4);
-const patrons=createAtlas('assets/alehall135/patrons-native.png',4,4);
+const patrons=createAtlas('assets/regulars/patrons.png',4,10);
+export function regularPose(name,g,time){
+ const {row,phase}=PUB_PEOPLE[name],base=row*4;
+ if(name==='HAKON'){
+  const d=g.defense,age=time-(d.released??d.at);
+  // Lower the cup, gather it back and present it to the shield. The ballistics
+  // take over at x1460 as the palm opens, even on a very early block.
+  if(d.phase==='windup')return base+[0,0,1,2,2,2,3,0,4,5,6,7][Math.min(11,Math.floor(age*10))];
+  if(['flight','blocked','missed'].includes(d.phase))return base+8+Math.min(7,Math.floor(age*12));
+  return base;
+ }
+ if(name==='ASTRID'&&g.cups.mode==='loading')return 20+[3,3,3,3,2,1,0][Math.min(6,Math.floor((time-g.cups.at)*7))];
+ if(name==='ASTRID'&&g.served)return 20+Math.floor((time+phase)*.7)%2;
+ const loop=name==='HALLDOR'?[0,2,1,2,3,2]:[0,0,0,1,2,3,3,2,1,0];
+ const rate={ASTRID:1.7,EINAR:2.1,TORSTEN:2.4,RUNA:1.9,HALLDOR:6}[name];
+ return base+loop[Math.floor(time*rate+phase)%loop.length];
+}
 const globe=createAtlas('assets/alehall135/globe-native.png',2,2);
 const coast=loadImage('assets/alehall135/coast-native.png');
 const cup=loadImage('assets/alehall135/cup-native.png');
@@ -63,7 +79,7 @@ function drawGlobe(c,s){return sprite(c,globe,globeFrame(s),2120,globeBottom(s),
 // belong to the room behind them. Keep a serving attempt's departure fixed.
 export function alehallCupPoses(s){const o=s.heroes[2],cups=s.machine.cups,mode=cups.mode,age=s.time-cups.at,poses=[];
  for(let n=0;n<3;n++){let x=o.x-16+n*16,y=o.y-36,alpha=1,pass='overlay';
-  if(mode==='loading'){const t=Math.max(0,Math.min(1,(age-n*.12)/.45));x=1040+(x-1040)*t;y=704+(y-704)*t-Math.sin(t*Math.PI)*18;}
+  if(mode==='loading'){const t=Math.max(0,Math.min(1,(age-n*.12)/.45));const hand=PUB_PEOPLE.ASTRID.x+32;x=hand+(x-hand)*t;y=722+(y-722)*t-Math.sin(t*Math.PI)*18;}
   else if(mode==='serving'){const t=Math.max(0,Math.min(1,(age-n*.08)/.45)),from=cups.from||o;x=from.x-16+n*16;y=from.y-36;x+=(1374+n*16-x)*t;y+=(722-y)*t-Math.sin(t*Math.PI)*12;if(t===1)pass='world';}
   else if(mode==='served'){x=1374+n*16;y=722;pass='world';}
   else if(mode==='spilled'&&age<.65){const from=cups.from||o;x=from.x-16+n*16+age*(n-1)*24;y=from.y-36+625*age*age;alpha=1-age/.65;}
@@ -85,11 +101,9 @@ export function drawAlehallWorld(c,s,camera,view){const g=s.machine,contacts=[];
  for(let x=ALEHALL_LOFT.x;x<ALEHALL_LOFT.x+ALEHALL_LOFT.w;x+=128)crop(c,architecture,10,0,20,Math.min(64,(ALEHALL_LOFT.x+ALEHALL_LOFT.w-x)/2),ALEHALL_LOFT.h/2,x,ALEHALL_LOFT.y);
  sprite(c,architecture,11,1170,760);const hearth=drawAlehallHearth(c,s,camera,view);
  sprite(c,props,1,1040,760);sprite(c,props,10,1020,710);
- for(const [name,{row,x,phase}]of Object.entries(PUB_PEOPLE)){
-  let frame=row===0?(g.cups.mode==='loading'?Math.min(3,Math.floor((s.time-g.cups.at)*4)):Math.floor((s.time+phase)/3)%4):Math.floor(s.time*(row===3?3:1.2)+phase)%4;
-  if(x===1460&&g.defense?.phase==='windup')frame=Math.min(3,Math.floor(Math.max(0,s.time-g.defense.at)/1.2*4));
-  else if(x===1460&&g.defense?.phase==='flight')frame=3;
-  const p=sprite(c,patrons,row*4+frame,x,760,56);if(p)contacts.push({kind:'patron',name,row,x,bottom:p.visibleBottom});
+ for(const [name,{row,x}]of Object.entries(PUB_PEOPLE)){
+  const frame=regularPose(name,g,s.time);
+  const p=sprite(c,patrons,frame,x,760,56);if(p)contacts.push({kind:'patron',name,row,frame,x,bottom:p.visibleBottom});
  }
  sprite(c,props,1,1390,760);drawCups(c,s,'world');sprite(c,props,11,620,760);
  beam(c,116,704,96);
@@ -125,6 +139,6 @@ export function drawAlehallOverlay(c,s,camera,view,text=()=>{}){if(s.level.mecha
  for(const light of alehallRoomLights(globeBottom(s)-28)){const x=(light.x-camera.x)/2,y=(light.y-camera.y)/2,r=light.r/2,a=d.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,`rgba(0,0,0,${light.light})`);a.addColorStop(1,'rgba(0,0,0,0)');d.fillStyle=a;d.fillRect(x-r,y-r,r*2,r*2);}
  c.drawImage(darkness,camera.x,camera.y,w*2,h*2);fire(c,s.time,1850,704,.35);drawHeat(c,s.time,1850,704,18,40);
  const speech=dialogueLayout(s,camera,view);
- if(speech)text(speech.text,speech.anchor.x,speech.anchor.y,'#e4d7b7',speech.size,0,100,{kind:'speech',speaker:g.dialogue.speaker,prefix:g.dialogue.speaker.length+2,maxWidth:speech.maxWidth,insetTop:speech.insetTop});
+ if(speech)text(speech.text,speech.anchor.x,speech.anchor.y,'#e4d7b7',speech.size,0,100,{kind:'speech',speaker:g.dialogue.speaker,keepRightClear:speech.handoff,prefix:g.dialogue.speaker.length+2,maxWidth:speech.maxWidth,insetTop:speech.insetTop});
  return {phase:g.phase,cups:mode,darkRoom:true,readbacks:0,speech};
 }

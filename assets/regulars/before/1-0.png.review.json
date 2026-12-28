@@ -1,0 +1,37 @@
+{
+  "skin": "imagegen90",
+  "sheets": [
+    "assets/vikings173/erik-native.png",
+    "assets/vikings168/baleog-native.png",
+    "assets/vikings168/olaf-native.png"
+  ],
+  "url": "http://127.0.0.1:4516/?relief=alehall&skin=imagegen90",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "camera": {
+    "x": 1658,
+    "y": -854,
+    "width": 1042,
+    "height": 586,
+    "zoom": 1,
+    "look": 0
+  },
+  "round": "20",
+  "resolvedHeroes": [
+    {
+      "id": 0,
+      "skin": "imagegen90"
+    },
+    {
+      "id": 1,
+      "skin": "imagegen90"
+    },
+    {
+      "id": 2,
+      "skin": "imagegen90"
+    }
+  ],
+  "ready": true
+}

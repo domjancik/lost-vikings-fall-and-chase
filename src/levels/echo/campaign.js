@@ -11,7 +11,7 @@ export const echoLevels=[
  ['THE DROWNED KINGDOM','The tide keeps the old city breathing.',
  'Board the paddle ferry. Hold Down and tap Jump to spin, release Down and steer. Brake to step off. Hook each glowing ring, then hook the sluice. Ferry the Lemming to the clay spillway, dig with Item, then sail back for Link.'],
  ['THE HANGING GARDENS','One garden still blooms for the fourth chair.',
- 'Board the low garden with the Lemming. Tumble up the terraces onto the opposite planter. Leap right to catch the stone lip, press Up to climb and leap for the brake ring. Use the umbrella at the top and glide right with the petals. Drop the ring to rewind.'],
+ 'Board the low garden with the Lemming. Tumble up the terraces onto the opposite planter. Leap right to catch the stone lip, press Up to climb and leap for the brake ring. Use the umbrella at the top and glide right with the petals. Beyond the gate, climb the stone lips. Hold Step across the spikes. Press Down at the gold edge, hang until it clicks, then Down again. Ride the last bed to the roof.'],
  ['THE IRON CATHEDRAL','The fire is fed with yesterday’s masterpieces.',
  'Slash the suspension rope to lower the furnace. Hold Alt and release a charged shot into the furnace. Bash through glowing stone with Olaf’s item.']
 ].map(([name,subtitle,hint],i)=>({
@@ -86,6 +86,6 @@ export function echoStep(s,input,dt){
   changeForm(s,h,form);
  }
  if(m.bashing&&m.cut<1)worker.tool=.56-s.time%.56;
- s.power=m.gate===1;
- s.won=s.power&&s.heroes.every(h=>h.x>=(i===0?2020:i===1?2360:1516)&&h.ground&&h.form<0);
+ s.power=m.gate===1&&(i!==1||!!m.unlocked);
+ s.won=s.power&&s.heroes.every(h=>h.x>=(i===0?2020:i===1?3790:1516)&&h.ground&&h.form<0);
 }

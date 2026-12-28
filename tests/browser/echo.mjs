@@ -114,7 +114,29 @@ async function play(){
   await walk(2,1188);await item();await until(s=>s.m.cut>.25);await shot('bash');
  }
  await until(s=>s.m.gate===1);await shot('open');
- for(let i=0;i<3;i++)await walk(i,round===14?2070:round===15?2420:1564);
+ if(round===15){
+  await walk(0,2512);
+  for(const x of [2592,2840,3096]){
+   if(x!==2592)await walk(0,x-90);
+   await act();await hold('right',s=>s.h[0].support==='lip');
+   await hold('up',s=>s.h[0].ground);
+  }
+  if(phone){
+   const points=await Promise.all(['secondary','right'].map(async(k,id)=>{
+    const b=await p.locator('[data-key='+k+']').boundingBox();return {id,x:b.x+b.width/2,y:b.y+b.height/2};
+   }));
+   await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points});
+   await until(s=>s.h[0].x>=3287);await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  }else{
+   await p.keyboard.down('d');await hold('right',s=>s.h[0].x>=3287);await p.keyboard.up('d');
+  }
+  await hold('down',s=>s.m.unlocked);await shot('latch');await hold('down',s=>s.h[0].support!=='lip');
+  await until(s=>s.h[0].ground);
+  for(let i=0;i<3;i++){
+   await walk(i,3530);await until(s=>!s.m.ride,15000);
+   await walk(i,3640);await until(s=>s.m.ride===1,15000);await walk(i,3880);
+  }
+ }else for(let i=0;i<3;i++)await walk(i,round===14?2070:1564);
  await until(s=>s.won);await shot('won');
  fs.writeFileSync(dir+'motion.png',Buffer.from(await p.evaluate(()=>window.motion.toDataURL().split(',')[1]),'base64'));
  fs.writeFileSync(dir+'draws.json',JSON.stringify(await p.evaluate(()=>window.readArtDraws()),null,2));

@@ -12,7 +12,7 @@ export function footMaterial(s,h=s.heroes[s.active]){
  if(room==='sewer'&&h.y+44>=760&&(h.x>=2700||Math.abs(h.x-940)<55&&s.machine.jet?.pose>.1))return 'wet';
  if(room==='echo'){
   if(s.level.echo===2)return 'iron';
-  if(h.support==='basket'||h.support==='ballast'||s.level.echo===1&&h.y+44>=1156)return 'dirt';
+  if(h.support==='basket'||h.support==='ballast'||h.support==='sky-bed'||s.level.echo===1&&h.y+44>=1156)return 'dirt';
   if(s.level.echo===0&&h.support==='east'&&h.x>=1750)return 'dirt';
  }
  return ironRooms.has(room)?'iron':'boot';

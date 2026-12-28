@@ -29,6 +29,10 @@ export function lateDetails(s,old,add){
   const h=s.heroes[2],gust=h.float&&h.x>1390&&h.x<1810&&h.y<544;
   if(gust&&old.gust===false)add('jump',h.x,.39,.66,2);
   old.gust=!!gust;
+  if(m.spikes&&m.spikes!==old.spikes&&(!old.spikes||m.spikes-old.spikes>.52))add('chain',3200,.65,1.32);
+  if(m.unlocked&&!old.unlocked)add('gateStop',3290,.84,1.1);
+  if(m.ride!==old.ride&&(m.ride===0||m.ride===1))add('lever',3660,.66,.87);
+  old.spikes=m.spikes;old.ride=m.ride;old.unlocked=m.unlocked;
  }
  if(room==='echo'&&s.level.echo===2){
   // Leave the fracture impact clear before the fragments settle.

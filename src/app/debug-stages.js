@@ -15,7 +15,7 @@ export const stages={
  13:[[6,'Sluice landing'],[12,'Wheel approach'],[15,'Scoop ascent'],[30,'Gate approach'],[39,'Exposed knot']],
  21:[[12,'Casting line'],[32,'Return pit'],[66,'Aim the well'],[93,'Hoist'],[123,'Freight car'],[134,'Cam crossing']],
  14:[[9,'Hook rings'],[18,'Ferry'],[24,'Far bank'],[36,'Gate']],
- 15:[[12,'Far garden'],[30,'Moving beds'],[54,'Upper garden'],[78,'Descent']],
+ 15:[[12,'Far gate'],[36,'Garden steps'],[71,'Moving beds'],[75,'Glide'],[86,'Castle approach'],[92,'Spike plates'],[94,'Hanging latch'],[99,'Roof lift']],
  16:[[6,'First crossing'],[18,'Cathedral floor'],[30,'Far gallery']],
  17:[[12,'Projector'],[24,'Upper field'],[36,'Launch'],[54,'Return flight']],
  18:[[6,'Scaffolding'],[16,'Organ stop'],[24,'Runner wheel'],[27,'Loading bay'],[34,'Crane'],[41,'Choir']],

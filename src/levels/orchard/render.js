@@ -14,7 +14,7 @@ export function outsideField(c,rows,camera,view){
  for(const [y,l,r] of rows){
   if(y<camera.y-2||y>camera.y+view.height)continue;
   if(l>camera.x)c.rect(0,y,l,2);
-  if(r<camera.x+view.width)c.rect(r,y,4000-r,2);
+  if(r<camera.x+view.width)c.rect(r,y,camera.x+view.width-r,2);
  }
  c.clip();
  const x=q(camera.x*.78),y=q(camera.y*.78-210);

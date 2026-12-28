@@ -103,7 +103,8 @@ const rooms={
  ],
  gardens:[
   rule('garden-wheel',m=>m.stroke>0,at(1080,672,280,232),2,true),
-  rule('garden-door',m=>m.flower,at(2238,1030,288,244),3)
+  rule('garden-door',m=>m.flower,at(2238,1030,288,244),3),
+  rule('garden-sluice',m=>m.catchTravel>0,at(3470,1040,260,244),2)
  ],
  cathedral:[
   rule('receiver',m=>m.severed,m=>at(1180,466+288*m.lower)),

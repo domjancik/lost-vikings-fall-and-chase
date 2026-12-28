@@ -6,7 +6,7 @@ import {drawTerrain,terrainReady} from '../../render/terrain-render.js';
 import {deck,orchardRows,orchardLayers} from '../orchard/campaign.js';
 import {transformed,field,cable,outsideField,exteriorReady} from '../orchard/render.js';
 import {crossContour} from '../nursery/field-optics.js';
-import {angle,beds,hub,handle,base,span,terraces,contour,brakeY} from './gardens.js';
+import {angle,beds,cornices,teeth,roof,latchY,lift,hub,handle,base,span,terraces,contour,brakeY} from './gardens.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
 import {echoSurfaces} from './campaign.js';
 
@@ -297,8 +297,178 @@ function tide(c,s,camera,view){
  return {ready:true,echo:0,gate:m.gate,forms:s.heroes.map(h=>h.form)};
 }
 const bower=loadImage('assets/echo/bower.png');
-function gardens(c,s,camera,view){
- if(!bower.naturalWidth)return {ready:false};
+const pots=loadImage('assets/orchard/native-parts.png');
+const royal=loadImage('assets/suncrane/stone.png');
+const fittings=loadImage('assets/suncrane/hardware.png');
+const gallery=loadImage('assets/suncrane/station.png');
+const stars=loadImage('assets/observatory/station.png');
+function castle(c,s,part,truss,pin,sheave){
+ const m=s.machine,t=s.time;
+ const stamp=(im,x,y,w,h,u,v)=>c.drawImage(im,x,y,w,h,q(u),q(v),2*w,2*h);
+ const tile=(...a)=>stamp(royal,...a);
+ function wall(x,y,w,h){
+  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
+  c.fillStyle='#392136';c.fillRect(x,y,w,h);
+  for(let j=0;j<h;j+=102)for(let i=-(j/102%2)*74;i<w;i+=148)
+   tile(107,26,74,51,x+i,y+j);
+  c.fillStyle='#32103364';c.fillRect(x,y,w,h);
+  c.restore();
+ }
+ function cap(x,y,w){
+  for(let i=0;i<w;i+=160)tile(7,41,Math.min(80,(w-i)/2),24,x+i,y);
+ }
+ function cascade(x,y,end,w){
+  c.save();c.beginPath();c.rect(x,y,w,end-y);c.clip();
+  c.fillStyle='#182547';c.fillRect(x,y,w,end-y);
+  for(let i=0;i<w;i+=4){
+   const a=(i*13)%17;
+   c.fillStyle=['#37517d','#306689','#5594ac','#467e9e'][a%4];
+   c.fillRect(x+i,y,4,end-y);
+   for(let j=0;j<6;j++){
+    const k=(i*43+j*127+t*(150+a*8))%(end-y+60);
+    c.fillStyle=a%3?'#85ced2':'#ffefbf';c.fillRect(x+i,q(y+k-60),2,8+2*a);
+   }
+  }
+  c.restore();
+ }
+ // The recessed arcade has its own continuous foundation. No scenery
+ // caps intrude on the lit line of the three climbable cornices.
+ function ivy(x,y,n,seed){
+  for(let i=0;i<n;i++){
+   const u=x+12*i,h=6+Math.round(5*Math.sin(seed+i*1.2));
+   for(let j=0;j<h;j++){
+    const a=u+q(4*Math.sin(i+j*.8+t*.45)),b=y+j*8,side=(j+i)%2?1:-1;
+    c.fillStyle='#2a2435';c.fillRect(a,b,2,10);
+    for(let k=0;k<5;k++){
+     const width=[4,8,10,6,2][k],left=a+side*k*2-(side<0?width:0);
+     c.fillStyle='#212134';c.fillRect(left-2,b+2*k,width+4,4);
+     c.fillStyle=['#89a943','#648f44','#48734b','#375640','#456c43'][k];c.fillRect(left,b+2*k,width,2);
+     if(k<3){c.fillStyle=j===0?'#fff184':'#baca65';c.fillRect(left+2,b+2*k,2,2)}
+    }
+    if((i+j*7+seed)%13===1){
+     c.fillStyle='#822042';c.fillRect(a-4,b+2,10,8);
+     c.fillStyle='#ff5576';c.fillRect(a-4,b,8,6);
+     c.fillStyle='#ffc06b';c.fillRect(a-2,b,4,2);
+    }
+   }
+  }
+ }
+ // Staggered castle towers joined by an irrigation gallery.
+ wall(2368,1020,920,136);
+ for(let i=0;i<3;i++){
+  const x=2372+i*230,y=290-i*104;
+  wall(x+12,y,198,base-y);
+  tile(294,4,84,90,x+28,y-10);
+  cascade(x+88,y+80,base,46);
+  stamp(gallery,(i%2)*96,0,96,86,x+16,y+160);
+  if(i===0)stamp(fittings,160,260,66,116,x+44,y+330);
+  else tile(210,2,66,94,x+38,y+452);
+  c.fillStyle='#24113773';c.fillRect(x+12,y,198,base-y);
+  ivy(x+18,y,6+i,i);
+  ivy(x+150,y+308,5,i+1);
+ }
+ wall(3064,0,226,base);
+ for(let j=0;j<2;j++)tile(207,0,72,94,3104,706+212*j);
+ c.fillStyle='#23143880';c.fillRect(3064,660,226,base-660);
+ for(const [i,p] of cornices.entries()){
+  const w=i===2?p.w-32:p.w;
+  cap(p.x,p.y,w);
+  for(const u of [p.x+12,p.x+w-70]){
+   truss(u+24,p.y+32,u+56,p.y+84);
+   part(64,42,40,38,u-10,p.y+24);
+  }
+  part(0,24,56,18,p.x+24,p.y+12);
+  ivy(p.x+22,p.y+44,4,i+7);
+ }
+ // Low vaulted guard over the sprung ivory plates.
+ wall(3060,0,230,458);
+ tile(112,192,64,84,3110,156);
+ cap(3060,410,230);
+ const elapsed=t-(m.spikes??-5);
+ const raised=q(20+48*Math.max(0,Math.min(1,elapsed*22,(.54-elapsed)*8)));
+ for(let x=teeth.left;x<teeth.right;x+=16){
+  // Separate spring plates seat flush beneath a careful foot.
+  const walker=s.heroes[0];
+  const seated=walker.y===524&&Math.abs(walker.x-x-8)<38&&walker.careful;
+  const height=seated?0:raised;
+  c.fillStyle='#301526';c.fillRect(x,566,16,12);
+  c.fillStyle='#d86643';c.fillRect(x+2,568,12,4);
+  for(let k=0;k<height;k+=2){
+   const dx=2*Math.floor(k/22);
+   c.fillStyle='#240e23';c.fillRect(x+6-dx,568-height+k,6+2*dx,2);
+   c.fillStyle=k%10?'#fff7cb':'#ffa749';c.fillRect(x+8-dx,568-height+k,2+dx,2);
+  }
+ }
+ // The gold handle telescopes down a guide when the Prince hangs
+ // from its outer edge. A matching rise takes the gate off its sill.
+ const y=q(latchY(m)),travel=y-568;
+ wall(3400,0,154,base-254);
+ cascade(3460,0,base-252,34);
+ wall(3376,818,202,122);
+ cap(3376,846,202);
+ for(const x of [3400,3554]){truss(x,856,x,base);pin(x,base)}
+ c.save();c.beginPath();c.rect(3390,912,174,244);c.clip();
+ stamp(stars,224,104,86,108,3390,base-216-travel);
+ c.restore();
+ cap(3376,900,202);ivy(3388,894,5,6);
+ truss(3236,282,3450,282);
+ truss(3290,282,3410,394);pin(3410,394);
+ shaft(c,3290,282,y+14);
+ shaft(c,3440,282,948-travel);pin(3440,824);
+ cable(c,3322,250,3408,250);
+ sheave(3322,282,-travel/32);sheave(3408,282,-travel/32);
+ truss(3266,568,3266,y+32);
+ part(0,24,28,18,3234,y);
+ part(36,42,26,26,3264,y-2);
+ pin(3290,y+2);
+ // Pawl seats under the fully extended slide.
+ const stop=q(3224+36*(m.unlocked?1:0));
+ if(m.catchTravel>0)tile(7,41,32,18,stop-46,732);
+ if(m.catchTravel>0)pin(stop,740);
+ if(m.unlocked)glow(c,stop,738,48,'#ffcf6266');
+ // The suspended reservoir travels opposite the passenger bed.
+ wall(3996,0,span-3996,base);
+ for(const y of [38,344,650,956])tile(207,0,72,94,4024,y);
+ wall(roof.x,roof.y,roof.w,base-roof.y);
+ cap(roof.x,roof.y,roof.w);ivy(roof.x+8,roof.y+34,7,8);
+ tile(206,0,72,94,3804,650);
+ tile(206,0,72,94,3804,864);
+ truss(3420,142,3690,142);truss(3536,278,3660,142);
+ pin(3536,278);pin(3660,142);
+ const bed=lift(m),cy=q(bed.y),cx=bed.x+92;
+ shaft(c,cx,142,cy-124);cable(c,3510,110,3628,110);
+ const tankY=204+base-cy;
+ shaft(c,3478,142,tankY-48);
+ for(const x of [3510,3628])sheave(x,142,(base-cy)/32);
+ for(const d of [-52,52])cable(c,3478,tankY-48,3478+d,tankY+12);
+ stamp(pots,!m.ride||m.descend?11:m.ride<.04?175:244,60,64,42,3414,tankY-14);
+ pin(3478,tankY-48);
+ for(const d of [-82,82])cable(c,cx,cy-124,cx+d,cy+14);
+ pin(cx,cy-124);
+ part(0,0,92,24,bed.x,cy-8);
+ for(const d of [-82,82])pin(cx+d,cy+14);
+ // Ignore four transparent rows in the pedestal crop.
+ tile(192,105,94,76,3784,roof.y-152);
+ stamp(fittings,392,10,112,106,3768,190);
+ for(let i=0;i<16;i++){
+  const f=(t*.43+i*.28)%1;
+  c.fillStyle=i%2?'#86dbfb':'#fff5bc';
+  c.fillRect(q(3736+Math.sin(i*41+t*.7)*12),q(306+Math.min(.69,f)*160+3*Math.sin(t+i)),4,6);
+ }
+}
+function stampRoots(c,x,y,i){
+ const n=2+i*7%5;
+ for(let j=0;j<n;j++){
+  const u=x+14*j;
+  for(let k=0;k<4+(i+j*3)%10;k++){
+   const a=u+q(6*Math.sin(k+i));
+   c.fillStyle='#142637';c.fillRect(a,y+8*k,16,12);
+   c.fillStyle=k%2?'#1e5454':'#277067';c.fillRect(a+2,y+8*k,10,6);
+  }
+ }
+}
+function gardens(c,s,camera,view,text){
+ if(![bower,pots,royal,fittings,gallery,stars].every(i=>i.naturalWidth))return {ready:false};
  const m=s.machine,t=s.time,mat={campaign:'story',round:0};
  const part=(x,y,w,h,u,v)=>c.drawImage(bower,x,y,w,h,q(u),q(v),w*2,h*2);
  const drift=(p,w,v,size)=>q(p*(1-Math.max(0,size-v)/Math.max(1,w-v)));
@@ -308,7 +478,7 @@ function gardens(c,s,camera,view){
  // The lower arcade sinks out of sight during the ascent. Its feet remain
  // buried under the floor at both limits of the vertical camera.
  const mx=q(camera.x*.32),my=q(camera.y*.17);
- for(let j=-1;j<=1;j++)c.drawImage(mid,0,149,836,159,mx+1672*j,850+my,1672,318);
+ for(let j=-1;j<=2;j++)c.drawImage(mid,0,149,836,159,mx+1672*j,850+my,1672,318);
  c.fillStyle='#32163d50';c.fillRect(0,0,span,1480);
  outsideField(c,contour,camera,view);
  function pier(u,top,end){
@@ -341,11 +511,15 @@ function gardens(c,s,camera,view){
   pin(u,v);
  }
  // Floor, load-bearing stair piers and their landing edges.
- for(const edge of [0,span-120])pier(edge+60,242,base);
  drawTerrain(c,mat,0,base,span,324);
+ // Deep block courses behind the roots, with staggered seams.
+ for(let row=0;row<3;row++)for(let x=-(row%2)*74;x<span;x+=148)
+  c.drawImage(royal,107,26,74,51,x,base+110+row*102,148,102);
+ c.fillStyle='#12152899';c.fillRect(0,base+114,span,224);
  for(let u=0;u<span;u+=1672){
-  c.drawImage(mid,0,149,836,159,u,base+40,1672,318);
+  // Keep the solid foundation behind the hanging roots.
   c.drawImage(garden,0,0,836,71,u,base,1672,142);
+  for(let j=0;j<11;j++)stampRoots(c,u+j*152+q(36*Math.sin(j*7)),base+120,j);
  }
  const moving=beds(m),spin=angle(m)-angle({basket:0});
  // Twin trestles put the main bearing behind both rotating arms.
@@ -409,7 +583,7 @@ function gardens(c,s,camera,view){
  c.drawImage(gate,384,78,126,178,2114,doorY-348,252,356);
  pin(2240,doorY-330);
  for(const u of [2118,2356])for(const v of [doorY-236,doorY-44])pin(u,v);
- for(const [i,p] of moving.entries()){
+ for(const [i,p] of moving.slice(0,3).entries()){
   const cx=q(p.x+92),cy=q(p.y),eye=cy-(i===2?104:128);
   for(const d of [-82,82])cable(c,cx,eye,cx+d,cy+14);
   if(i===2)pin(cx,eye);
@@ -417,6 +591,13 @@ function gardens(c,s,camera,view){
   part(0,0,92,24,cx-92,cy-8);
   for(const d of [-82,82])pin(cx+d,cy+14);
  }
+ if(camera.x+view.width>=2320)castle(c,s,part,truss,pin,sheave);
+ const prince=s.heroes[0];
+ if(!m.unlocked&&s.active===0&&prince.ground&&prince.y===524){
+  if(prince.x<3152)text('STEP',3198,484,'#ffed9b',14);
+  else if(prince.x>=3262)text('↓',3290,486,'#ffed9b',16);
+ }
+ if(s.active===0&&m.unlocked&&prince.hanging?.x===3290)text('↓',3340,762,'#ffed9b',16);
  for(let j=0;j<66;j++){
   const f=(t*.46+j*.163)%1;
   const u=q(1332+512*f),v=q(438+j*47%204+Math.sin(f*7+j)*16-68*f);
@@ -467,7 +648,7 @@ function cathedral(c,s){
 export function drawEcho(c,s,camera,view,text){
  if(!ready()||s.level.echo===2&&!connectionsReady())return {ready:false};
  if(s.level.echo===0)return tide(c,s,camera,view);
- if(s.level.echo===1)return gardens(c,s,camera,view);
+ if(s.level.echo===1)return gardens(c,s,camera,view,text);
  const i=s.level.echo,m=s.machine,t=s.time,{far:f,middle:b}=orchardLayers(camera);
  c.drawImage(far,0,i*470,836,470,f.x,f.y,1672,940);
  const start=[0,149,310][i],height=[146,159,160][i];

@@ -8,7 +8,7 @@ import {campaignNext} from '../../src/campaigns/machines/cycle-order.js';
 for(const id of [14,15,16])test('Echo chapter '+id+' from arrival to exit',()=>{
  const s=createState(id,'cycle'),m=s.machine,[a,b,o]=s.heroes;
  const tick=(k={},n=1)=>{while(n--)step(s,k,1/120)};
- const until=(fn,k={},n=1500)=>{
+ const until=(fn,k={},n=3600)=>{
   while(!fn()&&n-->0)tick(k);
   if(!fn())assert.fail(String(fn)+' '+JSON.stringify([s.active,m,s.heroes.map(h=>[h.x,h.y,h.support,h.inventory])]));
  };
@@ -81,6 +81,25 @@ for(const id of [14,15,16])test('Echo chapter '+id+' from arrival to exit',()=>{
   tick({altHeld:true},98);assert.ok(m.charged);tick();until(()=>m.heat===1);
   walk(2,1194);tick({item:true});until(()=>m.cut===1);
  }
+ if(id===15){
+  until(()=>m.gate===1);
+  walk(0,2512);
+  for(const [x,y] of [[2592,960],[2840,764],[3096,568]]){
+   if(x>2592)walk(0,x-90);
+   tick({jump:true,right:true});until(()=>a.support==='lip',{right:true});
+   assert.equal(a.hanging.x,x);until(()=>a.ground,{up:true});assert.equal(a.y+44,y);
+  }
+  until(()=>a.x>=3287,{right:true,altHeld:true});assert.equal(a.hp,3);
+  tick({down:true});until(()=>m.unlocked);
+  assert.equal(a.support,'lip');
+  tick({down:true});until(()=>a.ground);
+  for(const i of [0,1,2]){
+   walk(i,3530);until(()=>!m.ride);
+   walk(i,3640);until(()=>m.ride===1);
+   walk(i,3880);
+  }
+  assert.ok(s.won);return;
+ }
  until(()=>s.power);
  for(const i of [0,1,2])walk(i,id===14?2070:id===15?2420:1570);
  assert.ok(s.won);assert.deepEqual([a.form,b.form,o.form],[-1,-1,-1]);
@@ -120,4 +139,38 @@ test('Gardens • no wheel position crosses dead center or permits a jump to the
    assert.ok(right.x+right.w+34+230*.085+reach<far.x,'jump bypass at '+i);
   }
  }
+});
+
+for(const hz of [30,60,120])test('Castle • rush denied, careful crossing, controlled descent and gate headroom at '+hz+' Hz',()=>{
+ const s=createState(15,'cycle'),a=s.heroes[0],m=s.machine;
+ Object.assign(m,{gate:1,flower:true,drop:1});
+ Object.assign(a,{x:2512,y:1112,form:0});
+ const run=(keys,n)=>{while(n-->0)step(s,keys,1/hz)};
+ const wait=(predicate,k)=>{
+  for(let i=0;i<hz*2&&!predicate();i++)run(k,1);
+  assert.ok(predicate(),JSON.stringify([a.x,a.y,a.support]));
+ };
+ for(const [edge,y] of [[2592,960],[2840,764],[3096,568]]){
+  if(edge>2592){
+   wait(()=>a.x>=edge-100,{right:true});run({},Math.round(hz/5));
+  }
+  run({jump:true,right:true},1);wait(()=>a.support==='lip',{right:true});
+  assert.equal(a.hanging.x,edge);
+  wait(()=>a.ground,{up:true});assert.equal(a.y+44,y);
+ }
+ run({right:true},hz*.8);
+ assert.equal(a.hp,2);assert.ok(a.x<3152);assert.ok(!m.unlocked);
+ run({},hz);run({altHeld:true,right:true},hz*3);
+ assert.equal(a.x,3287);assert.equal(a.hp,2);
+ run({down:true},hz*.8);assert.ok(a.hanging);assert.ok(!m.unlocked);
+ run({},1);run({down:true},1);run({},hz*2);
+ assert.equal(m.catchTravel,0);assert.equal(a.y,1112);
+ run({right:true},hz);assert.equal(a.x,3384);
+ Object.assign(a,{x:3287,y:524,ground:true,vx:0});
+ run({down:true},hz*2);assert.ok(m.unlocked);assert.ok(a.hanging);
+ run({},1);run({down:true},1);run({},hz*2);
+ run({right:true},Math.round(hz*.78));
+ assert.ok(a.x>3400&&a.x<3554);
+ const x=a.x;run({jump:true},1);
+ for(let i=0;i<hz;i++){run({},1);assert.ok(a.y>=1072);assert.ok(Math.abs(a.x-x)<18)}
 });

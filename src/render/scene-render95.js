@@ -18,9 +18,9 @@ const returnRows=[
  '#ah#.#a#',
  ...Array(14).fill('#ah#.#b#'),
  '#ah##ba#',
- '#hhaaab#',
- '#bpbbpb#',
- '########'
+ '#ahhaab#',
+ '#ahbbpb#',
+ '#ah#####'
 ];
 let grips;
 function railEnds(){
@@ -34,6 +34,9 @@ function railEnds(){
    if(row[x]==='.')continue;
    g.fillStyle=colors[row[x]];
    g.fillRect(x,y,1,1);
+   // Mirror the bend, but keep the shaft highlight on the same side
+   // as the rung tile below it. Only the inner return closes at the base.
+   if(y>=4&&(x===1||x===2))g.fillStyle=x===1?'#f18c54':'#945233';
    g.fillRect(23-x,y,1,1);
   }
  });

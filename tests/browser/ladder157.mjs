@@ -33,6 +33,10 @@ try{
    const proto=CanvasRenderingContext2D.prototype,draw=proto.drawImage;
    proto.drawImage=function(image,...args){
     if(window.railTrace&&image.width===24&&image.height===23&&args.length===8){
+     if(!window.shafts){
+      const g=image.getContext('2d');
+      window.shafts=[1,2,21,22].map(x=>Array.from(g.getImageData(x,4,1,19).data));
+     }
      window.railTrace.push(args.slice(4));
     }
     if(window.climbTrace&&image.src?.includes(window.climbName+'-')&&args.length===8){
@@ -58,6 +62,11 @@ try{
     window.railTrace=[];ladderReview().draw();
     const calls=window.railTrace;window.railTrace=null;return calls;
    });
+   const shafts=await page.evaluate(()=>window.shafts);
+   for(const [i,x] of [1,2,21,22].entries()){
+    const tile=Array.from(ladder.data.slice(x*4,x*4+4));
+    for(let y=0;y<19;y++)assert.deepEqual(shafts[i].slice(y*4,y*4+4),tile,'rail seam at '+[x,y+4]);
+   }
    // The adjacent short flight occupies the right side of the first landing.
    assert.deepEqual(ends.filter(([,y])=>y===334),[[396,334,16,46]]);
    assert.deepEqual(ends.filter(([,y])=>y===354),[[1296,354,16,46],[1328,354,16,46]]);

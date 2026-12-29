@@ -19,8 +19,15 @@ try{
   zoom=z;document.querySelector('#zoom').textContent=z+'×';
   loadLevel('fall',id);advanceLevelTransitions(ENTRY_DURATION);
   const probe=Array.isArray(seconds);
-  const checkpoint=await seekStage(id,probe?seconds[0]:seconds);
+  const missed=window.missRepair;
+  const checkpoint=await seekStage(id,missed?11:probe?seconds[0]:seconds);
   s=checkpoint.state;elapsed=checkpoint.seconds;accumulator=0;renderAlpha=1;
+  if(missed){
+   for(let t=0;t<Math.round((seconds-11)*120);t++)step(s,{},1/120);
+   const {tender,inspectors}=s.machine;
+   if(seconds<14?!(tender.work>0&&inspectors[2].hp===0):inspectors[2].hp!==1)
+    throw Error('Lost gallery repair at '+seconds);
+  }
   if(probe){
    const [,x,actor,ticks]=seconds;
    if(typeof x==='string'){
@@ -68,13 +75,15 @@ try{
   await p.route('**/game.js*',route=>route.fulfill({contentType:'text/javascript',body}));
   await reviewNavigate(p,'http://127.0.0.1:'+server.address().port+'/?relief=momentum');
   await p.waitForFunction(()=>typeof window.sampleScene==='function',null,{timeout:90000}).catch(e=>{throw new Error(errors.join('\n')||e.message)});
+  if(mode==='repair')await p.evaluate(()=>window.missRepair=true);
   for(const [index,id] of campaignOrder('fall',22).entries()){
    const chapter=index+1;
    if(chapter<+first||chapter>+last)continue;
    const dir='output/sweep/'+label+'/'+chapter+'/';
    fs.mkdirSync(dir,{recursive:true});
    const report=[];
-   const samples=mode==='actions'?(id===15?[[73,'Open'],[74,'Glide'],[74.25,'Glide return'],[75,'Float']]:
+   const samples=mode==='repair'?[[11,'Approach'],[12.5,'Print'],[14.25,'Aim'],[15,'Fire']]:
+    mode==='actions'?(id===15?[[73,'Open'],[74,'Glide'],[74.25,'Glide return'],[75,'Float']]:
     [...[1,2].flatMap(h=>[8,40,68].map(t=>[[1,'jump',h,t],'Jump'])),[[1,'action',2,4],'Block'],[[1,'action',1,28],'Cut'],
      ...[0,1,2].flatMap(h=>[14,26,38,50].map(t=>[[1,'right',h,t],'Walk']))]):
     mode==='climb'?[0,1,2].flatMap(hero=>(hero===2?[22,27,32,37,43,48,54,59]:[22,32,43,54]).map(t=>[[1,1990,hero,t],'Climb'])):
@@ -86,6 +95,7 @@ try{
     if(mode==='actions'&&!['Walk','Cut'].includes(stage))assert.ok(sample.cells.some(([file])=>file.endsWith('/motion.png')),JSON.stringify(sample));
     if(mode==='climb')assert.ok(sample.cells.some(([file,,y,,h])=>
      time[2]===0?file.endsWith('/motion.png')&&y===0:time[2]===1?file.endsWith('/climb.png')&&y===0:file.endsWith('/native-parts.png')&&h===41),JSON.stringify(sample));
+    if(mode==='repair'&&time===15&&z===1.5)assert.ok(sample.clear.includes('0'),'departing orb hidden by picker');
     if(mode==='portrait'&&time===123){
      const camera=await p.evaluate(()=>JSON.parse(document.querySelector('#game').dataset.camera));
      assert.ok(camera.x<=sample.car-20&&camera.x+camera.width>=sample.actorX+20,JSON.stringify(camera));

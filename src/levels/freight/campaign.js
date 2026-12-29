@@ -19,11 +19,12 @@ export function setupFreight(s){
  s.campaign='cycle';s.round=7;s.level=freightLevel;s.crate=false;s.turret=false;s.items=[];s.shots=[];
  for(const h of s.heroes)Object.assign(h,{x:100+h.id*55,y:896,vx:0,vy:0,ground:true,support:null});
  s.machine={ventOpen:false,ventPose:0,exhaustOpen:false,exhaustPose:0,cellInstalled:false,insertion:null,secondDraft:0,purge:0,shutter:0,
-  tender:{x:950,y:516,vx:0,work:0,repairs:0,flee:0},
+  tender:{job:'gallery',x:966,y:516,vx:0,work:0,repairs:0,flee:0},
   rescue:[false,false],rescuePose:[0,0],blocks:0,heatClock:0,safety:false,
   cart:{x:840,y:640,w:256,v:0,direction:1,pause:1.5,support:'freight-cart'},
   inspectors:[{id:0,x:1450,floor:640,left:1370,right:1580,direction:-1,hp:3,age:0,walk:0,phase:'walk',hit:0,deathAge:0},
-   {id:1,x:2130,floor:360,left:2060,right:2260,direction:-1,hp:3,age:0,walk:0,phase:'walk',hit:0,deathAge:0}]};
+   {id:1,x:2130,floor:360,left:2060,right:2260,direction:-1,hp:3,age:0,walk:0,phase:'walk',hit:0,deathAge:0},
+   {id:2,x:966,floor:640,left:922,right:990,direction:-1,hp:0,age:0,walk:0,phase:'wreck',hit:0,deathAge:0}]};
  s.enemies=s.machine.inspectors;s.itemAction=(type,h,slot)=>type==='pressureCell'&&installCell(s,h,slot);
 }
 function installCell(s,h,slot){const g=s.machine;
@@ -53,10 +54,13 @@ function inspectors(s,dt){const g=s.machine;
   if(e.phase==='fire'&&old!=='fire')s.shots.push({x:e.x+e.direction*28,y:e.floor-24,v:e.direction*280,enemy:true,kind:'fire',life:4});
  }
 }
+// The first wreck still has its own power. Once it boots, the tender
+// escorts the pressure-cell carrier across the gap.
+export const repairTarget=g=>g.inspectors[g.tender.job==='gallery'?2:0];
 // The bay tender can reprint the inspector around its ejected cell. A
 // quick retrieval also works. A rebuild consumes the original cell.
 function maintainBay(s,dt){
- const {tender:r,inspectors:[guard]}=s.machine;
+ const {tender:r}=s.machine,guard=repairTarget(s.machine);
  if(r.flee){
   r.flee+=dt;
   r.x+=r.vx*dt;r.vx=approach(r.vx,300,680*dt);
@@ -64,17 +68,26 @@ function maintainBay(s,dt){
   return;
  }
  const cell=s.items.find(i=>i.id==='inspector-pressure-cell');
- const target=cell?guard.x:950+84*Math.sin(s.time*1.15);
+ const gallery=r.job==='gallery';
+ if(!gallery&&!guard.hp&&!cell){
+  // Once the crew takes the cell there is nothing left to service here.
+  r.work=0;r.flee=dt;return;
+ }
+ const target=guard.x;
  r.vx=approach(r.vx,Math.max(-190,Math.min(190,(target-r.x)*4)),650*dt);
  r.x+=r.vx*dt;
  r.y=516+6*Math.sin(s.time*3);
- if(!cell||guard.hp){r.work=0;return;}
- if(Math.abs(guard.x-r.x)>12||cell.locked)return;
- r.work+=dt/3;
+ if(gallery){
+  if(!r.work&&!s.heroes.some(h=>!h.dead&&h.x>570&&h.y+44<=650))return;
+ }else if(!cell||guard.hp){r.work=0;return;}
+ if(Math.abs(guard.x-r.x)>12||cell?.locked)return;
+ r.work+=dt/(gallery?4:3);
  if(r.work<1)return;
+ Object.assign(guard,{hp:gallery?1:3,phase:'walk',hit:0,deathAge:0,hadTarget:false});
+ r.work=0;
+ if(gallery){r.job='carrier';return;}
  s.items=s.items.filter(i=>i!==cell);
- Object.assign(guard,{hp:3,phase:'walk',hit:0,deathAge:0,hadTarget:false});
- r.work=0;r.repairs++;r.rebuilt=s.time;
+ r.repairs++;r.rebuilt=s.time;
  message(s,'The glass one made it again. Get me above its gun.');
 }
 function items(s,dt){for(const i of s.items)if(i.type==='pressureCell'){

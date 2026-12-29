@@ -1,3 +1,4 @@
+import {repairTarget} from './campaign.js';
 import {drawRepairOrb} from '../../render/repair-orb.js';
 import {headland,worksReady} from '../../render/headland.js';
 import {freightMiddle} from '../../render/room-lights.js';
@@ -106,7 +107,7 @@ export function drawFreightWorld(ctx,s,camera,view,text=()=>{}){const visible=wo
  if(g.insertion&&!g.cellInstalled&&cell.complete&&cell.naturalWidth){const t=g.insertion.age/.6,e=t*t*(3-2*t),from=g.insertion.from,to={x:1580,y:598};drawWorldSprite(ctx,cell,q(from.x+(to.x-from.x)*e-8),q(from.y+(to.y-from.y)*e-12),16,24);}
  contacts.push({kind:'receiver',x:1580,bottom:640,state:receiverState,port:[1580,598]});
  for(const i of s.items)if(i.type==='pressureCell'&&cell.complete&&cell.naturalWidth)drawWorldSprite(ctx,cell,q(i.x-8),q(i.y-12),16,24);
- const r=g.tender,guard=g.inspectors[0];
+ const r=g.tender,guard=repairTarget(g);
  const buildFrame=0,bodyHeight=ART.inspector.soles[buildFrame]*2;
  const height=q(bodyHeight*r.work),edge=guard.floor-height;
  for(const e of g.inspectors){const frame=inspectorArtFrame(e),sole=ART.inspector.soles[frame];
@@ -119,6 +120,7 @@ export function drawFreightWorld(ctx,s,camera,view,text=()=>{}){const visible=wo
   contacts.push({kind:'inspector',id:e.id,frame,nativeSole:sole,artSole:q(e.floor-sole*2)+sole*2,sole:e.floor,surface:e.floor,phase:e.phase,hp:e.hp});
  }
  if(r.y>0&&visible(r.x-65,r.y-30,130,180)){
+  view.contacts?.push({x:r.x-24,y:r.y-24,w:48,h:54});
   if(r.work>0){
    ctx.save();ctx.beginPath();ctx.rect(q(guard.x)-48,edge,96,height);ctx.clip();
    ctx.translate(q(guard.x),guard.floor);

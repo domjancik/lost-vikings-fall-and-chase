@@ -16,18 +16,26 @@ test('the gallery bow lane passes below the glass while the passenger lane conne
   s.active=1;
   ticks(s,135,{right:true,action:true});
   assert.equal(!!s.machine.tender.flee,high);
+  if(high){ticks(s,480);assert.equal(s.machine.inspectors[2].hp,0);assert.equal(s.machine.tender.work,0);}
  }
 });
 test('a miss lets the maker reuse one dropped cell and another volley is recoverable',async()=>{
- const {default:routes}=await import('../../src/app/debug-routes.js');
- const cmd=routes[7].find(c=>c[1]===1&&c[3].action),original=cmd[3];
- let s;
- try{
-  cmd[3]={...original,action:false};
-  s=(await seekStage(7,21)).state;
- }finally{cmd[3]=original}
- assert.ok(!s.machine.tender.flee);
+ const {state:s}=await seekStage(7,11);
  const g=s.machine;
+ assert.equal(g.tender.job,'gallery');
+ assert.equal(g.inspectors[2].x,g.tender.x);
+ assert.ok(g.tender.work>0&&g.tender.work<1);
+ s.active=2;ticks(s,381,{action:true});
+ assert.equal(g.inspectors[2].hp,1);
+ assert.equal(g.tender.job,'carrier');
+ s.active=1;ticks(s,90,{right:true,action:true});
+ assert.equal(g.inspectors[2].hp,0);
+ assert.equal(s.items.length,0);
+ ticks(s,299);
+ s.active=2;
+ for(let i=0;i<260;i++)step(s,{right:true},1/120);
+ s.active=1;
+ for(let i=0;i<170;i++)step(s,{right:true},1/120);
  function volley(){
   for(let n=0;n<3;n++)ticks(s,46,{right:true,action:true});
   ticks(s,120);

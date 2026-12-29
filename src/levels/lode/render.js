@@ -1,4 +1,8 @@
 import {drawItemSprite} from '../../render/inventory-render.js';
+import {drawRepairOrb} from '../../render/repair-orb.js';
+import {repairRadius} from '../../core/repair-orb.js';
+import {maker} from '../chair/glass.js';
+import {filament} from '../../render/spark-optics.js';
 import {headland,worksReady} from '../../render/headland.js';
 import {drawWorldSprite,registerAssembly,registerRotation,withoutLights} from '../../render/sprite-light.js';
 import {loadImage} from '../../render/image-loader.js';
@@ -40,6 +44,20 @@ function spinningWheel(c,x,y,angle){
  if(!wheelImage){const b=document.createElement('canvas');b.width=b.height=64;const g=b.getContext('2d');g.imageSmoothingEnabled=false;g.beginPath();g.arc(33,33,23,0,Math.PI*2);g.clip();g.drawImage(kit,128,0,64,64,0,0,64,64);wheelImage=new Image();wheelImage.src=b.toDataURL();}
  const b=orbitRaster(wheelImage,angle,{size:80,pivotX:33,pivotY:33});if(b)drawWorldSprite(c,registerRotation(b,kit,40,40,33,33,orbitPhase(angle),[128,0,64,64]),q(x-80),q(y-80),160,160);
 }
+function brake(c,s){
+ const {brakeCut,brakePose,clamp,clamped,stitcher,splice}=s.machine,t=s.time;
+ part(c,brakeCut?11:10,1932,618);
+ // Replace the frayed portion from the lower crimp up to the fixed jaw.
+ const y=q(698-52*splice);
+ if(brakeCut&&splice>0){
+  c.save();c.beginPath();c.rect(1976,y,40,698-y);c.clip();part(c,10,1932,618);c.restore();
+ }else if(brakeCut&&brakePose<1){
+  c.fillStyle='#c4a166';c.fillRect(q(1996+Math.sin(brakePose*4)*8),q(676+brakePose*16),4,12);
+ }
+ if(clamped)filament(c,clamp.x,q(clamp.y+32),1996,630,t,1);
+ if(clamp.y>=-36)maker(c,clamp.x,clamp.y,repairRadius/2,t,clamped);
+ if(stitcher.y>=-36)drawRepairOrb(c,stitcher,t,!stitcher.flee&&splice>0&&splice<1?{x:1996,y,width:36}:null);
+}
 export function drawLodeWorld(c,s,camera,view){const g=s.machine,contacts=[];c.imageSmoothingEnabled=false;c.fillStyle='#102632';c.fillRect(camera.x,camera.y,view.width,view.height);
  const planes={far:{x:q(camera.x*.88),y:q(-40+camera.y*.09)},middle:{x:q(camera.x*.62),y:q(-20+camera.y*.025)}};
  if(ready(far))for(let x=planes.far.x-1536;x<camera.x+view.width;x+=1536)c.drawImage(far,x,planes.far.y,1536,1280);
@@ -62,7 +80,7 @@ export function drawLodeWorld(c,s,camera,view){const g=s.machine,contacts=[];c.i
  const wheel=lodeControl(s,'bridge'),p=g.plates[1],r=railContact(p,24);c.save();c.translate(q(r.x+r.nx*28),q(r.y+r.ny*28));c.rotate(p.angle);spinningWheel(c,0,0,g.winding*Math.PI*4+(Math.PI/2-p.angle)*2);c.restore();
 
  // Rope ends visibly separate after the cut, while the bracket remains fixed.
- part(c,g.brakeCut?11:10,1932,618);if(g.brakeCut){c.fillStyle='#c4a166';const t=g.brakePose;c.fillRect(q(1996+Math.sin(t*4)*8),q(676+t*16),4,12);}
+ brake(c,s);
  part(c,g.recovery?9:8,1076,584);for(const l of s.level.ladders)if(ready(ladder))for(let y=l.top;y<l.bottom;y+=26){const h=Math.min(26,l.bottom-y);drawWorldSprite(c,ladder,0,0,24,h/2,q(l.x-24),q(y),48,q(h));}
  part(c,1,3160-54,600-24);part(c,0,ballast.x-64,ballast.y-26);contacts.push({kind:'ballast',wheelTop:ballast.y-2,contactPlane:ballast.y,bottom:ballast.y+92,banked:g.banked,worldX:ballast.x,worldY:ballast.y});
  // Fixed hoist pulleys turn with the actual opposing displacement, not a clock.

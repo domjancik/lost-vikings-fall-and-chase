@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createState,step} from '../../src/core/engine.js';
+import {finishClimb} from '../../src/core/movement.js';
 import {climbKey} from '../../src/heroes/ladder-contacts.js';
 import {cameraAxis} from '../../src/render/view-camera.js';
 for(const hz of [60,120])for(const ids of [[0],[1],[0,1]]){
@@ -45,4 +46,16 @@ test('ladder pulls and reversals leave the camera on the smooth motion path',()=
   }
   assert.ok(pulls>18);
  }
+});
+
+test('ascending shield collects a grounded rider between ladder ticks',()=>{
+ const s=createState(3,'cycle'),[e,b,o]=s.heroes;
+ s.active=2;
+ Object.assign(o,{x:412,y:737,prevY:737,shieldUp:true});
+ Object.assign(b,{x:420,y:656,ground:true});
+ Object.assign(e,{x:500,y:656,ground:true});
+ finishClimb(s,o,412,734.5,{up:true});
+ assert.equal(b.support,2);
+ assert.equal(b.y+44,698.5);
+ assert.notEqual(e.support,2);
 });

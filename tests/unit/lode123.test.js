@@ -59,8 +59,33 @@ test('only real inverted Olaf contact moves the ballast; other actors cannot pas
 test('bridge carries an attached rider continuously, and can be wound back',()=>{
  const s=createState(9,'cycle'),h=s.heroes[0],p=s.machine.plates[1];s.active=0;s.machine.brakeCut=true;
  h.inventory[0]='magneticShoes';Object.assign(h,{boots:true,magnet:{plateId:1,u:24,pull:1}});magneticPoint(h,p);lodeRequestBridge(s);
- let moved=false;for(let n=0;n<900;n++){const old={x:h.x,y:h.y};step(s,{},1/120);assert.ok(Math.hypot(h.x-old.x,h.y-old.y)<3);if(Math.hypot(h.x-old.x,h.y-old.y)>.1)moved=true;}
+ let moved=false;for(let n=0;n<900;n++){
+  // Cover the winding rider while the two tenders close in on the brake.
+  if(n===200||n===260)s.shots.push({kind:'arrow',x:1805,y:n===200?576:656,vx:580,vy:0,life:4});
+  const old={x:h.x,y:h.y};step(s,{},1/120);
+  assert.ok(Math.hypot(h.x-old.x,h.y-old.y)<3);if(Math.hypot(h.x-old.x,h.y-old.y)>.1)moved=true;
+ }
+ assert.ok(s.machine.clamp.flee&&s.machine.stitcher.flee);
  assert.ok(moved);assert.equal(p.angle,0);lodeRequestBridge(s);run(s,{},5);assert.equal(p.angle,Math.PI/2);
+});
+test('the shield rider can save the cut or recover after the pair rethreads the brake',()=>{
+ for(const hz of [60,120])for(const missedBrake of [false,true]){
+  const route=simulateLodeRoute(hz,{missedBrake});
+  const at=name=>route.milestones.find(m=>m.name===name);
+  const {machine:g,heroes}=at('brake-under-repair');
+  assert.ok(heroes[0].magnet?.plateId===1&&g.winding===1&&g.clamped&&g.splice>0&&g.splice<1);
+  assert.equal(heroes[1].y+80,heroes[2].y);
+  assert.equal(at('magnet-released').machine.clamped,false);
+  assert.equal(at('repair-stopped').machine.brakeCut,!missedBrake);
+  if(missedBrake){
+   const stalled=at('brake-restored').machine;
+   assert.equal(stalled.plates[1].angle,g.plates[1].angle);
+   assert.equal(stalled.splice,1);assert.equal(stalled.brakeCut,false);
+   assert.equal(at('brake-recut').machine.brakeCut,true);
+   assert.equal(route.milestones.filter(m=>m.name==='winding-wheel').length,1);
+  }
+  assert.ok(route.won);assert.deepEqual(route.hp,[3,3,3]);
+ }
 });
 
 test('ballast body clears the boarding floor, fixed shaft stays above the return floor',()=>{

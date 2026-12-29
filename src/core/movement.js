@@ -27,8 +27,15 @@ export function finishClimb(s,h,x,y,input){
  h.x=x;h.y=y;h.vy=0;h.ground=true;h.support='ladder';
  h.climbMoving=h.id===s.active&&(input.up||input.down);
  if(h.id!==2||!h.shieldUp)return;
- for(const r of s.heroes)if(r.support===2&&!r.climbing&&!r.dead){
-  r.x+=dx;r.y=y+SHIELD.upTop-44;r.vy=0;r.ground=true;
+ const surface=y+SHIELD.upTop,previous=(h.prevY??y)+SHIELD.upTop;
+ for(const r of s.heroes){
+  if(r===h||r.climbing||r.dead||r.magnetSole)continue;
+  const boarded=r.support===2;
+  const crosses=surface<previous&&r.ground&&r.y+44>=surface&&r.y+44<=previous&&
+   Math.abs(r.x-x)<SHIELD.upWidth/2+15;
+  if(!boarded&&!crosses)continue;
+  if(boarded)r.x+=dx;
+  r.support=2;r.y=surface-44;r.vy=0;r.ground=true;
  }
 }
 export function integrateMotion(s,floors,walls,dt,pub=false){
@@ -45,7 +52,10 @@ export function integrateMotion(s,floors,walls,dt,pub=false){
   }
   h.vy=Math.min(900,h.vy+1250*dt);if(h.id===2&&h.shieldUp)h.vy=Math.min(100,h.vy);h.y+=h.vy*dt;h.ground=false;h.support=null;
   const surfaces=h.id!==2&&o.shieldUp?[{x:o.x-SHIELD.upWidth/2,y:o.y+SHIELD.upTop,w:SHIELD.upWidth,support:2},...floors]:floors;
-  for(const p of surfaces)if(h.x+15>p.x&&h.x-15<p.x+p.w&&prev+44<=p.y+2&&h.y+44>=p.y&&h.vy>=0){if(impact>130)h.land=.12;h.y=p.y-44;h.vy=0;h.ground=true;h.support=p.support??null;}
+  // An ascending shield passes through the landing between ticks. A rider
+  // already standing on the landing must keep that contact at equal heights.
+  const priorShield=(o.prevY??o.y)+SHIELD.upTop;
+  for(const p of surfaces)if(!(h.support===2&&h.y+44===p.y)&&h.x+15>p.x&&h.x-15<p.x+p.w&&prev+44<=(p.support===2?Math.max(p.y,priorShield):p.y)+2&&h.y+44>=p.y&&h.vy>=0){if(impact>130)h.land=.12;h.y=p.y-44;h.vy=0;h.ground=true;h.support=p.support??null;}
   if(h.ground)h.walk=(h.walk||0)+Math.abs(h.x-h.prevX)/9;
   if(h.y>(s.level.deathY??700))damage(s,h,3,true);
  }

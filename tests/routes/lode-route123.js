@@ -14,10 +14,27 @@ export function simulateLodeRoute(hz=120,options={}){
   railMove(id,railLength(s.machine.plates[0]));tick(id,{item:true});until(id,s=>!s.heroes[id].magnet&&s.heroes[id].ground&&Math.abs(s.heroes[id].rotation)<.01,{},2);move(id,1200+id*80);
  }
  mark('gallery-recovery');until(0,s=>s.machine.recoveryPose===1,{},2);
- mark('brake-release');move(1,1810);mark('brake-aim');until(1,s=>s.machine.brakeCut,()=>s.cooldown===0?{action:true}:{},4);mark('brake-freed');
- move(2,1840);mark('athletic-transfer');move(0,1840);tick(0,{item:true});until(0,s=>s.heroes[0].x>1865,{right:true},1);tick(0,{right:true,jump:true});until(0,s=>s.heroes[0].magnet?.plateId===1,{right:true},3);until(0,s=>s.heroes[0].magnet.pull===1,{},2);
- railMove(0,railLength(s.machine.plates[1])+24);mark('winding-wheel');tick(0,{interact:true});until(0,s=>s.machine.plates[1].angle===0,{},8);mark('hinged-crossing');tick(0,{item:true});until(0,s=>!s.heroes[0].magnet&&s.heroes[0].ground,{},2);
- move(0,1720);mark('sentry-gallery');move(1,1810);until(1,s=>s.machine.sentry.hp===0,()=>s.cooldown===0?{action:true}:{},8);
+ mark('brake-release');move(1,1780);mark('brake-aim');until(1,s=>s.machine.brakeCut,()=>s.cooldown===0?{action:true}:{},4);mark('brake-freed');
+ move(2,1780);
+ for(let attempt=0;attempt<=(options.missedBrake?1:0);attempt++){
+  tick(2,{jump:true});
+  until(2,s=>s.heroes[2].y>=746,{down:true},1);
+  until(2,s=>s.heroes[2].y===656,{up:true},1);
+  mark('archer-raised');
+  if(attempt)break;
+  mark('athletic-transfer');move(0,1840);tick(0,{item:true});until(0,s=>s.heroes[0].x>1865,{right:true},1);tick(0,{right:true,jump:true});until(0,s=>s.heroes[0].magnet?.plateId===1,{right:true},3);until(0,s=>s.heroes[0].magnet.pull===1,{},2);
+  railMove(0,railLength(s.machine.plates[1])+24);mark('winding-wheel');tick(0,{interact:true});
+  until(1,s=>s.machine.splice>.1,{},3);mark('brake-under-repair');
+  if(!options.missedBrake)break;
+  tick(2,{action:true});until(1,s=>s.heroes[1].ground&&!s.machine.brakeCut,{},3);
+  mark('brake-restored');
+ }
+ tick(1,{action:true});until(1,s=>s.machine.clamp.flee,{},2);mark('magnet-released');
+ tick(2,{action:true});move(1,1836);
+ tick(1,{action:true});until(1,s=>s.machine.stitcher.flee,{},2);mark('repair-stopped');
+ if(!s.machine.brakeCut){until(1,s=>!s.cooldown,{},1);tick(1,{action:true});until(1,s=>s.machine.brakeCut,{},1);mark('brake-recut');}
+ until(0,s=>s.machine.plates[1].angle===0,{},8);mark('hinged-crossing');tick(0,{item:true});until(0,s=>!s.heroes[0].magnet&&s.heroes[0].ground,{},2);
+ move(0,1720);mark('sentry-gallery');until(1,s=>s.machine.sentry.hp===0,()=>s.cooldown===0?{action:true}:{},8);
  for(const id of [0,1,2])move(id,2760+id*4);
  mark('lift-boarding');for(const id of [0,1,2]){if(options.recall&&id===1)continue;tick(id,{item:true});until(id,s=>s.heroes[id].magnet?.plateId===2&&s.heroes[id].magnet.pull===1,{},2);}
  mark('inverted-ballast');until(2,s=>s.machine.ballastTravel>120,{left:true},4);mark('sustained-ballast-push');until(2,s=>s.machine.banked,{left:true},8);mark('mass-transfer');until(2,s=>s.machine.plates[2].y===340,{},8);mark('upper-lift');

@@ -83,7 +83,13 @@ export function runOverload(hz=120,reset=false){
  for(const id of [1,2]){
   move(id,872);climb(id,374);move(id,id===2?1540:1390);
  }
- move(0,1450);tick(0,{interact:true});until(()=>m.car>2300,0,{});mark('ride');
+ move(0,1450);tick(0,{interact:true});
+ until(()=>m.winch?.phase==='pull',1,{});mark('winch');
+ tick(1,{left:true},Math.ceil(.06*hz));tick(1,{},Math.ceil(.62*hz));
+ tick(1,{action:true});until(()=>m.winch?.phase==='loose',1,{});mark('cut');
+ tick(0,{},Math.ceil(.65*hz));tick(0,{jump:true});
+ until(()=>m.ejected,0,{});mark('ejected');
+ until(()=>m.car>2300,0,{});mark('ride');
  until(()=>m.car===3180,0,{});mark('quay');
  move(0,3820);jump(0,3890,4080,.4);
  jump(0,4140,4300);mark('cam');

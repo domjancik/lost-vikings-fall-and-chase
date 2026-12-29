@@ -45,6 +45,8 @@ export function foundryHint(s){
   if(!m.upper.latch)return 'Board the lift with two. Launch the ship straight up through the well to reach the high grip.';
   return 'Stand on the raised shield on the lift and shoot left at the red tie.';
  }
+ if(m.winch?.phase==='loose')return 'Jump onto the spring in the car before the makers finish the new rope.';
+ if(m.winch?.phase==='pull'||m.winch?.phase==='printing')return 'Guard the front. Shoot the red rope behind the car, then jump on the spring.';
  if(m.station<3)return 'Put Olaf at the front with his shield facing right. Use the lever in the car.';
  return m.landed?'Climb the last ladder and gather at the portal.':'Jump past the burners and land hard on the brass tread to lower the ladder.';
 }
@@ -62,7 +64,7 @@ export function retryFoundry(s,station){
  Object.assign(m,{station,brake:1,cut:true,cutAt:-1,cleared:true,demo:1,chain:1});
  if(station===1)return;
  const car=station===2?1296:3180;
- Object.assign(m,{wind:390,travel:2,locked:true,release:true,tie:false,tieAt:-1,rope:1,escape:1,car,to:car});
+ Object.assign(m,{wind:390,travel:2,locked:true,release:true,tie:false,tieAt:-1,rope:1,escape:1,car,to:car,ejected:station>=3});
  for(const h of s.heroes)Object.assign(h,{x:car+80+80*h.id,y:330,support:'train',face:1});
 }
 export const rim=m=>890+70*Math.min(m.travel,1.6);

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {runOverload} from '../routes/overload.js';
 import {createState,step} from '../../src/core/engine.js';
 import {setup} from '../../src/levels/overload/campaign.js';
+import {createSoundEvents} from '../../src/audio/audio-events.js';
 
 for(const hz of [60,120,240])test('Overload reset, second aim, dock and full reunion at '+hz,()=>{
  const {s}=runOverload(hz,true);
@@ -134,10 +135,83 @@ test('A high shield leaves the crew exposed on the tram. A forward shield keeps 
   for(let n=0;n<1200&&!s.failed;n++)step(s,{},1/120);
   assert.equal(!!s.failed,raised);
   if(!raised){
-   assert.ok(s.machine.blocks>=3&&s.machine.station===3);
+   assert.ok(s.machine.blocks>=3&&s.machine.station===2&&s.machine.speed<0);
    assert.ok(s.heroes.every(h=>h.hp===3));
   }
  }
+});
+
+function tram(){
+ const s=createState(21,'cycle');retryFoundry(s,2);
+ const m=s.machine,hear=createSoundEvents();
+ hear(s);
+ function tick(id,keys={},frames=1){
+  s.active=id;
+  for(let i=0;i<frames;i++){
+   const before=m.sound;
+   step(s,keys,1/120);
+   const events=hear(s);
+   if(m.sound){
+    const count=events.filter(e=>e.name===m.sound.name&&e.x===m.sound.x).length;
+    assert.equal(count,before===m.sound?0:1,m.sound.name);
+   }
+  }
+  assert.equal(s.failed,false);
+ }
+ function until(check,id=1){
+  for(let i=0;i<2400&&!check();i++)tick(id);
+  assert.ok(check(),JSON.stringify([m.car,m.speed,m.winch]));
+ }
+ function fire(){
+  tick(1,{left:true},4);tick(1,{action:true});
+  until(()=>m.winch?.phase==='loose');
+  assert.equal(m.sound.name,'hallRope');
+ }
+ tick(0,{interact:true});
+ return {s,m,tick,until,fire};
+}
+
+test('the makers rethread a missed cut, rewind with riders and allow a fresh crossing',()=>{
+ const {s,m,tick,until,fire}=tram();
+ until(()=>m.winch?.phase==='printing');
+ tick(1,{left:true},4);tick(1,{action:true});tick(1,{},60);
+ assert.equal(m.winch.phase,'printing','an early shot cannot strike an unformed tie');
+ until(()=>m.speed<0);
+ assert.equal(m.sound.name,'chain');
+ tick(1,{right:true},4);tick(1,{action:true});tick(1,{},70);
+ assert.equal(m.winch.phase,'pull','a forward shot passes the wrong way');
+ fire();
+ tick(0,{},60);assert.equal(m.speed,0);
+ tick(0,{jump:true});tick(0,{},130);
+ assert.ok(!m.ejected&&m.winch.phase==='loose','landing beside the tread misses');
+ until(()=>m.winch?.phase==='pull'&&m.speed<0);
+ until(()=>m.car===1296);
+ assert.ok(!m.winch&&!m.ejected&&m.station===2);
+ assert.ok(s.heroes.every(h=>h.support==='train'&&h.hp===3));
+ tick(0,{interact:true});
+ until(()=>m.speed<0);
+ fire();
+ tick(0,{right:true},34);tick(0,{},24);
+ assert.ok(!m.ejected,'walking onto the spring has no effect');
+ tick(0,{jump:true});
+ until(()=>m.station===3);
+ assert.equal(m.sound.name,'impact');
+ assert.ok(m.ejected&&s.heroes.every(h=>h.hp===3));
+ tick(0,{interact:true});
+ until(()=>m.car===1296);
+ assert.ok(!m.winch&&m.ejected,'the cleared drive stays clear on a return trip');
+});
+
+test('the tether holds the plate through a jump and an attached replacement can be cut again',()=>{
+ const {s,m,tick,until,fire}=tram();
+ until(()=>m.speed<0);
+ tick(0,{right:true},34);tick(0,{},24);
+ tick(0,{jump:true,left:true},1);tick(0,{left:true},44);tick(0,{},90);
+ assert.ok(s.heroes[0].support==='train'&&Math.abs(s.heroes[0].x-m.car-148)<20);
+ assert.equal(m.winch.phase,'pull');
+ fire();until(()=>m.winch?.phase==='pull');
+ fire();
+ assert.ok(!m.ejected);
 });
 
 test('The last catch floor returns to the takeoff without unlocking the exit',()=>{

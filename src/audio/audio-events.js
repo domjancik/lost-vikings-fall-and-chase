@@ -13,6 +13,7 @@ function hazardPhase(s){
 function machineEdges(s,g,old,add){
  const room=s.level.mechanic;
  if(room==='overload'){
+  if(g.sound&&g.sound!==old.sound)add(g.sound.name,g.sound.x);
   if(g.cut!==old.cut||g.tie!==old.tie||g.cleared!==old.cleared)add('hallRope',g.cut!==old.cut?550:g.tie!==old.tie?210:3620);
   if(g.spring>old.spring)add('impact',730);
   if(g.count>old.count||g.latch!==old.latch)add('gateStop',1605);

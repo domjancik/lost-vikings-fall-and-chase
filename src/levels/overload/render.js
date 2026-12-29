@@ -1,8 +1,9 @@
-import {divider,pitWall,jets} from './foundry.js';
+import {divider,pitWall,jets,tieX,treadX,winchDrop,shoeTravel} from './foundry.js';
+import {maker} from '../chair/glass.js';
 import {deck,rim,trajectory,floors,fields,fieldAt} from './campaign.js';
 import {variant} from '../echo/render.js';
 import {vector,panes} from '../observatory/render.js';
-import {crossContour} from '../nursery/field-optics.js';
+import {crossContour,printFront} from '../nursery/field-optics.js';
 import {drawConnection} from '../../render/connection-render.js';
 import {drawTerrainSurface} from '../../render/terrain-render.js';
 import {worldVisibility} from '../../render/world-visibility.js';
@@ -92,15 +93,72 @@ export function drawOverload(c,s,cam,view){
   for(let i=0;i<5;i++)for(const d of [-1,1])box(-i*4,d*i*4-2,8,4,color);
   c.restore();
  }
- function tread(x,y,load){
+ function tread(x,y,load,lamp=beacon){
   clip(x-42,y+14,84,40,()=>part(1,x,y+18));
   clip(x-42,y-10+load*10,84,24,()=>part(1,x,y+6+load*10));
-  beacon(x,y+30,load>=.99?green:gold);
+  lamp(x,y+30,load>=.99?green:gold);
  }
  function handle(x,y,held){
   part(2,x,y-30);
   box(x-16,y-6,32,12,dark);box(x-14,y-4,28,8,held?green:gold);
   for(let n=-10;n<=10;n+=6)box(x+n,y-4,2,6,'#fff3bb');
+ }
+ function winch(w){
+  const car=q(m.car),cord=car+tieX,drum=cord-34,pedal=car+treadX;
+  const {phase,age}=w,loose=phase==='loose',pull=phase==='pull';
+  const leaving=phase==='release'||phase==='dock';
+  const unit=v=>Math.max(0,Math.min(1,v)),ease=v=>unit(v)**2*(3-2*unit(v));
+  const fly=phase==='printing'?1-ease(age/.55):leaving?ease((age-.76)/.54):0;
+  const formed=phase==='printing'?unit((age-.5)/.7):leaving?1-unit((age-.4)/.46):1;
+  const drop=winchDrop(w),end=162+q(drop*194);
+  const printing=formed>0&&formed<1;
+  function socket(x,y,color){
+   // Seat the glass in the same raised copper boss as the room's shot.
+   part(7,x,y);
+   box(x-10,y-8,20,16,dark);box(x-8,y-10,16,20,dark);
+   box(x-6,y-6,12,12,color);box(x-4,y-6,8,2,'#fff2b8');
+   box(x-6,y-4,4,4,'#fff');box(x-4,y+4,8,2,'#572c3d80');
+  }
+  // A strip of brass slides off the plunger as soon as the line goes slack.
+  const open=shoeTravel(w);
+  const strike=phase==='release'?ease(age/.12):0;
+  const head=190-q(72*formed),lip=426-q(62*formed);
+  if(formed){
+   clip(drum-40,head,80,190-head,()=>pulley(drum,154,(car-1520)/34));
+   clip(cord-24,lip,224,426-lip,()=>{
+    line('pipe',[cord,374],[cord,408],[pedal,408]);
+    socket(cord,378,open?green:red);
+    tread(pedal,374,1-open+strike,(x,y)=>socket(x,y+6,strike?green:gold));
+    const shoe=pedal-q(84*open);
+    clip(shoe-42,374,84,24,()=>part(13,shoe,386));
+    socket(shoe,382,open?green:red);
+   });
+  }
+  if(drop){
+   // Tile only the fibre rows. The ferrule travels with the free end.
+   clip(cord-10,162,20,end-162,()=>{
+    for(let y=162;y<end;y+=52)c.drawImage(kit,163,13,10,26,cord-10,y,20,52);
+   });
+   c.drawImage(kit,162,39,11,6,cord-12,end,22,12);
+  }
+  if(pull)arrow(cord-44,330,0,gold);
+  if(loose&&open===1)arrow(pedal,274+(t*56%24),Math.PI/2,gold);
+  // Three separate work fronts. The orbs hover clear of the riding crew
+  // and return along staggered arcs once the clutch has been stripped.
+  function worker(i,x,y,tx,ty,width,work){
+   const u=q(x+10*Math.sin(t*3+i*2)-fly*(100+50*i));
+   const v=q(y+6*Math.sin(t*4+3*i)-fly*(y+42));
+   maker(c,u,v,10,t+i,work);
+   if(!work)return;
+   for(let j=0;j<12;j++){
+    const f=(j/12+t*1.8)%1;
+    box(u+(tx-u)*f,v+32+(ty-v-32)*f,4,4,j%2?ice:gold);
+   }
+   printFront(c,tx,ty,width,t);
+  }
+  worker(0,drum-126,216,drum,head,72,printing);
+  worker(1,cord-88,246,cord,end,28,drop>0&&drop<1);
+  worker(2,car+88,218,pedal,lip,84,printing);
  }
  function guard(x,bottom,h){
   const top=bottom-h;
@@ -208,6 +266,7 @@ export function drawOverload(c,s,cam,view){
   }
   if(m.car===m.to)arrow(m.car+210,218,m.car===1296?0:Math.PI,gold);
  }
+ if(m.winch)winch(m.winch);
  tread(4550,158,m.hatch);
  drawPortal(c,4810,94,88,128,t,ice,s.power);
  // The open throat, drain hinge and two sockets remain visible from the aim inset.

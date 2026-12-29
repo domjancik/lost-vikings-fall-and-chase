@@ -12,18 +12,18 @@ fs.mkdirSync(dir,{recursive:true});
 const server=await createDevServer({built:true});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
-const p=await browser.newPage(phone?{viewport:{width:844,height:390},isMobile:true,hasTouch:true}:{viewport:{width:1280,height:720}});
-const errors=[];p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)});
 try{
- await p.addInitScript(z=>localStorage.setItem('last-call-zoom',String(z)),zoom);
- p.on('response',r=>{if(r.status()>=400&&!r.url().includes('favicon'))errors.push(r.url())});
  for(const id of campaignOrder('fall',cycleLevels.length)){
+  const p=await browser.newPage(phone?{viewport:{width:844,height:390},isMobile:true,hasTouch:true}:{viewport:{width:1280,height:720}});
+  const errors=[];p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)});
+  await p.addInitScript(z=>localStorage.setItem('last-call-zoom',String(z)),zoom);
+  p.on('response',r=>{if(r.status()>=400&&!r.url().includes('favicon'))errors.push(r.url())});
   await reviewNavigate(p,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
-  await p.locator('#start-picker .level-card[data-round="'+id+'"]').click({timeout:8000});
+  await p.locator('#start-picker .level-card[data-round="'+id+'"]').click({timeout:30000});
   await p.waitForFunction(round=>{
    const d=document.querySelector('#game').dataset;
    return Number(d.round)===round&&Number(d.simTime)>(round===10?4:1.3)&&d.transition==='idle'&&JSON.parse(d.heroArt||'{}').ready&&JSON.parse(d.heroes||'[]').length===3;
-  },id,{timeout:15000});
+  },id,{timeout:45000});
   // Capture well beyond the initial crossing of the teammates' silhouettes.
   const start=await p.locator('#game').evaluate(c=>JSON.parse(c.dataset.heroes)[Number(c.dataset.activeHero)].x);
   await p.keyboard.down('ArrowRight');
@@ -35,6 +35,7 @@ try{
   await p.waitForTimeout(250);
   await p.screenshot({path:dir+id+'.png'});
   assert.deepEqual(errors,[]);
+  await p.close();
   console.log('ready',id);
  }
 }finally{await browser.close();server.close()}

@@ -129,7 +129,7 @@ export function drawFreightWorld(ctx,s,camera,view,text=()=>{}){const visible=wo
  }
  if(!r.flee&&r.rebuilt&&s.time-r.rebuilt<3.2){
   const b=s.heroes[1];
-  if(visible(b.x-12,b.y,24,44))text(r.repairs===1?'It put the cell back!':'Olaf, give me a high shot!',b.x,b.y-72,'#fff1c7',13,0,100,{kind:'speech',speaker:'BALEOG',maxWidth:212,insetTop:88});
+  if(visible(b.x-12,b.y,24,44))text(r.repairs===1?'It put the cell back!':'Olaf, give me a high shot!',b.x,b.y-72,'#fff1c7',13,0,100,{kind:'speech',speaker:'BALEOG',keepRightClear:true,maxWidth:212,insetTop:88});
  }
  const burnerFeed=drawConnection(ctx,freightBurnerFeedRoute(),'pipe',{visible,time:s.time,phase:g.purge*6});
  for(const {x,warn,fire} of freightBurners(g)){

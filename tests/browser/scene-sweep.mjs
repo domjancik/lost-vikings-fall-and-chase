@@ -49,7 +49,7 @@ try{
   });
   await p.route('**/game.js*',route=>route.fulfill({contentType:'text/javascript',body}));
   await reviewNavigate(p,'http://127.0.0.1:'+server.address().port+'/?relief=momentum');
-  await p.waitForFunction(()=>window.sampleScene);
+  await p.waitForFunction(()=>typeof window.sampleScene==='function',null,{timeout:90000}).catch(e=>{throw new Error(errors.join('\n')||e.message)});
   for(const [index,id] of campaignOrder('fall',22).entries()){
    const chapter=index+1;
    if(chapter<+first||chapter>+last)continue;

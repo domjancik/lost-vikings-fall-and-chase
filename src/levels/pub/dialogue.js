@@ -19,7 +19,10 @@ export function formatDialogue(text,mobile=false){
 export function dialogueLayout(s,camera,view){
  const d=s.machine.dialogue;if(!d||s.time>=d.until)return null;
  const anchor=speakerAnchor(s,d.speaker);if(!anchor||anchor.x<camera.x-20||anchor.x>camera.x+view.width+20)return null;
- // Leave the shield and its three cups visible throughout the handoff.
+ // The panel can span a neighbour as well as the speaker. Clear Olaf's
+ // raised shield and 8-native-pixel cups, including the arc to the table.
+ const olaf=s.heroes[2];
+ if(olaf.shieldUp&&Math.abs(olaf.x-anchor.x)<270)anchor.y=Math.min(anchor.y,q(olaf.y-60));
  const handoff=d.speaker==='ASTRID'&&['loading','carried'].includes(s.machine.cups.mode);
  return{kind:'speech',anchor,handoff,text:d.speaker+': '+formatDialogue(d.text,!!view.mobile),size:10,maxWidth:270,insetTop:view.insetTop??42};
 }

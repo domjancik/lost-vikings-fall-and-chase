@@ -24,6 +24,7 @@
     { "source": "src/levels/nightshift/campaign.js", "output": "nightshift-campaign.js" },
     { "source": "src/levels/nightshift/light-controls.js", "output": "night-light-controls.js" },
     { "source": "src/render/sprite-light.js", "output": "sprite-light.js" },
+    { "source": "src/render/ladder-ends.js", "output": "ladder-ends.js" },
     { "source": "src/render/headland.js", "output": "headland.js" },
     { "source": "src/render/room-lights.js", "output": "room-lights.js" },
     { "source": "src/levels/nightshift/relief.js", "output": "night-relief.js" },

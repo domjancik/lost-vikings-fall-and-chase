@@ -63,8 +63,9 @@ export function drawClockworkWorld(ctx,s,camera,viewport){const g=s.machine,b=g.
  drawConnection(ctx,[[430,358],[430,440],[484,440],[484,752],[444,752]],'cable');
  const catchPose=clockCatchPose(g),post=catchRaster(catchPose);
  for(const [x,mirror]of [[400,false],[720,true]]){drawTerrain(ctx,{round:5,campaign:'story'},mirror?650:410,778,68,22);if(post){ctx.save();ctx.translate(x,618);if(mirror)ctx.scale(-1,1);drawWorldSprite(ctx,post,0,0,96,160);ctx.restore();}}
+ // Ramp tiles are centred five native pixels below the running surface.
+ for(const x of [720,880,1040,1220,1400,1600])drawConnection(ctx,[[x,clockRail(x).y+10],[x,1260]],'rail');
  const rail=ramp();if(rail)drawWorldSprite(ctx,rail,0,0,1700,1300);
- for(const x of [720,880,1040,1220,1400,1600])drawConnection(ctx,[[x,clockRail(x).y+22],[x,1260]],'rail');
  // Main gear train and the visible counterweight run to real anchored terminals.
  drawConnection(ctx,clockGearPath,'rail');
  drawConnection(ctx,[[1640,968],[2880,968],[2880,510]],'rail');drawConnection(ctx,[[3130,510],[3130,920]],'cable');
@@ -78,8 +79,15 @@ export function drawClockworkWorld(ctx,s,camera,viewport){const g=s.machine,b=g.
  if(ladder.complete&&ladder.naturalWidth)for(const l of s.level.ladders)for(let y=l.top;y<l.bottom;y+=26){const ht=Math.min(26,l.bottom-y);drawWorldSprite(ctx,ladder,0,0,24,ht/2,l.x-24,snapPixel(y),48,snapPixel(ht));}
  // An arched support and its ceiling flange hold the hanging chain.
  drawConnection(ctx,[[1080,300],[1400,300],[1400,400]],'rail');
- if(machine.image.complete){const sx=g.chainCut?96:0;drawWorldSprite(ctx,machine.image,sx,104,96,g.chainCut?60:65,984,292,192,g.chainCut?120:130);
-  if(g.chainCut){const age=Math.min(1,s.time-g.cutAt),drop=Math.min(172,350*age*age);drawWorldSprite(ctx,machine.image,96,164,96,44,984,snapPixel(412+drop),192,88);}}
+ if(machine.image.complete){
+  // The first loose link begins at atlas row 162, after the blank row 161.
+  const fixedRows=g.chainCut?58:65;
+  drawWorldSprite(ctx,machine.image,g.chainCut?96:0,104,96,fixedRows,984,292,192,fixedRows*2);
+  if(g.chainCut){
+   const age=Math.min(1,s.time-g.cutAt),drop=Math.min(172,350*age*age),looseRows=104-fixedRows;
+   drawWorldSprite(ctx,machine.image,96,104+fixedRows,96,looseRows,984,snapPixel(292+fixedRows*2+drop),192,looseRows*2);
+  }
+ }
  if(h.mode!=='joined'&&b.mode!=='opening'){parts.draw(ctx,1,snapPixel(h.x-96),snapPixel(h.y-96),192,192);if(h.mode==='waiting'||h.mode==='join')for(const x of [480,640])drawConnectionTile(ctx,30,x,640);}
  if(b.mode==='cup'||g.pinBroken||b.mode==='opening'){parts.draw(ctx,2,b.x-96,b.y-96,192,192);
   if(g.pinBroken){const t=g.collapse;parts.draw(ctx,1,snapPixel(b.x-96+t*80),snapPixel(b.y-96-200*t+352*t*t),192,192);}

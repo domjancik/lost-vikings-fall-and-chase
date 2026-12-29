@@ -4,15 +4,22 @@ import {roof,plate,well,pivot,docked,travel} from './campaign.js';
 export const lamps=[[110,1040],[1502,520],[2602,470],[3204,862]];
 // Share the actual conductor paths, switch angles and pulse clock with drawing.
 export const pulseStart=t=>t*152%62;
+export function dropFraction(m){
+ const d=Math.max(0,Math.min(1,((m.build||0)-.64)/.36));
+ return m.delivered&&!m.spark?1-(m.resetLift||0):d*d*(3-2*d);
+}
 export function circuitPaths(m){
  const routed=m.turn===1||m.east;
  const swing=m.feed*m.feed*(3-2*m.feed);
  const angle=Math.PI/2*(1-m.turn*m.turn*(3-2*m.turn))-Math.sin(m.kick*Math.PI/.36)*.24;
  const {x,y,r}=pivot;
+ // Pull the feed into the crown as the glass retracts. Both the pipe and
+ // its travelling light use this endpoint, including the reverse stroke.
+ const feedEnd=1210-q(112*dropFraction(m));
  const lines=[
   [754,1210,436,0,m.broken],[1190,1210,1210-roof,-Math.PI/2,m.live],
   [1190,roof,200,0,m.live],[1550,roof,218,0,m.live],[plate,roof,650-roof,Math.PI/2,m.live],
-  [plate,650,196,0,m.live],[2476,650,304,0,routed],[well,790,420,Math.PI/2,routed&&m.feed===1],
+  [plate,650,196,0,m.live],[2476,650,304,0,routed],[well,790,feedEnd-790,Math.PI/2,routed&&m.feed===1],
   [2920,650,650,-Math.PI/2,m.feed===0],[well,650,140,swing*Math.PI/2,m.feed===0||m.feed===1]
  ];
  const contacts=[[2920,650,m.feed===0],[well,790,routed&&m.feed===1],

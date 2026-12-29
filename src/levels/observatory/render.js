@@ -219,13 +219,14 @@ export function drawObservatory(c,s,cam,view){
 
  drawWorldSprite(c,station,207,0,120,98,2620,1346,240,196);
  drawWorldSprite(c,station,222,104,89,108,2434,q(1324-m.gate*240),178,216);
+ // Distort the distant scene, leaving the fixed climbing and carriage hardware intact.
+ panes(c,s,cam,view);
  for(const l of s.level.ladders){
   for(let y=l.top;y<l.bottom;y+=26){
    const h=Math.min(26,l.bottom-y);drawWorldSprite(c,ladder,0,0,24,h/2,l.x-24,y,48,h);
   }
  }
  drawConnection(c,[[736,1410],[1470,1410]],'rail');
- panes(c,s,cam,view);
  // The brass shoes face inward at the two ends of the saucer rail.
  for(const [end,side] of [[track.left,1],[track.right,-1]]){
   c.save();c.translate(end,1412);c.scale(side,1);

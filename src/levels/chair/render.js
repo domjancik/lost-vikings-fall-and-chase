@@ -653,7 +653,11 @@ function words(c,s,cam,v,text){
   else if(m.spark&&socket(m.spark)&&h.id===2)text(m.divert?'REWIRING · '+Math.ceil(m.divert):'USE · CUT POWER',selector,line-84,'#ffeda2',14);
   else if(m.jack&&!m.crushed&&h.id===0&&h.support==='brake')text('JUMP · CRUSH JACK',brake,treadY(m)-128,'#ffeda2',14);
   else if(m.divert&&s.time-m.cutAt<1.9)say('Please. I was nearly finished.',h.x,h.y-108);
-  else if(m.divert)text('REWIRING · '+Math.ceil(m.divert),h.x+(h.id===1&&v.width<900?82:0),h.y-94,'#ffeda2',14);
+  else if(m.divert){
+   // Keep the timer below the mug panel and above Baleog's selection arrow.
+   const narrow=h.id===1&&v.width<900;
+   text('REWIRING · '+Math.ceil(m.divert),h.x,h.y-(narrow?68:94),'#ffeda2',14);
+  }
   else if(!m.spark&&h.id===2&&near(h,seat))say('That stamp. I know how to get inside.',seat,1114,'OLAF');
  }
  if(m.spark&&h.id===2&&!m.build&&!m.routing){

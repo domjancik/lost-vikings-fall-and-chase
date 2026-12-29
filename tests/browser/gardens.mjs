@@ -39,19 +39,32 @@ try{
    for(const k in input)if(!pressed.has(k)){dispatch(k,true);pressed.add(k)}
    step(s,consumeGameControls(),1/120);
   }
-  return [s.time,s.won,s.machine.unlocked,s.active,s.heroes.map(h=>[Math.round(h.x),Math.round(h.y),h.support])];
+  return [s.time,s.won,s.machine.unlocked,s.active,s.heroes.map(h=>[Math.round(h.x),Math.round(h.y),h.support]),s.machine.catchTravel];
  };`}));
  await reviewNavigate(p,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
  await p.locator('#start-picker .level-card[data-round="15"]').click({timeout:8000});
  await p.waitForFunction(()=>document.querySelector('#game').dataset.transition==='idle'&&JSON.parse(document.querySelector('#game').dataset.cycleArt||'{}').ready,null,{timeout:8000});
+ // Ignore the chapter picker, where Orchard uses the full garden strip.
+ await p.evaluate(()=>window.resetArtDraws());
  let n=0,result;
+ const pawl=[];
  for(const {name,frame} of milestones){
   result=await p.evaluate(batch=>window.playFrames(batch),commands.slice(n,frame));n=frame;
+  if(['edge','hang','click'].includes(name)){
+   const travel=Math.round(64*result[5]);
+   const width=10+Math.round(13*travel/64);
+   await p.waitForFunction(width=>window.readArtDraws().some(d=>d.asset==='assets/echo/bower.png'&&d.crop.join(',')==='110,42,'+width+',16'),width,{timeout:3000});
+   pawl.push(width);
+  }
   await p.waitForTimeout(690);
   await p.screenshot({path:dir+name+'.png'});console.log(name,result);
  }
  assert.ok(result[1]);assert.deepEqual(errors,[]);
- const draws=await p.evaluate(()=>window.readArtDraws().filter(d=>/assets\/(echo|suncrane|observatory)\//.test(d.asset)));
+ assert.ok(pawl[0]===10&&pawl[1]>10&&pawl[1]<23&&pawl[2]===23,'pawl extends through a partial stroke before seating');
+ const draws=await p.evaluate(()=>window.readArtDraws().filter(d=>/assets\/(echo|suncrane|observatory)\//.test(d.asset)||d.asset==='assets/orchard/garden.png'));
+ const floor=draws.filter(d=>d.asset==='assets/orchard/garden.png');
+ assert.ok(floor.length&&floor.every(({crop:[x,y,w,h]})=>x>=162&&x+w<=712&&y===0&&h===20),'only the continuous tread can be repeated over deeper masonry');
+ assert.ok(draws.some(d=>d.asset==='assets/echo/bower.png'&&d.crop.join(',')==='62,46,48,39'),'both scrolls and lower collar fit the 78-unit lip');
  assert.ok(draws.length>=20);
  assert.deepEqual(draws.filter(d=>d.smoothing||d.dest.some((v,i)=>v!==d.crop[i+2])),[]);
  fs.writeFileSync(dir+'draws.json',JSON.stringify(draws));

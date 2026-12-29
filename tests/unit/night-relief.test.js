@@ -73,6 +73,24 @@ test('night relief is opt-in and arc endpoints follow flight',()=>{
  assert.ok(!sources(game).some(l=>l[4]===2&&l[1]===330));
 });
 
+test('the return well retracts its feed and current together after printing',()=>{
+ const machine={feed:1,live:true,lift:0,turn:1,kick:0,build:.64};
+ const end=()=>790+circuitPaths(machine).lines.find(([x,y])=>x===2780&&y===790)[2];
+ assert.equal(end(),1210);
+ machine.build=.82;
+ assert.equal(end(),1154);
+ machine.build=1;
+ assert.equal(end(),1098);
+ for(let i=0;i<60;i++){
+  const pulses=sources({machine,time:i/60,items:[]}).filter(([x,,r])=>x===2780&&r===110);
+  assert.ok(pulses.length&&pulses.every(([,y])=>y<=end()));
+ }
+ Object.assign(machine,{delivered:true,resetLift:.5});
+ assert.equal(end(),1154);
+ machine.resetLift=1;
+ assert.equal(end(),1210);
+});
+
 test('conduit lights travel with powered pulses and leave the arm when it disconnects',()=>{
  const machine={feed:0,live:true,lift:0,turn:1,kick:0};
  const game={machine,time:.125,items:[]};

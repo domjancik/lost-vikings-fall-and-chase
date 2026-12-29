@@ -162,6 +162,8 @@ function galleries(c,s){
  // Empty audience boxes recede into shadow behind the service gallery.
  c.save();
  for(const [x,y,count] of [[-22,1092,3],[-22,840,3],[1602,1300,2],[1602,1070,2],[2716,966,2],[2716,740,2]]){
+  // Carry the upper arch down behind the audience boxes to the gallery deck.
+  if(x===1602&&y===1070)for(const p of [1740,1884])pier(c,p,924,y);
   const right=x+count*156;
   stone(c,x,y,right-x,36);
   for(let i=0;i<count;i++)prop(c,(i+y/2)%3===1?0:1,x+78+156*i,y);
@@ -171,7 +173,7 @@ function galleries(c,s){
  c.restore();
  for(const x of [74,438,762,1808,2784])prop(c,3,x,1300);
  prop(c,2,724,1300);
- prop(c,2,1840,896);stone(c,1710,896,204,34);
+ prop(c,2,1812,896);stone(c,1710,896,204,34);
  prop(c,3,215,840);
  prop(c,2,2910,1300);
  // Dust catches the window light. Leave the working path unobstructed.

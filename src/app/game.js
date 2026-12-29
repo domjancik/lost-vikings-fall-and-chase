@@ -182,7 +182,7 @@ function draw(){
    }
   }
   return p;
- }),level:s.level,machine:s.machine,active:s.active};
+ }),level:s.level,machine:s.machine,active:s.active,items:s.items,time:s.time};
  const carrier=painted.heroes[2];
  if(carrier.ladderContact&&carrier.shieldUp){
   for(const rider of painted.heroes)if(rider.support===2&&!rider.dead){
@@ -215,6 +215,14 @@ function draw(){
  else if(faces!==orchardFaces)document.querySelector('#portrait2').style.opacity='';
  if(faces!==orchardFaces){orchardFaces=faces;paintPortraits()}
  document.body.classList.toggle('orchard-exit',!!faces&&focus.x>1270);
+ // Let the crew and the final opening show through stationary touch targets.
+ const edge=viewport.mobile&&!cinematic&&s.level.exit;
+ const nearEdge=edge&&edge.x-camera>viewWidth-150/viewport.uiScale&&
+  edge.x-camera<viewWidth+36&&edge.y-vertical>0&&edge.y-vertical<sceneHeight+44;
+ document.body.classList.toggle('touch-exit',!!nearEdge);
+ document.body.classList.toggle('touch-overhead',!!(viewport.mobile&&!cinematic&&painted.heroes.some(h=>
+  h.x>=camera&&h.x<camera+viewWidth&&h.y+44>vertical&&h.y-32<vertical+viewport.insetTop)));
+
  beginPrintFrame(ctx,campaign==='fall'&&started&&!paused&&!s.failed&&!s.won&&!document.hidden&&audio.enabled);
  lights=trial&&lightingActive()?roomLights(s,renderAlpha):null;
  const scene=withLights(ctx,s.level.mechanic,()=>drawScene(ctx,s,{x:camera,y:vertical},viewport,campaignFamily(campaign)==='cycle'?text:worldText),lights);for(const key of ['cycleArt','storyBackground','parallax','backgroundEffects','background']){if(scene[key])canvas.dataset[key]=JSON.stringify(scene[key]);else delete canvas.dataset[key];}

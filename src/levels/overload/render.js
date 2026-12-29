@@ -125,6 +125,10 @@ export function drawOverload(c,s,cam,view){
   }
  }
  // Fixed masonry and piers, separated from the rolling and suspended decks.
+ // Carry the service bay to the shop floor. Stop the right hanger on the
+ // brake step so its ladder can pay out freely below the bearing.
+ shaft(314,800,1100);
+ shaft(472,800,924);
  for(const [x,a,z] of [[106,924,1100],[222,924,1100],[314,410,800],[472,410,800],[2200,1020,1390],[2450,940,1390],[2670,860,1390],[3800,374,580],[4072,290,580],[4300,382,580],[4490,158,580],[4670,158,580]])shaft(x,a,z);
  for(const wall of [divider(m),pitWall])drawTerrainSurface(c,{x:wall.x,y:q(wall.top),w:wall.w},wall.bottom-q(wall.top),1,visible);
  for(const j of jets(s))shaft(j.x,j.y+54,j.x<3000?1390:j.x===3340?1700:580);

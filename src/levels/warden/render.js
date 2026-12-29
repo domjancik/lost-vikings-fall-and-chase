@@ -1,3 +1,4 @@
+import {drawRailEnds} from '../../render/ladder-ends.js';
 import {headland,worksReady} from '../../render/headland.js';
 import {drawWorldSprite,registerSurface,nativeComposite,registerAssembly} from '../../render/sprite-light.js';
 import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
@@ -102,7 +103,7 @@ function fixedWorld(c,s){
  // The horizontal track beds into the 940 deck. Only the upturn reaches the upper landing.
  for(const f of s.level.platforms)ready=drawTerrain(c,{round:5,campaign:'story'},f.x,f.y,f.w,20).ready&&ready;
  drawDepthWallFaces(c,s);
- ladders(c,wardenLevel.ladders);
+ ladders(c,wardenLevel.ladders);drawRailEnds(c,wardenLevel.ladders);
  return{decor,ready};
 }
 function fixedChunks(c,s,view){
@@ -125,7 +126,7 @@ export function drawWardenWorld(c,s,camera,viewport){
  c.fillStyle='#0b1925';c.fillRect(camera.x,camera.y,viewport.width,viewport.height);c.save();
  if(imageReady(scene)){const w=scene.naturalWidth*2,h=scene.naturalHeight*2,x=q(camera.x*.72+Math.max(0,(viewport.width-w)/2));drawPanorama(c,camera,viewport,x,w,()=>c.drawImage(grade(scene),0,coverAxis(1200-h+camera.y*.15,camera.y,viewport.height,h),w,h));}
  const scenery=fixedChunks(c,s,view),decor=scenery.decor,floors=[...s.level.floors,...s.level.platforms];
- const ladderLayers=partitionLadders(s.level.ladders,wardenLevel.ladders);ladders(c,ladderLayers.dynamic);
+ const ladderLayers=partitionLadders(s.level.ladders,wardenLevel.ladders);ladders(c,ladderLayers.dynamic);drawRailEnds(c,ladderLayers.dynamic);
  for(const l of p.legs){c.fillStyle='#081017';c.fillRect(q(l.foot.x-42),938,84,4);if(l.far)limb(c,l);}
  sprite(c,'body',p.body.x,p.body.y,p.body.angle,[0,A.anchors.bodyDeck]);
  for(const leg of p.legs)if(leg.far)sprite(c,'joint-far',leg.hip.x,leg.hip.y,0,[16,16]);
@@ -147,7 +148,7 @@ export function drawWardenWorld(c,s,camera,viewport){
  const slamAge=s.time-(g.slamAt??-10);if(slamAge<.45)for(let n=0;n<10;n++){const x=g.footX+(n-5)*12*slamAge*4,y=938-Math.sin(n*2.1)*slamAge*45+slamAge*slamAge*130;c.fillStyle=n%2?'#a48b65':'#63746e';c.fillRect(q(x),q(Math.min(938,y)),4,4);}
  const age=s.time-g.disabledAt;if(g.disabled&&age<1.2)for(let n=0;n<14;n++){const t=age+n*.03,x=1724+Math.cos(n*2.4)*t*95,y=p.eye.y+Math.sin(n*2.4)*t*80+120*t*t;c.fillStyle=n%2?'#d6ae58':'#80dad8';c.fillRect(q(x),q(y),4,4);}
  renderView=null;
- return {decor,boardingLadders:ladderLayers.dynamic,renderCache:{chunks:fixed.size,draws:scenery.draws,rotations:cache.size},ready:worksReady()&&scenery.ready&&depthReady()&&!!(imageReady(carriage)&&imageReady(emitter)&&imageReady(plunger)&&imageReady(parts)&&imageReady(scene)&&imageReady(brokenLens)&&imageReady(ladder)&&imageReady(tower.image)&&imageReady(gate.image)&&connectionsReady()),legs:p.legs,spine:p.spine,eye:p.eye,emitter:p.emitter,plunger:p.plunger,cargo:p.cargo,carriage:{...cartPlacement(p.cargo),deck:q(p.cargo.y),nativeSize:CART_ART.nativeSize,worldPixel:2,wheels:['wheelNear','wheelFar'].map(name=>cartWheelPlacement(p.cargo,name)),ports:Object.fromEntries(Object.keys(CART_ART.ports).map(name=>[name,cartPort(p.cargo,name)]))},shutter:g.shutter,capFrame,sourceDensity:'512native component atlas,192native carriage and960native-width archive; one native pixel=2world units',contacts:p.legs.map(l=>({id:l.id,sole:l.foot.y,surface:l.id===g.activeLeg&&g.braced?860:940}))};
+ return {decor,railEndsDrawn:true,boardingLadders:ladderLayers.dynamic,renderCache:{chunks:fixed.size,draws:scenery.draws,rotations:cache.size},ready:worksReady()&&scenery.ready&&depthReady()&&!!(imageReady(carriage)&&imageReady(emitter)&&imageReady(plunger)&&imageReady(parts)&&imageReady(scene)&&imageReady(brokenLens)&&imageReady(ladder)&&imageReady(tower.image)&&imageReady(gate.image)&&connectionsReady()),legs:p.legs,spine:p.spine,eye:p.eye,emitter:p.emitter,plunger:p.plunger,cargo:p.cargo,carriage:{...cartPlacement(p.cargo),deck:q(p.cargo.y),nativeSize:CART_ART.nativeSize,worldPixel:2,wheels:['wheelNear','wheelFar'].map(name=>cartWheelPlacement(p.cargo,name)),ports:Object.fromEntries(Object.keys(CART_ART.ports).map(name=>[name,cartPort(p.cargo,name)]))},shutter:g.shutter,capFrame,sourceDensity:'512native component atlas,192native carriage and960native-width archive; one native pixel=2world units',contacts:p.legs.map(l=>({id:l.id,sole:l.foot.y,surface:l.id===g.activeLeg&&g.braced?860:940}))};
 }
 
 function drawWardenLaser(c,s,p){const g=s.machine;

@@ -35,7 +35,9 @@ function curvedRail(branch){
  const rail=nativeComposite(1700,640,part=>{
   for(let p=branch==='upper'?480:1000;p<=(branch==='upper'?1800:1500);p+=8){
    const r=railPoint(p,branch);
-   part(railImage,0,48,16,16,Math.round(p/2),Math.round((r.y+8)/2),Math.atan(r.slope));
+   // The broad rail starts three pixels above its centre. Allow one
+   // pixel for the rim, which ends at row 58 in the 64px sphere cell.
+   part(railImage,0,48,16,16,Math.round(p/2),Math.round(r.y/2)+2,Math.atan(r.slope));
   }
  });
  railCache.set(branch,rail);return rail;
@@ -64,8 +66,9 @@ export function drawMomentumWorld(ctx,s,camera,viewport){
  const decor=drawDepthMidground(ctx,s);
  // Piers always connect deck undersides to a real lower footing.
  for(const p of s.level.platforms)for(const x of [p.x+18,p.x+p.w-26]){const f=surfaces.filter(f=>f.y>p.y&&x>=f.x&&x<=f.x+f.w).sort((a,b)=>a.y-b.y)[0];if(f)drawConnection(ctx,[[x,p.y+22],[x,f.y]],'rail',{visible});}
+ // Seat the posts behind the rail centreline, including on steep slopes.
+ for(const p of [600,800,1040,1300,1550,1780])drawConnection(ctx,[[p,railPoint(p,'upper').y+4],[p,1120]],'rail',{visible});
  for(const branch of ['upper','lower']){const rail=curvedRail(branch);if(rail){ctx.save();ctx.filter=branch===b.branch&&b.mode!=='cradle'?'brightness(1.4)':'brightness(.7)';drawWorldSprite(ctx,rail,0,0,3400,1280);ctx.restore();}}
- for(const p of [600,800,1040,1300,1550,1780])drawConnection(ctx,[[p,railPoint(p,'upper').y+16],[p,1120]],'rail',{visible});
  drawConnection(ctx,[[680,1120],[680,664],[480,664]],'rail',{visible});drawConnection(ctx,[[520,1100],[1520,1100]],'rail',{visible});
  for(const p of s.level.floors)drawTerrainSurface(ctx,p,160,5,visible);
  for(const p of s.level.platforms)drawTerrainSurface(ctx,p,24,5,visible);

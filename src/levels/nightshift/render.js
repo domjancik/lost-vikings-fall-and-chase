@@ -1,6 +1,6 @@
 import {paletteGlow} from '../../render/palette-light.js';
 import {drawWorldSprite,lightingActive,trial} from '../../render/sprite-light.js';
-import {lamps,pulseStart,circuitPaths,windows,liftDots} from './relief.js';
+import {lamps,pulseStart,circuitPaths,windows,liftDots,dropFraction} from './relief.js';
 import {drawHeat} from '../../render/heat.js';
 import {printFront} from '../nursery/field-optics.js';
 import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
@@ -37,10 +37,6 @@ export function dot(c,x,y,r,color){
  c.fillStyle=color;c.fillRect(q(x-r),q(y-r),2*r,2*r);
 }
 export function sparkPortrait(c){c.fillStyle='#050919';c.fillRect(0,0,64,64);c.save();c.translate(32,32);c.scale(.5,.5);spark(c,0,0,0);c.restore()}
-function dropFraction(m){
- const d=Math.max(0,Math.min(1,(m.build-.64)/.36));
- return m.delivered&&!m.spark?1-(m.resetLift||0):d*d*(3-2*d);
-}
 // The arched roof starts 29 pixels below the top of the hardware cell.
 // Use the same live sample for every row, even when part of it is offscreen.
 let wellSample;

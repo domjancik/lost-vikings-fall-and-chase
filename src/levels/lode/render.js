@@ -43,7 +43,7 @@ function spinningWheel(c,x,y,angle){
 export function drawLodeWorld(c,s,camera,view){const g=s.machine,contacts=[];c.imageSmoothingEnabled=false;c.fillStyle='#102632';c.fillRect(camera.x,camera.y,view.width,view.height);
  const planes={far:{x:q(camera.x*.88),y:q(-40+camera.y*.09)},middle:{x:q(camera.x*.62),y:q(-20+camera.y*.025)}};
  if(ready(far))for(let x=planes.far.x-1536;x<camera.x+view.width;x+=1536)c.drawImage(far,x,planes.far.y,1536,1280);
- withoutLights(()=>{if(ready(middle))for(let x=planes.middle.x-1536;x<camera.x+view.width;x+=1536){c.drawImage(middle,x,planes.middle.y,1536,1280);for(const [dx,phase]of [[510,0],[1040,Math.PI]]){const y=q(650+Math.sin(s.time*.18+phase)*120+planes.middle.y);drawConnection(c,[[x+dx,planes.middle.y+390],[x+dx,y+14]],'cable');c.save();c.filter='brightness(.5)';part(c,0,x+dx-64,y-24);c.restore();}}
+ withoutLights(()=>{if(ready(middle))for(let x=planes.middle.x-1536;x<camera.x+view.width;x+=1536){c.drawImage(middle,x,planes.middle.y,1536,1280);for(const [dx,phase]of [[510,0],[1040,Math.PI]]){const y=q(650+Math.sin(s.time*.18+phase)*120+planes.middle.y);drawConnection(c,[[x+dx,planes.middle.y-32],[x+dx,y+14]],'cable');c.save();c.filter='brightness(.5)';part(c,0,x+dx-64,y-24);c.restore();}}
  });
  // Ground every gallery and service gantry in the lower slab.
  for(const [x,top,bottom]of [[1140,748,1260],[1710,748,1260],[2390,748,1260],[2920,748,1260],[2390,364,700],[2630,364,700],[3240,180,1260],[3460,180,1260]]){pier(c,x,top,bottom);contacts.push({kind:'pier',x,top,bottom});}
@@ -54,14 +54,16 @@ export function drawLodeWorld(c,s,camera,view){const g=s.machine,contacts=[];c.i
  for(const f of s.level.floors)drawTerrain(c,{campaign:'story',round:5},f.x,f.y,f.w,f.y===s.level.touchFloor?(view.floorBottom??s.level.worldBottom)-f.y:48);
  // Large service drum is one uniformly normalized native source, never stretched.
  beam(c,890,1110,1238);if(ready(stator))drawWorldSprite(c,stator,700,678,600,600);contacts.push({kind:'stator',body:[720,700,560,556],foundation:1260});
- for(const p of g.plates.slice(1)){const source=railArt(p),size=p.w===440?256:384;const b=source&&orbitRaster(source,p.angle,{size,pivotX:size/2,pivotY:size/2});if(b)drawWorldSprite(c,b,q(p.x-size),q(p.y-size),size*2,size*2);contacts.push({kind:'rail',id:p.id,x:p.x,y:p.y,w:p.w,h:p.h,angle:p.angle,nativePixel:2});}
  // Hinged axle sits in its permanent, floor-supported bearing.
  pier(c,2100,612,1260);if(ready(hardware))drawWorldSprite(c,hardware,96,0,32,32,2068,692,64,64);
+ beam(c,1996,2100,612);drawConnection(c,[[1996,724],[2100,724]],'cable');
+ drawConnection(c,[[1140,700],[1140,778],[1752,778],[1752,700]],'cable');
+ for(const p of g.plates.slice(1)){const source=railArt(p),size=p.w===440?256:384;const b=source&&orbitRaster(source,p.angle,{size,pivotX:size/2,pivotY:size/2});if(b)drawWorldSprite(c,b,q(p.x-size),q(p.y-size),size*2,size*2);contacts.push({kind:'rail',id:p.id,x:p.x,y:p.y,w:p.w,h:p.h,angle:p.angle,nativePixel:2});}
  const wheel=lodeControl(s,'bridge'),p=g.plates[1],r=railContact(p,24);c.save();c.translate(q(r.x+r.nx*28),q(r.y+r.ny*28));c.rotate(p.angle);spinningWheel(c,0,0,g.winding*Math.PI*4+(Math.PI/2-p.angle)*2);c.restore();
 
  // Rope ends visibly separate after the cut, while the bracket remains fixed.
- beam(c,1996,2100,612);drawConnection(c,[[1996,724],[2100,724]],'cable');part(c,g.brakeCut?11:10,1932,618);if(g.brakeCut){c.fillStyle='#c4a166';const t=g.brakePose;c.fillRect(q(1996+Math.sin(t*4)*8),q(676+t*16),4,12);}
- part(c,g.recovery?9:8,1076,584);for(const l of s.level.ladders)if(ready(ladder))for(let y=l.top;y<l.bottom;y+=26){const h=Math.min(26,l.bottom-y);drawWorldSprite(c,ladder,0,0,24,h/2,1756,q(y),48,h);}drawConnection(c,[[1140,700],[1140,778],[1780,778],[1780,700]],'cable');
+ part(c,g.brakeCut?11:10,1932,618);if(g.brakeCut){c.fillStyle='#c4a166';const t=g.brakePose;c.fillRect(q(1996+Math.sin(t*4)*8),q(676+t*16),4,12);}
+ part(c,g.recovery?9:8,1076,584);for(const l of s.level.ladders)if(ready(ladder))for(let y=l.top;y<l.bottom;y+=26){const h=Math.min(26,l.bottom-y);drawWorldSprite(c,ladder,0,0,24,h/2,q(l.x-24),q(y),48,q(h));}
  part(c,1,3160-54,600-24);part(c,0,ballast.x-64,ballast.y-26);contacts.push({kind:'ballast',wheelTop:ballast.y-2,contactPlane:ballast.y,bottom:ballast.y+92,banked:g.banked,worldX:ballast.x,worldY:ballast.y});
  // Fixed hoist pulleys turn with the actual opposing displacement, not a clock.
  for(const x of [3040,3160])spinningWheel(c,x,180,(576-g.plates[2].y)/32*(x===3040?1:-1));

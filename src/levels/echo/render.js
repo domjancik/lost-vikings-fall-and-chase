@@ -35,8 +35,8 @@ export function traveller(c,h,row,x,y,action=false){
    const slide=26*Math.max(0,(u-.54)/.46);
    c.translate(q(grip.x+grip.face*slide),q(grip.y));c.scale(grip.face,1);
    c.translate(-px*2,88-py*2);
-   const shade=c.createRadialGradient(44,-44,8,44,-44,58);
-   shade.addColorStop(0,'#120f28b8');shade.addColorStop(1,'#120f2800');
+   const shade=c.createRadialGradient(44,-44,grip.ring?26:8,44,-44,58);
+   shade.addColorStop(0,grip.ring?'#120f28ed':'#120f28b8');shade.addColorStop(1,'#120f2800');
    c.fillStyle=shade;c.fillRect(-14,-104,116,116);
   }else{
    c.translate(q(x),q(y));c.scale(h.face,1);c.translate(-44,0);
@@ -302,7 +302,7 @@ const royal=loadImage('assets/suncrane/stone.png');
 const fittings=loadImage('assets/suncrane/hardware.png');
 const gallery=loadImage('assets/suncrane/station.png');
 const stars=loadImage('assets/observatory/station.png');
-function castle(c,s,part,truss,pin,sheave){
+function castle(c,s,part,truss,pin,sheave,ivy){
  const m=s.machine,t=s.time;
  const stamp=(im,x,y,w,h,u,v)=>c.drawImage(im,x,y,w,h,q(u),q(v),2*w,2*h);
  const tile=(...a)=>stamp(royal,...a);
@@ -314,8 +314,8 @@ function castle(c,s,part,truss,pin,sheave){
   c.fillStyle='#32103364';c.fillRect(x,y,w,h);
   c.restore();
  }
- function cap(x,y,w){
-  for(let i=0;i<w;i+=160)tile(7,41,Math.min(80,(w-i)/2),24,x+i,y);
+ function cap(x,y,w,depth=24){
+  for(let i=0;i<w;i+=160)tile(7,41,Math.min(80,(w-i)/2),depth,x+i,y);
  }
  function cascade(x,y,end,w){
   c.save();c.beginPath();c.rect(x,y,w,end-y);c.clip();
@@ -330,28 +330,6 @@ function castle(c,s,part,truss,pin,sheave){
    }
   }
   c.restore();
- }
- // The recessed arcade has its own continuous foundation. No scenery
- // caps intrude on the lit line of the three climbable cornices.
- function ivy(x,y,n,seed){
-  for(let i=0;i<n;i++){
-   const u=x+12*i,h=6+Math.round(5*Math.sin(seed+i*1.2));
-   for(let j=0;j<h;j++){
-    const a=u+q(4*Math.sin(i+j*.8+t*.45)),b=y+j*8,side=(j+i)%2?1:-1;
-    c.fillStyle='#2a2435';c.fillRect(a,b,2,10);
-    for(let k=0;k<5;k++){
-     const width=[4,8,10,6,2][k],left=a+side*k*2-(side<0?width:0);
-     c.fillStyle='#212134';c.fillRect(left-2,b+2*k,width+4,4);
-     c.fillStyle=['#89a943','#648f44','#48734b','#375640','#456c43'][k];c.fillRect(left,b+2*k,width,2);
-     if(k<3){c.fillStyle=j===0?'#fff184':'#baca65';c.fillRect(left+2,b+2*k,2,2)}
-    }
-    if((i+j*7+seed)%13===1){
-     c.fillStyle='#822042';c.fillRect(a-4,b+2,10,8);
-     c.fillStyle='#ff5576';c.fillRect(a-4,b,8,6);
-     c.fillStyle='#ffc06b';c.fillRect(a-2,b,4,2);
-    }
-   }
-  }
  }
  // Staggered castle towers joined by an irrigation gallery.
  wall(2368,1020,920,136);
@@ -368,16 +346,17 @@ function castle(c,s,part,truss,pin,sheave){
   ivy(x+150,y+308,5,i+1);
  }
  wall(3064,0,226,base);
- for(let j=0;j<2;j++)tile(207,0,72,94,3104,706+212*j);
+ for(let j=0;j<2;j++)tile(207,0,72,94,j?3104:3066,706+212*j);
  c.fillStyle='#23143880';c.fillRect(3064,660,226,base-660);
  for(const [i,p] of cornices.entries()){
   const w=i===2?p.w-32:p.w;
-  cap(p.x,p.y,w);
-  for(const u of [p.x+12,p.x+w-70]){
-   truss(u+24,p.y+32,u+56,p.y+84);
-   part(64,42,40,38,u-10,p.y+24);
-  }
-  part(0,24,56,18,p.x+24,p.y+12);
+  // One intact pair of scrolls, down to the lower collar before the
+  // fluted shaft. Inset braces terminate against the central mount.
+  const center=p.x+q(w/2);
+  for(const d of [-1,1])truss(center+d*66,p.y+14,center+d*14,p.y+60);
+  // Rows 46–84 occupy the same 78 world units as the solid lip.
+  part(62,46,48,39,center-48,p.y);
+  cap(p.x,p.y,w,10);
   ivy(p.x+22,p.y+44,4,i+7);
  }
  // Low vaulted guard over the sprung ivory plates.
@@ -422,9 +401,9 @@ function castle(c,s,part,truss,pin,sheave){
  part(36,42,26,26,3264,y-2);
  pin(3290,y+2);
  // Pawl seats under the fully extended slide.
- const stop=q(3224+36*(m.unlocked?1:0));
- if(m.catchTravel>0)tile(7,41,32,18,stop-46,732);
- if(m.catchTravel>0)pin(stop,740);
+ const stop=3234+q(26*travel/128);
+ truss(3214,740,stop,740);
+ pin(3214,740);pin(stop,740);
  if(m.unlocked)glow(c,stop,738,48,'#ffcf6266');
  // The suspended reservoir travels opposite the passenger bed.
  wall(3996,0,span-3996,base);
@@ -454,17 +433,6 @@ function castle(c,s,part,truss,pin,sheave){
   const f=(t*.43+i*.28)%1;
   c.fillStyle=i%2?'#86dbfb':'#fff5bc';
   c.fillRect(q(3736+Math.sin(i*41+t*.7)*12),q(306+Math.min(.69,f)*160+3*Math.sin(t+i)),4,6);
- }
-}
-function stampRoots(c,x,y,i){
- const n=2+i*7%5;
- for(let j=0;j<n;j++){
-  const u=x+14*j;
-  for(let k=0;k<4+(i+j*3)%10;k++){
-   const a=u+q(6*Math.sin(k+i));
-   c.fillStyle='#142637';c.fillRect(a,y+8*k,16,12);
-   c.fillStyle=k%2?'#1e5454':'#277067';c.fillRect(a+2,y+8*k,10,6);
-  }
  }
 }
 function gardens(c,s,camera,view,text){
@@ -510,16 +478,40 @@ function gardens(c,s,camera,view,text){
   part(0,42,36,36,-36,-36);c.restore();
   pin(u,v);
  }
+ function ivy(x,y,n,seed){
+  for(let i=0;i<n;i++){
+   const u=x+12*i,h=6+Math.round(5*Math.sin(seed+i*1.2));
+   for(let j=0;j<h;j++){
+    const a=u+q(4*Math.sin(i+j*.8+t*.45)),b=y+j*8,side=(j+i)%2?1:-1;
+    c.fillStyle='#2a2435';c.fillRect(a,b,2,10);
+    for(let k=0;k<5;k++){
+     const width=[4,8,10,6,2][k],left=a+side*k*2-(side<0?width:0);
+     c.fillStyle='#212134';c.fillRect(left-2,b+2*k,width+4,4);
+     c.fillStyle=['#89a943','#648f44','#48734b','#375640','#456c43'][k];c.fillRect(left,b+2*k,width,2);
+     if(k<3){c.fillStyle=j===0?'#fff184':'#baca65';c.fillRect(left+2,b+2*k,2,2)}
+    }
+    if((i+j*7+seed)%13===1){
+     c.fillStyle='#822042';c.fillRect(a-4,b+2,10,8);
+     c.fillStyle='#ff5576';c.fillRect(a-4,b,8,6);
+     c.fillStyle='#ffc06b';c.fillRect(a-2,b,4,2);
+    }
+   }
+  }
+ }
  // Floor, load-bearing stair piers and their landing edges.
  drawTerrain(c,mat,0,base,span,324);
  // Deep block courses behind the roots, with staggered seams.
  for(let row=0;row<3;row++)for(let x=-(row%2)*74;x<span;x+=148)
-  c.drawImage(royal,107,26,74,51,x,base+110+row*102,148,102);
- c.fillStyle='#12152899';c.fillRect(0,base+114,span,224);
- for(let u=0;u<span;u+=1672){
-  // Keep the solid foundation behind the hanging roots.
-  c.drawImage(garden,0,0,836,71,u,base,1672,142);
-  for(let j=0;j<11;j++)stampRoots(c,u+j*152+q(36*Math.sin(j*7)),base+120,j);
+  c.drawImage(royal,107,26,74,51,x,base+36+row*102,148,102);
+ c.fillStyle='#12152899';c.fillRect(0,base+36,span,288);
+ // Orchard's fruit runs off the bottom of its screen. Here the floor
+ // is deeper, so only use the stone tread and grow complete vines.
+ for(let u=0;u<span;u+=1100){
+  const w=Math.min(1100,span-u);
+  c.drawImage(garden,162,0,w/2,20,u,base,w,40);
+  for(const [x,n] of [[42,6],[168,3],[526,4],[718,6],[826,2]]){
+   if(u+x+96>camera.x&&u+x-20<camera.x+view.width)ivy(u+x,base+26,n,x+u);
+  }
  }
  const moving=beds(m),spin=angle(m)-angle({basket:0});
  // Twin trestles put the main bearing behind both rotating arms.
@@ -591,7 +583,7 @@ function gardens(c,s,camera,view,text){
   part(0,0,92,24,cx-92,cy-8);
   for(const d of [-82,82])pin(cx+d,cy+14);
  }
- if(camera.x+view.width>=2320)castle(c,s,part,truss,pin,sheave);
+ if(camera.x+view.width>=2320)castle(c,s,part,truss,pin,sheave,ivy);
  const prince=s.heroes[0];
  if(!m.unlocked&&s.active===0&&prince.ground&&prince.y===524){
   if(prince.x<3152)text('STEP',3198,484,'#ffed9b',14);

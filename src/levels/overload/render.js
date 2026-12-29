@@ -1,7 +1,7 @@
 import {divider,pitWall,jets,tieX,treadX,winchDrop,shoeTravel} from './foundry.js';
 import {maker} from '../chair/glass.js';
 import {deck,rim,trajectory,floors,fields,fieldAt} from './campaign.js';
-import {variant} from '../echo/render.js';
+import {variant,variantReady} from '../echo/render.js';
 import {vector,panes} from '../observatory/render.js';
 import {crossContour,printFront} from '../nursery/field-optics.js';
 import {drawConnection} from '../../render/connection-render.js';
@@ -20,7 +20,7 @@ const gold='#ffca63',ice='#80edff',green='#97ff99',red='#ff603e',dark='#191828';
 export function overloadActor(c,s,h,normal){
  const x=q(h.x),y=q(h.y+22);
  const area=fields(s.machine).find(([kind,l,t,w,d])=>(!h.field||kind===h.field)&&x>=l-66&&x<=l+w+66&&y>=t-54&&y<=t+d+54);
- if(!area)return normal(c);
+ if(!area||!variantReady())return normal(c);
  const [kind,l,t,w,d]=area,space=kind==='space';
  const rows=Array.from({length:q(d)/2},(_,j)=>[t+2*j,q(l),q(l+w)]);
  crossContour(c,x,y,130,100,normal,g=>space?vector(g,h,x,y):variant(g,s,h,x,y+22),rows,space?'#fff':gold,true);
@@ -124,6 +124,9 @@ export function drawOverload(c,s,cam,view){
   const strike=phase==='release'?ease(age/.12):0;
   const head=190-q(72*formed),lip=426-q(62*formed);
   if(formed){
+   view.contacts?.push({x:drum-40,y:head,w:80,h:190-head},
+    {x:cord-24,y:lip,w:224,h:426-lip});
+
    clip(drum-40,head,80,190-head,()=>pulley(drum,154,(car-1520)/34));
    clip(cord-24,lip,224,426-lip,()=>{
     line('pipe',[cord,374],[cord,408],[pedal,408]);
@@ -148,6 +151,7 @@ export function drawOverload(c,s,cam,view){
   function worker(i,x,y,tx,ty,width,work){
    const u=q(x+10*Math.sin(t*3+i*2)-fly*(100+50*i));
    const v=q(y+6*Math.sin(t*4+3*i)-fly*(y+42));
+   view.contacts?.push({x:u-22,y:v-20,w:44,h:50});
    maker(c,u,v,10,t+i,work);
    if(!work)return;
    for(let j=0;j<12;j++){
@@ -305,6 +309,6 @@ export function drawOverload(c,s,cam,view){
  }
  for(const p of m.shots)box(p.x,p.y,4,4,'#fff');
  for(const item of s.items)drawItemSprite(c,4,item.x,item.y+44,36,36);
- return {ready:assets.every(imageReady),mechanic:'overload',count:m.count,lens:m.lens};
+ return {ready:variantReady()&&assets.every(imageReady),mechanic:'overload',count:m.count,lens:m.lens};
 }
 

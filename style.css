@@ -174,8 +174,25 @@ body.cinematic .game-top{visibility:visible;opacity:1;pointer-events:auto;z-inde
 #light-panel button{font:inherit;color:#ffe1aa;background:#352c35;border:1px solid #90694f;padding:4px 9px;cursor:pointer}
 #light-panel footer{font-size:12px}
 
-@media(max-width:960px),(pointer:coarse){
- .game-top,.below{transition:opacity 120ms}
- body.touch-exit:not(.at-title) .below:not(:active){opacity:.38}
- body.touch-overhead:not(.at-title) .game-top:not(:active){opacity:.4}
+
+/* Keep touch targets fixed. Restore a pressed or keyboard-focused control. */
+body:not(.cinematic):not(.at-title) .clear-view:not(:active):not(:focus-visible){
+ opacity:.35;
+ backdrop-filter:none;
+ -webkit-backdrop-filter:none;
+ transition:none;
+}
+@media(hover:hover){
+ body:not(.cinematic):not(.at-title) .clear-view:hover:not(:active):not(:focus-visible){opacity:.85}
+}
+
+/* Keep the full touch box. Lower the ink to the bottom edge so the
+   plunger above stays visible even at maximum magnification. */
+body:not(.cinematic):not(.at-title) #hint.clear-view:not(:active):not(:focus-visible){
+ background:none;
+ box-shadow:none;
+ border-color:transparent;
+ padding-top:24px;
+ padding-bottom:0;
+ text-shadow:1px 1px #100d19;
 }

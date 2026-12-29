@@ -36,7 +36,7 @@ export function setupEcho(s){
   else if(type==='jobFloat'&&(h.support==='basket'||!h.ground)){h.float=true;m.floatSlot=slot}
   else if(type==='jobBash'&&near(1190)&&m.heat===1&&h.ground){m.bashing=true;h.face=1}
   else{message(s,({jobDig:'Stand on the cracked clay at the far bank.',jobFloat:'Open above the garden.',jobBash:m.heat<1?'Cold stone turns the pick.':'Move against the hot seam.'})[type]);return true}
-  h.inventory[slot]=null;h.tool=.56;
+  h.inventory[slot]=null;h.tool=type==='jobFloat'?0:.56;
   return true;
  };
 }

@@ -1,0 +1,2579 @@
+[
+ {
+  "zoom": 1,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1x-1,1990,0,22.png",
+  "cells": [
+   [
+    "/assets/echo/prince.png",
+    0,
+    0,
+    44,
+    44
+   ],
+   [
+    "/assets/echo/motion.png",
+    132,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1x-1,1990,0,32.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    88,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1x-1,1990,0,43.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    44,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1x-1,1990,0,54.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    0,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1x-1,1990,1,22.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/orchard/climb.png",
+    88,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1x-1,1990,1,32.png",
+  "cells": [
+   [
+    "/assets/orchard/climb.png",
+    132,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1x-1,1990,1,43.png",
+  "cells": [
+   [
+    "/assets/orchard/climb.png",
+    44,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1x-1,1990,1,54.png",
+  "cells": [
+   [
+    "/assets/orchard/climb.png",
+    0,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1x-1,1990,2,22.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/orchard/native-parts.png",
+    217,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1x-1,1990,2,27.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    186,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1x-1,1990,2,32.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    155,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1x-1,1990,2,37.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    124,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1x-1,1990,2,43.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    93,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1x-1,1990,2,48.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    62,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1x-1,1990,2,54.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    31,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1x-1,1990,2,59.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    0,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "1x-1,jump,1,8.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    80,
+    40,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/echo/motion.png",
+    44,
+    44,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "1x-1,jump,1,40.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    88,
+    44,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "1x-1,jump,1,68.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    132,
+    44,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "1x-1,jump,2,8.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/echo/motion.png",
+    44,
+    88,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "1x-1,jump,2,40.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    88,
+    88,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "1x-1,jump,2,68.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    132,
+    88,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Block",
+  "sample": "1x-1,action,2,4.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    0,
+    132,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Cut",
+  "sample": "1x-1,action,1,28.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    80,
+    40,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    120,
+    122,
+    44,
+    22
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    120,
+    144,
+    41,
+    17
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1x-1,right,0,14.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1x-1,right,0,26.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    81,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1x-1,right,0,38.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    121,
+    4,
+    41,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1x-1,right,0,50.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    202,
+    4,
+    41,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1x-1,right,1,14.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    80,
+    40,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    80,
+    40,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1x-1,right,1,26.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    40,
+    80,
+    41,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1x-1,right,1,38.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    81,
+    80,
+    40,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1x-1,right,1,50.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    121,
+    80,
+    41,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1x-1,right,2,14.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    40,
+    166,
+    41,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1x-1,right,2,26.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    81,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1x-1,right,2,38.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    121,
+    166,
+    41,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1x-1,right,2,50.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    162,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 15,
+  "stage": "Open",
+  "sample": "1x-73.png",
+  "cells": [
+   [
+    "/assets/echo/prince.png",
+    0,
+    0,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/echo/prince.png",
+    88,
+    88,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/echo/motion.png",
+    88,
+    132,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 15,
+  "stage": "Glide",
+  "sample": "1x-74.png",
+  "cells": [
+   [
+    "/assets/echo/prince.png",
+    88,
+    88,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/echo/motion.png",
+    88,
+    132,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 15,
+  "stage": "Glide return",
+  "sample": "1x-74.25.png",
+  "cells": [
+   [
+    "/assets/echo/prince.png",
+    88,
+    88,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/echo/motion.png",
+    132,
+    132,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1,
+  "id": 15,
+  "stage": "Float",
+  "sample": "1x-75.png",
+  "cells": [
+   [
+    "/assets/echo/prince.png",
+    88,
+    88,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/echo/motion.png",
+    88,
+    132,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1.5x-1,1990,0,22.png",
+  "cells": [
+   [
+    "/assets/echo/prince.png",
+    0,
+    0,
+    44,
+    44
+   ],
+   [
+    "/assets/echo/motion.png",
+    132,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1.5x-1,1990,0,32.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    88,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1.5x-1,1990,0,43.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    44,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1.5x-1,1990,0,54.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    0,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1.5x-1,1990,1,22.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/orchard/climb.png",
+    88,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1.5x-1,1990,1,32.png",
+  "cells": [
+   [
+    "/assets/orchard/climb.png",
+    132,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1.5x-1,1990,1,43.png",
+  "cells": [
+   [
+    "/assets/orchard/climb.png",
+    44,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1.5x-1,1990,1,54.png",
+  "cells": [
+   [
+    "/assets/orchard/climb.png",
+    0,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1.5x-1,1990,2,22.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/orchard/native-parts.png",
+    217,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1.5x-1,1990,2,27.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    186,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1.5x-1,1990,2,32.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    155,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1.5x-1,1990,2,37.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    124,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1.5x-1,1990,2,43.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    93,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1.5x-1,1990,2,48.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    62,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1.5x-1,1990,2,54.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    31,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "1.5x-1,1990,2,59.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    0,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "1.5x-1,jump,1,8.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    80,
+    40,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/echo/motion.png",
+    44,
+    44,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "1.5x-1,jump,1,40.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    88,
+    44,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "1.5x-1,jump,1,68.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    132,
+    44,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "1.5x-1,jump,2,8.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/echo/motion.png",
+    44,
+    88,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "1.5x-1,jump,2,40.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    88,
+    88,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "1.5x-1,jump,2,68.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    132,
+    88,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Block",
+  "sample": "1.5x-1,action,2,4.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    0,
+    132,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Cut",
+  "sample": "1.5x-1,action,1,28.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    80,
+    40,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    120,
+    122,
+    44,
+    22
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    120,
+    144,
+    41,
+    17
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1.5x-1,right,0,14.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1.5x-1,right,0,26.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    81,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1.5x-1,right,0,38.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    121,
+    4,
+    41,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1.5x-1,right,0,50.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    202,
+    4,
+    41,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1.5x-1,right,1,14.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    80,
+    40,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    80,
+    40,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1.5x-1,right,1,26.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    40,
+    80,
+    41,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1.5x-1,right,1,38.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    81,
+    80,
+    40,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1.5x-1,right,1,50.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    121,
+    80,
+    41,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1.5x-1,right,2,14.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    40,
+    166,
+    41,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1.5x-1,right,2,26.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    81,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1.5x-1,right,2,38.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    121,
+    166,
+    41,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "1.5x-1,right,2,50.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    162,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 15,
+  "stage": "Open",
+  "sample": "1.5x-73.png",
+  "cells": [
+   [
+    "/assets/echo/prince.png",
+    0,
+    0,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/echo/prince.png",
+    88,
+    88,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/echo/motion.png",
+    88,
+    132,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 15,
+  "stage": "Glide",
+  "sample": "1.5x-74.png",
+  "cells": [
+   [
+    "/assets/echo/prince.png",
+    88,
+    88,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/echo/motion.png",
+    88,
+    132,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 15,
+  "stage": "Glide return",
+  "sample": "1.5x-74.25.png",
+  "cells": [
+   [
+    "/assets/echo/prince.png",
+    88,
+    88,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/echo/motion.png",
+    132,
+    132,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 1.5,
+  "id": 15,
+  "stage": "Float",
+  "sample": "1.5x-75.png",
+  "cells": [
+   [
+    "/assets/echo/prince.png",
+    88,
+    88,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/echo/motion.png",
+    88,
+    132,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "2x-1,1990,0,22.png",
+  "cells": [
+   [
+    "/assets/echo/prince.png",
+    0,
+    0,
+    44,
+    44
+   ],
+   [
+    "/assets/echo/motion.png",
+    132,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "2x-1,1990,0,32.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    88,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "2x-1,1990,0,43.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    44,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "2x-1,1990,0,54.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    0,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "2x-1,1990,1,22.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/orchard/climb.png",
+    88,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "2x-1,1990,1,32.png",
+  "cells": [
+   [
+    "/assets/orchard/climb.png",
+    132,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "2x-1,1990,1,43.png",
+  "cells": [
+   [
+    "/assets/orchard/climb.png",
+    44,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "2x-1,1990,1,54.png",
+  "cells": [
+   [
+    "/assets/orchard/climb.png",
+    0,
+    0,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "2x-1,1990,2,22.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/orchard/native-parts.png",
+    217,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "2x-1,1990,2,27.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    186,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "2x-1,1990,2,32.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    155,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "2x-1,1990,2,37.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    124,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "2x-1,1990,2,43.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    93,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "2x-1,1990,2,48.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    62,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "2x-1,1990,2,54.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    31,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 21,
+  "stage": "Climb",
+  "sample": "2x-1,1990,2,59.png",
+  "cells": [
+   [
+    "/assets/orchard/native-parts.png",
+    0,
+    0,
+    31,
+    41
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "2x-1,jump,1,8.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    80,
+    40,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/echo/motion.png",
+    44,
+    44,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "2x-1,jump,1,40.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    88,
+    44,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "2x-1,jump,1,68.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    132,
+    44,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "2x-1,jump,2,8.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/echo/motion.png",
+    44,
+    88,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "2x-1,jump,2,40.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    88,
+    88,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Jump",
+  "sample": "2x-1,jump,2,68.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    132,
+    88,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Block",
+  "sample": "2x-1,action,2,4.png",
+  "cells": [
+   [
+    "/assets/echo/motion.png",
+    0,
+    132,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Cut",
+  "sample": "2x-1,action,1,28.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    80,
+    40,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    120,
+    122,
+    44,
+    22
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    120,
+    144,
+    41,
+    17
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "2x-1,right,0,14.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "2x-1,right,0,26.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    81,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "2x-1,right,0,38.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    121,
+    4,
+    41,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "2x-1,right,0,50.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    202,
+    4,
+    41,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "2x-1,right,1,14.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    80,
+    40,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    80,
+    40,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "2x-1,right,1,26.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    40,
+    80,
+    41,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "2x-1,right,1,38.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    81,
+    80,
+    40,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "2x-1,right,1,50.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    121,
+    80,
+    41,
+    39
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "2x-1,right,2,14.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    40,
+    166,
+    41,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "2x-1,right,2,26.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    81,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "2x-1,right,2,38.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    121,
+    166,
+    41,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 13,
+  "stage": "Walk",
+  "sample": "2x-1,right,2,50.png",
+  "cells": [
+   [
+    "/assets/orchard/native-poses.png",
+    162,
+    166,
+    40,
+    32
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 15,
+  "stage": "Open",
+  "sample": "2x-73.png",
+  "cells": [
+   [
+    "/assets/echo/prince.png",
+    0,
+    0,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    166,
+    40,
+    32
+   ],
+   [
+    "/assets/echo/prince.png",
+    88,
+    88,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/echo/motion.png",
+    88,
+    132,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 15,
+  "stage": "Glide",
+  "sample": "2x-74.png",
+  "cells": [
+   [
+    "/assets/echo/prince.png",
+    88,
+    88,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/echo/motion.png",
+    88,
+    132,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 15,
+  "stage": "Glide return",
+  "sample": "2x-74.25.png",
+  "cells": [
+   [
+    "/assets/echo/prince.png",
+    88,
+    88,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/echo/motion.png",
+    132,
+    132,
+    44,
+    44
+   ]
+  ]
+ },
+ {
+  "zoom": 2,
+  "id": 15,
+  "stage": "Float",
+  "sample": "2x-75.png",
+  "cells": [
+   [
+    "/assets/echo/prince.png",
+    88,
+    88,
+    44,
+    44
+   ],
+   [
+    "/assets/orchard/native-poses.png",
+    0,
+    4,
+    40,
+    31
+   ],
+   [
+    "/assets/echo/motion.png",
+    88,
+    132,
+    44,
+    44
+   ]
+  ]
+ }
+]

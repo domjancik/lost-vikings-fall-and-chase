@@ -8,7 +8,7 @@ import {drawSpark as spark,illuminatePipe,lightSocket} from '../../render/spark-
 import {loadImage,imageReady} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
-import {transformed,field} from '../orchard/render.js';
+import {transformed,field,guestArtReady} from '../orchard/render.js';
 import {crossContour} from '../nursery/field-optics.js';
 import {rows,roof,wall,plate,pivot,well,docked,terminal,travel} from './campaign.js';
 
@@ -82,6 +82,7 @@ export function glassWell(c,m,x,t){
  drawWorldSprite(c,kit,139,208,106,42,x-106,1222+drop,212,84);c.restore();
 }
 export function nightHero(c,s,h,normal,chamber=well,boundary=rows){
+ if(!guestArtReady())return normal(c);
  const m=s.machine,x=q(h.x),y=q(h.y+44);
  if(h.id===2&&m.spark){
   const fraction=m.build;
@@ -317,10 +318,10 @@ function home(c,s){
  if(m.door)glow(c,3078,1190,140*m.door,'#ff9d36');
  stamp(c,4,3078,1300-218*m.door);
 }
-export const workshopReady=()=>[kit,shop,fittings,ladder,mid].every(imageReady);
+export const workshopReady=()=>guestArtReady()&&[kit,shop,fittings,ladder,mid].every(imageReady);
 export {cool,ladder,mid,fittings,stamp,bus,contact};
 export function drawNight(c,s,cam,view,text=()=>{}){
- if(![far,cool,mid,kit,shop,ladder,fittings].every(imageReady)||!connectionsReady())return {ready:false};
+ if(!guestArtReady()||![far,cool,mid,kit,shop,ladder,fittings].every(imageReady)||!connectionsReady())return {ready:false};
  const m=s.machine;
  c.save();c.imageSmoothingEnabled=false;
  background(c,cam,view,s);

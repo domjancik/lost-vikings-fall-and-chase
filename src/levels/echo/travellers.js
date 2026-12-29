@@ -39,7 +39,10 @@ export function prepareTravellers(s,input,dt,row,{kickPost}={}){
  }
  if(role==='link'&&primary&&!a.hook){a.hook={x:a.x,y:a.y,t:0};a.face=1;}
  if(role==='dizzy'&&alt&&!a.ground)a.vy=Math.max(160,a.vy);
- if(role==='samurai'&&alt&&!a.slash){a.slash=.56;a.tool=.56;}
+ if(role==='samurai'&&alt&&!a.slash){
+  a.slash=.56;
+  if(s.level.mechanic==='orchard')a.tool=a.slash; // Orchard checks blade contact against the rising knot.
+ }
  if(role==='lemming'){
   if(alt&&a.ground)a.block=!a.block;
   if(a.block)a.moveX=a.vx=0;

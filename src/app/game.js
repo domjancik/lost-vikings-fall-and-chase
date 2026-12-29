@@ -15,11 +15,13 @@ import {echoHero,echoPortrait} from '../levels/echo/render.js';
 import {echoNames,echoForms} from '../levels/echo/campaign.js';
 import {orchardHero,orchardPortrait} from '../levels/orchard/render.js';
 import {orchardForms} from '../levels/orchard/campaign.js';
+import {tieX,treadX} from '../levels/overload/foundry.js';
 import {trial as overloadTrial,actions as overloadActions,guestNames,retryFoundry} from '../levels/overload/campaign.js';
 import {overloadActor} from '../levels/overload/render.js';
 import {nurseryHero} from '../levels/nursery/render.js';
 import {forms} from '../levels/nursery/campaign.js';
 import {campaignFamily,campaignRoundKey,resumeRound} from './campaign-progress.js?v=campaign137';
+import {hudAreas,createHudClearance} from './hud-clearance.js';
 import {cinematicHudHidden,syncCinematicHud} from './cinematic-hud.js?v=hud155';
 import {sewerGlobeCamera,sewerGlobeViewport,sewerGlobeIntro} from '../levels/sewer/globe.js?v=sewer136';
 import {alehallCamera,alehallViewport,alehallStep} from '../levels/pub/campaign.js?v=pub154';
@@ -118,6 +120,7 @@ if(skinOptions.some(option=>option.id===requestedSkin))selectedSkin=saveSkin(loc
 setHeroSkin(selectedSkin);
 function syncHeroArt(){for(const h of s.heroes){h.lookDirection=s.level.mechanic==='alehall'&&s.machine.phase==='inspect'&&Math.abs(h.vx)<5?1:h.id===s.active&&!(s.level.mechanic==="orbit"&&s.machine.operator===s.active)?cameraLookDirection(s,{up:controls.has("up"),down:controls.has("down")},paused):0;syncShieldArtPose(h,selectedSkin,animationFor(h));}}
 syncHeroArt();
+const clearHud=createHudClearance(canvas);
 function hero(g,h,x,y,scale=1){
  if(scale===1&&(s.level.mechanic==='nightshift'||s.level.mechanic==='chair')){
   const m=s.machine;
@@ -155,6 +158,10 @@ const lightControls=trial?installLighting(draw):null;
 // below the floor, including during entry, before the controls reappear.
 function cameraBounds(view){
  const level=s.level;
+ const m=s.machine,actor=s.heroes[s.active];
+ if(level.mechanic==='overload'&&m.winch&&actor.y<400&&Math.abs(actor.x-m.car-160)<220)
+  return {...level,frameY:view.width<view.height?[102,496]:[54,448],
+   frameX:m.winch.phase==='pull'?[m.car+tieX-32,actor.x+28]:[m.car+treadX-46,m.car+treadX+46]};
  if(level.touchFloor===undefined||!mobileControlsMedia.matches)return level;
  const pad=Math.min(.40,128/Math.max(1,canvas.clientHeight));
  return {...level,normalBottom:level.worldBottom,
@@ -173,7 +180,9 @@ function draw(){
  delete canvas.dataset.ladderContacts;
  const painted={heroes:s.heroes.map(h=>{
   const p=renderedHero(h,renderAlpha);
-  if(p.climbing&&!p.dead&&!p.magnetSole&&['current','imagegen90'].includes(selectedSkin)){
+  // The worker has eight reaches per rung pair. The ordinary shield
+  // carrier's four-key contact correction would discard every other one.
+  if(p.climbing&&p.form!==2&&!p.dead&&!p.magnetSole&&['current','imagegen90'].includes(selectedSkin)){
    const ladder=s.level.ladders?.find(l=>Math.abs(l.x-p.x)<2&&p.y+44>=l.top-1&&p.y+44<=l.bottom+1);
    if(ladder){
     const grip=climbKey(p.y,ladder.top,p.id,p.shieldUp);
@@ -215,17 +224,11 @@ function draw(){
  else if(faces!==orchardFaces)document.querySelector('#portrait2').style.opacity='';
  if(faces!==orchardFaces){orchardFaces=faces;paintPortraits()}
  document.body.classList.toggle('orchard-exit',!!faces&&focus.x>1270);
- // Let the crew and the final opening show through stationary touch targets.
- const edge=viewport.mobile&&!cinematic&&s.level.exit;
- const nearEdge=edge&&edge.x-camera>viewWidth-150/viewport.uiScale&&
-  edge.x-camera<viewWidth+36&&edge.y-vertical>0&&edge.y-vertical<sceneHeight+44;
- document.body.classList.toggle('touch-exit',!!nearEdge);
- document.body.classList.toggle('touch-overhead',!!(viewport.mobile&&!cinematic&&painted.heroes.some(h=>
-  h.x>=camera&&h.x<camera+viewWidth&&h.y+44>vertical&&h.y-32<vertical+viewport.insetTop)));
-
+ viewport.contacts=[];
  beginPrintFrame(ctx,campaign==='fall'&&started&&!paused&&!s.failed&&!s.won&&!document.hidden&&audio.enabled);
  lights=trial&&lightingActive()?roomLights(s,renderAlpha):null;
  const scene=withLights(ctx,s.level.mechanic,()=>drawScene(ctx,s,{x:camera,y:vertical},viewport,campaignFamily(campaign)==='cycle'?text:worldText),lights);for(const key of ['cycleArt','storyBackground','parallax','backgroundEffects','background']){if(scene[key])canvas.dataset[key]=JSON.stringify(scene[key]);else delete canvas.dataset[key];}
+ clearHud(viewport,camera,vertical,cinematic||!started?[]:hudAreas(s,painted.heroes,viewport));
  canvas.dataset.plunger=campaign==='arcade'&&s.round===2?JSON.stringify(plungerPose(s)):'';canvas.dataset.forgeMaterial=campaign==='arcade'&&s.round===5?JSON.stringify(forgeMaterialPose(s)):'';canvas.dataset.environment=JSON.stringify(environmentPose(s));canvas.dataset.animations=JSON.stringify(s.heroes.map(h=>({id:h.id,...animationFor(h)})));canvas.dataset.impact=JSON.stringify(s.impact||null);canvas.dataset.shots=JSON.stringify(s.shots.map(p=>({...projectilePose(p,renderAlpha),kind:p.kind,enemy:!!p.enemy})));for(const p of s.shots)if(p.kind!=='hall-cup'&&(s.level.mechanic!=='momentum'||p.kind!=='fire'))drawProjectile(ctx,p,renderAlpha,s.time);
 
  const shadows=s.heroes.map(h=>completion?.method?.art!==undefined||h.form===3&&s.machine?.spark||arrival&&arrival.method.kind!=='fall'||h.sweptAway||(s.level.mechanic==='sewer'&&s.machine.captured[h.id])?null:groundShadow(s,{x:(h.prevX??h.x)+(h.x-(h.prevX??h.x))*renderAlpha,y:(h.prevY??h.y)+(h.y-(h.prevY??h.y))*renderAlpha},platforms));canvas.dataset.shadows=JSON.stringify(shadows);

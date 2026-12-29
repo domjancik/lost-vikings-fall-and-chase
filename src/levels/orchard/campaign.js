@@ -125,6 +125,7 @@ export function orchardStep(s,input,dt){
  const m=s.machine,a=s.heroes[s.active],egg=s.heroes[0],ride=egg.scoop;
  s.time+=dt;
  const riding=Number.isInteger(ride);
+ const walk=egg.walk||0;
  const old=riding?scoop(m,ride):null;
  drive(s,dt);
  for(const h of s.heroes){
@@ -153,6 +154,7 @@ export function orchardStep(s,input,dt){
   }
  }
 
+ const footing=egg.x;
  integrateMotion(s,orchardSurfaces(s),[...cheeks,{x:1450,w:209,top:476,on:!s.power}],dt);
  for(const [h,x,y] of climbing){
   finishClimb(s,h,x,y,input);
@@ -160,7 +162,7 @@ export function orchardStep(s,input,dt){
  }
  if(Number.isInteger(egg.scoop)){
   egg.y=scoop(m,egg.scoop).y-44;egg.ground=true;egg.vy=0;egg.support='scoop';
-  egg.walk=0;
+  egg.walk=walk+Math.abs(egg.x-footing)/9;
  }else if(egg.form===0&&egg.vy>0&&m.water&&s.time>(egg.dropUntil||0)){
   for(let i=0;i<8;i++){
    const p=scoop(m,i);

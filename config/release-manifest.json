@@ -42,6 +42,7 @@
     { "source": "src/levels/echo/render.js", "output": "echo-render.js" },
     { "source": "src/levels/orchard/campaign.js", "output": "orchard-campaign.js" },
     { "source": "src/levels/orchard/render.js", "output": "orchard-render.js" },
+    { "source": "src/levels/echo/poses.js", "output": "guest-poses.js" },
     { "source": "src/levels/echo/travellers.js", "output": "travellers.js" },
     { "source": "src/levels/nursery/campaign.js", "output": "nursery-campaign.js" },
     { "source": "src/levels/overload/campaign.js", "output": "overload-campaign.js" },
@@ -55,6 +56,10 @@
     {
       "source": "src/render/image-loader.js",
       "output": "image-loader.js"
+    },
+    {
+      "source": "src/app/hud-clearance.js",
+      "output": "hud-clearance.js"
     },
     {
       "source": "src/app/cinematic-hud.js",
@@ -877,6 +882,7 @@
     "assets/echo/bower.png",
     "assets/echo/lock.png",
     "assets/echo/prince.png",
+    "assets/echo/motion.png",
     "assets/echo/dash.png",
     "assets/echo/actions.png",
     "assets/echo/travel.png",

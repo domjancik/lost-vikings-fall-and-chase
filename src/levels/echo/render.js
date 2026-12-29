@@ -4,7 +4,8 @@ import {loadImage} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawTerrain,terrainReady} from '../../render/terrain-render.js';
 import {deck,orchardRows,orchardLayers} from '../orchard/campaign.js';
-import {transformed,field,cable,outsideField,exteriorReady} from '../orchard/render.js';
+import {stride,rungFrame} from './poses.js';
+import {transformed,guestArtReady,motionCell,field,cable,outsideField,exteriorReady} from '../orchard/render.js';
 import {crossContour} from '../nursery/field-optics.js';
 import {angle,beds,cornices,teeth,roof,latchY,lift,hub,handle,base,span,terraces,contour,brakeY} from './gardens.js';
 import {drawConnection,connectionsReady} from '../../render/connection-render.js';
@@ -16,14 +17,16 @@ const skyline=loadImage('assets/orchard/valley.png');
 const actions=loadImage('assets/echo/actions.png');
 const dash=loadImage('assets/echo/dash.png');
 const prince=loadImage('assets/echo/prince.png');
-const ready=()=>exteriorReady()&&dash.naturalWidth&&prince.naturalWidth&&garden.naturalWidth&&skyline.naturalWidth&&actions.naturalWidth&&terrainReady()&&[far,mid,kit,travel,vault,gate].every(i=>i.naturalWidth);
+export const variantReady=()=>guestArtReady()&&!!prince.naturalWidth;
+const ready=()=>variantReady()&&exteriorReady()&&dash.naturalWidth&&prince.naturalWidth&&garden.naturalWidth&&skyline.naturalWidth&&actions.naturalWidth&&terrainReady()&&[far,mid,kit,travel,vault,gate].every(i=>i.naturalWidth);
 function prop(c,n,x,y){
  const bottom=[41,45,44,42,45,46,45,41,44,41,42,44,43,43,43,43][n];
  c.drawImage(kit,n%4*48,(n>>2)*48,48,48,q(x)-48,q(y)-2*(bottom+1),96,96);
 }
 export function traveller(c,h,row,x,y,action=false){
  if(row===1&&prince.naturalWidth){
-  const grip=h.hanging,step=Math.floor((h.walk||0)*.65)%4;
+  if(h.climbing)return motionCell(c,rungFrame(h,y),x,y);
+  const grip=h.hanging,step=stride(h,h.careful?36:80,4);
   const u=grip?.pull||0;
   const frame=grip?(u<.18?10:u<.35?16:u<.54?17:u<.72?18:19):!h.ground?(h.vy<-80?9:8):
    h.land>.045?3:Math.abs(h.vx)>4?(h.careful?12+step:4+step):0;
@@ -75,7 +78,7 @@ export function variant(c,s,h,x,y){
   transformed(c,{...h,id:0},x,y);
  }else{
   transformed(c,h,x,y);
-  if(h.float)prop(c,6,x+h.face*18,y-24);
+  if(h.float&&!h.climbing)prop(c,6,x+h.face*22,y-46);
  }
 }
 export function echoHero(c,s,h,normal){

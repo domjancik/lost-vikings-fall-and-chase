@@ -30,6 +30,13 @@ For level concepts, story/worldbuilding and cooperative puzzle work, apply
 [cooperative-world-design](skills/cooperative-world-design/SKILL.md).
 The existing native-sprite-art skill also defines the preferred pixel-art quality.
 
+## Repeatable reviews
+
+When a defect recurs across rooms or the user asks for a gauntlet, use
+[gauntlet-loop](skills/gauntlet-loop/SKILL.md) to design and run it.
+Use [scene-integrity](skills/scene-integrity/SKILL.md) for clipping and depth.
+Validate the final rendered output as well as simulation state.
+
 ## Art handoff
 
 Before commissioning a level, list every prop, terrain joint, actor and plane

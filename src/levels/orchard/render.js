@@ -4,6 +4,8 @@ import {crossContour,tearContour} from '../nursery/field-optics.js';
 import {drawTerrain,terrainReady} from '../../render/terrain-render.js';
 import {orchardLayers,landing,cheeks,knotY,liftTravel,ringDuration,deck,axle,ladder,orchardRows,scoop,streamX} from './campaign.js';
 const [valley,aqueduct,masonry,garden,wheel,poses,parts]=['valley','aqueduct','masonry','garden','native-wheel','native-poses','native-parts'].map(n=>loadImage('assets/orchard/'+n+'.png'));
+import {guestPose} from '../echo/poses.js';
+const motion=loadImage('assets/echo/motion.png');
 const climb=loadImage('assets/orchard/climb.png');
 const exterior=loadImage('assets/nightshift/sky.png');
 // The same rainy workshop is visible through untransformed margins.
@@ -24,7 +26,8 @@ export function outsideField(c,rows,camera,view){
 const vault=loadImage('assets/orchard/vault.png');
 const hoist=loadImage('assets/orchard/hoist.png');
 const rails=loadImage('assets/platform56/ladder.png');
-const ready=()=>terrainReady()&&[hoist,exterior,climb,valley,aqueduct,masonry,garden,vault,wheel,poses,parts,rails].every(i=>i.complete&&i.naturalWidth);
+export const guestArtReady=()=>[motion,climb,poses,parts].every(i=>i.complete&&i.naturalWidth);
+const ready=()=>terrainReady()&&guestArtReady()&&[hoist,exterior,valley,aqueduct,masonry,garden,vault,wheel,rails].every(i=>i.complete&&i.naturalWidth);
 function crop(c,im,x,y,w,h,u,v){
  c.drawImage(im,x,y,w,h,q(u),q(v),2*w,2*h);
 }
@@ -37,23 +40,28 @@ const rows=[
  [166,197,[19,59,100,140,181,222,262,303]],
  [202,237,[16,55,96,139,176,215,258,300]]
 ];
+export function motionCell(c,frame,x,y,face=1){
+ if(!motion.naturalWidth)return;
+ c.save();c.translate(q(x),q(y));c.scale(face,1);
+ const pivot=frame<4?43:frame===6?38:frame===10?41:frame>=14?42:43;
+ crop(c,motion,frame%4*44,(frame>>2)*44,44,44,-44,-pivot*2);
+ c.restore();
+}
 export function transformed(c,h,x,y){
+ if(!guestArtReady())return;
+ const {action,frame:i}=guestPose(h);
+ if(['float','jump','block','land'].includes(action)&&motion.naturalWidth)
+  return motionCell(c,i,x,y,h.face);
  c.save();c.translate(q(x),q(y));c.scale(h.climbing?1:h.face,1);
  if(h.climbing&&h.id!==2){
-  // Two handholds per cycle. Index by height so reversing retraces the
-  // same poses, including after an inactive hero waits on the ladder.
-  const phase=Math.floor((deck-y+6)/13)%4;
-  const col=[0,1,3,2][phase];
+  const col=[0,1,3,2][i];
   crop(c,climb,col*44,h.id*44,44,44,-44,h.id===0?-70:-80);
  }else if(h.climbing){
-  const i=Math.floor((deck-y)/13+8)%8;
   const bottom=[36,36,37,35,37,36,36,36][i];
   crop(c,parts,i*31,0,31,41,-[18,18,16,15,15,14,13,13][i]*2,-(bottom+1)*2);
  }else{
-  const leap=h.id===0&&!h.ground,act=leap||h.tool>0;
-  const r=h.id*2+Number(act);
-  const i=leap?Math.min(7,Math.floor((h.airTime||0)*9)):act?Math.min(7,Math.floor((.56-h.tool)*14.28)):
-   Math.abs(h.vx)>4?Math.floor(h.walk*.75)%8:0;
+  const leap=action==='tumble';
+  const r=h.id*2+Number(leap||action==='strike');
   const [top,base,origins]=rows[r];
   const bounds=r===3?[0,40,79,120,164,206,246,285,324]:[0,40,81,121,162,202,243,284,324];
   const left=bounds[i],right=bounds[i+1];

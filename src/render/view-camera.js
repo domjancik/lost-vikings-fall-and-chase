@@ -16,7 +16,17 @@ export function cameraTarget(hero,view,level={},look=0){const width=level.worldW
   const t=Math.max(0,Math.min(1,(hero.x/view.height-.42)/.5));
   bottom+=(level.normalBottom-bottom)*t*t*(3-2*t);
  }
- return {x:view.width>width?(width-view.width)/2:Math.max(0,Math.min(width-view.width,hero.x+(hero.vx||0)*.12-view.width/2)),y:Math.max(level.worldTop??0,Math.min(bottom-view.height,hero.y+22-view.height*.57+look*Math.min(180,view.height*.45)))};}
+ // Keep linked mechanisms together when both endpoints fit. Looking up or
+ // down always restores manual framing, as does leaving the mechanism.
+ const frame=level.frameY;
+ let aim=hero.y+22-view.height*.57+look*Math.min(180,view.height*.45);
+ if(!look&&frame&&frame[1]-frame[0]<=view.height)
+  aim=Math.max(frame[1]-view.height,Math.min(frame[0],aim));
+ let left=hero.x+(hero.vx||0)*.12-view.width/2;
+ const span=level.frameX;
+ if(span&&span[1]>=span[0]&&span[1]-span[0]<=view.width)
+  left=Math.max(span[1]-view.width,Math.min(span[0],left));
+ return {x:view.width>width?(width-view.width)/2:Math.max(0,Math.min(width-view.width,left)),y:Math.max(level.worldTop??0,Math.min(bottom-view.height,aim))};}
 export function parallaxOffsets(camera){return [.22,.55,.82].map((speed,i)=>({layer:i,speed,x:snapPixel(-Math.max(0,camera.x)*speed),y:snapPixel(-camera.y*speed)}));}
 
 // The world follows the continuous camera alone. A held animation frame

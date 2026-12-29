@@ -46,7 +46,7 @@ export function drawCycleWorld(ctx,s,camera,viewport,text=()=>{}){
  if(s.level.mechanic==='sewer')return drawSewerWorld(ctx,s,camera,viewport);
  if(s.level.mechanic==='lode')return drawLodeWorld(ctx,s,camera,viewport);
  if(s.level.mechanic==="orbit")return drawOrbitWorld(ctx,s,camera,viewport);
- if(s.level.mechanic==='freight')return drawFreightWorld(ctx,s,camera,viewport);
+ if(s.level.mechanic==='freight')return drawFreightWorld(ctx,s,camera,viewport,text);
  if(s.level.mechanic==='loom')return drawLoomWorld(ctx,s,camera,viewport);
  if(s.level.mechanic==='warden')return drawWardenWorld(ctx,s,camera,viewport);
  if(s.level.mechanic==='water')return drawWaterWorld(ctx,s,camera,viewport);

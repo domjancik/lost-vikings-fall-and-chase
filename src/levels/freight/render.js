@@ -1,3 +1,4 @@
+import {drawRepairOrb} from '../../render/repair-orb.js';
 import {headland,worksReady} from '../../render/headland.js';
 import {freightMiddle} from '../../render/room-lights.js';
 import {freightBurners} from './hardware-layout.js?v=orbit113';
@@ -62,7 +63,7 @@ function draft(ctx,s,visible,x,floor,target,enabled){
   ctx.fillStyle=n%3?'#5f8a92':'#abd2ce';ctx.fillRect(q(xx),q(y),n%3?4:8,6);
  }return contact;
 }
-export function drawFreightWorld(ctx,s,camera,view){const visible=worldVisibility(ctx),g=s.machine,contacts=[],surfaces=[...s.level.floors,...s.level.platforms];
+export function drawFreightWorld(ctx,s,camera,view,text=()=>{}){const visible=worldVisibility(ctx),g=s.machine,contacts=[],surfaces=[...s.level.floors,...s.level.platforms];
  ctx.fillStyle='#0b192b';ctx.fillRect(camera.x,camera.y,view.width,view.height);
  const farX=q(camera.x*.82),farY=q(30+camera.y*.62),[middleX,middleY]=freightMiddle(camera);
  if(far.complete&&far.naturalWidth)for(let x=farX-1536;x<camera.x+view.width;x+=1536)ctx.drawImage(far,x,farY,1536,1024);
@@ -105,10 +106,30 @@ export function drawFreightWorld(ctx,s,camera,view){const visible=worldVisibilit
  if(g.insertion&&!g.cellInstalled&&cell.complete&&cell.naturalWidth){const t=g.insertion.age/.6,e=t*t*(3-2*t),from=g.insertion.from,to={x:1580,y:598};drawWorldSprite(ctx,cell,q(from.x+(to.x-from.x)*e-8),q(from.y+(to.y-from.y)*e-12),16,24);}
  contacts.push({kind:'receiver',x:1580,bottom:640,state:receiverState,port:[1580,598]});
  for(const i of s.items)if(i.type==='pressureCell'&&cell.complete&&cell.naturalWidth)drawWorldSprite(ctx,cell,q(i.x-8),q(i.y-12),16,24);
+ const r=g.tender,guard=g.inspectors[0];
+ const buildFrame=0,bodyHeight=ART.inspector.soles[buildFrame]*2;
+ const height=q(bodyHeight*r.work),edge=guard.floor-height;
  for(const e of g.inspectors){const frame=inspectorArtFrame(e),sole=ART.inspector.soles[frame];
   ctx.fillStyle='#081321';ctx.fillRect(q(e.x-22),e.floor-4,44,4);
-  ctx.save();ctx.translate(q(e.x),e.floor);if(e.direction===1)ctx.scale(-1,1);inspectors.draw(ctx,frame,-48,-sole*2,96,128);ctx.restore();
+  ctx.save();
+  if(e===guard&&height>0){
+   ctx.beginPath();ctx.rect(q(e.x)-48,e.floor-128,96,128-height);ctx.clip();
+  }
+  ctx.translate(q(e.x),e.floor);if(e.direction===1)ctx.scale(-1,1);inspectors.draw(ctx,frame,-48,-sole*2,96,128);ctx.restore();
   contacts.push({kind:'inspector',id:e.id,frame,nativeSole:sole,artSole:q(e.floor-sole*2)+sole*2,sole:e.floor,surface:e.floor,phase:e.phase,hp:e.hp});
+ }
+ if(r.y>0&&visible(r.x-65,r.y-30,130,180)){
+  if(r.work>0){
+   ctx.save();ctx.beginPath();ctx.rect(q(guard.x)-48,edge,96,height);ctx.clip();
+   ctx.translate(q(guard.x),guard.floor);
+   if(guard.direction===1)ctx.scale(-1,1);
+   inspectors.draw(ctx,buildFrame,-48,-bodyHeight,96,128);ctx.restore();
+   drawRepairOrb(ctx,r,s.time,{x:guard.x,y:edge,width:74});
+  }else drawRepairOrb(ctx,r,s.time);
+ }
+ if(!r.flee&&r.rebuilt&&s.time-r.rebuilt<3.2){
+  const b=s.heroes[1];
+  if(visible(b.x-12,b.y,24,44))text(r.repairs===1?'It put the cell back!':'Olaf, give me a high shot!',b.x,b.y-72,'#fff1c7',13,0,100,{kind:'speech',speaker:'BALEOG',maxWidth:212,insetTop:88});
  }
  const burnerFeed=drawConnection(ctx,freightBurnerFeedRoute(),'pipe',{visible,time:s.time,phase:g.purge*6});
  for(const {x,warn,fire} of freightBurners(g)){

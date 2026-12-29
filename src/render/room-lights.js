@@ -25,6 +25,7 @@ export function clockLights(s){
 export const freightMiddle=camera=>[q(camera.x*.35),q(56+camera.y*.04)];
 export function freightLights(s,alpha){
  const g=s.machine,lights=[];
+ if(g.tender?.work>0)lights.push([g.tender.x,g.tender.y+50,146,.86,0]);
  for(const {x,warn,fire} of freightBurners(g)){
   if(warn||fire)lights.push([...burnerPlacement(x,360).port,192,fire?1.24:.65,0]);
  }

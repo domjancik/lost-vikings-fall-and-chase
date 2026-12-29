@@ -7,7 +7,10 @@ export function simulateFreightRoute(hz=120){
  function mark(name){stage=name;milestones.push({name,time:s.time,heroes:s.heroes.map(h=>({x:h.x,y:h.y,hp:h.hp})),machine:JSON.parse(JSON.stringify(s.machine))});if(globalThis.process?.env.FREIGHT_TRACE)console.log(name,s.time,s.heroes.map(h=>[Math.round(h.x),Math.round(h.y+44),h.support]),s.machine.cart.x);}
  mark('clear-first-riser');move(0,390);until(0,s=>s.heroes[0].x>412,{right:true},1);tick(0,{right:true,action:true});until(0,s=>s.machine.ventOpen,{right:true},1);move(0,370);
  mark('board-watchtower');move(2,430);tick(2,{overhead:true});move(1,340);until(1,s=>s.heroes[1].y+44<=860,{up:true},3);move(1,450);until(1,s=>s.heroes[1].support===2,{},2);
- mark('passenger-draft');move(2,480);until(2,s=>s.heroes[2].y+44<575,{},7);move(2,700);tick(2,{action:true});until(2,s=>s.heroes[2].ground&&s.heroes[1].ground,{},3);
+ mark('passenger-draft');move(2,480);until(2,s=>s.heroes[2].y+44<575,{},7);move(2,700);
+ until(2,s=>s.heroes[2].ground&&s.heroes[1].support===2,{},4);
+ mark('high-repairer');tick(1,{right:true,action:true});until(1,s=>s.machine.tender.flee>0,{},2);
+ tick(2,{action:true});until(2,s=>s.heroes[2].ground&&s.heroes[1].ground,{},3);
  mark('unroll-return-ladder');move(1,650);tick(1,{left:true,sword:true});until(1,s=>s.machine.rescuePose[0]===1,{},2);
  mark('erik-service-stairs');move(0,525);tick(0,{jump:true,right:true});move(0,655);until(0,s=>s.heroes[0].ground,{},2);tick(0,{jump:true,right:true});move(0,795);until(0,s=>s.heroes[0].ground,{},2);tick(0,{jump:true,right:true});move(0,850);until(0,s=>s.heroes[0].ground,{},2);move(0,780);
  mark('guarded-shooting');move(2,1020);move(1,960);tick(1,{right:true});

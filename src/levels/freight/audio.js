@@ -1,9 +1,11 @@
 // Observe actual transitions once. No repeated sounds from held action buttons.
 export function createFreightSounds(){let state=null,old=null,lastCart=0;return s=>{
  if(s.level.mechanic!=='freight'){state=null;old=null;return [];}
- const g=s.machine,now={vent:g.ventOpen,cell:g.cellInstalled,exhaust:g.exhaustOpen,shutter:g.shutter,rescue:g.rescue.map(Boolean),inspectors:g.inspectors.map(e=>({hp:e.hp,phase:e.phase})),cart:g.cart.x};
+ const g=s.machine,now={flee:g.tender.flee,repairs:g.tender.repairs,vent:g.ventOpen,cell:g.cellInstalled,exhaust:g.exhaustOpen,shutter:g.shutter,rescue:g.rescue.map(Boolean),inspectors:g.inspectors.map(e=>({hp:e.hp,phase:e.phase})),cart:g.cart.x};
  if(state!==s){state=s;old=now;lastCart=s.time;return [];}
  const events=[],add=(name,x,id=0)=>events.push({name,x,id});
+ if(!old.flee&&now.flee)add('impact',g.tender.x,1);
+ if(now.repairs>old.repairs)add('pump',g.tender.x);
  if(!old.vent&&now.vent)add('pump',480);
  if(!old.cell&&now.cell)add('unlock',1580,1);
  if(!old.exhaust&&now.exhaust)add('pour',2300);

@@ -1,3 +1,4 @@
+import {hitRepairOrb} from '../../core/repair-orb.js';
 import {prepareCrew} from '../../core/crew.js';
 import {integrateMotion,finishClimb} from '../../core/movement.js?v=freight109';
 import {segmentHit,shieldHit} from '../../core/projectile-collision.js?v=freight109';
@@ -9,7 +10,7 @@ const approach=(a,b,d)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),d);
 const floor=(x,y,w)=>({x,y,w});
 export const freightLevel={name:'THE EMBER FREIGHT',subtitle:'Carry the pressure. Quiet the furnace.',
  story:['The weather loom sends rejected storms to a furnace freight depot. Its inspectors still defend the delivery route.','A service cell can wake the second riser. Above it, a cracked exhaust has sealed the furnace shut.'],
- hint:'Running bashes clear cracked refractory masonry. The watchtower reaches Olaf’s shield. Cut tied return ladders from the galleries. Protect the freight trolley; fit the inspector’s cell into its receiver. Reach the high exhaust ledge from Olaf and clear its blockage.',
+ hint:'Running bashes clear cracked refractory masonry. The watchtower reaches Olaf’s shield. Cut tied return ladders from the galleries. Ride the raised shield to shoot the repairer above the trolley, then guard the low lane; fit the inspector’s cell into its receiver. Reach the high exhaust ledge from Olaf and clear its blockage.',
  mechanic:'freight',worldWidth:3240,worldTop:80,worldBottom:1140,deathY:1180,
  floors:[floor(0,1080,3240),floor(0,940,550),floor(550,640,490),floor(1340,640,460),floor(1740,360,1500)],
  platforms:[floor(300,860,126),floor(620,840,100),floor(760,740,104),floor(1740,560,100),floor(1800,460,100),floor(2060,200,320)],
@@ -18,6 +19,7 @@ export function setupFreight(s){
  s.campaign='cycle';s.round=7;s.level=freightLevel;s.crate=false;s.turret=false;s.items=[];s.shots=[];
  for(const h of s.heroes)Object.assign(h,{x:100+h.id*55,y:896,vx:0,vy:0,ground:true,support:null});
  s.machine={ventOpen:false,ventPose:0,exhaustOpen:false,exhaustPose:0,cellInstalled:false,insertion:null,secondDraft:0,purge:0,shutter:0,
+  tender:{x:950,y:516,vx:0,work:0,repairs:0,flee:0},
   rescue:[false,false],rescuePose:[0,0],blocks:0,heatClock:0,safety:false,
   cart:{x:840,y:640,w:256,v:0,direction:1,pause:1.5,support:'freight-cart'},
   inspectors:[{id:0,x:1450,floor:640,left:1370,right:1580,direction:-1,hp:3,age:0,walk:0,phase:'walk',hit:0,deathAge:0},
@@ -51,12 +53,42 @@ function inspectors(s,dt){const g=s.machine;
   if(e.phase==='fire'&&old!=='fire')s.shots.push({x:e.x+e.direction*28,y:e.floor-24,v:e.direction*280,enemy:true,kind:'fire',life:4});
  }
 }
+// The bay tender can reprint the inspector around its ejected cell. A
+// quick retrieval also works. A rebuild consumes the original cell.
+function maintainBay(s,dt){
+ const {tender:r,inspectors:[guard]}=s.machine;
+ if(r.flee){
+  r.flee+=dt;
+  r.x+=r.vx*dt;r.vx=approach(r.vx,300,680*dt);
+  r.y-=Math.min(290,650*r.flee)*dt;
+  return;
+ }
+ const cell=s.items.find(i=>i.id==='inspector-pressure-cell');
+ const target=cell?guard.x:950+84*Math.sin(s.time*1.15);
+ r.vx=approach(r.vx,Math.max(-190,Math.min(190,(target-r.x)*4)),650*dt);
+ r.x+=r.vx*dt;
+ r.y=516+6*Math.sin(s.time*3);
+ if(!cell||guard.hp){r.work=0;return;}
+ if(Math.abs(guard.x-r.x)>12||cell.locked)return;
+ r.work+=dt/3;
+ if(r.work<1)return;
+ s.items=s.items.filter(i=>i!==cell);
+ Object.assign(guard,{hp:3,phase:'walk',hit:0,deathAge:0,hadTarget:false});
+ r.work=0;r.repairs++;r.rebuilt=s.time;
+ message(s,'The glass one made it again. Get me above its gun.');
+}
 function items(s,dt){for(const i of s.items)if(i.type==='pressureCell'){
  const prev=i.y;i.vy=(i.vy||0)+600*dt;i.y+=i.vy*dt;i.x=Math.max(20,Math.min(3220,i.x+(i.vx||0)*dt));
  for(const p of freightSurfaces(s))if(i.x+8>p.x&&i.x-8<p.x+p.w&&prev+12<=p.y+2&&i.y+12>=p.y&&i.vy>=0){i.y=p.y-12;i.vy=0;i.vx=0;i.locked=false;i.support=p.support||null;}
 }}
 function shots(s,dt){const g=s.machine,o=s.heroes[2];
  for(const p of s.shots){const before=p.kind==='arrow'?p.prevX:p.x;if(p.kind!=='arrow'){p.x+=p.v*dt;p.life=(p.life??4)-dt;}
+  const r=g.tender;
+  if(!r.flee&&hitRepairOrb(p,r)){
+   p.dead=true;r.flee=dt;r.work=0;r.vx=100;
+   message(s,'It fled toward the furnace.');
+   continue;
+  }
   if(!p.enemy){for(const e of g.inspectors)if(e.hp>0&&segmentHit(before,p.y,p.x,p.y,{x:e.x-24,y:e.floor-44,w:48,h:36})){p.dead=true;hitInspector(s,e);break;}}
   else{const block=shieldHit(o,p,before,p.y),body=s.heroes.map(h=>({h,hit:h.dead?null:segmentHit(before,p.y,p.x,p.y,{x:h.x-16,y:h.y,w:32,h:44})})).filter(x=>x.hit).sort((a,b)=>a.hit.t-b.hit.t)[0];
    if(block&&(!body||block.t<=body.hit.t)){p.dead=true;g.blocks++;g.blockAt=s.time;}
@@ -96,7 +128,7 @@ export function freightStep(s,input,dt){const g=s.machine,a=s.heroes[s.active];s
  }
  integrateMotion(s,freightSurfaces(s),[{x:464,w:32,top:860,bottom:940,on:!g.ventOpen},{x:2284,w:32,top:120,bottom:200,on:!g.exhaustOpen},{x:2658,w:64,top:264,bottom:360-g.shutter*100,on:g.shutter<1}],dt);
  for(const {h,x,y}of climbs)finishClimb(s,h,x,y,input);
- inspectors(s,dt);fireSources(s,dt);shots(s,dt);items(s,dt);
+ inspectors(s,dt);fireSources(s,dt);shots(s,dt);items(s,dt);maintainBay(s,dt);
  for(const e of g.inspectors)if(e.hp>0&&g.purge<.95&&!g.safety)for(const h of s.heroes)if(Math.abs(h.x-e.x)<32&&Math.abs(h.y+44-e.floor)<40){
   if(h.id===2&&!h.shieldUp&&(e.x-h.x)*h.face>=0)e.x=Math.max(e.left,Math.min(e.right,e.x+h.face*30*dt));
   else if(damage(s,h,1))h.vy=-100;

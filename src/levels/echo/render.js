@@ -30,7 +30,7 @@ export function traveller(c,h,row,x,y,action=false){
   const grip=h.hanging,step=stride(h,h.careful?36:80,4);
   const u=grip?.pull||0;
   const frame=grip?(u<.18?10:u<.35?16:u<.54?17:u<.72?18:19):!h.ground?(h.vy<-80?9:8):
-   h.land>.045?3:Math.abs(h.vx)>4?(h.careful?12+step:4+step):0;
+   h.land>.075?3:h.land>.035?2:h.land>0?1:Math.abs(h.vx)>4?(h.careful?12+step:4+step):0;
   c.save();
   if(grip){
    // Register each key at the hands. Once the knee bears weight, the
@@ -60,7 +60,7 @@ export function traveller(c,h,row,x,y,action=false){
   c.save();c.translate(q(x),q(y));c.scale(h.face,1);
   c.drawImage(actions,phase*44,row*44,44,44,-pivot*2,row===1&&phase===3?-98:-86,88,88);c.restore();return;
  }
- const frame=action?5:Math.abs(h.vx)>4?1+Math.floor(h.walk*.6)%4:0;
+ const frame=action?5:Math.abs(h.vx)>4?1+stride(h,60,4):0;
  const x0=[[24,25,24,22,22,20],[23,24,23,21,19,20],[23,24,23,21,20,19],[22,22,21,20,18,19]][row][frame];
  const base=row===3?[38,38,39,37,38,38][frame]:row===1&&frame===5?42:41;
  c.save();c.translate(q(x),q(y));c.scale(row===3&&action?1:h.face,1);

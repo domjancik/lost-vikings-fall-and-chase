@@ -36,6 +36,7 @@ try{
     step(s,{},1/120);
     for(let i=0;i<ticks;i++)step(s,{[x]:x==='right'||i===0},1/120);
    }else{
+   if(x===4540){s.machine.hatch=1;step(s,{},1/120)}
    const ladder=s.level.ladders.find(l=>l.x===x);
    s.active=actor;
    const sole=Math.min(ladder.bottom,x===3008?1390:Infinity);
@@ -86,6 +87,7 @@ try{
     mode==='actions'?(id===15?[[73,'Open'],[74,'Glide'],[74.25,'Glide return'],[75,'Float']]:
     [...[1,2].flatMap(h=>[8,40,68].map(t=>[[1,'jump',h,t],'Jump'])),[[1,'action',2,4],'Block'],[[1,'action',1,28],'Cut'],
      ...[0,1,2].flatMap(h=>[14,26,38,50].map(t=>[[1,'right',h,t],'Walk']))]):
+    mode==='edges'?[0,1,2].flatMap(hero=>[1,3,334,338].map(t=>[[1,4540,hero,t],t<4?'Mount':'Landing'])):
     mode==='climb'?[0,1,2].flatMap(hero=>(hero===2?[22,27,32,37,43,48,54,59]:[22,32,43,54]).map(t=>[[1,1990,hero,t],'Climb'])):
     mode==='hud'||mode==='portrait'||mode==='touch'?[[123,'Winch'],[124.6,'Plunger'],[125.4,'Eject']]:
     [[1,'Arrival'],...stages[id],['exit','Departure']];

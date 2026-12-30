@@ -57,6 +57,7 @@ export function prepareCrew(s,input,dt){
 export function changeForm(s,h,form){
  if(form===h.form)return;
  h.form=form;h.changed=s.time;
+ h.airTime=0;h.stepStart=h.walk||0;
  h.swing=h.bow=h.bash=h.bashBuffer=h.jumpBuffer=h.tool=h.slash=h.chargeSpin=0;
  h.roll=h.block=h.kick=h.airSpin=h.crouch=h.shieldUp=false;
  h.shield=h.id===2&&form<0;

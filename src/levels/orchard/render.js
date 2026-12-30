@@ -4,7 +4,7 @@ import {crossContour,tearContour} from '../nursery/field-optics.js';
 import {drawTerrain,terrainReady} from '../../render/terrain-render.js';
 import {orchardLayers,landing,cheeks,knotY,liftTravel,ringDuration,deck,axle,ladder,orchardRows,scoop,streamX} from './campaign.js';
 const [valley,aqueduct,masonry,garden,wheel,poses,parts]=['valley','aqueduct','masonry','garden','native-wheel','native-poses','native-parts'].map(n=>loadImage('assets/orchard/'+n+'.png'));
-import {guestPose} from '../echo/poses.js';
+import {guestPose,workerReach} from '../echo/poses.js';
 const motion=loadImage('assets/echo/motion.png');
 const climb=loadImage('assets/orchard/climb.png');
 const exterior=loadImage('assets/nightshift/sky.png');
@@ -43,7 +43,7 @@ const rows=[
 export function motionCell(c,frame,x,y,face=1){
  if(!motion.naturalWidth)return;
  c.save();c.translate(q(x),q(y));c.scale(face,1);
- const pivot=frame<4?43:frame===6?38:frame===10?41:frame>=14?42:43;
+ const pivot=[43,43,43,43,43,43,40,43,43,42,41,43,43,43,42,41][frame];
  crop(c,motion,frame%4*44,(frame>>2)*44,44,44,-44,-pivot*2);
  c.restore();
 }
@@ -57,8 +57,9 @@ export function transformed(c,h,x,y){
   const col=[0,1,3,2][i];
   crop(c,climb,col*44,h.id*44,44,44,-44,h.id===0?-70:-80);
  }else if(h.climbing){
-  const bottom=[36,36,37,35,37,36,36,36][i];
-  crop(c,parts,i*31,0,31,41,-[18,18,16,15,15,14,13,13][i]*2,-(bottom+1)*2);
+  const {column,face,pivot,base}=workerReach(i);
+  c.scale(face,1);
+  crop(c,parts,column*31,0,31,41,-pivot*2,-base*2);
  }else{
   const leap=action==='tumble';
   const r=h.id*2+Number(leap||action==='strike');

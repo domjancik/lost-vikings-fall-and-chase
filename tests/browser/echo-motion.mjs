@@ -12,7 +12,7 @@ try{
  const film=await p.evaluate(async()=>{
   const {echoHero,echoPortrait,traveller}=await import('/echo-render.js');
   const {createState,step}=await import('/engine.js');
-  const reel=document.createElement('canvas');reel.width=16*64;reel.height=13*52;
+  const reel=document.createElement('canvas');reel.width=16*64;reel.height=14*52;
   const c=reel.getContext('2d');c.imageSmoothingEnabled=false;
   const sample=createState(14,'cycle');
   for(let i=0;i<100&&!echoPortrait(c,sample,0);i++)await new Promise(r=>setTimeout(r,50));
@@ -29,7 +29,7 @@ try{
   for(const [row,id] of [14,15,16,12].entries()){
    for(let phase=0;phase<3;phase++){
     const s=createState(id,'cycle'),h=s.heroes[0];
-    const start=id===12?{x:phase===1?796:592,y:496,form:0}:{x:id===16&&phase===2?466:640,y:id===14?1096:750,form:0};
+    const start=id===12?{x:phase===1?796:592,y:496,form:0}:{x:id===16&&phase===2?466:640,y:id===14?1096:s.level.floors[0].y-44,form:0};
     Object.assign(h,start,{ground:true});s.active=0;
     if(id===14)h.x=phase===1?560:310;
     for(let i=0;i<16;i++){
@@ -42,15 +42,23 @@ try{
       }
       step(s,keys,1/120);
      }
+     if(id===15&&phase!==2&&!h.ground)throw Error('Prince walk probe missed the floor');
      frame(s,h,i,row*3+phase);
     }
    }
   }
   const s=createState(15,'cycle'),egg=s.heroes[1];
-  Object.assign(egg,{x:308,y:750,ground:true,form:1});s.active=1;
+  Object.assign(egg,{x:308,y:s.level.floors[0].y-44,ground:true,form:1});s.active=1;
   for(let i=0;i<16;i++){
    for(let n=0;n<8;n++)step(s,{sword:i===1&&!n,right:i>0&&i<10,action:i===10&&!n},1/120);
    frame(s,egg,i,12);
+  }
+  const prince=s.heroes[0];s.active=0;
+  Object.assign(prince,{x:640,y:s.level.floors[0].y-44,ground:true,form:0});
+  for(let i=0;i<16;i++){
+   for(let n=0;n<8;n++)step(s,{right:i<14,altHeld:i<11},1/120);
+   if(!prince.ground||prince.form!==0)throw Error('bad step transition');
+   frame(s,prince,i,13);
   }
   return reel.toDataURL();
  });

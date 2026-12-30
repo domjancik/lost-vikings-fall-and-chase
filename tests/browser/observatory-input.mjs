@@ -16,17 +16,20 @@ try{
  await reviewNavigate(p,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
  await p.locator('#start-picker .level-card[data-round="17"]').click();
  await p.waitForFunction(()=>document.querySelector('#game').dataset.transition==='idle');
- const read=()=>p.locator('#game').evaluate(({dataset:d})=>{
+ const read=()=>p.evaluate(()=>{
+  const d=document.querySelector('#game').dataset;
   const id=Number(d.activeHero),heroes=JSON.parse(d.heroes);
   const {lens,shots,hatch,struck,sound}=JSON.parse(d.puzzle).machine;
   return {id,heroes,h:heroes[id],time:Number(d.simTime),won:d.won==='true',lens,shots,hatch,struck,sound};
  });
  async function until(check,limit=18000){
-  const end=Date.now()+limit;
+  // Under software rasterization the fixed-step loop caps long frames.
+  // Keep the gameplay deadline and a separate wall-clock stall guard.
+  const end=Date.now()+6*limit,deadline=(await read()).time+limit/1000;
   for(;;){
    const s=await read();
    if(check(s))return s;
-   if(Date.now()>end)throw Error(String(check)+' '+JSON.stringify({id:s.id,h:s.h,lens:s.lens,sound:s.sound,time:s.time,errors}));
+   if(s.time>deadline||Date.now()>end)throw Error(String(check)+' '+JSON.stringify({id:s.id,h:s.h,lens:s.lens,sound:s.sound,time:s.time,errors}));
    await p.waitForTimeout(10);
   }
  }
@@ -41,8 +44,17 @@ try{
  }
  async function walk(id,target,brake=[14,10,8][id]){
   await select(id);
+  const atRest=()=>until(s=>s.won||s.h.vx===0,2000);
   await hold('Right',s=>s.won||s.h.x>=target-brake);
-  const s=await until(s=>s.won||s.h.vx===0,2000);
+  let s=await atRest();
+  // Correct overshoot at the narrow ladder mouths before pressing Up.
+  if(!s.won&&[824,1340,1650].includes(target)&&s.h.form<0){
+   for(let i=0;i<3&&Math.abs(s.h.x-target)>22;i++){
+    await p.keyboard.press(s.h.x>target?'ArrowLeft':'ArrowRight',{delay:100});
+    s=await atRest();
+   }
+   assert.ok(Math.abs(s.h.x-target)<26,'missed ladder '+target);
+  }
   console.log('walk',id,Math.round(s.h.x),Math.round(s.time));
  }
  await walk(1,1650);
@@ -50,8 +62,18 @@ try{
  await walk(0,360);
  await p.keyboard.press('Space');
  await hold('Thrust',s=>s.h.y===338);
- const start=(await read()).time;
- await hold('Right',s=>s.time-start>=.44);
+ // Measure the hold from the actual keydown and sample every render.
+ // Polling from Node can overshoot the ship's narrow steering detent.
+ async function rotate(duration){
+  await p.evaluate(()=>window.addEventListener('keydown',()=>{
+   window.turnStart=Number(document.querySelector('#game').dataset.simTime);
+  },{once:true}));
+  await p.keyboard.down('ArrowRight');
+  try{
+   await p.waitForFunction(t=>Number(document.querySelector('#game').dataset.simTime)-window.turnStart>=t,duration);
+  }finally{await p.keyboard.up('ArrowRight')}
+ }
+ await rotate(.43);
  await p.waitForTimeout(120);
  async function fire(){
   await p.keyboard.press('Space');
@@ -72,14 +94,12 @@ try{
  await walk(1,2400);
  await until(s=>s.hatch===1);
  await select(0);
- const turn=(await read()).time;
- await hold('Right',s=>s.time-turn>=.44);
+ await rotate(.43);
  await hold('Thrust',s=>s.h.ground);
  await walk(2,1340,22);
  await walk(0,1340);
  await hold('Up',s=>s.h.form===0&&s.h.y<1220);
- const turnBack=(await read()).time;
- await hold('Right',s=>s.time-turnBack>=.90);
+ await rotate(.89);
  await p.waitForTimeout(90);
  await hold('Thrust',s=>s.h.y<370);
  await hold('Right',s=>s.h.ground);

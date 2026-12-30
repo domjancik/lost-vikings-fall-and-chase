@@ -11,6 +11,7 @@ try{
  await p.goto('http://127.0.0.1:'+server.address().port+'/?campaign=fall&skin=imagegen90');
  const film=await p.evaluate(async()=>{
   const {orchardHero,orchardPortrait}=await import('/orchard-render.js');
+  const {guestReach}=await import('/guest-poses.js');
   const {createState,step}=await import('/engine.js');
   const reel=document.createElement('canvas');reel.width=16*64;reel.height=12*48;
   const c=reel.getContext('2d');c.imageSmoothingEnabled=false;
@@ -42,10 +43,22 @@ try{
   rail=new Image();rail.src='/assets/platform56/ladder.png';await rail.decode();
   for(const h of s.heroes){
    s.active=h.id;Object.assign(h,{x:254,y:750,tool:0,vx:0,vy:0,ground:true});
+   const poses=[];
    for(let i=0;i<16;i++){
-    for(let n=0;n<10;n++)step(s,i<9?{up:true}:i<11?{}:{down:true},1/120);
-    if(!h.climbing)throw Error('missed ladder');
-    frame(h,i,9+h.id);
+    for(let n=0;n<5;n++)step(s,i<7?{up:true}:i<9?{}:{down:true},1/120);
+    if(i===15){
+     if(h.climbing||!h.ground||h.y!==750)throw Error('failed dismount');
+     frame(h,i,9+h.id);
+     break;
+    }
+    if(!h.climbing)throw Error('missed ladder '+h.id+' '+i);
+    const reach=guestReach(h,Math.round((h.y+44)/2)*2,h.id===2?8:4);
+    poses.push(reach);
+    frame({...h,y:reach.sole-44},i,9+h.id);
+   }
+   for(let i=6;i<15;i++){
+    const match=i<9?6:14-i;
+    if(JSON.stringify(poses[i])!==JSON.stringify(poses[match]))throw Error('lost rung on stop or reversal');
    }
   }
   return reel.toDataURL();

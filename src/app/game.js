@@ -95,6 +95,7 @@ import {viewportSize,storedZoom,nextZoom} from '../render/background-render.js?v
 import {createControls,keyAction,cycleItem,selectHudHero,bindControlSelectionGuards} from './controls.js?v=hero140';
 import {SHIELD} from '../heroes/hero-geometry.js?v=vikings70';
 import {climbKey} from '../heroes/ladder-contacts.js';
+import {registerGuestClimb} from '../levels/echo/poses.js';
 import {groundShadow} from '../render/ground-shadow.js?v=pub154';
 import {drawContactShadow} from '../render/palette-light.js';
 import {drawSprite,animationFor,heroesReady,whenHeroesReady} from '../heroes/sprite-render.js?v=orbit121';
@@ -181,9 +182,10 @@ function draw(){
  delete canvas.dataset.ladderContacts;
  const painted={heroes:s.heroes.map(h=>{
   const p=renderedHero(h,renderAlpha);
-  // The worker has eight reaches per rung pair. The ordinary shield
-  // carrier's four-key contact correction would discard every other one.
-  if(p.climbing&&p.form!==2&&!p.dead&&!p.magnetSole&&['current','imagegen90'].includes(selectedSkin)){
+  // Guest contacts use their own rung pitch independently of the Viking skin.
+  if(p.climbing&&p.form>=0&&p.field!=='space'&&!p.dead){
+   registerGuestClimb(p);
+  }else if(p.climbing&&!p.dead&&!p.magnetSole&&['current','imagegen90'].includes(selectedSkin)){
    const ladder=s.level.ladders?.find(l=>Math.abs(l.x-p.x)<2&&p.y+44>=l.top-1&&p.y+44<=l.bottom+1);
    if(ladder){
     const grip=climbKey(p.y,ladder.top,p.id,p.shieldUp);

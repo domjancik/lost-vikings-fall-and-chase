@@ -75,7 +75,7 @@ try{
  assert.ok(changes.slice(0,4).every(n=>n>40),JSON.stringify(changes));
  assert.equal(changes[4],0);
  const sky=await p.evaluate(async()=>{
-  const {drawObservatory}=await import('/observatory-render.js');
+  const {drawObservatory,panes}=await import('/observatory-render.js');
   const {setup,fields}=await import('/observatory-campaign.js');
   const state={heroes:[0,1,2].map(id=>({id})),active:0,time:0};setup(state);
   const c=document.createElement('canvas');c.width=780;c.height=654;
@@ -83,7 +83,9 @@ try{
   g.setTransform(.5,0,0,.5,-100,-110);
   function capture(lens){
    state.machine.lens=lens;
-   drawObservatory(g,state,{x:200,y:220},{width:1560,height:1308});
+   // Measure the field before fixed machinery and the sight cover stars
+   // in the narrow lane. Keep the full composite as the review capture.
+   panes(g,state,{x:200,y:220},{width:1560,height:1308});
    return fields(state.machine).map(([x,y,w,h])=>{
     const pixels=g.getImageData((x-200)/2+8,(y-220)/2+8,w/2-16,h/2-16);
     const points=[],steps=new Map();
@@ -101,7 +103,9 @@ try{
     return points;
    });
   }
-  const first=capture(824),image=c.toDataURL();
+  const first=capture(824);
+  drawObservatory(g,state,{x:200,y:220},{width:1560,height:1308});
+  const image=c.toDataURL();
   if(JSON.stringify(first.at(-1))!==JSON.stringify(capture(1128).at(-1)))throw Error('Lens stars shifted');
   return image;
  });

@@ -1,12 +1,58 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createState,step} from '../../src/core/engine.js';
-import {guestPose,rungFrame,stride} from '../../src/levels/echo/poses.js';
+import {guestPose,rungFrame,stride,workerReach,registerGuestClimb} from '../../src/levels/echo/poses.js';
+import {changeForm} from '../../src/core/crew.js';
 import {prepareTravellers,orchard} from '../../src/levels/echo/travellers.js';
 import {scoop} from '../../src/levels/orchard/campaign.js';
 import {planClimb} from '../../src/core/ladder-context.js';
 import {finishClimb} from '../../src/core/movement.js';
 import {access} from '../../src/levels/overload/foundry.js';
+
+test('two worker pulls change leading hand, hold a rung, and reverse without drift',()=>{
+ const draw=depth=>{
+  const p={id:2,form:2,y:1100+depth-44,rungOrigin:1100,climbing:true};
+  registerGuestClimb(p);
+  const pose=guestPose(p);
+  return [pose.action,p.y,workerReach(pose.frame)];
+ };
+ const pull=[62,56,50,42,36,30,24,16].map(draw);
+ assert.deepEqual(pull.map(r=>r[2].face),[1,1,1,1,-1,-1,-1,-1]);
+ assert.equal(new Set(pull.map(r=>r[2].column)).size,8);
+ assert.equal(draw(0)[0],'idle');
+ assert.equal(draw(10)[0],'climb');
+ assert.deepEqual(draw(29),draw(30));
+ assert.equal(draw(62)[1]-draw(10)[1],52);
+});
+
+test('rest to walk lifts a foot even after riding, braking or switching actors',()=>{
+ for(const id of [0,1,2]){
+  const s=createState(13,'cycle'),h=s.heroes[id];s.active=id;
+  Object.assign(h,{x:420,y:750,ground:true,vx:0,walk:17,form:id});
+  for(const direction of ['right','left']){
+   assert.equal(guestPose(h).action,'idle');
+   const seen=new Set();
+   for(let n=0;n<85;n++){
+    step(s,{[direction]:true},1/120);
+    const pose=guestPose(h);
+    assert.equal(pose.action,'walk');
+    if(!n)assert.notEqual(pose.frame,0);
+    seen.add(pose.frame);
+   }
+   assert.equal(seen.size,8);
+   for(let n=0;n<18;n++)step(s,{},1/120);
+  }
+ }
+});
+
+test('a fresh airborne transformation starts its own tumble and settles on contact',()=>{
+ const s=createState(13,'cycle'),h=s.heroes[0];
+ Object.assign(h,{form:0,ground:false,airTime:.57,vy:100});
+ changeForm(s,h,-1);changeForm(s,h,0);
+ assert.deepEqual(guestPose(h),{action:'tumble',frame:0});
+ h.ground=true;h.vx=0;
+ assert.equal(guestPose(h).action,'idle');
+});
 
 for(const hz of [60,120])test('all guest ladder spans retrace height keys at '+hz+' Hz',()=>{
  const s=createState(21,'cycle');
@@ -19,6 +65,10 @@ for(const hz of [60,120])test('all guest ladder spans retrace height keys at '+h
    assert.ok(p);
    finishClimb(s,h,p.x,p.y,input);
    assert.equal(h.rungOrigin,l.top);
+   assert.equal(h.rungBottom,l.bottom);
+   const painted={...h,y:Math.round(h.y/2)*2,form:h.id};
+   registerGuestClimb(painted);
+   assert.ok(painted.y+44>=l.top&&painted.y+44<=l.bottom);
    return rungFrame(h,h.y+44,h.id===2?8:4);
   };
   const keys=[];

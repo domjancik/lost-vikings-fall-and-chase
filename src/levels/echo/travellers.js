@@ -24,6 +24,7 @@ export function prepareTravellers(s,input,dt,row,{kickPost}={}){
   if(key==='samurai')h.slash=Math.max(0,(h.slash||0)-dt);
  }
  const previous=a.vx;
+ if(role&&a.ground&&!a.climbing&&!previous&&!!input.left!==!!input.right)a.stepStart=a.walk||0;
  prepareCrew(s,input,dt);
  if(!role||a.climbing)return;
  const [, ,speed]=roster[role];

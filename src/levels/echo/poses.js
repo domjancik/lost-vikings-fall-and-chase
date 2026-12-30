@@ -1,14 +1,34 @@
 // Every visible rung repeats after 26 world units. Advancing by height
 // keeps a waiting climber still and retraces the same hands on reversal.
-export function rungFrame(h,sole,count=4){
- const depth=sole-(h.rungOrigin??0)-10;
- const key=Math.round(depth*count/52);
- return ((key%count)+count)%count;
+export function guestReach(h,sole,count=4){
+ const origin=h.rungOrigin??0;
+ const key=Math.round((sole-origin-10)*count/52);
+ return {frame:((key%count)+count)%count,
+  sole:Math.min(h.rungBottom??Infinity,Math.max(origin,origin+10+2*Math.floor(key*26/count)))};
+}
+export const rungFrame=(h,sole,count=4)=>guestReach(h,sole,count).frame;
+
+export function registerGuestClimb(p){
+ const sole=p.y+44;
+ // At the landing the ladder ends below the feet. Keep the simulation's
+ // grip for reversing down, but show a planted stance above the opening.
+ if(sole<=p.rungOrigin+1){
+  p.y=p.rungOrigin-44;
+  p.climbing=false;p.ground=true;p.land=0;
+ }else p.y=guestReach(p,sole,p.form===2?8:4).sole-44;
+}
+
+// Ascend in descending height-key order. Alternate the leading shoulder
+// on the second pull; the sheet has all eight drawings facing the same rail.
+export function workerReach(key){
+ const column=[0,5,3,7,6,1,2,4][key];
+ return {column,face:key>0&&key<=4?-1:1,
+  pivot:[18,18,16,15,15,14,13,13][column],base:column===3?36:37};
 }
 
 export function stride(h,length,count){
  // Movement integrates one walk unit per nine world units travelled.
- return Math.floor((h.walk||0)*9*count/length)%count;
+ return Math.floor(Math.max(0,(h.walk||0)-(h.stepStart||0))*9*count/length)%count;
 }
 
 export function guestPose(h){
@@ -21,6 +41,9 @@ export function guestPose(h){
   return {action:'jump',frame:h.id*4+(h.vy<-100?1:h.vy<110?2:3)};
  }
  if(h.id===2&&h.block)return {action:'block',frame:12+Number((h.animTime||0)%2>1.65)};
- if(h.id!==0&&h.land>.065)return {action:'land',frame:h.id*4};
- return Math.abs(h.vx)>4?{action:'walk',frame:stride(h,[116,124,110][h.id],8)}:{action:'idle',frame:0};
+ if(h.id!==0&&h.land>.04)return {action:'land',frame:h.id*4};
+ if(Math.abs(h.vx||0)<=4)return {action:'idle',frame:0};
+ // Cell zero is also the standing drawing. Start by lifting a foot.
+ const phase=stride(h,[96,96,80][h.id],8);
+ return {action:'walk',frame:h.id===1?[2,1,3,4,6,5,7,0][phase]:(phase+1)%8};
 }

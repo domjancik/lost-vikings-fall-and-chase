@@ -12,6 +12,7 @@ export function planClimb(s,h,input,dt,eligible=true){
  if(k.up||k.down)h.climbing=true;
  if(!h.climbing)return null;
  h.rungOrigin=l.top;
+ h.rungBottom=l.bottom;
  const dir=Number(!!k.down)-Number(!!k.up);
  const speed=h.underwater?135:150;
  h.moveX=h.vx=0;h.vy=-1250*dt;

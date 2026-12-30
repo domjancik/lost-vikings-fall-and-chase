@@ -58,4 +58,35 @@ for(let frame=8;frame<16;frame++){
  correct(frame,28,y,0xffce8e);
  correct(frame,27,y+1,0x300731);
 }
+// Resolve the generated broad midtones into the idle sheet's material
+// ramps. Preserve registration and all original opaque contours.
+const pixels=Buffer.from(dest.data);
+for(let frame=0;frame<16;frame++){
+ const worker=frame>=8;
+ function read(x,y){
+  const p=4*((44*(frame>>2)+y)*176+44*(frame%4)+x);
+  const [r,g,b,a]=pixels.subarray(p,p+4);
+  if(!a||x<0||x>=44||y<0||y>=44)return '';
+  if(worker&&y<30&&g>r*.9&&g>b*1.45&&g>50)return 'hair';
+  if(worker&&b>r*1.35&&b>85)return 'blue';
+  if(!worker&&b>100&&b>r*.84&&g>80)return r<208?'far':'linen';
+  if(r>117&&r>b*1.3&&g>65&&y>(worker?19:15))return 'skin';
+  return 'ink';
+ }
+ for(let y=0;y<44;y++)for(let x=0;x<44;x++){
+  const id=read(x,y);
+  if(!id||id==='ink')continue;
+  const at=4*((44*(frame>>2)+y)*176+44*(frame%4)+x);
+  const [r,g]=pixels.subarray(at,at+2),b=pixels[at+2];
+  const top=read(x,y-1)!==id, bottom=read(x,y+1)!==id;
+  const left=read(x-1,y)!==id,right=read(x+1,y)!==id;
+  let shade;
+  if(id==='far')shade=bottom||right?0x716788:top||left?0xc5c4db:0xb0aec8;
+  if(id==='linen')shade=bottom&&right?0xada8c3:bottom||right?0xdad8e6:left||top?0xfffafa:0xf6f5ff;
+  if(id==='skin')shade=g<120?0x9c4331:g<150?0xd6703e:bottom?0xf59253:right?0xf39750:top||left?0xffe59f:0xffbd73;
+  if(id==='blue')shade=b<134?0x221366:bottom||right?0x201057:top&&left?0xadbaff:top||left?0x777bf7:b>225?0x504ee3:0x3625ba;
+  if(id==='hair')shade=bottom?0x20440c:g<140?0x365906:g<195?0x53880a:top&&r>180?0xffed51:left||top?0x86b306:r>193?0xc4e707:r>155?0x9bc108:0x669605;
+  correct(frame,x,y,shade);
+ }
+}
 fs.writeFileSync(path+'stride.png',PNG.sync.write(dest));

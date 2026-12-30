@@ -88,6 +88,7 @@ try{
    const report=[];
    const samples=mode==='stride'||mode==='old-stride'?Array.from({length:8},(_,i)=>
     [[1,'right',id===15?0:2,id===15?12+Math.round(i*144/23):12+Math.round(i*4.8)],'Stride']):
+    mode==='prince-jump'?[0,8,25,40,58,74,88,104,111,120,140].map(t=>[[1,'jump',0,t],'Leap']):
     mode==='repair'?[[11,'Approach'],[12.5,'Print'],[14.25,'Aim'],[15,'Fire']]:
     mode==='actions'?(id===15?[[73,'Open'],[74,'Glide'],[74.25,'Glide return'],[75,'Float']]:
     [...[1,2].flatMap(h=>[8,40,68].map(t=>[[1,'jump',h,t],'Jump'])),[[1,'action',2,4],'Block'],[[1,'action',1,28],'Cut'],
@@ -115,6 +116,14 @@ try{
     await p.screenshot({path,animations:'disabled'});
     report.push({id,stage,path,...sample});
     fs.writeFileSync(dir+z+'x.json',JSON.stringify(report,null,2));
+   }
+   if(mode==='prince-jump'){
+    const keys=report.map(sample=>{
+     const cell=sample.cells.find(([file])=>file.endsWith('/prince.png'));
+     assert.ok(cell,'missing Prince in '+sample.path);
+     return cell[2]/44*4+cell[1]/44;
+    });
+    assert.ok(keys[0]===0&&keys.includes(9)&&keys.indexOf(8)>keys.indexOf(9)&&keys.includes(1)&&keys.at(-1)===0,JSON.stringify(keys));
    }
    if(mode==='stride'){
     const keys=report.map(sample=>{

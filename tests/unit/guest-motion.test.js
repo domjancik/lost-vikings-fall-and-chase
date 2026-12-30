@@ -54,6 +54,27 @@ for(const worker of [false,true])test((worker?'Lemming':'Prince')+' plants, pass
  for(const i of [5,6])assert.ok(frames[i].y<=frames[2].y-(worker?2:3));
 });
 
+test('worker hair survives the green screen and the tunic retains folds across action changes',()=>{
+ for(const name of ['stride','motion']){
+  const sheet=PNG.sync.read(readFileSync('assets/echo/'+name+'.png'));
+  for(let frame=8;frame<16;frame++){
+   let greens=0,dark=0,light=0;
+   for(let y=0;y<44;y++)for(let x=0;x<44;x++){
+    const k=4*(((frame>>2)*44+y)*sheet.width+frame%4*44+x);
+    const [r,g,b,a]=sheet.data.subarray(k,k+4);
+    if(!a)continue;
+    if(g>=50&&g>=r*.87&&g>b*1.45)greens++;
+    if(b>r*1.4&&b>g*1.2){
+     if(b>=210&&g>=92)light++;
+     if(b>=75&&b<150)dark++;
+    }
+   }
+   assert.ok(greens>=60,name+' hair lost at '+frame);
+   assert.ok(light>=3&&dark>=3,name+' flat tunic at '+frame);
+  }
+ }
+});
+
 test('two worker pulls change leading hand, hold a rung, and reverse without drift',()=>{
  const draw=depth=>{
   const p={id:2,form:2,y:1100+depth-44,rungOrigin:1100,climbing:true};

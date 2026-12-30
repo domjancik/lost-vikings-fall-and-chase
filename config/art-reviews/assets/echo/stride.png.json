@@ -2,7 +2,7 @@
   "reviewVersion": 3,
   "publicationAllowed": true,
   "kind": "animation",
-  "sha256": "1597144fab10760117818d7eac398e6ce346f4a2044ffe537516d84037ea603b",
+  "sha256": "e77fd1fac929f9743e626bf30d5a5b780f120e41caaa9ab5b540ac6ae5fa35ee",
   "captureSkin": "imagegen90",
   "raw": {
     "path": "assets/echo/source/gait.png",
@@ -12,23 +12,23 @@
     "path": "assets/echo/source/gait.txt",
     "sha256": "1c4cd7b81957870ee6f93c6b3a3652d35cffbcde06a306dda77f6800204d7227"
   },
-  "artReviewer": "climbwise",
-  "motionReviewer": "gaitwise",
+  "artReviewer": "materialart",
+  "motionReviewer": "materialmotion",
   "sourceGate": {
-    "verdict": "accepted: full poses retain long tunic and forward elbow flexion with native palm corrections"
+    "verdict": "accepted: preserved whole native poses and existing contact anchors"
   },
   "runtimeGate": {
-    "verdict": "accepted: both cycles remain grounded and legible at all three zooms"
+    "verdict": "accepted: native 44px cells in gameplay at all three zooms"
   },
   "aestheticGate": {
-    "verdict": "accepted: native silhouettes, rich clothing and visibly separate feet"
+    "verdict": "accepted: neutral linen folds, warm skin, shaded tunic and green hair"
   },
-  "comparison": "Compared with idle and rejected 529c1e1. Long hem, distinct eyes and alternating support. Prince hands 4 and 8 corrected and rechecked at all zooms. Far leg is more purple and worker hair brighter in motion.",
+  "comparison": "Compared against f40f56e and standing poses. Preserve support and swing keys, deepen sleeve and hem shading, neutralize purple linen.",
   "motionGate": {
     "verdict": "accepted",
     "evidence": {
       "path": "config/art-reviews/assets/echo/stride-frames.json",
-      "sha256": "08d77420b27292d590ecbc79c93b584dcc3bdbe74d0a86b27f31af697a29ddf3"
+      "sha256": "5280583821f882f7a4c01ce4fde38948fd44ed0028d5c4f915275f204d4e89ac"
     }
   },
   "views": [
@@ -44,7 +44,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/echo/stride-worker-1.png",
-        "sha256": "54d6e3731f424bc8d7ed8ad87704bd5dd0c8f6e3f29df68f46306494c0ea6d9b"
+        "sha256": "eeae2f66785400e21d1f293c7608ec25d874d162a8bd084b5a16d4e30b0f7d79"
       },
       "draws": [
         {
@@ -75,13 +75,13 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/echo/stride-prince-1.png",
-        "sha256": "8f83fbbbef8100b84b03066a0010edf73ea436a756551866e122743e9c829c9c"
+        "sha256": "410f050fae9962a0834605529db0a8b3ac861983fd03cb0ecd493724c5215a3e"
       },
       "draws": [
         {
           "asset": "assets/echo/stride.png",
           "crop": [
-            0,
+            132,
             0,
             44,
             44
@@ -106,13 +106,13 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/echo/stride-worker-1.5.png",
-        "sha256": "85de483f54cfd37880f1bf827cbc997a3ca812e7052c644bd5d7a6dd09de423c"
+        "sha256": "6a180edb723cb28a150cb7139773489827fe34a2f118f406ef24f6870b1d0214"
       },
       "draws": [
         {
           "asset": "assets/echo/stride.png",
           "crop": [
-            88,
+            0,
             132,
             44,
             44
@@ -127,7 +127,7 @@
     },
     {
       "camera": {
-        "x": 98,
+        "x": 60,
         "y": 834,
         "width": 1140,
         "height": 527,
@@ -137,14 +137,14 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/echo/stride-prince-1.5.png",
-        "sha256": "b89c10b560201f354fcf79a2bfe2bc7453189d26856f329752a5d2d20e3a49b6"
+        "sha256": "eb1d76e72a98b9a968d421a281a08e7f79e87cded8f23208638d468ab7bc3af0"
       },
       "draws": [
         {
           "asset": "assets/echo/stride.png",
           "crop": [
-            88,
-            44,
+            132,
+            0,
             44,
             44
           ],
@@ -168,7 +168,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/echo/stride-worker-2.png",
-        "sha256": "55b6ed2e0b8cebfe9a642f494c023ab2b55915b6ab5744978fe10b6b2500bba5"
+        "sha256": "b7ade5e523058e356ef5e864184a0c5add13b0936425fb497ad7529c0007b984"
       },
       "draws": [
         {
@@ -189,7 +189,7 @@
     },
     {
       "camera": {
-        "x": 258,
+        "x": 294,
         "y": 908,
         "width": 768,
         "height": 395,
@@ -199,13 +199,13 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/echo/stride-prince-2.png",
-        "sha256": "13d3191ebbb2cc62c75f59096c15f206830d6443fb1793948bbf4fc2f15aa47c"
+        "sha256": "d38939ea18070ef9dffb938d5345e81eca50e74ff229cf3bbc47d9c3f78ccd63"
       },
       "draws": [
         {
           "asset": "assets/echo/stride.png",
           "crop": [
-            0,
+            132,
             44,
             44,
             44
@@ -218,5 +218,8 @@
         }
       ]
     }
-  ]
+  ],
+  "sceneGate": {
+    "verdict": "accepted: matched traversal in Orchard, Gardens and Pattern Overload"
+  }
 }

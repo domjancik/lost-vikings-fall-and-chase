@@ -1,5 +1,33 @@
 # Transformed movement and handoffs
 
+## Material continuity after f40f56e
+
+The raw stride poses remain registered on the same grid. Rebuild using
+tools/art/echo/stride.mjs and tools/art/echo/motion.mjs. The far leg uses
+grey linen shadows and the tunic has sleeve highlights and dark folds.
+Recover shaded green inside the hair outline while excluding the green
+screen. A broad green key had removed parts of the head in flight.
+
+Source and native art accepted by materialart. Motion accepted by
+materialmotion. The walking hair sweeps back more smoothly than idle.
+The worker stands 29 pixels high and walks at 28–29. The airborne tuck
+compresses to 24. Compare the crown and belt, excluding raised hands,
+when measuring a ladder reach. No runtime scaling or timing changes.
+
+Gameplay and scene accepted for the Orchard, Gardens and Pattern Overload.
+Review the hashed guest and stride evidence in config/art-reviews/assets/echo.
+Use tests/browser/scene-sweep.mjs with these arguments after rebuilding.
+
+    tintWalk 10 11 1,2,1.5 stride
+    tintAir 10 11 1,2,1.5 actions
+    tintRail 13 13 1,2,1.5 climb
+    tintLeap 11 11 1,2,1.5 prince-jump
+    tintAll 1 16
+
+Gardens is chapter 11, internal ID 15. Use the chapter on the command
+line. The Prince is still recovering at tick 120. Check rest at 140.
+Use orchard-motion.mjs for stopping and reversing on the ladder.
+
 ## Replacement for 529c1e1
 
 Reject the previous walks. The guide bent the trailing arm backwards

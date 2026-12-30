@@ -2,7 +2,7 @@
   "reviewVersion": 3,
   "publicationAllowed": true,
   "kind": "animation",
-  "sha256": "7a56b9261eb895805b6d2b3443a4ca7bb9d0864797ed34e4cd566bd36335e5bf",
+  "sha256": "f635b7eaa0f97456e024322ba0b2dadd14375e283d843d8d89afe701f26e2a5d",
   "captureSkin": "imagegen90",
   "raw": {
     "path": "assets/echo/source/motion.png",
@@ -12,57 +12,26 @@
     "path": "assets/echo/source/motion.txt",
     "sha256": "4e7d78a1b2a1dbfaf3116805e62ab6bbe2f3933a15ec78d39a53a499ad50a7a6"
   },
-  "artReviewer": "artcheck",
-  "motionReviewer": "motion_review",
+  "artReviewer": "materialart",
+  "motionReviewer": "materialmotion",
   "sourceGate": {
-    "verdict": "accepted: four full-body rows, native 44px margins and consistent chroma edges"
+    "verdict": "accepted: preserved whole native poses and existing contact anchors"
   },
   "runtimeGate": {
-    "verdict": "accepted: ladder, jump, brake and umbrella reviewed across all three scales"
+    "verdict": "accepted: native 44px cells in gameplay at all three zooms"
   },
   "aestheticGate": {
-    "verdict": "accepted: hair, violet cloth shadows, grip, face and blade read against the mixed garden and foundry backdrops"
+    "verdict": "accepted: neutral linen folds, warm skin, shaded tunic and green hair"
   },
-  "comparison": "The existing Prince stood still. The new back views alternate hands and knees. The worker retains the green hair and blue tunic in flight with a raised hand in place of the pick. See docs/coordination/guest-motion.md.",
+  "comparison": "Compared against f40f56e, idle and stride. Recover enclosed green hair on airborne keys and use a grey linen ramp on ladder pulls.",
   "motionGate": {
     "verdict": "accepted",
     "evidence": {
       "path": "config/art-reviews/assets/echo/guest-frames.json",
-      "sha256": "825691edcd19279c749b947b6f275de276ac5ea240d3509eb12a7ba03f34b185"
+      "sha256": "eef58912c176b7243a3bea3c279e6b42c99cdb2532f4c3748a815c34f424b361"
     }
   },
   "views": [
-    {
-      "camera": {
-        "x": 1222,
-        "y": 850,
-        "width": 1536,
-        "height": 790,
-        "zoom": 1,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/echo/guest-reach-1.png",
-        "sha256": "743ccddd79e47efdead0b7e0f4962d19cde07f9cbaccbd10b6e04c81f12577ec"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/motion.png",
-          "crop": [
-            0,
-            0,
-            44,
-            44
-          ],
-          "dest": [
-            44,
-            44
-          ],
-          "smoothing": false
-        }
-      ]
-    },
     {
       "camera": {
         "x": 0,
@@ -75,14 +44,14 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/echo/guest-jump-1.png",
-        "sha256": "76cf54a8cdf36d3598582b1a9f21db93ede0e0e63a2ddf76d3338315231e1ad5"
+        "sha256": "788e5a1ce5c1e16d1143d76f79317a8814722689dcc8c27f39849c8e00893e90"
       },
       "draws": [
         {
           "asset": "assets/echo/motion.png",
           "crop": [
-            88,
             44,
+            88,
             44,
             44
           ],
@@ -106,7 +75,100 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/echo/guest-glide-1.png",
-        "sha256": "66c8be710a2a09748fa02e7927d23daa0d3e4515df639e1df6b6c4eafa990d25"
+        "sha256": "d92127eba962a5feee954060ebfe62332a95fcec74b98e1b1992ddf1a0c3b09f"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/motion.png",
+          "crop": [
+            132,
+            132,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1222,
+        "y": 850,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/guest-reach-1.png",
+        "sha256": "638a755601a59304f2b2b71a73ff6295f237d236e59904c89f537cd20b5590c9"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/motion.png",
+          "crop": [
+            0,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 412,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/guest-jump-1.5.png",
+        "sha256": "92122238bab16023d47dc7813b4e6b936b9082382e45eea32269525fac307ee7"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/motion.png",
+          "crop": [
+            44,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 1036,
+        "y": 168,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/guest-glide-1.5.png",
+        "sha256": "727f8082d068a5e77319d0fdea45beecf26f1db778db757cb773d98b5ef13fd1"
       },
       "draws": [
         {
@@ -137,7 +199,7 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/echo/guest-reach-1.5.png",
-        "sha256": "6fe703332846e6b66979ae3903f70614c2b31d4a19d2d9ddc013428248154c6f"
+        "sha256": "e16ee2db0cfd19083e8a66a612c0b1070d007725d44ed65b82eac7ffd82e5e99"
       },
       "draws": [
         {
@@ -158,25 +220,25 @@
     },
     {
       "camera": {
-        "x": 0,
-        "y": 390,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
+        "x": 36,
+        "y": 524,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
         "look": 0
       },
-      "mobile": true,
+      "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/echo/guest-jump-1.5.png",
-        "sha256": "a7a46ed6e34eac45c3933be2b79e2f14cbedf6b53bc5160a49bf59d69913bb90"
+        "path": "config/art-reviews/assets/echo/guest-jump-2.png",
+        "sha256": "f0968addc36d706f290806f3f853a878788484c80b029621daa83b505c5937bd"
       },
       "draws": [
         {
           "asset": "assets/echo/motion.png",
           "crop": [
+            44,
             88,
             44,
-            44,
             44
           ],
           "dest": [
@@ -189,17 +251,17 @@
     },
     {
       "camera": {
-        "x": 1036,
-        "y": 168,
-        "width": 1140,
-        "height": 527,
-        "zoom": 1.5,
+        "x": 1222,
+        "y": 244,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
         "look": 0
       },
-      "mobile": true,
+      "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/echo/guest-glide-1.5.png",
-        "sha256": "8559b2350abedf1298622986f8d48c60de0b82bc4b8ae3aaed679a5206a08af9"
+        "path": "config/art-reviews/assets/echo/guest-glide-2.png",
+        "sha256": "a216ec23fa882e0a5266e88eca8f4d13a5cf605fbe2442b8a38719db880a1763"
       },
       "draws": [
         {
@@ -230,7 +292,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/echo/guest-reach-2.png",
-        "sha256": "162b9f326771a54665519e6a69fbe4ae72b64a9da4336a2dfa1e9117519a14ad"
+        "sha256": "e7aa09fc0a1ef0c589e25a8e666e0703faae535b248ab2befccf9dc32fa96c62"
       },
       "draws": [
         {
@@ -238,68 +300,6 @@
           "crop": [
             0,
             0,
-            44,
-            44
-          ],
-          "dest": [
-            44,
-            44
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 36,
-        "y": 464,
-        "width": 768,
-        "height": 395,
-        "zoom": 2,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/echo/guest-jump-2.png",
-        "sha256": "ab43a3271b22d58223b0aed73d3c11a6f8876854e9f870971e5ba8232368a4c6"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/motion.png",
-          "crop": [
-            88,
-            44,
-            44,
-            44
-          ],
-          "dest": [
-            44,
-            44
-          ],
-          "smoothing": false
-        }
-      ]
-    },
-    {
-      "camera": {
-        "x": 1222,
-        "y": 244,
-        "width": 768,
-        "height": 395,
-        "zoom": 2,
-        "look": 0
-      },
-      "mobile": false,
-      "capture": {
-        "path": "config/art-reviews/assets/echo/guest-glide-2.png",
-        "sha256": "7b00c8404c3c46858da801402a766512f68722e7038e565edd4d38fb36808317"
-      },
-      "draws": [
-        {
-          "asset": "assets/echo/motion.png",
-          "crop": [
-            132,
-            132,
             44,
             44
           ],
@@ -311,5 +311,8 @@
         }
       ]
     }
-  ]
+  ],
+  "sceneGate": {
+    "verdict": "accepted: matched traversal in Orchard, Gardens and Pattern Overload"
+  }
 }

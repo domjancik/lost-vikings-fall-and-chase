@@ -4,20 +4,22 @@ import {materials} from '../../tools/art/hybrid-palette.mjs';
 import {readFileSync} from 'node:fs';
 import {drawContactShadow,paletteGlow,shadeCastoffs} from '../../src/render/palette-light.js';
 
-test('contact shadows move in whole texels and thin out with height',()=>{
- function sample(x,radius,opacity){
-  const dots=[];
-  drawContactShadow({fillRect(u,v,w,h){
-   assert.equal(this.fillStyle,'#07080f');
-   assert.deepEqual([u%2,v%2,w,h],[0,0,2,2]);
-   assert.ok(Math.abs(v-100)<=2);
-   dots.push([u-x,v]);
-  }},{x,y:100,radius,opacity});
-  return dots;
+test('floor shadows preserve texture and the oval footprint using only material colors',()=>{
+ function sample(opacity){
+  const data=new Uint8ClampedArray(16*4*4);
+  for(let i=0;i<data.length;i+=4)data.set(i%8?[173,120,72,255]:[99,127,142,255],i);
+  const ctx={canvas:{width:80,height:50},getTransform:()=>({e:-10,f:-20}),
+   getImageData(x,y,w,h){assert.deepEqual([x,y,w,h],[12,28,16,4]);return {data}},
+   putImageData(p,x,y){assert.deepEqual([x,y],[12,28]);assert.equal(p.data,data)}};
+  drawContactShadow(ctx,{x:60,y:100,radius:16,opacity});
+  check(data);
+  return i=>Array.from(data.slice(4*i,4*i+3));
  }
- const planted=sample(60,17,.34),high=sample(60,7,.12);
- assert.deepEqual(planted,sample(62,17,.34));
- assert.ok(high.length>0&&high.length<planted.length);
+ const near=sample(.34),far=sample(.12);
+ assert.deepEqual(near(0),[99,127,142]);
+ assert.notDeepEqual(near(16),near(0));
+ assert.notDeepEqual(near(24),near(25));
+ assert.ok(near(24)[1]<far(24)[1]);
 });
 
 test('shipped renderers reserve radial gradients for glass, visibility masks and the clipped gate interior',()=>{

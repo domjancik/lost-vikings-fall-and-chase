@@ -1,3 +1,17 @@
+export const materials=(`
+07080f 0d0f18 111521 181c29 202634 2c3240 394251 304048
+100d15 1b141b 251d21 31272b 283840 59484a 74605b 384850
+1d100f 351d16 502e1d 6d4327 895932 ad7848 d39c63 efc38e
+2b1811 49291a 673b20 90512a b66630 d78744 f5ad5b ffda92
+392515 573b20 795628 9f7535 c69443 eab754 ffd877 fff2ad
+260f17 481b20 732621 9b3424 c74a25 ef6324 ff942f ffc448
+141a24 202c38 324456 485d6d 637f8e 88a6af b6cdd0 e0eeee
+151326 292338 403448 5d4a60 806779 a28a92 c8b2ad eadbd0
+0a2028 133a47 175966 227c89 32a1ae 58cad1 8ff2ed d9fffd
+3d2926 60403a 8f5a48 f09058 d89270 f7ae84 ffcca1 ffe6c7
+28221f 443c32 625848 817663 a4977f caba9c ebd7b4 fffce1
+17202c 242f44 354462 4e6081 677ea4 879ec9 b3c5ea ffffff`).trim().split(/\s+/).map(s=>s.match(/../g).map(v=>parseInt(v,16)));
+
 // Subsets of G's common material ramps. Dither coverage rather than blending
 // over the sky. A transparent texel leaves the underlying scene untouched.
 const ramps={
@@ -10,17 +24,38 @@ const ramps={
 };
 const order=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
 const threshold=(x,y)=>(order[(y&3)*4+(x&3)]+.5)/16;
-// Keep the stipple anchored to the footprint as it travels. The middle row
-// sits on the support, with tapered edges above and below the contact.
-export function drawContactShadow(c,{x,y,radius,opacity}){
- const cx=Math.round(x/2),floor=Math.round(y/2),r=Math.round(radius/2);
- c.fillStyle='#07080f';
- for(let row=-1;row<=1;row++){
-  const span=row===0?r:Math.floor(r*.72);
-  for(let dx=-span;dx<=span;dx++){
-   if(threshold(dx,row+2)<opacity)c.fillRect((cx+dx)*2,(floor+row)*2,2,2);
-  }
+
+// Quantize the original translucent footprint against the floor underneath.
+// Cache material shades by source RGB and effective coverage (including rim).
+const shades=new Map();
+function shade(r,g,b,amount){
+ const key=(r<<16|g<<8|b)*32+amount;
+ if(shades.has(key))return shades.get(key);
+ const a=amount/32,red=r+(6-r)*a,green=g+(10-g)*a,blue=b+(17-b)*a;
+ let best=Infinity,pixel=0x07080f;
+ for(const [u,v,w] of materials){
+  if(2*u+3*v+w>2*r+3*g+b)continue;
+  const error=2*(red-u)**2+3*(green-v)**2+(blue-w)**2;
+  if(error<best){best=error;pixel=u<<16|v<<8|w;}
  }
+ if(shades.size>=16384)shades.clear();
+ shades.set(key,pixel);
+ return pixel;
+}
+export function drawContactShadow(c,{x,y,radius,opacity}){
+ // The world surface is one native texel per two units. ImageData ignores
+ // canvas transforms, so account for the camera before sampling the support.
+ const {e,f}=c.getTransform(),r=Math.round(radius/2);
+ const left=Math.round(Math.round(x/2)+e)-r,top=Math.round(Math.round((y-1)/2)+f)-2;
+ if(left>=c.canvas.width||top>=c.canvas.height||left+2*r<=0||top+4<=0)return;
+ const patch=c.getImageData(left,top,2*r,4),d=patch.data;
+ for(let j=0;j<4;j++)for(let i=0;i<2*r;i++){
+  const edge=r*Math.sqrt(1-((j-1.5)/2)**2);
+  const coverage=Math.min(1,edge-Math.abs(i+.5-r)+.5);
+  const amount=Math.round(32*opacity*coverage),k=4*(j*2*r+i);
+  if(amount>0&&d[k+3]===255)put(d,k,shade(d[k],d[k+1],d[k+2],amount));
+ }
+ c.putImageData(patch,left,top);
 }
 function put(d,i,p){
  d[i]=p>>16;d[i+1]=(p>>8)&255;d[i+2]=p&255;d[i+3]=255;

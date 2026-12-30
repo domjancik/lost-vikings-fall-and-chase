@@ -1,5 +1,20 @@
 # Contact shadows and local glow review
 
+## Follow-up on character contact
+
+The oval replaces the stipple below. Source gate passed with the same 96
+material colors shared by art processing and runtime. No sprite changes.
+Each opaque support texel inside the oval is darkened and matched back to
+that set. The radius and opacity still come from the original projection.
+
+Runtime and whole-scene reviews passed on wood and stone. Compare the
+375 oval captures against shadowbase and shadowafter. The independent
+review found the original appearance preserved at 1× and 2×. The Ember
+Freight cart lacks contact shadows in all three sets. This palette-only
+change leaves support selection untouched.
+
+## Initial halo pass
+
 Source gate passed. No sprite bytes changed. Contact uses opaque native cells
 anchored to the projected footprint. Mechanism and fabrication accents use
 the shared material stamps. Glass, visibility masks and the clipped gate

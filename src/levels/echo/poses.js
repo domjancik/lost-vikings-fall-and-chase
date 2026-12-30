@@ -31,6 +31,10 @@ export function stride(h,length,count){
  return Math.floor(Math.max(0,(h.walk||0)-(h.stepStart||0))*9*count/length)%count;
 }
 
+// One cycle is two footfalls. The supporting foot travels 6 (Prince)
+// or 3.5 (worker) native pixels per drawing, at 2 world units per pixel.
+export const strideKey=(h,worker)=>stride(h,worker?56:96,8);
+
 export function guestPose(h){
  if(h.climbing)return {action:'climb',frame:rungFrame(h,h.y+44,h.id===2?8:4)};
  if(h.id===2&&h.float)return {action:'float',frame:14+Math.floor((h.animTime||0)*4)%2};
@@ -44,6 +48,7 @@ export function guestPose(h){
  if(h.id!==0&&h.land>.04)return {action:'land',frame:h.id*4};
  if(Math.abs(h.vx||0)<=4)return {action:'idle',frame:0};
  // Cell zero is also the standing drawing. Start by lifting a foot.
- const phase=stride(h,[96,96,80][h.id],8);
+ if(h.id===2)return {action:'walk',frame:strideKey(h,true)};
+ const phase=stride(h,96,8);
  return {action:'walk',frame:h.id===1?[2,1,3,4,6,5,7,0][phase]:(phase+1)%8};
 }

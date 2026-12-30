@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {PNG} from 'pngjs';
+import {strideKey} from '../../src/levels/echo/poses.js';
 import {createState,step} from '../../src/core/engine.js';
 import {guestPose,rungFrame,stride,workerReach,registerGuestClimb} from '../../src/levels/echo/poses.js';
 import {changeForm} from '../../src/core/crew.js';
@@ -8,6 +11,33 @@ import {scoop} from '../../src/levels/orchard/campaign.js';
 import {planClimb} from '../../src/core/ladder-context.js';
 import {finishClimb} from '../../src/core/movement.js';
 import {access} from '../../src/levels/overload/foundry.js';
+
+// Measure the limb in the shipped pixels. Distinct crop IDs alone allowed
+// repeated lead legs and two alternating silhouettes through the old gate.
+for(const worker of [false,true])test((worker?'Lemming':'Prince')+' plants, passes, pushes off and recovers the near leg',()=>{
+ const sheet=PNG.sync.read(readFileSync('assets/echo/stride.png'));
+ const frames=Array.from({length:8},(_,i)=>{
+  const key=strideKey({walk:(i+.5)*(worker?7:12)/9},worker);
+  const col=key%4,row=(worker?2:0)+(key>>2);
+  const limb=[],opaque=[];
+  for(let y=0;y<44;y++)for(let x=0;x<44;x++){
+   const at=4*((row*44+y)*sheet.width+col*44+x);
+   const [r,g,b,a]=sheet.data.subarray(at,at+4);
+   if(!a)continue;
+   opaque.push(y);
+   // Bright peach toes on the worker, white trouser leg on the runner.
+   if(worker?y>=36&&r>235&&g>140&&b<170:y>=32&&g>205&&b>205)limb.push({x:x-22,y});
+  }
+  assert.equal(Math.max(...opaque),43);
+  assert.ok(limb.length>=6);
+  return {x:limb.reduce((sum,p)=>sum+p.x,0)/limb.length,y:Math.max(...limb.map(p=>p.y))};
+ });
+ assert.ok(frames[0].x>5&&frames[4].x< -5);
+ for(let i=1;i<=4;i++)assert.ok(frames[i-1].x>frames[i].x+1);
+ assert.ok(Math.abs(frames[2].x)<2&&Math.abs(frames[6].x)<4);
+ assert.ok(frames[5].x<frames[6].x&&frames[6].x<frames[7].x);
+ assert.ok(frames[6].y<=frames[2].y-3);
+});
 
 test('two worker pulls change leading hand, hold a rung, and reverse without drift',()=>{
  const draw=depth=>{
@@ -36,7 +66,7 @@ test('rest to walk lifts a foot even after riding, braking or switching actors',
     step(s,{[direction]:true},1/120);
     const pose=guestPose(h);
     assert.equal(pose.action,'walk');
-    if(!n)assert.notEqual(pose.frame,0);
+    if(!n&&id!==2)assert.notEqual(pose.frame,0);
     seen.add(pose.frame);
    }
    assert.equal(seen.size,8);

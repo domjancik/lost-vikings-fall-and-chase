@@ -18,3 +18,4 @@ assets/regulars/*.txt text eol=lf
 assets/overload/*.txt text eol=lf
 assets/water92/scene-prompt-v2.txt text eol=lf
 config/art-reviews/assets/echo/guest-frames.json text eol=lf
+config/art-reviews/assets/echo/stride-frames.json text eol=lf

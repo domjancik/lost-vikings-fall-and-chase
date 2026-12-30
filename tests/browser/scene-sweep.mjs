@@ -32,7 +32,7 @@ try{
    const [,x,actor,ticks]=seconds;
    if(typeof x==='string'){
     s.active=actor;
-    Object.assign(s.heroes[actor],{x:420,y:750,ground:true,vx:0,vy:0});
+    Object.assign(s.heroes[actor],{x:id===15?560:420,y:s.level.floors[0].y-44,ground:true,vx:0,vy:0});
     step(s,{},1/120);
     for(let i=0;i<ticks;i++)step(s,{[x]:x==='right'||i===0},1/120);
    }else{
@@ -66,7 +66,10 @@ try{
    proto.drawImage=function(img,...args){
     if(window.crops&&img.src&&args.length===8){
      const [x,y,w,h]=args;
-     if(/(native-parts|motion|climb|native-poses|prince)\.png/.test(img.src))window.cells.push([new URL(img.src).pathname,x,y,w,h]);
+     if(/(native-parts|motion|climb|native-poses|prince|stride)\.png/.test(img.src)){
+      const m=this.getTransform();
+      window.cells.push([new URL(img.src).pathname,x,y,w,h,Math.abs(m.a*args[6]),Math.abs(m.d*args[7]),this.imageSmoothingEnabled]);
+     }
      if(!args.every(Number.isFinite)||x<0||y<0||x+w>img.naturalWidth+.001||y+h>img.naturalHeight+.001)
       window.crops.add([new URL(img.src).pathname,x,y,w,h,img.naturalWidth,img.naturalHeight].join(' '));
     }
@@ -83,7 +86,9 @@ try{
    const dir='output/sweep/'+label+'/'+chapter+'/';
    fs.mkdirSync(dir,{recursive:true});
    const report=[];
-   const samples=mode==='repair'?[[11,'Approach'],[12.5,'Print'],[14.25,'Aim'],[15,'Fire']]:
+   const samples=mode==='stride'||mode==='old-stride'?Array.from({length:8},(_,i)=>
+    [[1,'right',id===15?0:2,id===15?12+Math.round(i*144/23):12+Math.round(i*5.6)],'Stride']):
+    mode==='repair'?[[11,'Approach'],[12.5,'Print'],[14.25,'Aim'],[15,'Fire']]:
     mode==='actions'?(id===15?[[73,'Open'],[74,'Glide'],[74.25,'Glide return'],[75,'Float']]:
     [...[1,2].flatMap(h=>[8,40,68].map(t=>[[1,'jump',h,t],'Jump'])),[[1,'action',2,4],'Block'],[[1,'action',1,28],'Cut'],
      ...[0,1,2].flatMap(h=>[14,26,38,50].map(t=>[[1,'right',h,t],'Walk']))]):
@@ -111,6 +116,15 @@ try{
     report.push({id,stage,path,...sample});
     fs.writeFileSync(dir+z+'x.json',JSON.stringify(report,null,2));
    }
+   if(mode==='stride'){
+    const keys=report.map(sample=>{
+     const cell=sample.cells.find(([file])=>file.endsWith('/stride.png'));
+     assert.ok(cell,'missing stride '+JSON.stringify(sample.cells));
+     assert.deepEqual(cell.slice(3),[44,44,44,44,false]);
+     return cell[2]/44*4+cell[1]/44;
+    });
+    assert.deepEqual(keys,Array.from({length:8},(_,i)=>i+(id===15?0:8)));
+   }
    if(mode==='climb'){
     for(const [hero,file,height,count] of [[0,'motion',44,4],[1,'climb',44,4],[2,'native-parts',41,8]]){
      const columns=new Set(report.filter(r=>r.active===hero).flatMap(r=>r.cells)
@@ -121,8 +135,8 @@ try{
    if(mode==='actions'&&id===13){
     for(const [hero,y] of [4,80,166].entries()){
      const steps=report.filter(r=>r.active===hero&&r.stage==='Walk').flatMap(r=>r.cells)
-      .filter(([file,,top])=>file.endsWith('/native-poses.png')&&top===y);
-     assert.ok(new Set(steps.map(c=>c[1])).size>=3,'frozen walk '+hero);
+      .filter(([file,,top])=>hero===2?file.endsWith('/stride.png')&&top>=88:file.endsWith('/native-poses.png')&&top===y);
+     assert.ok(new Set(steps.map(c=>c.slice(1,3).join())).size>=3,'frozen walk '+hero);
     }
     for(const actor of [1,2]){
      const jump=report.filter(r=>r.active===actor&&r.stage==='Jump').flatMap(r=>r.cells)

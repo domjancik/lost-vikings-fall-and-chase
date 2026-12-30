@@ -1,5 +1,29 @@
 # Transformed movement and handoffs
 
+## Prince and worker silhouette correction after 18ba410
+
+The first pass missed a repeated leading leg and a two-beat silhouette
+despite distinct atlas indices. Require physical evidence of the near leg
+loading, passing behind and returning above the floor. The unit probe
+identifies white cloth or bright peach skin in the lower sprite, checks
+travel through the midline, and checks the lifted foot against stance.
+
+Both regular strides use eight complete 44×44 cells at 88×88 world units.
+The runner is 34–35 native pixels tall, the worker 29. Use the bottom
+edge for ground contact. Keep the Prince's deliberate careful step separate.
+Run tools/art/echo/stride-guide.mjs for the motion reference. The first
+render lost outline detail in processing. The accepted second source uses
+that render as a pose reference with prince.png and orchard/native-poses.png.
+Run tools/art/echo/stride.mjs to pack it. No limb replacements or resizing
+of individual cells.
+
+Run `node tests/browser/scene-sweep.mjs strideFinal 10 11 1,2,1.5 stride`.
+Compare all 48 right-facing samples with strideOriginal from the baseline.
+The worker samples are matched by phase rather than tick. Review left
+travel and settling in both engine motion reels. Independent art, motion,
+runtime and scene reviews accepted the second set. Shadows in the Prince's
+run are slightly deeper than idle, and the worker's hair is simplified.
+
 Baseline 0cdbe5d. No art assets changed. The native sheets are preserved.
 The existing poses limit the Samurai's rear-foot motion. Some foot slide
 remains. Changes to pose order, registration and cadence reduce it.

@@ -1,0 +1,222 @@
+{
+  "reviewVersion": 3,
+  "publicationAllowed": true,
+  "kind": "animation",
+  "sha256": "0976a713e3e5ec07898bf21297e75dfca66fb0a8dc3947a053e23a5235d3a860",
+  "captureSkin": "imagegen90",
+  "raw": {
+    "path": "assets/echo/source/stride-final.png",
+    "sha256": "f26f2cf574d62ce089f900bebae4750b2809dede0b6ab065decb86bafa3693ae"
+  },
+  "prompt": {
+    "path": "assets/echo/source/stride-final.txt",
+    "sha256": "51f4853d10ff618dc5b25cc58bbbbb8207e3dbf43d6798a0860416addb69a3a8"
+  },
+  "artReviewer": "climbwise",
+  "motionReviewer": "gaitwise",
+  "sourceGate": {
+    "verdict": "accepted: second render retains the complete nose and hand contours with native clusters"
+  },
+  "runtimeGate": {
+    "verdict": "accepted: both cycles remain grounded and legible at all three zooms"
+  },
+  "aestheticGate": {
+    "verdict": "accepted: native silhouettes, rich clothing and visibly separate feet"
+  },
+  "comparison": "Compared with strideOriginal at the same zoom. Near leg passes through a full support and swing phase instead of repeating one lead leg. Worker phases sampled at updated distance intervals. Prince running shadows slightly deeper than idle.",
+  "motionGate": {
+    "verdict": "accepted",
+    "evidence": {
+      "path": "config/art-reviews/assets/echo/stride-frames.json",
+      "sha256": "97734ea6c33ac291417aece03ec7a27ac8d7e4ee525eb12e89399f3bb4900b79"
+    }
+  },
+  "views": [
+    {
+      "camera": {
+        "x": 0,
+        "y": 150,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-worker-1.png",
+        "sha256": "3c55257f6d729e379e3ddc5c4cd89ed5c5d711617558d4a70d605e345c69b162"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            88,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 684,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-prince-1.png",
+        "sha256": "1fdbf637271d9c60f6cf9beeeaa06c3253a0b82cebdaaa5506a2e27754ab2da6"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            0,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 412,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-worker-1.5.png",
+        "sha256": "594ed57e5273e7b25119ddf312c7aec936b0eab89a2ff2329a78767ac46bd45b"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            88,
+            132,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 98,
+        "y": 834,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-prince-1.5.png",
+        "sha256": "e9a0f3732c04e1d6fa4aa8bd2ef208a5736ff6ac26ebb568744c76b6895fb366"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            88,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 84,
+        "y": 544,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-worker-2.png",
+        "sha256": "85e3fc44df928db3876224245b74b48107c7a1bc462c4d096bc453ac431384f8"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            132,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 258,
+        "y": 908,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-prince-2.png",
+        "sha256": "58e8bdc78319111cceeca4af81a4b5d495109e7acecfe361e6fbaf85962f54c9"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    }
+  ]
+}

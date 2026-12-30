@@ -5,7 +5,8 @@ import {loadImage} from '../../render/image-loader.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
 import {drawTerrain,terrainReady} from '../../render/terrain-render.js';
 import {deck,orchardRows,orchardLayers} from '../orchard/campaign.js';
-import {stride,rungFrame} from './poses.js';
+import {stride,strideKey,rungFrame} from './poses.js';
+import {strideCell} from '../orchard/render.js';
 import {transformed,guestArtReady,motionCell,field,cable,outsideField,exteriorReady} from '../orchard/render.js';
 import {crossContour} from '../nursery/field-optics.js';
 import {angle,beds,cornices,teeth,roof,latchY,lift,hub,handle,base,span,terraces,contour,brakeY} from './gardens.js';
@@ -27,10 +28,11 @@ function prop(c,n,x,y){
 export function traveller(c,h,row,x,y,action=false){
  if(row===1&&prince.naturalWidth){
   if(h.climbing)return motionCell(c,rungFrame(h,y),x,y);
-  const grip=h.hanging,step=stride(h,h.careful?36:80,4);
+  const grip=h.hanging,moving=Math.abs(h.vx)>4;
+  if(!grip&&h.ground&&!h.land&&moving&&!h.careful)return strideCell(c,strideKey(h,false),x,y,h.face);
   const u=grip?.pull||0;
   const frame=grip?(u<.18?10:u<.35?16:u<.54?17:u<.72?18:19):!h.ground?(h.vy<-80?9:8):
-   h.land>.075?3:h.land>.035?2:h.land>0?1:Math.abs(h.vx)>4?(h.careful?12+step:4+step):0;
+   h.land>.075?3:h.land>.035?2:h.land>0?1:moving?12+stride(h,36,4):0;
   c.save();
   if(grip){
    // Register each key at the hands. Once the knee bears weight, the

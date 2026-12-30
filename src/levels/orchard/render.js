@@ -6,6 +6,7 @@ import {orchardLayers,landing,cheeks,knotY,liftTravel,ringDuration,deck,axle,lad
 const [valley,aqueduct,masonry,garden,wheel,poses,parts]=['valley','aqueduct','masonry','garden','native-wheel','native-poses','native-parts'].map(n=>loadImage('assets/orchard/'+n+'.png'));
 import {guestPose,workerReach} from '../echo/poses.js';
 const motion=loadImage('assets/echo/motion.png');
+const strides=loadImage('assets/echo/stride.png');
 const climb=loadImage('assets/orchard/climb.png');
 const exterior=loadImage('assets/nightshift/sky.png');
 // The same rainy workshop is visible through untransformed margins.
@@ -26,7 +27,7 @@ export function outsideField(c,rows,camera,view){
 const vault=loadImage('assets/orchard/vault.png');
 const hoist=loadImage('assets/orchard/hoist.png');
 const rails=loadImage('assets/platform56/ladder.png');
-export const guestArtReady=()=>[motion,climb,poses,parts].every(i=>i.complete&&i.naturalWidth);
+export const guestArtReady=()=>[motion,strides,climb,poses,parts].every(i=>i.complete&&i.naturalWidth);
 const ready=()=>terrainReady()&&guestArtReady()&&[hoist,exterior,valley,aqueduct,masonry,garden,vault,wheel,rails].every(i=>i.complete&&i.naturalWidth);
 function crop(c,im,x,y,w,h,u,v){
  c.drawImage(im,x,y,w,h,q(u),q(v),2*w,2*h);
@@ -40,6 +41,11 @@ const rows=[
  [166,197,[19,59,100,140,181,222,262,303]],
  [202,237,[16,55,96,139,176,215,258,300]]
 ];
+export function strideCell(c,frame,x,y,face){
+ c.save();c.translate(q(x),q(y));c.scale(face,1);
+ crop(c,strides,frame%4*44,(frame>>2)*44,44,44,-44,-88);
+ c.restore();
+}
 export function motionCell(c,frame,x,y,face=1){
  if(!motion.naturalWidth)return;
  c.save();c.translate(q(x),q(y));c.scale(face,1);
@@ -50,6 +56,7 @@ export function motionCell(c,frame,x,y,face=1){
 export function transformed(c,h,x,y){
  if(!guestArtReady())return;
  const {action,frame:i}=guestPose(h);
+ if(action==='walk'&&h.id===2)return strideCell(c,i+8,x,y,h.face);
  if(['float','jump','block','land'].includes(action)&&motion.naturalWidth)
   return motionCell(c,i,x,y,h.face);
  c.save();c.translate(q(x),q(y));c.scale(h.climbing?1:h.face,1);

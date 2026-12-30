@@ -10,6 +10,18 @@ const ramps={
 };
 const order=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
 const threshold=(x,y)=>(order[(y&3)*4+(x&3)]+.5)/16;
+// Keep the stipple anchored to the footprint as it travels. The middle row
+// sits on the support, with tapered edges above and below the contact.
+export function drawContactShadow(c,{x,y,radius,opacity}){
+ const cx=Math.round(x/2),floor=Math.round(y/2),r=Math.round(radius/2);
+ c.fillStyle='#07080f';
+ for(let row=-1;row<=1;row++){
+  const span=row===0?r:Math.floor(r*.72);
+  for(let dx=-span;dx<=span;dx++){
+   if(threshold(dx,row+2)<opacity)c.fillRect((cx+dx)*2,(floor+row)*2,2,2);
+  }
+ }
+}
 function put(d,i,p){
  d[i]=p>>16;d[i+1]=(p>>8)&255;d[i+2]=p&255;d[i+3]=255;
 }

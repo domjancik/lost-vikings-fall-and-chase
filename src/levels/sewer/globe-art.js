@@ -1,3 +1,4 @@
+import {paletteGlow} from '../../render/palette-light.js';
 import {drawWorldSprite} from '../../render/sprite-light.js';
 import {fabrication} from './globe.js';
 import {loadImage} from '../../render/image-loader.js';
@@ -78,9 +79,9 @@ function maker(c,g,p,item){
  const joining=progress>0&&progress<1,edge=base-count+1;
  const sweep=Math.round((width/2-1)*Math.sin(progress*Math.PI*3));
  if(joining){
-  const glow=c.createRadialGradient(2*sweep,edge*2,0,2*sweep,edge*2,16);
-  glow.addColorStop(0,'#ffda72ee');glow.addColorStop(1,'#f8801e00');
-  c.fillStyle=glow;c.fillRect(-16,-16,32,32);
+  c.save();c.beginPath();c.rect(-16,-16,32,32);c.clip();
+  paletteGlow(c,2*sweep,edge*2,16,'#ffda72ee');
+  c.restore();
  }
  for(let j=h-count;j<h;j++)for(let i=0;i<width;i++){
   const k=rows[j][i];if(k!=='.')pixel(i-Math.floor(width/2),base-h+j+1,k);

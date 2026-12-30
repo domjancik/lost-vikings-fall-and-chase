@@ -1,3 +1,4 @@
+import {paletteGlow as glow} from '../../render/palette-light.js';
 import {drawPanorama,coverAxis} from '../../render/vertical-parallax.js';
 import {width,height,high,lockBasin,ferryDeck,banks,rings,borders,hookTarget,landings} from './kingdom.js';
 import {loadImage} from '../../render/image-loader.js';
@@ -86,10 +87,6 @@ export function echoHero(c,s,h,normal){
 export function echoPortrait(c,s,id){
  if(!ready())return false;
  c.save();c.scale(.5,.5);variant(c,s,{id,face:1,ground:true},60,106);c.restore();return true;
-}
-function glow(c,x,y,r,color){
- const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');
- c.save();c.globalCompositeOperation='lighter';c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.restore();
 }
 function shaft(c,x,top,y){
  cable(c,x,top,x,y);

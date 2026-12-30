@@ -1,3 +1,4 @@
+import {paletteGlow as light} from '../../render/palette-light.js';
 import {woodenCup} from './cup.js';
 import {createAtlas} from '../../render/sprite-atlas.js';
 import {loadImage,imageReady} from '../../render/image-loader.js';
@@ -40,11 +41,6 @@ function timber(c,n,u,v,w,h,x,y){
 function post(c,x,y){
  set(c,wood,4,x,y);
  for(let i=0;i<9;i++)timber(c,4,26,24,12,24,x-12,y-156-i*48);
-}
-function light(c,x,y,r,color){
- const g=c.createRadialGradient(x,y,0,x,y,r);
- g.addColorStop(0,color);g.addColorStop(1,'#ff901000');
- c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);
 }
 
 function valley(c,sky,cam,v,t,y){
@@ -106,7 +102,6 @@ function taproom(c,s,cam,v,sky){
  set(c,wood,13,2278,y-118);
  set(c,wood,11,2280,y);
  c.save();c.translate(2280-1170,y-760);drawAlehallHearth(c,s,cam,v);c.restore();
- light(c,2280,y-46,200+Math.sin(t*7)*6,'#ff8e2166');
  set(c,props,11,2906,y);
  const serve=ease((t-serveAt)/(servedAt-serveAt));
  set(c,patrons,20+Math.round(3*Math.sin(Math.PI*serve)),2372,y,56);
@@ -155,7 +150,6 @@ export function passage(c,s,cam,v,sky){
  if(trace===1){
   c.save();c.beginPath();c.rect(x-w,y-h,w,h+q(open*v.height));c.clip();drawRoom();c.restore();
   threshold(c,x,y,live,open);
-  light(c,x,y-80,108,'#ffbd4680');
  }
  // Trace up the jamb, across the lintel and back to the sill.
  const edges=[[door,y,door,y-150],[door,y-150,door-88,y-150],[door-88,y-150,door-88,y]];

@@ -44,6 +44,30 @@ try{
  await reviewNavigate(p,'http://127.0.0.1:'+server.address().port+'/?campaign=fall');
  await p.locator('#start-picker .level-card[data-round="15"]').click({timeout:8000});
  await p.waitForFunction(()=>document.querySelector('#game').dataset.transition==='idle'&&JSON.parse(document.querySelector('#game').dataset.cycleArt||'{}').ready,null,{timeout:8000});
+ // Grip poses must leave the space around the silhouette transparent.
+ await p.evaluate(async()=>{
+  const {traveller}=await import('./echo-render.js');
+  const sheet=new Image();sheet.src='assets/echo/prince.png';await sheet.decode();
+  const c=new OffscreenCanvas(160,160).getContext('2d');
+  c.imageSmoothingEnabled=false;
+  function coverage(){
+   const pixels=c.getImageData(0,0,160,160).data;
+   let n=0;
+   for(let i=3;i<pixels.length;i+=4)if(pixels[i])n++;
+   c.clearRect(0,0,160,160);
+   return n;
+  }
+  for(const face of [-1,1])for(const [pull,frame] of [[0,10],[.2,16],[.4,17],[.6,18],[.9,19]]){
+   c.drawImage(sheet,frame%4*44,(frame>>2)*44,44,44,0,0,44,44);
+   const expected=coverage();
+   for(const ring of pull?[false]:[true,false]){
+    c.save();c.scale(.5,.5);
+    traveller(c,{hanging:{x:160,y:160,face,pull,ring}},1,160,160);
+    c.restore();
+    if(!expected||coverage()!==expected)throw Error('Unexpected paint outside Prince pose '+frame);
+   }
+  }
+ });
  // Ignore the chapter picker, where Orchard uses the full garden strip.
  await p.evaluate(()=>window.resetArtDraws());
  let n=0,result;

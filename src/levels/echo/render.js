@@ -38,9 +38,6 @@ export function traveller(c,h,row,x,y,action=false){
    const slide=26*Math.max(0,(u-.54)/.46);
    c.translate(q(grip.x+grip.face*slide),q(grip.y));c.scale(grip.face,1);
    c.translate(-px*2,88-py*2);
-   const shade=c.createRadialGradient(44,-44,grip.ring?26:8,44,-44,58);
-   shade.addColorStop(0,grip.ring?'#120f28ed':'#120f28b8');shade.addColorStop(1,'#120f2800');
-   c.fillStyle=shade;c.fillRect(-14,-104,116,116);
   }else{
    c.translate(q(x),q(y));c.scale(h.face,1);c.translate(-44,0);
   }

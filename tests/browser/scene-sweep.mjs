@@ -87,7 +87,7 @@ try{
    fs.mkdirSync(dir,{recursive:true});
    const report=[];
    const samples=mode==='stride'||mode==='old-stride'?Array.from({length:8},(_,i)=>
-    [[1,'right',id===15?0:2,id===15?12+Math.round(i*144/23):12+Math.round(i*5.6)],'Stride']):
+    [[1,'right',id===15?0:2,id===15?12+Math.round(i*144/23):12+Math.round(i*4.8)],'Stride']):
     mode==='repair'?[[11,'Approach'],[12.5,'Print'],[14.25,'Aim'],[15,'Fire']]:
     mode==='actions'?(id===15?[[73,'Open'],[74,'Glide'],[74.25,'Glide return'],[75,'Float']]:
     [...[1,2].flatMap(h=>[8,40,68].map(t=>[[1,'jump',h,t],'Jump'])),[[1,'action',2,4],'Block'],[[1,'action',1,28],'Cut'],

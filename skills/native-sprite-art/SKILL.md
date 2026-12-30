@@ -80,6 +80,14 @@ failed or missing gate pending until corrected evidence is reviewed.
 
 ## Guided animation anatomy
 
+Put the shipped idle beside every exported walk key at native size and
+6× nearest neighbour. Compare the hem, limb lengths, eyes, nose and hair.
+Trace shoulder → elbow → wrist → knuckles in both directions, especially
+the far arm against similar scenery. Reject a backwards bend, a hand
+merged into a bar, or clothing that changes cut to expose the legs.
+Check alternating support by foot colour and contact. Verify the preview
+samples every key at the actor's actual stride length.
+
 For articulated sprites, prefer native procedural pose/occlusion guides plus
 imagegen material rendering. Guides must include limb identities, near/far depth,
 foot contacts, shoulder/elbow/hand chains and stable equipment anchors. A guide

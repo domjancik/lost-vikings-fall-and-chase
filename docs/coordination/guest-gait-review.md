@@ -1,5 +1,22 @@
 # Transformed movement and handoffs
 
+## Replacement for 529c1e1
+
+Reject the previous walks. The guide bent the trailing arm backwards
+and replaced the worker's long tunic with a short shirt and trousers.
+Sampling also lost pupils. The earlier frame-count check missed all three.
+
+Use tools/art/echo/gait-guide.mjs and assets/echo/source/gait.txt for the
+new full poses. Run tools/art/echo/stride.mjs on the preserved gait.png.
+The export restores eyes and separates the Prince's curled fingers from
+his wrists on poses 4 and 8. The worker now travels 48 world units per
+cycle. Compare the step strip at five simulation ticks per sample.
+
+Review the raw sheet, native pixels at 6×, both directions in the motion
+strips and all eight in-game cells at each zoom. Check the purple shadow
+on the Prince's far leg and the worker's brighter hair against idle.
+The earlier production notes below are historical.
+
 ## Prince and worker silhouette correction after 18ba410
 
 The first pass missed a repeated leading leg and a two-beat silhouette

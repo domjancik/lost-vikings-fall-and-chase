@@ -32,8 +32,8 @@ export function stride(h,length,count){
 }
 
 // One cycle is two footfalls. The supporting foot travels 6 (Prince)
-// or 3.5 (worker) native pixels per drawing, at 2 world units per pixel.
-export const strideKey=(h,worker)=>stride(h,worker?56:96,8);
+// or 3 (worker) native pixels per drawing, at 2 world units per pixel.
+export const strideKey=(h,worker)=>stride(h,worker?48:96,8);
 
 export function guestPose(h){
  if(h.climbing)return {action:'climb',frame:rungFrame(h,h.y+44,h.id===2?8:4)};

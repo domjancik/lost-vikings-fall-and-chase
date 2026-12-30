@@ -17,18 +17,31 @@ import {access} from '../../src/levels/overload/foundry.js';
 for(const worker of [false,true])test((worker?'Lemming':'Prince')+' plants, passes, pushes off and recovers the near leg',()=>{
  const sheet=PNG.sync.read(readFileSync('assets/echo/stride.png'));
  const frames=Array.from({length:8},(_,i)=>{
-  const key=strideKey({walk:(i+.5)*(worker?7:12)/9},worker);
+  const key=strideKey({walk:(i+.5)*(worker?6:12)/9},worker);
   const col=key%4,row=(worker?2:0)+(key>>2);
   const limb=[],opaque=[];
+  let hem=0, trouser=0, rear=0, pupil=0;
   for(let y=0;y<44;y++)for(let x=0;x<44;x++){
    const at=4*((row*44+y)*sheet.width+col*44+x);
    const [r,g,b,a]=sheet.data.subarray(at,at+4);
    if(!a)continue;
    opaque.push(y);
+   if(worker&&y>=34&&b>1.35*r&&b>85){
+    if(y<=38)hem++;
+    else trouser++;
+   }
+   if(worker&&y>=40&&r>110&&r>g*1.6&&r>b*1.2)rear++;
+   if(x===(worker?27:28)&&y>=(worker?21:13)&&y<=(worker?23:14)&&Math.max(r,g,b)<75)pupil++;
    // Bright peach toes on the worker, white trouser leg on the runner.
    if(worker?y>=36&&r>235&&g>140&&b<170:y>=32&&g>205&&b>205)limb.push({x:x-22,y});
   }
   assert.equal(Math.max(...opaque),43);
+  assert.ok(pupil>0,'lost pupil in pose '+i);
+  if(worker){
+   assert.ok(hem>=22,'lost long tunic in pose '+i);
+   assert.equal(trouser,0,'cloth extends over feet in pose '+i);
+   if(i===5||i===6)assert.ok(rear>0,'missing far support foot');
+  }
   assert.ok(limb.length>=6);
   return {x:limb.reduce((sum,p)=>sum+p.x,0)/limb.length,y:Math.max(...limb.map(p=>p.y))};
  });
@@ -36,7 +49,9 @@ for(const worker of [false,true])test((worker?'Lemming':'Prince')+' plants, pass
  for(let i=1;i<=4;i++)assert.ok(frames[i-1].x>frames[i].x+1);
  assert.ok(Math.abs(frames[2].x)<2&&Math.abs(frames[6].x)<4);
  assert.ok(frames[5].x<frames[6].x&&frames[6].x<frames[7].x);
- assert.ok(frames[6].y<=frames[2].y-3);
+ // Only five pixels of bare foot show below the tunic. Check both
+ // recovery keys and require the other foot to remain on the ground.
+ for(const i of [5,6])assert.ok(frames[i].y<=frames[2].y-(worker?2:3));
 });
 
 test('two worker pulls change leading hand, hold a rung, and reverse without drift',()=>{

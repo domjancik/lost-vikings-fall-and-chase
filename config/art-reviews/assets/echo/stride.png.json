@@ -2,33 +2,33 @@
   "reviewVersion": 3,
   "publicationAllowed": true,
   "kind": "animation",
-  "sha256": "e77fd1fac929f9743e626bf30d5a5b780f120e41caaa9ab5b540ac6ae5fa35ee",
+  "sha256": "37ffa6231ac4af18261fe0cc4932e00d590a2ede1ea859b338a052ab42698c53",
   "captureSkin": "imagegen90",
   "raw": {
-    "path": "assets/echo/source/gait.png",
-    "sha256": "bac2ce0efb31608f7e455d9a9d08a031c9f4b160a6dbe02a03e089d9f6ee0456"
+    "path": "assets/echo/source/stride-volume.png",
+    "sha256": "a7cb268fbc9af0331eb89029aeb0516dbea133bb7541c0ebef10727931332ef1"
   },
   "prompt": {
-    "path": "assets/echo/source/gait.txt",
-    "sha256": "1c4cd7b81957870ee6f93c6b3a3652d35cffbcde06a306dda77f6800204d7227"
+    "path": "assets/echo/source/stride-volume.txt",
+    "sha256": "0e210ba24a80f9835bebe3f23bcea3a8557cbdf928046e9ce005df3d5eb22736"
   },
-  "artReviewer": "materialart",
-  "motionReviewer": "materialmotion",
+  "artReviewer": "volumeart",
+  "motionReviewer": "volumemotion",
   "sourceGate": {
-    "verdict": "accepted: preserved whole native poses and existing contact anchors"
+    "verdict": "accepted: complete new ImageGen poses retain garment folds and modeled lighting from the source"
   },
   "runtimeGate": {
-    "verdict": "accepted: native 44px cells in gameplay at all three zooms"
+    "verdict": "accepted: both cycles remain grounded and legible at all three zooms"
   },
   "aestheticGate": {
-    "verdict": "accepted: neutral linen folds, warm skin, shaded tunic and green hair"
+    "verdict": "accepted: native silhouettes, rich clothing and visibly separate feet"
   },
-  "comparison": "Compared against f40f56e and standing poses. Preserve support and swing keys, deepen sleeve and hem shading, neutralize purple linen.",
+  "comparison": "Compared with 86c44cb and current Viking sheets. Interior light and shadow describe muscle volume and cloth folds. Darker far legs make alternating support clear.",
   "motionGate": {
     "verdict": "accepted",
     "evidence": {
       "path": "config/art-reviews/assets/echo/stride-frames.json",
-      "sha256": "5280583821f882f7a4c01ce4fde38948fd44ed0028d5c4f915275f204d4e89ac"
+      "sha256": "08d77420b27292d590ecbc79c93b584dcc3bdbe74d0a86b27f31af697a29ddf3"
     }
   },
   "views": [
@@ -44,7 +44,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/echo/stride-worker-1.png",
-        "sha256": "eeae2f66785400e21d1f293c7608ec25d874d162a8bd084b5a16d4e30b0f7d79"
+        "sha256": "3129f02c6c2c7ff50e2f54b1e50b71f072c4ba14a21b9c39d182ffcbe42bc5e8"
       },
       "draws": [
         {
@@ -75,13 +75,13 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/echo/stride-prince-1.png",
-        "sha256": "410f050fae9962a0834605529db0a8b3ac861983fd03cb0ecd493724c5215a3e"
+        "sha256": "dac9cb8fa2de3a7507c7c813ef3701f7cd03992e99370e531c7f6508f1329265"
       },
       "draws": [
         {
           "asset": "assets/echo/stride.png",
           "crop": [
-            132,
+            0,
             0,
             44,
             44
@@ -106,13 +106,13 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/echo/stride-worker-1.5.png",
-        "sha256": "6a180edb723cb28a150cb7139773489827fe34a2f118f406ef24f6870b1d0214"
+        "sha256": "2d8a3c5437e2a5a3659fc1f2e200a441f12a5dac609b7d6e2ffc8057fdfcee55"
       },
       "draws": [
         {
           "asset": "assets/echo/stride.png",
           "crop": [
-            0,
+            88,
             132,
             44,
             44
@@ -127,7 +127,7 @@
     },
     {
       "camera": {
-        "x": 60,
+        "x": 98,
         "y": 834,
         "width": 1140,
         "height": 527,
@@ -137,14 +137,14 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/echo/stride-prince-1.5.png",
-        "sha256": "eb1d76e72a98b9a968d421a281a08e7f79e87cded8f23208638d468ab7bc3af0"
+        "sha256": "553966d535c7dff0081c8c1d60046ee559a0e9f3cd603ef21eecf192fd3a5249"
       },
       "draws": [
         {
           "asset": "assets/echo/stride.png",
           "crop": [
-            132,
-            0,
+            88,
+            44,
             44,
             44
           ],
@@ -168,7 +168,7 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/echo/stride-worker-2.png",
-        "sha256": "b7ade5e523058e356ef5e864184a0c5add13b0936425fb497ad7529c0007b984"
+        "sha256": "5d785a3d4ac1ad9e1ad57ac2ac74be4db81a0d21c914b228b59ff225b9b1af39"
       },
       "draws": [
         {
@@ -189,7 +189,7 @@
     },
     {
       "camera": {
-        "x": 294,
+        "x": 258,
         "y": 908,
         "width": 768,
         "height": 395,
@@ -199,13 +199,13 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/echo/stride-prince-2.png",
-        "sha256": "d38939ea18070ef9dffb938d5345e81eca50e74ff229cf3bbc47d9c3f78ccd63"
+        "sha256": "0f3c05c5dc6126e218a4e3858c459fb6ec0fd08a291f7b2e642c7c5f6d1ccb78"
       },
       "draws": [
         {
           "asset": "assets/echo/stride.png",
           "crop": [
-            132,
+            0,
             44,
             44,
             44
@@ -218,8 +218,5 @@
         }
       ]
     }
-  ],
-  "sceneGate": {
-    "verdict": "accepted: matched traversal in Orchard, Gardens and Pattern Overload"
-  }
+  ]
 }

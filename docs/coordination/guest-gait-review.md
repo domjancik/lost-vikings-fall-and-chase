@@ -1,5 +1,19 @@
 # Transformed movement and handoffs
 
+## Full ImageGen walk redraw after 86c44cb
+
+The previous contour lighting left the centre of each material flat.
+Replace all sixteen walk keys. Keep idle, jumping and climbing as the
+comparison targets and leave the existing stride and ladder logic alone.
+
+The references in order are assets/echo/source/gait-guide.png,
+assets/echo/source/stride-volume-guide.png, assets/vikings173/rest.png and
+assets/vikings173/erik-native.png. The first generation swapped the
+support leg. Use the second generation, stride-volume.png, and the
+matching prompt in assets/echo/source. Run node tools/art/echo/stride.mjs.
+Sample full poses at a fixed pitch and register the eyes at native size.
+Do not add procedural lighting to the sheet.
+
 ## Material continuity after f40f56e
 
 The raw stride poses remain registered on the same grid. Rebuild using
@@ -118,3 +132,7 @@ node tests/browser/scene-sweep.mjs guestFinal 1 16
   rendered simulation time for the turns. Check the approach before Up.
   The keyboard replay reached the exit with all three at full health.
 - Desktop 1× and 2×, emulated landscape touch 1.5×. No physical phone pass.
+
+## Volume review results for 37ffa623
+
+Source, native and aesthetic pass by volumeart. Motion passes by volumemotion. Runtime and scene accepted after checking both directions in the engine strips, all eight keys at desktop zooms and emulated mobile 1.5x. See config/art-reviews/assets/echo/stride.png.json. The runner has darker linen shadows than the standing reference. The swept hair and shaded foot over wood remain visible differences. Walk, Air, Leap, Rail and All probes use the tint commands above with volume instead of tint.

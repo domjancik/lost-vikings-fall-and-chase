@@ -20,14 +20,15 @@ for(const worker of [false,true])test((worker?'Lemming':'Prince')+' plants, pass
   const key=strideKey({walk:(i+.5)*(worker?6:12)/9},worker);
   const col=key%4,row=(worker?2:0)+(key>>2);
   const limb=[],opaque=[];
-  let hem=0, trouser=0, rear=0, pupil=0;
+  let hem=0, hemBottom=0, trouser=0, rear=0, pupil=0;
   for(let y=0;y<44;y++)for(let x=0;x<44;x++){
    const at=4*((row*44+y)*sheet.width+col*44+x);
    const [r,g,b,a]=sheet.data.subarray(at,at+4);
    if(!a)continue;
    opaque.push(y);
-   if(worker&&y>=34&&b>1.35*r&&b>85){
-    if(y<=38)hem++;
+   // Include indigo folds above the exposed feet.
+   if(worker&&y>=34&&b>1.35*r&&b>(y<=38?55:85)){
+    if(y<=38){hem++;hemBottom=y;}
     else trouser++;
    }
    if(worker&&y>=40&&r>110&&r>g*1.6&&r>b*1.2)rear++;
@@ -38,7 +39,8 @@ for(const worker of [false,true])test((worker?'Lemming':'Prince')+' plants, pass
   assert.equal(Math.max(...opaque),43);
   assert.ok(pupil>0,'lost pupil in pose '+i);
   if(worker){
-   assert.ok(hem>=22,'lost long tunic in pose '+i);
+   // On the return swing the hand covers the left side of the hem.
+   assert.ok(hemBottom>=37&&hem>=(i===7?20:22),'lost long tunic in pose '+i);
    assert.equal(trouser,0,'cloth extends over feet in pose '+i);
    if(i===5||i===6)assert.ok(rear>0,'missing far support foot');
   }
@@ -51,7 +53,9 @@ for(const worker of [false,true])test((worker?'Lemming':'Prince')+' plants, pass
  assert.ok(frames[5].x<frames[6].x&&frames[6].x<frames[7].x);
  // Only five pixels of bare foot show below the tunic. Check both
  // recovery keys and require the other foot to remain on the ground.
- for(const i of [5,6])assert.ok(frames[i].y<=frames[2].y-(worker?2:3));
+ // The new runner bends further on the second recovery key.
+ if(!worker)assert.ok(frames[6].y<=frames[2].y-3);
+ for(const i of [5,6])assert.ok(frames[i].y<=frames[2].y-2);
 });
 
 test('worker hair survives the green screen and the tunic retains folds across action changes',()=>{

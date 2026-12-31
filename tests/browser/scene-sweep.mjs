@@ -88,6 +88,7 @@ try{
    const report=[];
    const samples=mode==='stride'||mode==='old-stride'?Array.from({length:8},(_,i)=>
     [[1,'right',id===15?0:2,id===15?12+Math.round(i*144/23):12+Math.round(i*4.8)],'Stride']):
+    mode==='continuity'?(id===15?[0]:[0,2]).flatMap(h=>[0,8,13,18,23,28,33,38,43,48,53,58,63,68,73].map(t=>[[1,'right',h,t],'Start'])):
     mode==='prince-jump'?[0,8,25,40,58,74,88,104,111,120,140].map(t=>[[1,'jump',0,t],'Leap']):
     mode==='repair'?[[11,'Approach'],[12.5,'Print'],[14.25,'Aim'],[15,'Fire']]:
     mode==='actions'?(id===15?[[73,'Open'],[74,'Glide'],[74.25,'Glide return'],[75,'Float']]:
@@ -117,22 +118,30 @@ try{
     report.push({id,stage,path,...sample});
     fs.writeFileSync(dir+z+'x.json',JSON.stringify(report,null,2));
    }
+   if(mode==='continuity'){
+    for(const h of id===15?[0]:[0,2]){
+     const start=id===15?0:h===2?8:16,idle=id===15?24:h===2?28:30;
+     const keys=report.filter(r=>r.active===h).map(r=>r.cells.filter(([src])=>src.endsWith('/stride.png')).map(([,x,y])=>y/44*4+x/44));
+     assert.ok(keys[0].includes(idle),JSON.stringify(keys));
+     for(let i=start;i<start+8;i++)assert.ok(keys.some(row=>row.includes(i)),JSON.stringify(keys));
+    }
+   }
    if(mode==='prince-jump'){
     const keys=report.map(sample=>{
-     const cell=sample.cells.find(([file])=>file.endsWith('/prince.png'));
+     const cell=sample.cells.find(([file,,y])=>file.endsWith('/prince.png')||(file.endsWith('/stride.png')&&y===264));
      assert.ok(cell,'missing Prince in '+sample.path);
-     return cell[2]/44*4+cell[1]/44;
+     return cell[2]===264?cell[1]/44:cell[2]/44*4+cell[1]/44;
     });
     assert.ok(keys[0]===0&&keys.includes(9)&&keys.indexOf(8)>keys.indexOf(9)&&keys.includes(1)&&keys.at(-1)===0,JSON.stringify(keys));
    }
    if(mode==='stride'){
     const keys=report.map(sample=>{
-     const cell=sample.cells.find(([file])=>file.endsWith('/stride.png'));
+     const cell=sample.cells.find(([file,,y])=>file.endsWith('/stride.png')&&y<176);
      assert.ok(cell,'missing stride '+JSON.stringify(sample.cells));
      assert.deepEqual(cell.slice(3),[44,44,44,44,false]);
      return cell[2]/44*4+cell[1]/44;
     });
-    assert.deepEqual(keys,Array.from({length:8},(_,i)=>i+(id===15?0:8)));
+    assert.deepEqual(keys,Array.from({length:8},(_,i)=>id===15?(i+2)%8:i+8));
    }
    if(mode==='climb'){
     for(const [hero,file,height,count] of [[0,'motion',44,4],[1,'climb',44,4],[2,'native-parts',41,8]]){
@@ -144,7 +153,8 @@ try{
    if(mode==='actions'&&id===13){
     for(const [hero,y] of [4,80,166].entries()){
      const steps=report.filter(r=>r.active===hero&&r.stage==='Walk').flatMap(r=>r.cells)
-      .filter(([file,,top])=>hero===2?file.endsWith('/stride.png')&&top>=88:file.endsWith('/native-poses.png')&&top===y);
+      .filter(([file,,top])=>hero===1?file.endsWith('/native-poses.png')&&top===y:
+       file.endsWith('/stride.png')&&Math.floor(top/88)===(hero===2?1:2));
      assert.ok(new Set(steps.map(c=>c.slice(1,3).join())).size>=3,'frozen walk '+hero);
     }
     for(const actor of [1,2]){

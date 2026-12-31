@@ -31,7 +31,7 @@ try{
    for(let j=0;j<2;j++){
     const k=j?{left:true}:{right:true};
     for(let i=0;i<16;i++){
-     for(let n=0;n<(h.id===2?5:10);n++)step(s,i<13?k:{},1/120);
+     for(let n=0;n<[5,10,5][h.id];n++)step(s,i<13?k:{},1/120);
      frame(h,i,h.id*2+j);
     }
    }

@@ -56,6 +56,8 @@ export function motionCell(c,frame,x,y,face=1){
 export function transformed(c,h,x,y){
  if(!guestArtReady())return;
  const {action,frame:i}=guestPose(h);
+ if(action==='idle'&&h.id!==1)return strideCell(c,h.id===0?30:28,x,y,h.face);
+ if(action==='walk'&&h.id===0)return strideCell(c,16+i,x,y,h.face);
  if(action==='walk'&&h.id===2)return strideCell(c,i+8,x,y,h.face);
  if(['float','jump','block','land'].includes(action)&&motion.naturalWidth)
   return motionCell(c,i,x,y,h.face);

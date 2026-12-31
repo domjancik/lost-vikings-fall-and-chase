@@ -12,6 +12,42 @@ import {planClimb} from '../../src/core/ladder-context.js';
 import {finishClimb} from '../../src/core/movement.js';
 import {access} from '../../src/levels/overload/foundry.js';
 
+test('ground poses keep dark outer ink on light scenery, including at rest',()=>{
+ const sheet=PNG.sync.read(readFileSync('assets/echo/stride.png'));
+ for(let key=0;key<=30;key++){
+  const at=(x,y)=>4*(((key>>2)*44+y)*sheet.width+key%4*44+x);
+  let edge=0,ink=0;
+  for(let y=0;y<43;y++)for(let x=0;x<44;x++){
+   const k=at(x,y);
+   if(!sheet.data[k+3])continue;
+   if([[x-1,y],[x+1,y],[x,y-1],[x,y+1]].every(([u,v])=>sheet.data[at(u,v)+3]))continue;
+   edge++;
+   if(sheet.data[k]+2*sheet.data[k+1]+sheet.data[k+2]<=235)ink++;
+  }
+  assert.ok(edge>30&&ink===edge,'missing contour in cell '+key);
+ }
+});
+
+test('Dizzy transfers support across the full stride and never uses idle as a step',()=>{
+ const sheet=PNG.sync.read(readFileSync('assets/echo/stride.png'));
+ const feet=[];
+ for(let i=0;i<8;i++){
+  const pose=guestPose({id:0,ground:true,vx:160,walk:i*8/9});
+  assert.equal(pose.frame,(i+1)%8);
+  const contact=[];
+  for(let x=0;x<44;x++){
+   const k=4*((44*(4+(i>>2))+43)*sheet.width+i%4*44+x);
+   if(sheet.data[k+3])contact.push(x);
+  }
+  assert.ok(contact.length,'airborne walk key '+i);
+  feet.push(contact.reduce((a,b)=>a+b)/contact.length);
+ }
+ for(const start of [0,4]){
+  assert.ok(feet[start+1]>feet[start+2]&&feet[start+2]>feet[start+3]);
+  assert.ok(feet[start+1]-feet[start+3]>=5);
+ }
+});
+
 // Measure the limb in the shipped pixels. Distinct crop IDs alone allowed
 // repeated lead legs and two alternating silhouettes through the old gate.
 for(const worker of [false,true])test((worker?'Lemming':'Prince')+' plants, passes, pushes off and recovers the near leg',()=>{

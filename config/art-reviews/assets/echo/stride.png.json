@@ -2,33 +2,40 @@
   "reviewVersion": 3,
   "publicationAllowed": true,
   "kind": "animation",
-  "sha256": "37ffa6231ac4af18261fe0cc4932e00d590a2ede1ea859b338a052ab42698c53",
+  "sha256": "c2ad3961fe3bf51c0b176ed07276ef08398752e0204a04e64ba7002d6ac3d0f6",
   "captureSkin": "imagegen90",
   "raw": {
+    "path": "assets/echo/source/continuity.png",
+    "sha256": "eb9d84f7939eba72aae82ed1bf30b05ad5ba43a7ea2afeac441cc386bae713e6"
+  },
+  "prompt": {
+    "path": "assets/echo/source/continuity.txt",
+    "sha256": "85ad336ef0b994305da02e8af62da516e7043cbf8d3b52fd55fea63f456ac5aa"
+  },
+  "otherSource": {
     "path": "assets/echo/source/stride-volume.png",
     "sha256": "a7cb268fbc9af0331eb89029aeb0516dbea133bb7541c0ebef10727931332ef1"
   },
-  "prompt": {
-    "path": "assets/echo/source/stride-volume.txt",
-    "sha256": "0e210ba24a80f9835bebe3f23bcea3a8557cbdf928046e9ce005df3d5eb22736"
-  },
-  "artReviewer": "volumeart",
-  "motionReviewer": "volumemotion",
+  "artReviewer": "continuityart",
+  "motionReviewer": "continuitymotion",
   "sourceGate": {
-    "verdict": "accepted: complete new ImageGen poses retain garment folds and modeled lighting from the source"
+    "verdict": "accepted: complete generated poses maintain native material shading"
   },
   "runtimeGate": {
-    "verdict": "accepted: both cycles remain grounded and legible at all three zooms"
+    "verdict": "accepted: grounded poses at all three zooms"
   },
   "aestheticGate": {
-    "verdict": "accepted: native silhouettes, rich clothing and visibly separate feet"
+    "verdict": "accepted: continuous dark ink and modeled depth"
   },
-  "comparison": "Compared with 86c44cb and current Viking sheets. Interior light and shadow describe muscle volume and cloth folds. Darker far legs make alternating support clear.",
+  "sceneGate": {
+    "verdict": "accepted: Orchard and Gardens retain legible roles across the wheel and column"
+  },
+  "comparison": "Compared to 95aae0a and vikings173. Matched idle weight, boot exchange and compact starts. The egg glove passes across the mouth. Bronze behind the runner reduces hair contrast.",
   "motionGate": {
     "verdict": "accepted",
     "evidence": {
       "path": "config/art-reviews/assets/echo/stride-frames.json",
-      "sha256": "08d77420b27292d590ecbc79c93b584dcc3bdbe74d0a86b27f31af697a29ddf3"
+      "sha256": "62b570bf6a3ca8418003b7fe0cf66ef93b1453e100793f59abd3604f5a87984e"
     }
   },
   "views": [
@@ -43,15 +50,74 @@
       },
       "mobile": false,
       "capture": {
-        "path": "config/art-reviews/assets/echo/stride-worker-1.png",
-        "sha256": "3129f02c6c2c7ff50e2f54b1e50b71f072c4ba14a21b9c39d182ffcbe42bc5e8"
+        "path": "config/art-reviews/assets/echo/stride-egg-1.png",
+        "sha256": "4ab847cc1927ce08d7e850fa40488681b184d5ada2271c0ede6785df577d704d"
       },
       "draws": [
         {
           "asset": "assets/echo/stride.png",
           "crop": [
             0,
-            88,
+            220,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 150,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-worker-1.png",
+        "sha256": "56f48dd84d1e3e3df8b4fe594556abf23c30801fe71eccfacbfd84dd0ee6d590"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
             44,
             44
           ],
@@ -75,14 +141,250 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/echo/stride-prince-1.png",
-        "sha256": "dac9cb8fa2de3a7507c7c813ef3701f7cd03992e99370e531c7f6508f1329265"
+        "sha256": "045ecbad7c0c48f693fbf0984c8d2855723f0008757a7cbbaa7d9ed29128d915"
       },
       "draws": [
         {
           "asset": "assets/echo/stride.png",
           "crop": [
             0,
+            264,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
             0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            264,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 150,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-stand-1.png",
+        "sha256": "5b4c6900a8ddf7163af1e0d75fb20d6732b79e885fb3b8c5746a7efe2206caa5"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            88,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            88,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 150,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-step-1.png",
+        "sha256": "035243e7c0dbda6120071d4cd944ecf6dc12ef98a6de639de873b4051d716b8a"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            132,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 684,
+        "width": 1536,
+        "height": 790,
+        "zoom": 1,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-run-1.png",
+        "sha256": "9b54e56316401deb5e301c7ba7fcd39bcdd73ca354427ac9068291e3694c4ae0"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 412,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-egg-1.5.png",
+        "sha256": "b4a38c6854d1b6ba09f018f317be4fb1de27da7cfda150ae14e40a7cef8ea952"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            220,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
             44,
             44
           ],
@@ -106,14 +408,28 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/echo/stride-worker-1.5.png",
-        "sha256": "2d8a3c5437e2a5a3659fc1f2e200a441f12a5dac609b7d6e2ffc8057fdfcee55"
+        "sha256": "31fe471e3d4dc3a9e213a36dd5194ed837fa3b7f4157ad4fa26f653b0534f23e"
       },
       "draws": [
         {
           "asset": "assets/echo/stride.png",
           "crop": [
-            88,
-            132,
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
             44,
             44
           ],
@@ -127,7 +443,7 @@
     },
     {
       "camera": {
-        "x": 98,
+        "x": 0,
         "y": 834,
         "width": 1140,
         "height": 527,
@@ -137,14 +453,56 @@
       "mobile": true,
       "capture": {
         "path": "config/art-reviews/assets/echo/stride-prince-1.5.png",
-        "sha256": "553966d535c7dff0081c8c1d60046ee559a0e9f3cd603ef21eecf192fd3a5249"
+        "sha256": "9c41a040d2d2f179aac7a57630e366cd21bfba344dcf9da6bd398aa182d564db"
       },
       "draws": [
         {
           "asset": "assets/echo/stride.png",
           "crop": [
-            88,
+            0,
+            264,
             44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            264,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
             44,
             44
           ],
@@ -158,17 +516,90 @@
     },
     {
       "camera": {
-        "x": 80,
-        "y": 544,
-        "width": 768,
-        "height": 395,
-        "zoom": 2,
+        "x": 0,
+        "y": 412,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
         "look": 0
       },
-      "mobile": false,
+      "mobile": true,
       "capture": {
-        "path": "config/art-reviews/assets/echo/stride-worker-2.png",
-        "sha256": "5d785a3d4ac1ad9e1ad57ac2ac74be4db81a0d21c914b228b59ff225b9b1af39"
+        "path": "config/art-reviews/assets/echo/stride-stand-1.5.png",
+        "sha256": "8c7c82481c2a5cc2de24b8ee7391cb46362b00d9f04f547480f08a1ce298fbe8"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            88,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            88,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 0,
+        "y": 412,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-step-1.5.png",
+        "sha256": "8f75240923677e056f1caa7aad5492ff59ff77cf30e5dbe23cd283f69cf2a46c"
       },
       "draws": [
         {
@@ -189,7 +620,142 @@
     },
     {
       "camera": {
-        "x": 258,
+        "x": 46,
+        "y": 834,
+        "width": 1140,
+        "height": 527,
+        "zoom": 1.5,
+        "look": 0
+      },
+      "mobile": true,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-run-1.5.png",
+        "sha256": "3f5444611b2df0302f7cd7a2c3055651715a8e290ccf2a97c0b90e026570d35b"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 92,
+        "y": 544,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-egg-2.png",
+        "sha256": "331915a72e95de364ad5857e0ed2eb12c4178919fbd55380938c9efab7766259"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            220,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 36,
+        "y": 544,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-worker-2.png",
+        "sha256": "724cfa21de9e603d61af916311983cf05aaf0b2f26d1717728aaf809ccf749d1"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 176,
         "y": 908,
         "width": 768,
         "height": 395,
@@ -199,7 +765,184 @@
       "mobile": false,
       "capture": {
         "path": "config/art-reviews/assets/echo/stride-prince-2.png",
-        "sha256": "0f3c05c5dc6126e218a4e3858c459fb6ec0fd08a291f7b2e642c7c5f6d1ccb78"
+        "sha256": "e7812c45962de85ab5dceaf2cd96d8e07c8ad50fd2ae425bc6ee1897ed205393"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            264,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            264,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 36,
+        "y": 544,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-stand-2.png",
+        "sha256": "4d88f11c45dcb5038be9edacab4cbeb473388c3dae3c3ad03cd0bc5d525db0f1"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            88,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            88,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 82,
+        "y": 544,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-step-2.png",
+        "sha256": "f5c117c0ad9bb0465a6ff7726d6bf9a086b8a80df0e55176587d911dd161572f"
+      },
+      "draws": [
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            132,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        }
+      ]
+    },
+    {
+      "camera": {
+        "x": 232,
+        "y": 908,
+        "width": 768,
+        "height": 395,
+        "zoom": 2,
+        "look": 0
+      },
+      "mobile": false,
+      "capture": {
+        "path": "config/art-reviews/assets/echo/stride-run-2.png",
+        "sha256": "5faebfaf67529f737b3f05c29bc5505160d7b803d9b0e3b76a707a29cae7d950"
       },
       "draws": [
         {
@@ -207,6 +950,20 @@
           "crop": [
             0,
             44,
+            44,
+            44
+          ],
+          "dest": [
+            44,
+            44
+          ],
+          "smoothing": false
+        },
+        {
+          "asset": "assets/echo/stride.png",
+          "crop": [
+            0,
+            308,
             44,
             44
           ],

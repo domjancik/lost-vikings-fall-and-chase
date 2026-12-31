@@ -29,10 +29,16 @@ export function traveller(c,h,row,x,y,action=false){
  if(row===1&&prince.naturalWidth){
   if(h.climbing)return motionCell(c,rungFrame(h,y),x,y);
   const grip=h.hanging,moving=Math.abs(h.vx)>4;
-  if(!grip&&h.ground&&!h.land&&moving&&!h.careful)return strideCell(c,strideKey(h,false),x,y,h.face);
+  if(!grip&&h.ground&&!h.land&&moving&&!h.careful){
+   // Load the knees at low speed. Start on the passing foot instead
+   // of leaping directly from standing into maximum extension.
+   const key=Math.abs(h.vx)<85?25:(strideKey(h,false)+2)%8;
+   return strideCell(c,key,x,y,h.face);
+  }
   const u=grip?.pull||0;
   const frame=grip?(u<.18?10:u<.35?16:u<.54?17:u<.72?18:19):!h.ground?(h.vy<-80?9:8):
    h.land>.075?3:h.land>.035?2:h.land>0?1:moving?12+stride(h,36,4):0;
+  if(frame<4)return strideCell(c,24+frame,x,y,h.face);
   c.save();
   if(grip){
    // Register each key at the hands. Once the knee bears weight, the

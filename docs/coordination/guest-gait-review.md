@@ -1,5 +1,32 @@
 # Transformed movement and handoffs
 
+## Release continuity review after 95aae0a
+
+Run tools/art/echo/continuity-guide.mjs for the pose study. The first
+ImageGen pass used continuity-guide.png, the 95aae0a stride sheet,
+vikings173/rest.png and orchard/native-poses.png, in order. The second
+used parkour-guide.png, rest.png and the new stride sheet. Prompts and
+original renders are beside the guides under assets/echo/source.
+Rebuild both native atlases with node tools/art/echo/stride.mjs.
+The exporter preserves interior shading and repairs the missing outer ink,
+eye registration and shadow boot. All cells use 44 native pixels per side.
+
+The first motion review caught maximum extension immediately after rest.
+The Prince now loads his knees and begins on a passing step. Verify with
+node tests/browser/guest-reversal.mjs after building. The viewer in
+output/regulars/reversal.html uses 120 frames sampled at 60 fps and
+replays at full or quarter speed. Inspect the foot transfer, braking,
+change of direction and return to the original idle.
+
+Run tests/browser/scene-sweep.mjs with releaseBody 10 11 1,2,1.5 continuity
+and the previous stride, actions, prince-jump, climb and campaign sweeps.
+Replay tests/browser/gardens.mjs at 1, 2 and emulated touch 1.5.
+The source, native art and scene reviews passed with continuityart.
+The revised motion passed with continuitymotion. Compare 95aae0a entry
+and walking captures against the same positions. The egg glove crosses
+the smile on its forward swing. Bronze behind the Prince reduces hair
+contrast, and the front of the hanging ring partly covers his hands.
+
 ## Full ImageGen walk redraw after 86c44cb
 
 The previous contour lighting left the centre of each material flat.

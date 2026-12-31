@@ -47,8 +47,10 @@ export function guestPose(h){
  if(h.id===2&&h.block)return {action:'block',frame:12+Number((h.animTime||0)%2>1.65)};
  if(h.id!==0&&h.land>.04)return {action:'land',frame:h.id*4};
  if(Math.abs(h.vx||0)<=4)return {action:'idle',frame:0};
- // Cell zero is also the standing drawing. Start by lifting a foot.
+ // The egg travels four native pixels per loaded boot. Start on
+ // the first transfer of weight. Standing is a separate drawing.
+ if(h.id===0)return {action:'walk',frame:(stride(h,64,8)+1)%8};
  if(h.id===2)return {action:'walk',frame:strideKey(h,true)};
  const phase=stride(h,96,8);
- return {action:'walk',frame:h.id===1?[2,1,3,4,6,5,7,0][phase]:(phase+1)%8};
+ return {action:'walk',frame:[2,1,3,4,6,5,7,0][phase]};
 }

@@ -1,3 +1,4 @@
+import {qualityTier} from './frame-budget.js';
 import {nativeRotation} from '../levels/freight/rotor.js?v=orbit113';
 // Opt-in native palette lighting. Load only the current room's normal maps.
 const mode=typeof location==='undefined'?null:new URLSearchParams(location.search).get('relief');
@@ -15,7 +16,7 @@ let frames=new WeakMap();
 export function setLighting(on){enabled=!!on}
 export function lightingEnabled(){return enabled}
 // The UI remembers the toggle even when the gain slider is at zero.
-export function lightingActive(){return enabled&&settings.strength>0}
+export function lightingActive(){return qualityTier<2&&enabled&&settings.strength>0}
 export function sheetKey(src){
  return new URL(src).pathname.split('/assets/').pop();
 }

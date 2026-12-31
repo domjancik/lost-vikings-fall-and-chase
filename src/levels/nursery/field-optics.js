@@ -1,3 +1,4 @@
+import {qualityTier} from '../../render/frame-budget.js';
 import {printing} from '../../audio/materials.js';
 import {fields,span} from './campaign.js';
 import {snapPixel as q} from '../../render/pixel-grid.js';
@@ -12,8 +13,7 @@ let snapshot;
 export function tearContour(c,t,rows){
  const m=c.getTransform(),{width,height}=c.canvas;
  const left=-m.e/m.a,top=-m.f/m.d;
- if(!snapshot||snapshot.canvas.width!==width||snapshot.canvas.height!==height)snapshot=buffer(width,height);
- snapshot.globalCompositeOperation='copy';snapshot.drawImage(c.canvas,0,0);
+ let copied=false;
  for(const [y,l,r] of rows){
   if(y<top||y>=top+height*2)continue;
   for(const x of [l,r]){
@@ -21,8 +21,13 @@ export function tearContour(c,t,rows){
    const seed=Math.imul((y>>2)+127*Math.floor(t*10)+(x===l?0:313),0x45d9f3b)>>>0;
    const d=fieldShift(seed>>>8,t);
    if(!d)continue;
+   if(qualityTier===0&&!copied){
+    if(!snapshot||snapshot.canvas.width!==width||snapshot.canvas.height!==height)snapshot=buffer(width,height);
+    snapshot.globalCompositeOperation='copy';snapshot.drawImage(c.canvas,0,0);
+    copied=true;
+   }
    const u=Math.round((x-left)/2),v=Math.round((y-top)/2);
-   c.drawImage(snapshot.canvas,u-7+d,v,14,1,x-14,y,28,2);
+   if(copied)c.drawImage(snapshot.canvas,u-7+d,v,14,1,x-14,y,28,2);
    if(Math.abs(d)<4||(seed>>>24)>108)continue;
    const lip=x-2*d;
    c.fillStyle='#ffc5648c';c.fillRect(lip-2,y,6,2);
@@ -93,7 +98,7 @@ function buffer(w,h){
 // Both sides of the lip compress toward the contour. Always sample from
 // the original pixels, so adjacent bands cannot feed back into one another.
 export function refractBorders(c,visible,t){
- if(!visible.length)return;
+ if(qualityTier||!visible.length)return;
  const {width,height}=c.canvas,m=c.getTransform();
  if(!scene||scene.canvas.width!==width||scene.canvas.height!==height)scene=buffer(width,height);
  scene.globalCompositeOperation='copy';scene.drawImage(c.canvas,0,0);

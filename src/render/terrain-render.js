@@ -3,9 +3,22 @@ import {terrainPlan,terrainMaterial} from './terrain-layout.js?v=terrain48';
 import {loadImage} from './image-loader.js';
 const image=loadImage('assets/terrain48/terrain.png?v=terrain48');
 export const terrainReady=()=>image.complete&&!!image.naturalWidth;
+const plans=new Map();
+function layout(x,y,w,h){
+ const key=[x,y,w,h].join(',');
+ if(!plans.has(key)){
+  if(plans.size>=128)plans.delete(plans.keys().next().value);
+  plans.set(key,terrainPlan(x,y,w,h));
+ }
+ return plans.get(key);
+}
 export function drawTerrain(ctx,s,x,y,w,h){
- const plan=terrainPlan(x,y,w,h),row=terrainMaterial(s.round,s.campaign);
- paintTiles(ctx,plan,row);
+ const plan=layout(x,y,w,h),row=terrainMaterial(s.round,s.campaign);
+ const m=ctx.getTransform?.();
+ const visible=m&&m.a>0&&m.d>0&&!m.b&&!m.c&&ctx.canvas?
+  (u,v,width,height)=>u*m.a+m.e<=ctx.canvas.width+1&&(u+width)*m.a+m.e>=-1&&
+    v*m.d+m.f<=ctx.canvas.height+1&&(v+height)*m.d+m.f>=-1:null;
+ if(!visible||visible(x,y,w,h))paintTiles(ctx,plan,row,visible);
  return {ready:terrainReady(),row,...plan};
 }
 
@@ -43,7 +56,7 @@ function paintTiles(ctx,plan,row,visible){
 // pixels after the cache is blitted, with the same crop as live terrain.
 export function lightCachedTread(ctx,s,x,y,w,h){
  if(!terrainReady()||!lightsNear(ctx,x+w/2,y,w/2+8))return;
- const plan=terrainPlan(x,y,w,h),row=terrainMaterial(s.round,s.campaign);
+ const plan=layout(x,y,w,h),row=terrainMaterial(s.round,s.campaign);
  ctx.save();ctx.beginPath();ctx.rect(x,y,w,8);ctx.clip();
  for(const t of plan.tiles)if(t.role==='top')
   shadeSprite(ctx,image,t.column*32+t.sx,row*32+t.sy,t.sw,4,t.x,t.y,t.w,8);

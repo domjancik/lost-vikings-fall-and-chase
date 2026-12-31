@@ -1,3 +1,4 @@
+import {qualityTier} from './frame-budget.js';
 import {snapPixel as q,animationTime} from './pixel-grid.js';
 
 // In world units. Clip the sampling rectangle, not the wave's origin, as
@@ -25,6 +26,7 @@ const buffers=new WeakMap();
 // Call on the emitting layer, before the next depth pass. Only copy the
 // visible native patch. Reuse storage across differently sized sources.
 export function drawHeat(c,time,x,base,width,height,phase=0,strength=1){
+ if(qualityTier>=1)return null;
  const t=c.getTransform?.();
  if(!t||t.a<=0||t.d<=0||t.b||t.c||strength<=0)return null;
  const view={x:-t.e/t.a,y:-t.f/t.d,width:c.canvas.width/t.a,height:c.canvas.height/t.d};

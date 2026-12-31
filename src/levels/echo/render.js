@@ -307,11 +307,12 @@ const royal=loadImage('assets/suncrane/stone.png');
 const fittings=loadImage('assets/suncrane/hardware.png');
 const gallery=loadImage('assets/suncrane/station.png');
 const stars=loadImage('assets/observatory/station.png');
-function castle(c,s,part,truss,pin,sheave,ivy){
+function castle(c,s,part,truss,pin,sheave,ivy,visible){
  const m=s.machine,t=s.time;
  const stamp=(im,x,y,w,h,u,v)=>c.drawImage(im,x,y,w,h,q(u),q(v),2*w,2*h);
  const tile=(...a)=>stamp(royal,...a);
  function wall(x,y,w,h){
+  if(!visible(x,y,w,h))return;
   c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
   c.fillStyle='#392136';c.fillRect(x,y,w,h);
   for(let j=0;j<h;j+=102)for(let i=-(j/102%2)*74;i<w;i+=148)
@@ -323,6 +324,7 @@ function castle(c,s,part,truss,pin,sheave,ivy){
   for(let i=0;i<w;i+=160)tile(7,41,Math.min(80,(w-i)/2),depth,x+i,y);
  }
  function cascade(x,y,end,w){
+  if(!visible(x,y,w,end-y))return;
   c.save();c.beginPath();c.rect(x,y,w,end-y);c.clip();
   c.fillStyle='#182547';c.fillRect(x,y,w,end-y);
   for(let i=0;i<w;i+=4){
@@ -454,7 +456,9 @@ function gardens(c,s,camera,view,text){
  for(let j=-1;j<=2;j++)c.drawImage(mid,0,149,836,159,mx+1672*j,850+my,1672,318);
  c.fillStyle='#32163d50';c.fillRect(0,0,span,1480);
  outsideField(c,contour,camera,view);
+ const visible=(x,y,w,h)=>x<=camera.x+view.width+4&&x+w>=camera.x-4&&y<=camera.y+view.height+4&&y+h>=camera.y-4;
  function pier(u,top,end){
+  if(!visible(u-50,top,100,Math.max(108,end-top)))return;
   // Continue the fluting of the capital all the way to the foot.
   part(62,42,48,54,u-48,top);
   for(let v=top+106;v<end;v+=14)part(73,87,26,Math.min(7,(end-v)/2),u-26,v);
@@ -464,6 +468,7 @@ function gardens(c,s,camera,view,text){
   }
  }
  function truss(u,v,x,y){
+  if(!visible(Math.min(u,x)-22,Math.min(v,y)-22,Math.abs(x-u)+44,Math.abs(y-v)+44))return;
   const len=Math.round(Math.hypot(x-u,y-v)/2);
   c.save();c.translate(q(u),q(v));c.rotate(Math.atan2(y-v,x-u));
   for(let i=0;i<len;i+=64)part(110,42,Math.min(len-i,64),16,i*2,-16);
@@ -479,12 +484,15 @@ function gardens(c,s,camera,view,text){
   c.fillStyle='#fff9a4';c.fillRect(q(u)-4,q(v)-6,6,4);
  }
  function sheave(u,v,r){
+  if(!visible(u-54,v-54,108,108))return;
   c.save();c.translate(q(u),q(v));c.rotate(r);
   part(0,42,36,36,-36,-36);c.restore();
   pin(u,v);
  }
  function ivy(x,y,n,seed){
+  if(!visible(x-28,y,n*12+56,100))return;
   for(let i=0;i<n;i++){
+   if(!visible(x+12*i-24,y,48,100))continue;
    const u=x+12*i,h=6+Math.round(5*Math.sin(seed+i*1.2));
    for(let j=0;j<h;j++){
     const a=u+q(4*Math.sin(i+j*.8+t*.45)),b=y+j*8,side=(j+i)%2?1:-1;
@@ -524,8 +532,10 @@ function gardens(c,s,camera,view,text){
   truss(hub.x,hub.y,hub.x+d*176,base);
   pin(hub.x+d*176,base);
  }
+ if(visible(hub.x-548,hub.y-548,1096,1096)){
  c.save();c.translate(hub.x,hub.y);c.rotate(spin);
  c.drawImage(gate,0,60,384,384,-384,-384,768,768);c.restore();
+ }
  for(const p of moving.slice(0,2))truss(hub.x,hub.y,p.x+92,p.y-128);
  for(const [i,p] of terraces.entries()){
   const end=Math.min(base,...terraces.filter(k=>k.x===p.x&&k.y>p.y).map(k=>k.y));
@@ -534,6 +544,7 @@ function gardens(c,s,camera,view,text){
  }
  // The outer end stays on the stationary bearing plate. The inner end
  // winds with the axle, storing the work for the unloaded return.
+ if(visible(hub.x-100,hub.y-100,200,200)){
  c.save();c.translate(hub.x,hub.y);
  for(const [r,col] of [[86,'#291426'],[82,'#824433'],[78,'#311d29']]){
   c.fillStyle=col;
@@ -552,6 +563,7 @@ function gardens(c,s,camera,view,text){
   c.strokeStyle=color;c.lineWidth=width;c.stroke();
  }
  pin(-70,0);c.restore();
+ }
  // A fixed brake guide straddles the sliding shoe.
  const grip=q(brakeY(m));
  truss(handle,hub.y,handle,grip-38);
@@ -588,7 +600,7 @@ function gardens(c,s,camera,view,text){
   part(0,0,92,24,cx-92,cy-8);
   for(const d of [-82,82])pin(cx+d,cy+14);
  }
- if(camera.x+view.width>=2320)castle(c,s,part,truss,pin,sheave,ivy);
+ if(camera.x+view.width>=2320)castle(c,s,part,truss,pin,sheave,ivy,visible);
  const prince=s.heroes[0];
  if(!m.unlocked&&s.active===0&&prince.ground&&prince.y===524){
   if(prince.x<3152)text('STEP',3198,484,'#ffed9b',14);

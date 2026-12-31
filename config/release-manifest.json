@@ -23,6 +23,8 @@
     { "source": "src/levels/chair/render.js", "output": "chair-render.js" },
     { "source": "src/levels/nightshift/campaign.js", "output": "nightshift-campaign.js" },
     { "source": "src/levels/nightshift/light-controls.js", "output": "night-light-controls.js" },
+    { "source": "src/render/frame-budget.js", "output": "frame-budget.js" },
+    { "source": "src/render/presenter.js", "output": "presenter.js" },
     { "source": "src/render/sprite-light.js", "output": "sprite-light.js" },
     { "source": "src/render/ladder-ends.js", "output": "ladder-ends.js" },
     { "source": "src/core/repair-orb.js", "output": "repair-orb.js" },

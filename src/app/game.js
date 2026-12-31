@@ -1,3 +1,5 @@
+import {presenter} from '../render/presenter.js';
+import {frameBudget} from '../render/frame-budget.js';
 import {installLighting} from '../levels/nightshift/light-controls.js';
 import {trial,trialRoom,lightRooms,withLights,lightingEnabled,lightingActive} from '../render/sprite-light.js';
 import {roomLights} from '../render/room-lights.js';
@@ -105,7 +107,8 @@ import {objective,nearbyInteraction,debugState} from '../core/interactions.js?v=
 import {createState,step,platforms,W,H} from '../core/engine.js?v=pub154';
 bindControlSelectionGuards(document);
 const mobileControlsMedia=window.matchMedia('(max-width:960px), (pointer:coarse)');
-const canvas=document.querySelector('#game'),screen=canvas.getContext('2d'),surface=document.createElement('canvas'),ctx=surface.getContext('2d');ctx.imageSmoothingEnabled=false;screen.imageSmoothingEnabled=false;
+const canvas=document.querySelector('#game'),screen=canvas.getContext('2d'),surface=document.createElement('canvas'),ctx=surface.getContext('2d',{willReadFrequently:false});ctx.imageSmoothingEnabled=false;screen.imageSmoothingEnabled=false;
+const present=presenter(canvas,screen),sampleFrame=frameBudget();
 import {campaignChoices} from './campaign-picker.js?v=pub154';
 const requestedCampaign=new URLSearchParams(location.search).get('campaign');
 let campaign=campaignChoices.find(c=>c.id===requestedCampaign)?.id??'fall',levels=campaignLevels(campaign);let round=resumeRound(localStorage,campaign,levels.length);let s=createState(round,campaignFamily(campaign)),started=false,paused=false,sound=true,elapsed=0,last=0,toastUntil=0;let carry=null;try{carry=JSON.parse(localStorage.getItem('last-call-story46-custody'));}catch{}const controls=createControls(),travelKeys=createTravelKeys(),continueKeys=travelKeys.blocked;
@@ -237,7 +240,10 @@ function draw(){
  const shadows=s.heroes.map(h=>completion?.method?.art!==undefined||h.form===3&&s.machine?.spark||arrival&&arrival.method.kind!=='fall'||h.sweptAway||(s.level.mechanic==='sewer'&&s.machine.captured[h.id])?null:groundShadow(s,{x:(h.prevX??h.x)+(h.x-(h.prevX??h.x))*renderAlpha,y:(h.prevY??h.y)+(h.y-(h.prevY??h.y))*renderAlpha},platforms));canvas.dataset.shadows=JSON.stringify(shadows);
  for(const shadow of shadows)if(shadow)drawContactShadow(ctx,shadow);
  const attraction=drawMagneticAttraction(ctx,s);if(attraction)canvas.dataset.magneticAttraction=JSON.stringify(attraction);else delete canvas.dataset.magneticAttraction;
- for(const h of heroDrawOrder(painted.heroes)){if(h.sweptAway||arrival&&arrival.method.kind!=='fall'||s.won&&completion&&!['alehall','chair'].includes(s.level.mechanic))continue;ctx.save();if(h.dead){ctx.translate(snapPixel(h.x),snapPixel(h.y+44));ctx.rotate(-Math.PI/2);hero(ctx,h,-22,-22);text('FALLEN',h.x,h.y-25,'#ff8d7f',12);}else{if(h.transferred)ctx.globalAlpha=.3;else if(h.hurt>0&&Math.floor(s.time*16)%2)ctx.globalAlpha=.4;withLights(ctx,s.level.mechanic,()=>hero(ctx,h,h.x,h.y),lights);}ctx.restore();}
+ for(const h of heroDrawOrder(painted.heroes)){
+  // Include the entire transformed pose, weapons and crossing fringe.
+  if(h.x<camera-200||h.x>camera+viewWidth+200||h.y<vertical-200||h.y>vertical+sceneHeight+200)continue;
+  if(h.sweptAway||arrival&&arrival.method.kind!=='fall'||s.won&&completion&&!['alehall','chair'].includes(s.level.mechanic))continue;ctx.save();if(h.dead){ctx.translate(snapPixel(h.x),snapPixel(h.y+44));ctx.rotate(-Math.PI/2);hero(ctx,h,-22,-22);text('FALLEN',h.x,h.y-25,'#ff8d7f',12);}else{if(h.transferred)ctx.globalAlpha=.3;else if(h.hurt>0&&Math.floor(s.time*16)%2)ctx.globalAlpha=.4;withLights(ctx,s.level.mechanic,()=>hero(ctx,h,h.x,h.y),lights);}ctx.restore();}
  drawAlehallOverlay(ctx,s,{x:camera,y:vertical},viewport,text);drawBashEffects(ctx,s,box,text);drawWaterOverlay(ctx,s);const wardenOptics=drawWardenOverlay(ctx,s);if(wardenOptics)canvas.dataset.wardenOptics=JSON.stringify(wardenOptics);else delete canvas.dataset.wardenOptics;
  const magneticOptics=scene.cycleArt?.magneticOptics;if(magneticOptics)canvas.dataset.magneticOptics=JSON.stringify(magneticOptics);else delete canvas.dataset.magneticOptics;
  const sewerDarkness=withLights(ctx,s.level.mechanic,()=>drawSewerDarkness(ctx,s,{x:camera,y:vertical},viewport),lights);if(sewerDarkness)canvas.dataset.sewerDarkness=JSON.stringify(sewerDarkness);else delete canvas.dataset.sewerDarkness;
@@ -252,7 +258,7 @@ function draw(){
  canvas.dataset.worldResources=JSON.stringify(cinematic?[]:drawWorldResources(ctx,painted,text,viewport.uiScale));
  if(travel)labelQueue=[];
  if(paused&&started&&!s.won&&!cinematic){const split=clockworkView(s,viewport).split,badgeWidth=Math.min(viewWidth-20,split?72:220),badgeY=vertical+(split&&viewport.mobile?clockworkView(s,viewport).inset.y+clockworkView(s,viewport).inset.h+8:split?42:60),badgeX=split?camera+8:camera+(viewWidth-badgeWidth)/2;box('#0e181bee',badgeX,badgeY,badgeWidth,split?18:40);text(split?'PAUSED':'PAUSED · ESC / Ⅱ',badgeX+badgeWidth/2,badgeY+(split?12:25),'#d5ef83',split?8:12);}
- ctx.restore();const clockView=clockworkView(s,viewport);canvas.dataset.clockView=JSON.stringify(clockView);drawClockworkInset(ctx,s,clockView);screen.clearRect(0,0,canvas.width,canvas.height);screen.drawImage(surface,0,0,surface.width*WORLD_PIXEL,surface.height*WORLD_PIXEL);if(viewport.mobile&&labelQueue.some(l=>l.kind==='speech')){
+ ctx.restore();const clockView=clockworkView(s,viewport);canvas.dataset.clockView=JSON.stringify(clockView);drawClockworkInset(ctx,s,clockView);present(surface,WORLD_PIXEL);if(viewport.mobile&&labelQueue.some(l=>l.kind==='speech')){
   const crew=document.querySelector('.crew')?.getBoundingClientRect(),bounds=canvas.getBoundingClientRect();
   if(crew?.width&&crew.left>bounds.left+bounds.width*.5){
    for(const l of labelQueue)if(l.kind==='speech')l.rightLimit=crew.left-bounds.left;
@@ -469,6 +475,11 @@ function consumeGameControls(){
  if(s.machine?.phase==='dawn'&&s.machine.tapHome){s.machine.tapHome=false;return {...i,interact:true}}
  if(['echo','observatory','overload'].includes(s.level.mechanic))i.altHeld=controls.has("secondary");if(s.level.mechanic==="orbit"&&s.machine.operator===s.active)return {...i,action:i.jump||i.sword,sword:i.action,jump:false};return i;}
 function loop(now){
+ const performanceSample=sampleFrame(now,started&&!paused&&!s.failed&&!s.won&&!document.hidden&&!arrival&&!completion);
+ if(performanceSample){
+  canvas.dataset.fps=performanceSample.fps;
+  canvas.dataset.quality=performanceSample.tier;
+ }
  if(paused||s.failed||s.won||document.hidden)audio.stopLoops();
  score.sync(campaign,s,started&&(!paused||mixer.open)&&!s.failed&&!s.won&&!document.hidden);
  if(canvas.dataset.music!==score.playing){
